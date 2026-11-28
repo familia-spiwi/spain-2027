@@ -2,6 +2,7 @@
    Used by places/hong-kong and places/vitoria (<body data-place="hk|vitoria">). */
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+import { mark, award, progress, T } from "./kit.js?v=1";
 
 const ROOT = new URL("../", import.meta.url).href;
 const es = getLang() === "es";
@@ -22,13 +23,17 @@ grid.innerHTML = mine.map(p => `<figure class="card photo-card">
       <small class="muted">Photo: ${e(short(p))}</small></figcaption></figure>`).join("");
 mine.forEach(p => grid.querySelector(`[data-spk="${p.id}"]`).append(speakerButton(() => txt(p, "name") + ". " + txt(p, "caption"))));
 
+const cnt = document.createElement("p"); cnt.className = "meter-line"; grid.before(cnt);
+const upd = () => { const f = progress().found, n = mine.filter(p => f[p.id]).length; cnt.innerHTML = `<strong>${T("Photos discovered", "Fotos descubiertas")}: ${n} / ${mine.length}</strong><span class="meter"><i style="width:${Math.round(n / mine.length * 100)}%"></i></span>`;
+  grid.querySelectorAll(".photo-card").forEach(c => c.classList.toggle("is-found", !!f[c.querySelector("[data-id]").dataset.id])); };
+upd();
 const dlg = document.getElementById("lightbox");
 grid.addEventListener("click", ev => {
   const b = ev.target.closest(".photo-card__btn"); if (!b) return;
   const p = mine.find(x => x.id === b.dataset.id);
   dlg.querySelector("img").src = ROOT + p.file; dlg.querySelector("img").alt = txt(p, "name");
   dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>Photo: ${e(short(p))}</small>`;
-  dlg.showModal();
+  dlg.showModal(); mark("found", p.id, 1); upd();
 });
 dlg.addEventListener("click", ev => { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
 
@@ -63,6 +68,7 @@ function next() {
   }));
 }
 function end() {
+  award("photo-" + place, stars >= 7 ? 3 : stars >= 4 ? 2 : 1);
   box.innerHTML = `<h3>${es ? `¡Has ganado ${stars} de ${order.length} estrellas a la primera!` : `You got ${stars} of ${order.length} stars on the first try!`}</h3>
     <p class="stars" aria-hidden="true"><span class="star-on">${"★".repeat(Math.min(stars, 8))}</span></p>
     <p><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button></p>`;

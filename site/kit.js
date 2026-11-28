@@ -1,0 +1,83 @@
+/* Spain 2027 - shared game kit: language helpers, photos, explorer XP / levels / badges, toasts.
+   No flashing: toasts simply appear and disappear. Progress lives in localStorage on this device only. */
+import { getLang } from "../engine/i18n.js?v=1";
+
+export const ROOT = new URL("../", import.meta.url).href;
+export const es = getLang() === "es";
+export const T = (en, esp) => (es ? esp : en);
+export const txt = (o, f) => (es ? o[f + "_es"] : null) ?? o[f];
+export const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+export const pick = (a, n) => shuffle(a).slice(0, n);
+export const STAR = `<svg class="star-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="currentColor" stroke="#23282D" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+export const stars = (n, of = 3) => `<span class="stars-row" aria-label="${n} / ${of}">${Array.from({ length: of }, (_, i) => `<span class="${i < n ? "star-on" : "star-off"}">${STAR}</span>`).join("")}</span>`;
+
+let _photos = null;
+export async function photos() { return _photos || (_photos = fetch(ROOT + "data/photos.json").then(r => r.json()).then(d => d.photos)); }
+export async function play() { return fetch(ROOT + "data/play.json").then(r => r.json()); }
+export const photoSrc = p => ROOT + p.file;
+
+/* ---------- explorer progress ---------- */
+const KEY = "spain27-progress";
+export const LEVELS = [
+  { xp: 0, en: "Suitcase Packer", es: "Preparador de maletas" },
+  { xp: 30, en: "Plane Spotter", es: "Observador de aviones" },
+  { xp: 80, en: "Airport Ace", es: "As del aeropuerto" },
+  { xp: 150, en: "Harbour Hero", es: "Héroe del puerto" },
+  { xp: 250, en: "Tram Captain", es: "Capitán del tranvía" },
+  { xp: 400, en: "Super Explorer", es: "Superexplorador" }
+];
+export const progress = () => { try { return { xp: 0, done: {}, facts: {}, found: {}, missions: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { xp: 0, done: {}, facts: {}, found: {}, missions: {} }; } };
+const save = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ } renderPill(); };
+export function levelInfo(xp = progress().xp) {
+  let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; });
+  const cur = LEVELS[i], nxt = LEVELS[i + 1];
+  return { index: i, name: es ? cur.es : cur.en, xp, toNext: nxt ? nxt.xp - xp : 0, pct: nxt ? Math.round((xp - cur.xp) / (nxt.xp - cur.xp) * 100) : 100, max: !nxt };
+}
+export function toast(msg) {
+  let t = document.getElementById("toast");
+  if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 4500);
+}
+/* award(id, stars): first time = 10 XP per star, each extra star later = 5 XP, a replay = 2 XP */
+export function award(id, starsEarned = 1) {
+  const p = progress(), before = levelInfo(p.xp).index, best = p.done[id] || 0;
+  let gain = starsEarned > best ? (best === 0 ? 10 * starsEarned : 5 * (starsEarned - best)) : 2;
+  p.done[id] = Math.max(best, starsEarned); p.xp += gain; save(p);
+  const after = levelInfo(p.xp);
+  toast(after.index > before ? T(`Level up! You are now a ${after.name}. +${gain} XP`, `¡Subes de nivel! Ahora eres: ${after.name}. +${gain} XP`) : T(`+${gain} XP`, `+${gain} XP`));
+  return gain;
+}
+export function mark(kind, id, xp = 3) { /* kind: "facts" | "found" | "missions": one-time small rewards */
+  const p = progress(); if (p[kind][id]) return false;
+  p[kind][id] = true; p.xp += xp; save(p); toast(T(`+${xp} XP`, `+${xp} XP`)); return true;
+}
+
+/* ---------- badges ---------- */
+export const BADGES = [
+  { id: "journey", photo: "nz787", en: "Sky Pilot", es: "Piloto del cielo", how: "Finish the Journey game", how_es: "Termina el juego del viaje", test: p => p.done.journey },
+  { id: "airport", photo: "hkg", en: "Airport Ace", es: "As del aeropuerto", how: "Get a passport stamp", how_es: "Consigue un sello del pasaporte", test: () => (JSON.parse(localStorage.getItem("spain27-stamps") || "[]")).length > 0 },
+  { id: "time", photo: "hk-taio", en: "Time Traveller", es: "Viajero del tiempo", how: "Play the Time machine", how_es: "Juega a la máquina del tiempo", test: p => p.done.time },
+  { id: "memory", photo: "hk-dimsum", en: "Memory Master", es: "Maestro de la memoria", how: "Win a Memory match", how_es: "Gana una partida de memoria", test: p => p.done.memory },
+  { id: "jigsaw", photo: "hk-skyline", en: "Puzzle Pro", es: "Experto en puzles", how: "Solve a puzzle", how_es: "Resuelve un puzle", test: p => p.done.jigsaw },
+  { id: "spy", photo: "hk-taxi", en: "Super Spotter", es: "Supervigía", how: "Solve the I Spy riddles", how_es: "Resuelve las adivinanzas", test: p => p.done.spy },
+  { id: "sort", photo: "mad-plaza", en: "Sorting Star", es: "Estrella de la clasificación", how: "Sort the baskets", how_es: "Clasifica las cestas", test: p => p.done.sort },
+  { id: "words", photo: "mad-alvia", en: "Word Wizard", es: "Mago de las palabras", how: "Build Spanish words", how_es: "Forma palabras en español", test: p => p.done.words },
+  { id: "market", photo: "hk-ngong", en: "Market Master", es: "Maestro del mercado", how: "Pay at the market", how_es: "Paga en el mercado", test: p => p.done.market },
+  { id: "facts", photo: "vi-correria", en: "Fact Collector", es: "Coleccionista de datos", how: "Collect 10 fact cards", how_es: "Colecciona 10 tarjetas de datos", test: p => Object.keys(p.facts).length >= 10 },
+  { id: "photos", photo: "hk-peak", en: "Photo Hunter", es: "Cazador de fotos", how: "Discover 20 photos", how_es: "Descubre 20 fotos", test: p => Object.keys(p.found).length >= 20 },
+  { id: "quiz", photo: "vi-virgen", en: "Quiz Star", es: "Estrella de los cuestionarios", how: "Get 3 stars in any quiz", how_es: "Consigue 3 estrellas en un cuestionario", test: p => Object.entries(p.done).some(([k, v]) => k.startsWith("quiz-") && v >= 3) }
+];
+export const unlockedBadges = (p = progress()) => BADGES.filter(b => b.test(p));
+
+/* ---------- header pill ---------- */
+export function renderPill() {
+  const host = document.querySelector(".site-head__inner"); if (!host) return;
+  let a = document.getElementById("xp-pill");
+  if (!a) { a = document.createElement("a"); a.id = "xp-pill"; a.className = "xp-pill"; a.href = ROOT + "#explorer"; host.insertBefore(a, host.querySelector(".lang-switch") || null); }
+  const L = levelInfo();
+  a.setAttribute("aria-label", T(`Explorer level ${L.index + 1}: ${L.name}, ${L.xp} XP`, `Nivel de explorador ${L.index + 1}: ${L.name}, ${L.xp} XP`));
+  a.innerHTML = `<span class="xp-pill__lvl">${T("Lv", "Nv")} ${L.index + 1}</span><span class="xp-pill__bar"><i style="width:${L.pct}%"></i></span><span class="xp-pill__name">${esc(L.name)}</span>`;
+}
+renderPill();
+document.addEventListener("shell-ready", renderPill);

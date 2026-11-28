@@ -8,10 +8,10 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=11">
+<link rel="stylesheet" href="./site/site.css?v=14">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="./site/shell.js?v=3"></script>
+<script type="module" src="./site/shell.js?v=4"></script>
 </head>
 <body data-nav="home">
 <main id="main">
@@ -33,6 +33,14 @@
   </section>
 
   <div class="shell">
+    <section class="block explorer" id="explorer">
+      <h2><span data-lang="en">Your explorer card</span><span data-lang="es" hidden>Tu carné de explorador</span></h2>
+      <div class="explorer__card card" id="explorerCard"></div>
+      <h3 class="cluster-gap"><span data-lang="en">Badges</span><span data-lang="es" hidden>Insignias</span></h3>
+      <div class="badges" id="badges"></div>
+      <div class="mission card" id="mission"></div>
+    </section>
+
     <section class="block">
       <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
       <ol class="route">
@@ -91,6 +99,19 @@
   } else {
     box.innerHTML = `<span class="countdown__n">2027</span><span>${es ? "fechas por confirmar" : "dates to be confirmed"}</span>`;
   }
+
+  import { T, esc, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=1";
+  const P = await photos(), prog = progress(), L = levelInfo(prog.xp);
+  document.getElementById("explorerCard").innerHTML = `<div class="explorer__lvl"><span class="explorer__num">${L.index + 1}</span><div><strong>${esc(L.name)}</strong><br><span class="muted">${prog.xp} XP${L.max ? "" : " · " + T(`${L.toNext} XP to the next level`, `${L.toNext} XP para el siguiente nivel`)}</span></div></div>
+    <span class="meter meter--big"><i style="width:${L.pct}%"></i></span>
+    <p class="muted">${T("Play games, take quizzes and collect cards to earn XP.", "Juega, haz cuestionarios y colecciona tarjetas para ganar XP.")}</p>`;
+  const have = new Set(unlockedBadges(prog).map(b => b.id));
+  document.getElementById("badges").innerHTML = BADGES.map(b => { const p = P.find(x => x.id === b.photo), on = have.has(b.id);
+    return `<figure class="badge ${on ? "is-on" : ""}"><img src="${photoSrc(p)}" alt="" loading="lazy"><figcaption><strong>${esc(T(b.en, b.es))}</strong><small>${on ? T("Unlocked", "Conseguida") : esc(T(b.how, b.how_es))}</small></figcaption></figure>`; }).join("");
+  const next = [["memory", "games/memory.html", "Memory match", "Memoria"], ["jigsaw", "games/jigsaw.html", "Photo puzzle", "Puzle de fotos"], ["spy", "games/spy.html", "I spy riddles", "Adivinanzas"], ["sort", "games/sort.html", "Sort the baskets", "Clasifica las cestas"], ["words", "games/words.html", "Word builder", "Formapalabras"], ["market", "games/market.html", "Market maths", "Mercado"], ["journey", "games/journey.html", "Journey game", "Juego del viaje"], ["time", "games/time-machine.html", "Time machine", "Máquina del tiempo"]].filter(g => !prog.done[g[0]]);
+  const m = next.length ? next[Math.floor(Math.random() * next.length)] : null;
+  document.getElementById("mission").innerHTML = m ? `<h3>${T("Today's mission", "Misión de hoy")}</h3><p>${T("Try", "Prueba")} <strong>${T(m[2], m[3])}</strong> ${T("to win your next badge.", "para ganar tu próxima insignia.")}</p><p><a class="btn btn--lg" href="./${m[1]}">${T("Start the mission", "Empezar la misión")}</a></p>`
+    : `<h3>${T("All missions done!", "¡Todas las misiones hechas!")}</h3><p>${T("You tried every game. Replay your favourites to earn more stars.", "Has probado todos los juegos. Repite tus favoritos para ganar más estrellas.")}</p>`;
 </script>
 </body>
 </html>

@@ -1,0 +1,441 @@
+{
+ "memory": {
+  "levels": [
+   [
+    "hk-tram",
+    "hk-ferry",
+    "hk-dimsum"
+   ],
+   [
+    "hk-eggtart",
+    "hk-milktea",
+    "hk-buddha",
+    "hk-taxi"
+   ],
+   [
+    "hk-eggwaffle",
+    "hk-mtr",
+    "hk-junk",
+    "hk-disney",
+    "hk-lantern",
+    "sp-churros"
+   ]
+  ]
+ },
+ "jigsaw": [
+  "hk-skyline",
+  "hk-tram",
+  "hk-buddha",
+  "hk-dimsum",
+  "vi-virgen",
+  "mad-plaza",
+  "hk-eggwaffle",
+  "hk-lantern"
+ ],
+ "spyPool": [
+  "hk-tram",
+  "hk-ferry",
+  "hk-taxi",
+  "hk-buddha",
+  "hk-dimsum",
+  "hk-eggtart",
+  "hk-milktea",
+  "hk-eggwaffle",
+  "hk-mtr",
+  "hk-junk",
+  "hk-neon",
+  "hk-disney",
+  "hk-ngong",
+  "hk-peaktram",
+  "hk-lantern",
+  "sp-churros",
+  "mad-bear",
+  "mad-alvia",
+  "vi-wall"
+ ],
+ "spy": [
+  {
+   "photo": "hk-tram",
+   "clue": "something with two floors that rolls along rails in the street. Ding ding!",
+   "clue_es": "algo con dos pisos que rueda sobre raíles por la calle. ¡Ding ding!"
+  },
+  {
+   "photo": "hk-ferry",
+   "clue": "a boat that carries people across the harbour.",
+   "clue_es": "un barco que lleva a la gente de una orilla de la bahía a la otra."
+  },
+  {
+   "photo": "hk-taxi",
+   "clue": "a red car that takes you around the city.",
+   "clue_es": "un coche rojo que te lleva por la ciudad."
+  },
+  {
+   "photo": "hk-buddha",
+   "clue": "a giant bronze statue sitting on a hill.",
+   "clue_es": "una estatua gigante de bronce sentada en una colina."
+  },
+  {
+   "photo": "hk-dimsum",
+   "clue": "little bites steamed in a bamboo basket.",
+   "clue_es": "bocaditos cocinados al vapor en una cesta de bambú."
+  },
+  {
+   "photo": "hk-eggtart",
+   "clue": "a small sweet tart with a smooth yellow middle.",
+   "clue_es": "una tartita dulce con el centro amarillo y suave."
+  },
+  {
+   "photo": "hk-milktea",
+   "clue": "a famous drink made of strong tea and milk.",
+   "clue_es": "una bebida famosa hecha con té fuerte y leche."
+  },
+  {
+   "photo": "hk-eggwaffle",
+   "clue": "a waffle made of lots of little bubbles.",
+   "clue_es": "un gofre hecho de muchas burbujitas."
+  },
+  {
+   "photo": "hk-mtr",
+   "clue": "a fast train that zooms around the city.",
+   "clue_es": "un tren rápido que va veloz por la ciudad."
+  },
+  {
+   "photo": "hk-neon",
+   "clue": "bright glowing signs along a street at night.",
+   "clue_es": "letreros muy luminosos a lo largo de una calle de noche."
+  },
+  {
+   "photo": "hk-ngong",
+   "clue": "a cable car that flies over the hills.",
+   "clue_es": "un teleférico que vuela sobre las colinas."
+  },
+  {
+   "photo": "hk-lantern",
+   "clue": "glowing paper lanterns for a festival.",
+   "clue_es": "faroles de papel luminosos para una fiesta."
+  },
+  {
+   "photo": "hk-disney",
+   "clue": "a big castle in a theme park on an island.",
+   "clue_es": "un gran castillo en un parque de atracciones de una isla."
+  },
+  {
+   "photo": "sp-churros",
+   "clue": "long sweet snacks you dip in hot chocolate in Spain.",
+   "clue_es": "dulces largos que se mojan en chocolate caliente en España."
+  },
+  {
+   "photo": "mad-bear",
+   "clue": "a bear next to a tree: the symbol of Madrid.",
+   "clue_es": "un oso junto a un árbol: el símbolo de Madrid."
+  },
+  {
+   "photo": "mad-alvia",
+   "clue": "the fast train that will take us from Madrid to Vitoria.",
+   "clue_es": "el tren rápido que nos llevará de Madrid a Vitoria."
+  },
+  {
+   "photo": "vi-wall",
+   "clue": "an old stone wall from the Middle Ages in Vitoria.",
+   "clue_es": "una vieja muralla de piedra de la Edad Media en Vitoria."
+  }
+ ],
+ "sort": [
+  {
+   "title": "Where does it belong?",
+   "title_es": "¿A dónde pertenece?",
+   "help": "Is it from Hong Kong or from Spain? Drag the card into a basket, or tap a basket.",
+   "help_es": "¿Es de Hong Kong o de España? Arrastra la carta a una cesta o toca una cesta.",
+   "baskets": [
+    {
+     "id": "hk",
+     "name": "Hong Kong",
+     "name_es": "Hong Kong",
+     "theme": "hk"
+    },
+    {
+     "id": "spain",
+     "name": "Spain",
+     "name_es": "España",
+     "theme": "spain"
+    }
+   ],
+   "items": [
+    {
+     "photo": "hk-tram",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-dimsum",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-buddha",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-eggtart",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-ferry",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-taxi",
+     "cat": "hk"
+    },
+    {
+     "photo": "sp-churros",
+     "cat": "spain"
+    },
+    {
+     "photo": "mad-bear",
+     "cat": "spain"
+    },
+    {
+     "photo": "mad-plaza",
+     "cat": "spain"
+    },
+    {
+     "photo": "mad-alvia",
+     "cat": "spain"
+    },
+    {
+     "photo": "vi-wall",
+     "cat": "spain"
+    },
+    {
+     "photo": "sp-tortilla",
+     "cat": "spain"
+    }
+   ]
+  },
+  {
+   "title": "Eat, ride or see?",
+   "title_es": "¿Comer, montar o ver?",
+   "help": "Would you eat it, ride it or go and see it?",
+   "help_es": "¿Lo comerías, te montarías o irías a verlo?",
+   "baskets": [
+    {
+     "id": "eat",
+     "name": "Eat it",
+     "name_es": "Comerlo",
+     "theme": "spain"
+    },
+    {
+     "id": "ride",
+     "name": "Ride it",
+     "name_es": "Montarse",
+     "theme": "nz"
+    },
+    {
+     "id": "see",
+     "name": "See it",
+     "name_es": "Verlo",
+     "theme": "hk"
+    }
+   ],
+   "items": [
+    {
+     "photo": "hk-dimsum",
+     "cat": "eat"
+    },
+    {
+     "photo": "hk-eggtart",
+     "cat": "eat"
+    },
+    {
+     "photo": "hk-milktea",
+     "cat": "eat"
+    },
+    {
+     "photo": "hk-eggwaffle",
+     "cat": "eat"
+    },
+    {
+     "photo": "sp-churros",
+     "cat": "eat"
+    },
+    {
+     "photo": "hk-tram",
+     "cat": "ride"
+    },
+    {
+     "photo": "hk-ferry",
+     "cat": "ride"
+    },
+    {
+     "photo": "hk-mtr",
+     "cat": "ride"
+    },
+    {
+     "photo": "hk-ngong",
+     "cat": "ride"
+    },
+    {
+     "photo": "mad-alvia",
+     "cat": "ride"
+    },
+    {
+     "photo": "hk-buddha",
+     "cat": "see"
+    },
+    {
+     "photo": "hk-neon",
+     "cat": "see"
+    },
+    {
+     "photo": "hk-lantern",
+     "cat": "see"
+    },
+    {
+     "photo": "mad-palace",
+     "cat": "see"
+    },
+    {
+     "photo": "vi-newcathedral",
+     "cat": "see"
+    }
+   ]
+  },
+  {
+   "title": "Which place?",
+   "title_es": "¿Qué lugar?",
+   "help": "Hong Kong, Madrid or Vitoria? Where would you find it?",
+   "help_es": "¿Hong Kong, Madrid o Vitoria? ¿Dónde lo encontrarías?",
+   "baskets": [
+    {
+     "id": "hk",
+     "name": "Hong Kong",
+     "name_es": "Hong Kong",
+     "theme": "hk"
+    },
+    {
+     "id": "madrid",
+     "name": "Madrid",
+     "name_es": "Madrid",
+     "theme": "madrid"
+    },
+    {
+     "id": "vitoria",
+     "name": "Vitoria",
+     "name_es": "Vitoria",
+     "theme": "vitoria"
+    }
+   ],
+   "items": [
+    {
+     "photo": "hk-buddha",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-tram",
+     "cat": "hk"
+    },
+    {
+     "photo": "hk-eggwaffle",
+     "cat": "hk"
+    },
+    {
+     "photo": "mad-bear",
+     "cat": "madrid"
+    },
+    {
+     "photo": "mad-plaza",
+     "cat": "madrid"
+    },
+    {
+     "photo": "mad-palace",
+     "cat": "madrid"
+    },
+    {
+     "photo": "vi-wall",
+     "cat": "vitoria"
+    },
+    {
+     "photo": "vi-florida",
+     "cat": "vitoria"
+    },
+    {
+     "photo": "vi-salburua",
+     "cat": "vitoria"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "oso",
+   "en": "bear",
+   "photo": "mad-bear"
+  },
+  {
+   "word": "tren",
+   "en": "train",
+   "photo": "mad-alvia"
+  },
+  {
+   "word": "plaza",
+   "en": "square",
+   "photo": "mad-plaza"
+  },
+  {
+   "word": "museo",
+   "en": "museum",
+   "photo": "vi-artium"
+  },
+  {
+   "word": "barco",
+   "en": "boat",
+   "photo": "hk-ferry"
+  },
+  {
+   "word": "avión",
+   "en": "plane",
+   "photo": "hk-plane"
+  },
+  {
+   "word": "parque",
+   "en": "park",
+   "photo": "vi-florida"
+  },
+  {
+   "word": "tranvía",
+   "en": "tram",
+   "photo": "hk-tram"
+  }
+ ],
+ "market": {
+  "items": [
+   {
+    "photo": "hk-eggtart",
+    "price": 6
+   },
+   {
+    "photo": "hk-milktea",
+    "price": 9
+   },
+   {
+    "photo": "hk-eggwaffle",
+    "price": 12
+   },
+   {
+    "photo": "hk-dimsum",
+    "price": 15
+   },
+   {
+    "photo": "hk-fishball",
+    "price": 7
+   },
+   {
+    "photo": "hk-congee",
+    "price": 14
+   },
+   {
+    "photo": "hk-charsiu",
+    "price": 18
+   }
+  ]
+ }
+}

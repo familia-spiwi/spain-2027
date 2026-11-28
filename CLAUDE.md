@@ -45,3 +45,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 ## Safety and layout rules (added 2026-11-29)
 - Epilepsy-safe: nothing flashes, flickers or strobes; no thin high-contrast stripe patterns; decorative background animation is switched off in `site/site.css`; wrong answers only change colour. The journey game has Pause (also auto-pauses when the tab is hidden), on-screen up/down buttons, and runs slower when "Reduce motion" is on or the device asks for it. Any new game must follow the same rules and have a pause control.
 - Layouts must work on phone (375 px), tablet (768 px) and desktop; below 900 px the menu moves to its own row under the logo. Test all three after changes.
+
+## Gamification (added 2026-11-29)
+- `site/kit.js` is the shared game kit: language helpers, photo loader, explorer XP/levels/badges (`award(gameId, stars)`, `mark("facts"|"found"|"missions", id, xp)`), toasts and the header level pill. Progress is stored per device in localStorage `spain27-progress`. Every game must call `award()` when finished and follow the safety rules (no flashing, pause/calm, photo thumbnails, no emoji).
+- Six game types besides the journey games, each `games/<name>.html` + `games/<name>.js`, content in `data/play.json` (memory levels, jigsaw photos, spy riddles, sort baskets, Spanish words, market prices): Memory match, Photo puzzle, I spy, Sort the baskets, Spanish word builder, Market maths (game prices, not real ones).
+- Gamified non-game pages: home = explorer card, badges and daily mission; plan = trip missions with a take-off readiness meter; learn = collectable fact cards; places = photo discovery counter.
+- Photos now 55: includes Hong Kong food and everyday things (egg tart, wonton noodles, egg waffle, milk tea, char siu, MTR, junk boat, neon street, Disneyland, lanterns...) and churros / tortilla. All credits are in `data/photos.json`.

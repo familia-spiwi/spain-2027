@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=11">
+<link rel="stylesheet" href="../site/site.css?v=14">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=3"></script>
+<script type="module" src="../site/shell.js?v=4"></script>
 </head>
 <body data-nav="games">
 <main id="main"><div class="shell"><section class="block game">
@@ -31,6 +31,7 @@
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+  import { award } from "../site/kit.js?v=1";
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const LEGS = [
@@ -156,7 +157,7 @@
     hudStars.textContent = T("Stars: ", "Estrellas: ") + total; hudTime.textContent = "";
     const finalLeg = leg === LEGS.length - 1;
     const best = Math.max(+localStorage.getItem("spain27-game-best") || 0, finalLeg ? total : 0);
-    if (finalLeg) localStorage.setItem("spain27-game-best", best);
+    if (finalLeg) { localStorage.setItem("spain27-game-best", best); award("journey", total >= 12 ? 3 : total >= 6 ? 2 : 1); }
     panel.innerHTML = `<h2>${l.to}!</h2>${(() => { const p = PH.find(x => x.id === l.photo); return p ? `<img class="quiz__img" src="../${p.file}" alt="${p.name}"><p class="photo-credit">Photo: ${p.author}, ${p.license}</p>` : ""; })()}<p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
       <p>${T("Stars this leg", "Estrellas en este tramo")}: <strong>${got}</strong> · ${T("Total", "Total")}: <strong>${total}</strong></p>
       <p><button class="btn btn--lg" id="nx">${finalLeg ? T("Play the whole journey again", "Jugar todo el viaje otra vez") : T("Next flight →", "Siguiente tramo →")}</button></p>`;

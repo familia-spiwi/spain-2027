@@ -266,6 +266,732 @@
    "thumb": "photos/hk-taio.jpg"
   },
   {
+   "id": "spot-hk",
+   "title": "Spot it! Hong Kong",
+   "title_es": "¡Adivina! Hong Kong",
+   "intro": "Look at the photo and pick the right name.",
+   "intro_es": "Mira la foto y elige el nombre correcto.",
+   "theme": "hk",
+   "draw": 8,
+   "thumb": "photos/hk-peak.jpg",
+   "questions": [
+    {
+     "img": "photos/hk-harbour.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Victoria Harbour at night",
+      "Hong Kong Island skyline",
+      "A double-decker tram"
+     ],
+     "o_es": [
+      "La bahía Victoria de noche",
+      "El perfil de la isla de Hong Kong",
+      "Un tranvía de dos pisos"
+     ],
+     "a": 0,
+     "why": "Skyscrapers glow all around Victoria Harbour after dark.",
+     "why_es": "Los rascacielos brillan alrededor de la bahía Victoria al caer la noche."
+    },
+    {
+     "img": "photos/hk-skyline.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Hong Kong Island skyline",
+      "The Star Ferry",
+      "Dim sum"
+     ],
+     "o_es": [
+      "El perfil de la isla de Hong Kong",
+      "El Star Ferry",
+      "Dim sum"
+     ],
+     "a": 0,
+     "why": "Tall towers with green mountains right behind them.",
+     "why_es": "Torres altísimas con montañas verdes justo detrás."
+    },
+    {
+     "img": "photos/hk-peak.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "View from Victoria Peak",
+      "Symphony of Lights",
+      "Cathay Pacific plane"
+     ],
+     "o_es": [
+      "Vista desde Victoria Peak",
+      "Sinfonía de Luces",
+      "Avión de Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "From the top of Victoria Peak you can see the whole city and the sea.",
+     "why_es": "Desde lo alto de Victoria Peak se ve toda la ciudad y el mar."
+    },
+    {
+     "img": "photos/hk-buddha.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Big Buddha (Tian Tan Buddha)",
+      "Red taxis",
+      "Tai O fishing village"
+     ],
+     "o_es": [
+      "El Gran Buda (Tian Tan)",
+      "Taxis rojos",
+      "Pueblo pesquero de Tai O"
+     ],
+     "a": 0,
+     "why": "The giant bronze Buddha sits on a hill on Lantau Island.",
+     "why_es": "El enorme Buda de bronce está sentado en una colina de la isla de Lantau."
+    },
+    {
+     "img": "photos/hk-ferry.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Star Ferry",
+      "Hong Kong Airport, Terminal 1",
+      "Egg waffle"
+     ],
+     "o_es": [
+      "El Star Ferry",
+      "Aeropuerto de Hong Kong, Terminal 1",
+      "Gofre de huevo"
+     ],
+     "a": 0,
+     "why": "The Star Ferry carries people across the harbour.",
+     "why_es": "El Star Ferry lleva a la gente de una orilla de la bahía a la otra."
+    },
+    {
+     "img": "photos/hk-tram.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "A double-decker tram",
+      "Wonton noodles",
+      "Curry fish balls"
+     ],
+     "o_es": [
+      "Un tranvía de dos pisos",
+      "Fideos con wantán",
+      "Bolitas de pescado con curry"
+     ],
+     "a": 0,
+     "why": "Hong Kong's trams have two floors. People call them “ding ding”.",
+     "why_es": "Los tranvías de Hong Kong tienen dos pisos. La gente los llama «ding ding»."
+    },
+    {
+     "img": "photos/hk-peaktram.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Peak Tram",
+      "Char siu",
+      "Octopus card machine"
+     ],
+     "o_es": [
+      "El tranvía del Peak",
+      "Char siu",
+      "Máquina de tarjetas Octopus"
+     ],
+     "a": 0,
+     "why": "The Peak Tram climbs the steep hill up to Victoria Peak.",
+     "why_es": "El tranvía del Peak sube la empinada colina hasta Victoria Peak."
+    },
+    {
+     "img": "photos/hk-lights.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Symphony of Lights",
+      "MTR train",
+      "Dragon boat race"
+     ],
+     "o_es": [
+      "Sinfonía de Luces",
+      "Tren MTR",
+      "Carrera de barcos dragón"
+     ],
+     "a": 0,
+     "why": "Every night the buildings by the harbour join in a light show.",
+     "why_es": "Cada noche los edificios junto a la bahía forman un espectáculo de luces."
+    },
+    {
+     "img": "photos/hk-dimsum.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Dim sum",
+      "A street at night",
+      "Mid-Autumn lanterns"
+     ],
+     "o_es": [
+      "Dim sum",
+      "Una calle de noche",
+      "Faroles del Festival del Medio Otoño"
+     ],
+     "a": 0,
+     "why": "Small tasty bites, often steamed in bamboo baskets.",
+     "why_es": "Bocaditos ricos, muchos cocinados al vapor en cestas de bambú."
+    },
+    {
+     "img": "photos/hk-ngong.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Ngong Ping 360 cable car",
+      "Ocean Park",
+      "Victoria Harbour at night"
+     ],
+     "o_es": [
+      "Teleférico Ngong Ping 360",
+      "Ocean Park",
+      "La bahía Victoria de noche"
+     ],
+     "a": 0,
+     "why": "A cable car flies over the hills to the Big Buddha.",
+     "why_es": "Un teleférico vuela sobre las colinas hasta el Gran Buda."
+    },
+    {
+     "img": "photos/hk-taxi.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Red taxis",
+      "Fruit stall",
+      "The Big Buddha (Tian Tan Buddha)"
+     ],
+     "o_es": [
+      "Taxis rojos",
+      "Puesto de fruta",
+      "El Gran Buda (Tian Tan)"
+     ],
+     "a": 0,
+     "why": "City taxis in Hong Kong are red.",
+     "why_es": "Los taxis de la ciudad de Hong Kong son rojos."
+    },
+    {
+     "img": "photos/hk-plane.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Cathay Pacific plane",
+      "View from Victoria Peak",
+      "The Peak Tram"
+     ],
+     "o_es": [
+      "Avión de Cathay Pacific",
+      "Vista desde Victoria Peak",
+      "El tranvía del Peak"
+     ],
+     "a": 0,
+     "why": "A Cathay Pacific plane at Hong Kong International Airport.",
+     "why_es": "Un avión de Cathay Pacific en el aeropuerto internacional de Hong Kong."
+    },
+    {
+     "img": "photos/hk-temple.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Man Mo Temple",
+      "A double-decker tram",
+      "Ngong Ping 360 cable car"
+     ],
+     "o_es": [
+      "Templo Man Mo",
+      "Un tranvía de dos pisos",
+      "Teleférico Ngong Ping 360"
+     ],
+     "a": 0,
+     "why": "Giant spirals of incense hang from the ceiling of the temple.",
+     "why_es": "Enormes espirales de incienso cuelgan del techo del templo."
+    },
+    {
+     "img": "photos/hkg.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Hong Kong Airport, Terminal 1",
+      "Dim sum",
+      "Man Mo Temple"
+     ],
+     "o_es": [
+      "Aeropuerto de Hong Kong, Terminal 1",
+      "Dim sum",
+      "Templo Man Mo"
+     ],
+     "a": 0,
+     "why": "Inside Terminal 1, where we land in Hong Kong.",
+     "why_es": "Dentro de la Terminal 1, donde aterrizamos en Hong Kong."
+    },
+    {
+     "img": "photos/hk-taio.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Tai O fishing village",
+      "Cathay Pacific plane",
+      "Wonton noodles"
+     ],
+     "o_es": [
+      "Pueblo pesquero de Tai O",
+      "Avión de Cathay Pacific",
+      "Fideos con wantán"
+     ],
+     "a": 0,
+     "why": "Houses on stilts over the water: a fishing village like the ones long ago.",
+     "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo."
+    },
+    {
+     "img": "photos/hk-eggtart.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Egg tart",
+      "Tai O fishing village",
+      "Char siu"
+     ],
+     "o_es": [
+      "Tarta de huevo",
+      "Pueblo pesquero de Tai O",
+      "Char siu"
+     ],
+     "a": 0,
+     "why": "A small, sweet tart with a smooth yellow filling.",
+     "why_es": "Una tartita dulce con un relleno amarillo suave."
+    },
+    {
+     "img": "photos/hk-wonton.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Wonton noodles",
+      "Milk tea",
+      "MTR train"
+     ],
+     "o_es": [
+      "Fideos con wantán",
+      "Té con leche",
+      "Tren MTR"
+     ],
+     "a": 0,
+     "why": "Noodles in soup with little dumplings called wontons.",
+     "why_es": "Fideos en caldo con empanadillas pequeñas llamadas wantán."
+    },
+    {
+     "img": "photos/hk-eggwaffle.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Egg waffle",
+      "Congee",
+      "A street at night"
+     ],
+     "o_es": [
+      "Gofre de huevo",
+      "Congee (arroz caldoso)",
+      "Una calle de noche"
+     ],
+     "a": 0,
+     "why": "A bubbly waffle made of lots of little round bubbles.",
+     "why_es": "Un gofre burbujeante hecho de muchas bolitas."
+    },
+    {
+     "img": "photos/hk-milktea.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Milk tea",
+      "A junk boat",
+      "Ocean Park"
+     ],
+     "o_es": [
+      "Té con leche",
+      "Un junco",
+      "Ocean Park"
+     ],
+     "a": 0,
+     "why": "A famous Hong Kong drink: strong tea with milk.",
+     "why_es": "Una bebida famosa de Hong Kong: té fuerte con leche."
+    },
+    {
+     "img": "photos/hk-charsiu.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Char siu",
+      "Hong Kong Disneyland",
+      "Fruit stall"
+     ],
+     "o_es": [
+      "Char siu",
+      "Disneyland Hong Kong",
+      "Puesto de fruta"
+     ],
+     "a": 0,
+     "why": "Sweet roast pork, a favourite in Hong Kong.",
+     "why_es": "Cerdo asado dulce, un favorito en Hong Kong."
+    },
+    {
+     "img": "photos/hk-fishball.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Curry fish balls",
+      "Bruce Lee statue",
+      "View from Victoria Peak"
+     ],
+     "o_es": [
+      "Bolitas de pescado con curry",
+      "Estatua de Bruce Lee",
+      "Vista desde Victoria Peak"
+     ],
+     "a": 0,
+     "why": "A popular street snack served on a stick.",
+     "why_es": "Un aperitivo callejero muy popular, servido en palillo."
+    },
+    {
+     "img": "photos/hk-congee.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Congee",
+      "Hong Kong Island skyline",
+      "A double-decker tram"
+     ],
+     "o_es": [
+      "Congee (arroz caldoso)",
+      "El perfil de la isla de Hong Kong",
+      "Un tranvía de dos pisos"
+     ],
+     "a": 0,
+     "why": "A warm, creamy rice porridge, often eaten for breakfast.",
+     "why_es": "Una papilla de arroz caliente y cremosa, a menudo para desayunar."
+    },
+    {
+     "img": "photos/hk-mtr.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "MTR train",
+      "The Star Ferry",
+      "Dim sum"
+     ],
+     "o_es": [
+      "Tren MTR",
+      "El Star Ferry",
+      "Dim sum"
+     ],
+     "a": 0,
+     "why": "Fast trains that take you all around the city.",
+     "why_es": "Trenes rápidos que te llevan por toda la ciudad."
+    },
+    {
+     "img": "photos/hk-octopus.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Octopus card machine",
+      "Symphony of Lights",
+      "Cathay Pacific plane"
+     ],
+     "o_es": [
+      "Máquina de tarjetas Octopus",
+      "Sinfonía de Luces",
+      "Avión de Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "You tap an Octopus card to pay for trains, trams and buses.",
+     "why_es": "Se toca una tarjeta Octopus para pagar trenes, tranvías y autobuses."
+    },
+    {
+     "img": "photos/hk-junk.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "A junk boat",
+      "Red taxis",
+      "Tai O fishing village"
+     ],
+     "o_es": [
+      "Un junco",
+      "Taxis rojos",
+      "Pueblo pesquero de Tai O"
+     ],
+     "a": 0,
+     "why": "A traditional wooden sailing boat called a junk.",
+     "why_es": "Un barco tradicional de vela, de madera, llamado junco."
+    },
+    {
+     "img": "photos/hk-neon.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "A street at night",
+      "Hong Kong Airport, Terminal 1",
+      "Egg waffle"
+     ],
+     "o_es": [
+      "Una calle de noche",
+      "Aeropuerto de Hong Kong, Terminal 1",
+      "Gofre de huevo"
+     ],
+     "a": 0,
+     "why": "Bright signs light up the streets at night.",
+     "why_es": "Los letreros luminosos iluminan las calles por la noche."
+    },
+    {
+     "img": "photos/hk-disney.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Hong Kong Disneyland",
+      "Char siu",
+      "Octopus card machine"
+     ],
+     "o_es": [
+      "Disneyland Hong Kong",
+      "Char siu",
+      "Máquina de tarjetas Octopus"
+     ],
+     "a": 0,
+     "why": "A castle in the theme park on Lantau Island.",
+     "why_es": "Un castillo en el parque de atracciones de la isla de Lantau."
+    },
+    {
+     "img": "photos/hk-oceanpark.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Ocean Park",
+      "MTR train",
+      "Dragon boat race"
+     ],
+     "o_es": [
+      "Ocean Park",
+      "Tren MTR",
+      "Carrera de barcos dragón"
+     ],
+     "a": 0,
+     "why": "A big park with animals and rides.",
+     "why_es": "Un gran parque con animales y atracciones."
+    },
+    {
+     "img": "photos/hk-lantern.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Mid-Autumn lanterns",
+      "A street at night",
+      "Bruce Lee statue"
+     ],
+     "o_es": [
+      "Faroles del Festival del Medio Otoño",
+      "Una calle de noche",
+      "Estatua de Bruce Lee"
+     ],
+     "a": 0,
+     "why": "People carry glowing lanterns at the Mid-Autumn Festival.",
+     "why_es": "La gente lleva faroles luminosos en el Festival del Medio Otoño."
+    },
+    {
+     "img": "photos/hk-bruce.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Bruce Lee statue",
+      "Ocean Park",
+      "Hong Kong Island skyline"
+     ],
+     "o_es": [
+      "Estatua de Bruce Lee",
+      "Ocean Park",
+      "El perfil de la isla de Hong Kong"
+     ],
+     "a": 0,
+     "why": "A statue of a famous kung fu film star on the harbour promenade.",
+     "why_es": "Una estatua de un famoso actor de kung fu en el paseo marítimo."
+    },
+    {
+     "img": "photos/hk-market.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Fruit stall",
+      "Victoria Harbour at night",
+      "The Star Ferry"
+     ],
+     "o_es": [
+      "Puesto de fruta",
+      "La bahía Victoria de noche",
+      "El Star Ferry"
+     ],
+     "a": 0,
+     "why": "Street markets sell fruit, fish and lots more.",
+     "why_es": "Los mercados callejeros venden fruta, pescado y mucho más."
+    }
+   ]
+  },
+  {
+   "id": "hk-food",
+   "title": "Hong Kong food quiz",
+   "title_es": "Cuestionario de comida de Hong Kong",
+   "intro": "Dim sum, egg tarts and milk tea!",
+   "intro_es": "¡Dim sum, tartas de huevo y té con leche!",
+   "theme": "hk",
+   "thumb": "photos/hk-eggtart.jpg",
+   "draw": 6,
+   "questions": [
+    {
+     "img": "photos/hk-eggtart.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Egg tart",
+      "Congee",
+      "Wonton noodles"
+     ],
+     "o_es": [
+      "Tarta de huevo",
+      "Congee",
+      "Fideos con wantán"
+     ],
+     "a": 0,
+     "why": "A small, sweet tart with a smooth yellow filling.",
+     "why_es": "Una tartita dulce con un relleno amarillo suave."
+    },
+    {
+     "img": "photos/hk-milktea.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Milk tea",
+      "Orange juice",
+      "Hot chocolate"
+     ],
+     "o_es": [
+      "Té con leche",
+      "Zumo de naranja",
+      "Chocolate caliente"
+     ],
+     "a": 0,
+     "why": "Strong tea with milk, a Hong Kong favourite.",
+     "why_es": "Té fuerte con leche, un favorito de Hong Kong."
+    },
+    {
+     "img": "photos/hk-eggwaffle.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Egg waffle",
+      "Pancake",
+      "Pizza"
+     ],
+     "o_es": [
+      "Gofre de huevo",
+      "Tortita",
+      "Pizza"
+     ],
+     "a": 0,
+     "why": "A waffle made of lots of little round bubbles.",
+     "why_es": "Un gofre hecho de muchas bolitas."
+    },
+    {
+     "img": "photos/hk-dimsum.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Dim sum",
+      "Sushi",
+      "Pasta"
+     ],
+     "o_es": [
+      "Dim sum",
+      "Sushi",
+      "Pasta"
+     ],
+     "a": 0,
+     "why": "Small bites, often steamed in bamboo baskets.",
+     "why_es": "Bocaditos, muchos al vapor en cestas de bambú."
+    },
+    {
+     "img": "photos/hk-wonton.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Wonton noodles",
+      "Egg tart",
+      "Congee"
+     ],
+     "o_es": [
+      "Fideos con wantán",
+      "Tarta de huevo",
+      "Congee"
+     ],
+     "a": 0,
+     "why": "Noodles in soup with little dumplings.",
+     "why_es": "Fideos en caldo con empanadillas pequeñas."
+    },
+    {
+     "img": "photos/hk-charsiu.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Char siu",
+      "Fish balls",
+      "Egg waffle"
+     ],
+     "o_es": [
+      "Char siu",
+      "Bolitas de pescado",
+      "Gofre de huevo"
+     ],
+     "a": 0,
+     "why": "Sweet roast pork.",
+     "why_es": "Cerdo asado dulce."
+    },
+    {
+     "img": "photos/hk-congee.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Congee",
+      "Egg tart",
+      "Milk tea"
+     ],
+     "o_es": [
+      "Congee",
+      "Tarta de huevo",
+      "Té con leche"
+     ],
+     "a": 0,
+     "why": "A warm, creamy rice porridge.",
+     "why_es": "Una papilla de arroz caliente y cremosa."
+    },
+    {
+     "img": "photos/hk-fishball.jpg",
+     "q": "What food or drink is this?",
+     "q_es": "¿Qué comida o bebida es esta?",
+     "o": [
+      "Curry fish balls",
+      "Dim sum",
+      "Char siu"
+     ],
+     "o_es": [
+      "Bolitas de pescado con curry",
+      "Dim sum",
+      "Char siu"
+     ],
+     "a": 0,
+     "why": "A popular street snack on a stick.",
+     "why_es": "Un aperitivo callejero popular, en palillo."
+    }
+   ]
+  },
+  {
    "id": "hk-where",
    "title": "Where is Hong Kong?",
    "title_es": "¿Dónde está Hong Kong?",
@@ -490,288 +1216,6 @@
    ],
    "theme": "hk",
    "thumb": "photos/hk-tram.jpg"
-  },
-  {
-   "id": "spot-hk",
-   "title": "Spot it! Hong Kong",
-   "title_es": "¡Adivina! Hong Kong",
-   "intro": "Look at the photo and pick the right name.",
-   "intro_es": "Mira la foto y elige el nombre correcto.",
-   "theme": "hk",
-   "draw": 8,
-   "questions": [
-    {
-     "img": "photos/hk-harbour.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Victoria Harbour at night",
-      "Hong Kong Island skyline",
-      "A double-decker tram"
-     ],
-     "o_es": [
-      "La bahía Victoria de noche",
-      "El perfil de la isla de Hong Kong",
-      "Un tranvía de dos pisos"
-     ],
-     "a": 0,
-     "why": "Skyscrapers glow all around Victoria Harbour after dark.",
-     "why_es": "Los rascacielos brillan alrededor de la bahía Victoria al caer la noche."
-    },
-    {
-     "img": "photos/hk-skyline.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Hong Kong Island skyline",
-      "The Star Ferry",
-      "Dim sum"
-     ],
-     "o_es": [
-      "El perfil de la isla de Hong Kong",
-      "El Star Ferry",
-      "Dim sum"
-     ],
-     "a": 0,
-     "why": "Tall towers with green mountains right behind them.",
-     "why_es": "Torres altísimas con montañas verdes justo detrás."
-    },
-    {
-     "img": "photos/hk-peak.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "View from Victoria Peak",
-      "Symphony of Lights",
-      "Cathay Pacific plane"
-     ],
-     "o_es": [
-      "Vista desde Victoria Peak",
-      "Sinfonía de Luces",
-      "Avión de Cathay Pacific"
-     ],
-     "a": 0,
-     "why": "From the top of Victoria Peak you can see the whole city and the sea.",
-     "why_es": "Desde lo alto de Victoria Peak se ve toda la ciudad y el mar."
-    },
-    {
-     "img": "photos/hk-buddha.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "The Big Buddha (Tian Tan Buddha)",
-      "Red taxis",
-      "Tai O fishing village"
-     ],
-     "o_es": [
-      "El Gran Buda (Tian Tan)",
-      "Taxis rojos",
-      "Pueblo pesquero de Tai O"
-     ],
-     "a": 0,
-     "why": "The giant bronze Buddha sits on a hill on Lantau Island.",
-     "why_es": "El enorme Buda de bronce está sentado en una colina de la isla de Lantau."
-    },
-    {
-     "img": "photos/hk-ferry.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "The Star Ferry",
-      "Hong Kong Airport, Terminal 1",
-      "View from Victoria Peak"
-     ],
-     "o_es": [
-      "El Star Ferry",
-      "Aeropuerto de Hong Kong, Terminal 1",
-      "Vista desde Victoria Peak"
-     ],
-     "a": 0,
-     "why": "The Star Ferry carries people across the harbour.",
-     "why_es": "El Star Ferry lleva a la gente de una orilla de la bahía a la otra."
-    },
-    {
-     "img": "photos/hk-tram.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "A double-decker tram",
-      "Hong Kong Island skyline",
-      "The Peak Tram"
-     ],
-     "o_es": [
-      "Un tranvía de dos pisos",
-      "El perfil de la isla de Hong Kong",
-      "El tranvía del Peak"
-     ],
-     "a": 0,
-     "why": "Hong Kong's trams have two floors. People call them “ding ding”.",
-     "why_es": "Los tranvías de Hong Kong tienen dos pisos. La gente los llama «ding ding»."
-    },
-    {
-     "img": "photos/hk-peaktram.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "The Peak Tram",
-      "The Star Ferry",
-      "Ngong Ping 360 cable car"
-     ],
-     "o_es": [
-      "El tranvía del Peak",
-      "El Star Ferry",
-      "Teleférico Ngong Ping 360"
-     ],
-     "a": 0,
-     "why": "The Peak Tram climbs the steep hill up to Victoria Peak.",
-     "why_es": "El tranvía del Peak sube la empinada colina hasta Victoria Peak."
-    },
-    {
-     "img": "photos/hk-lights.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Symphony of Lights",
-      "Dim sum",
-      "Man Mo Temple"
-     ],
-     "o_es": [
-      "Sinfonía de Luces",
-      "Dim sum",
-      "Templo Man Mo"
-     ],
-     "a": 0,
-     "why": "Every night the buildings by the harbour join in a light show.",
-     "why_es": "Cada noche los edificios junto a la bahía forman un espectáculo de luces."
-    },
-    {
-     "img": "photos/hk-dimsum.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Dim sum",
-      "Cathay Pacific plane",
-      "Victoria Harbour at night"
-     ],
-     "o_es": [
-      "Dim sum",
-      "Avión de Cathay Pacific",
-      "La bahía Victoria de noche"
-     ],
-     "a": 0,
-     "why": "Small tasty bites, often steamed in bamboo baskets.",
-     "why_es": "Bocaditos ricos, muchos cocinados al vapor en cestas de bambú."
-    },
-    {
-     "img": "photos/hk-ngong.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Ngong Ping 360 cable car",
-      "Tai O fishing village",
-      "The Big Buddha (Tian Tan Buddha)"
-     ],
-     "o_es": [
-      "Teleférico Ngong Ping 360",
-      "Pueblo pesquero de Tai O",
-      "El Gran Buda (Tian Tan)"
-     ],
-     "a": 0,
-     "why": "A cable car flies over the hills to the Big Buddha.",
-     "why_es": "Un teleférico vuela sobre las colinas hasta el Gran Buda."
-    },
-    {
-     "img": "photos/hk-taxi.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Red taxis",
-      "View from Victoria Peak",
-      "The Peak Tram"
-     ],
-     "o_es": [
-      "Taxis rojos",
-      "Vista desde Victoria Peak",
-      "El tranvía del Peak"
-     ],
-     "a": 0,
-     "why": "City taxis in Hong Kong are red.",
-     "why_es": "Los taxis de la ciudad de Hong Kong son rojos."
-    },
-    {
-     "img": "photos/hk-plane.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Cathay Pacific plane",
-      "A double-decker tram",
-      "Ngong Ping 360 cable car"
-     ],
-     "o_es": [
-      "Avión de Cathay Pacific",
-      "Un tranvía de dos pisos",
-      "Teleférico Ngong Ping 360"
-     ],
-     "a": 0,
-     "why": "A Cathay Pacific plane at Hong Kong International Airport.",
-     "why_es": "Un avión de Cathay Pacific en el aeropuerto internacional de Hong Kong."
-    },
-    {
-     "img": "photos/hk-temple.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Man Mo Temple",
-      "Dim sum",
-      "Hong Kong Airport, Terminal 1"
-     ],
-     "o_es": [
-      "Templo Man Mo",
-      "Dim sum",
-      "Aeropuerto de Hong Kong, Terminal 1"
-     ],
-     "a": 0,
-     "why": "Giant spirals of incense hang from the ceiling of the temple.",
-     "why_es": "Enormes espirales de incienso cuelgan del techo del templo."
-    },
-    {
-     "img": "photos/hkg.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Hong Kong Airport, Terminal 1",
-      "Cathay Pacific plane",
-      "Hong Kong Island skyline"
-     ],
-     "o_es": [
-      "Aeropuerto de Hong Kong, Terminal 1",
-      "Avión de Cathay Pacific",
-      "El perfil de la isla de Hong Kong"
-     ],
-     "a": 0,
-     "why": "Inside Terminal 1, where we land in Hong Kong.",
-     "why_es": "Dentro de la Terminal 1, donde aterrizamos en Hong Kong."
-    },
-    {
-     "img": "photos/hk-taio.jpg",
-     "q": "What is in this photo?",
-     "q_es": "¿Qué hay en esta foto?",
-     "o": [
-      "Tai O fishing village",
-      "Victoria Harbour at night",
-      "The Star Ferry"
-     ],
-     "o_es": [
-      "Pueblo pesquero de Tai O",
-      "La bahía Victoria de noche",
-      "El Star Ferry"
-     ],
-     "a": 0,
-     "why": "Houses on stilts over the water: a fishing village like the ones long ago.",
-     "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo."
-    }
-   ],
-   "thumb": "photos/hk-peak.jpg"
   },
   {
    "id": "airlines",
@@ -1251,6 +1695,7 @@
    "intro_es": "Mira la foto y elige el nombre correcto.",
    "theme": "vitoria",
    "draw": 8,
+   "thumb": "photos/vi-wall.jpg",
    "questions": [
     {
      "img": "photos/vi-virgen.jpg",
@@ -1414,8 +1859,7 @@
      "why": "A leafy park close to the centre, great for a picnic.",
      "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
     }
-   ],
-   "thumb": "photos/vi-wall.jpg"
+   ]
   },
   {
    "id": "spot-madrid",
@@ -1425,6 +1869,7 @@
    "intro_es": "Mira la foto y elige el nombre correcto.",
    "theme": "madrid",
    "draw": 8,
+   "thumb": "photos/mad-palace.jpg",
    "questions": [
     {
      "img": "photos/mad.jpg",
@@ -1451,12 +1896,12 @@
      "o": [
       "Terminal 4 Satellite",
       "The Bear and the Strawberry Tree",
-      "Plaza Mayor"
+      "Chamartín train station"
      ],
      "o_es": [
       "Terminal 4 Satélite",
       "El Oso y el Madroño",
-      "Plaza Mayor"
+      "Estación de Chamartín"
      ],
      "a": 0,
      "why": "The Satellite building, where we get off the plane.",
@@ -1468,13 +1913,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Chamartín train station",
-      "Terminal 4 Satellite",
-      "Madrid Airport, Terminal 4"
+      "Madrid Airport, Terminal 4",
+      "Royal Palace"
      ],
      "o_es": [
       "Estación de Chamartín",
-      "Terminal 4 Satélite",
-      "Aeropuerto de Madrid, Terminal 4"
+      "Aeropuerto de Madrid, Terminal 4",
+      "Palacio Real"
      ],
      "a": 0,
      "why": "A big train station in Madrid.",
@@ -1486,13 +1931,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Plaza Mayor",
-      "Royal Palace",
-      "The Bear and the Strawberry Tree"
+      "The Bear and the Strawberry Tree",
+      "Terminal 4 Satellite"
      ],
      "o_es": [
       "Plaza Mayor",
-      "Palacio Real",
-      "El Oso y el Madroño"
+      "El Oso y el Madroño",
+      "Terminal 4 Satélite"
      ],
      "a": 0,
      "why": "A big square with arcades, right in the middle of old Madrid.",
@@ -1504,13 +1949,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "The Bear and the Strawberry Tree",
-      "Chamartín train station",
-      "Terminal 4 Satellite"
+      "Madrid Airport, Terminal 4",
+      "Royal Palace"
      ],
      "o_es": [
       "El Oso y el Madroño",
-      "Estación de Chamartín",
-      "Terminal 4 Satélite"
+      "Aeropuerto de Madrid, Terminal 4",
+      "Palacio Real"
      ],
      "a": 0,
      "why": "The bear is the symbol of Madrid.",
@@ -1522,20 +1967,37 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Royal Palace",
-      "Madrid Airport, Terminal 4",
-      "The Bear and the Strawberry Tree"
+      "Plaza Mayor",
+      "Terminal 4 Satellite"
      ],
      "o_es": [
       "Palacio Real",
-      "Aeropuerto de Madrid, Terminal 4",
-      "El Oso y el Madroño"
+      "Plaza Mayor",
+      "Terminal 4 Satélite"
      ],
      "a": 0,
      "why": "A giant palace in Madrid.",
      "why_es": "Un palacio gigante en Madrid."
+    },
+    {
+     "img": "photos/sp-churros.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Churros with chocolate",
+      "Madrid Airport, Terminal 4",
+      "The Bear and the Strawberry Tree"
+     ],
+     "o_es": [
+      "Churros con chocolate",
+      "Aeropuerto de Madrid, Terminal 4",
+      "El Oso y el Madroño"
+     ],
+     "a": 0,
+     "why": "Long sweet snacks that you dip in thick hot chocolate.",
+     "why_es": "Dulces largos que se mojan en chocolate caliente espeso."
     }
-   ],
-   "thumb": "photos/mad-palace.jpg"
+   ]
   }
  ]
 }

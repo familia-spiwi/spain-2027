@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="earth" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spain 2027</title>
+<link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./engine/style.css?v=1">
+<link rel="stylesheet" href="./site/site.css?v=2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="./site/shell.js?v=1"></script>
+</head>
+<body data-nav="home">
+<main id="main">
+  <section class="trip-hero">
+    <svg class="trip-hero__bg" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".6"><circle cx="32" cy="32" r="30"/><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="7"/></g></svg>
+    <div class="shell trip-hero__inner">
+      <div data-lang="en">
+        <p class="eyebrow eyebrow--dot">Our family adventure</p>
+        <h1>Dunedin to Vitoria, <span class="mark-signal">via the sky</span>.</h1>
+        <p class="trip-hero__lede">Plan the trip, play the journey and learn about Hong Kong, Madrid and Vitoria before we go.</p>
+      </div>
+      <div data-lang="es" hidden>
+        <p class="eyebrow eyebrow--dot">Nuestra aventura en familia</p>
+        <h1>De Dunedin a Vitoria, <span class="mark-signal">por el cielo</span>.</h1>
+        <p class="trip-hero__lede">Prepara el viaje, juega el recorrido y aprende sobre Hong Kong, Madrid y Vitoria antes de salir.</p>
+      </div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="shell">
+    <section class="block">
+      <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
+      <ol class="route">
+        <li><span class="route__how" data-lang="en">Plane</span><span class="route__how" data-lang="es" hidden>Avión</span><div class="route__place">Dunedin → Auckland</div></li>
+        <li><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
+        <li><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
+        <li><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <div class="grid-tiles">
+        <a class="tile" href="./plan/">
+          <span class="tile__emoji" aria-hidden="true">🗺️</span>
+          <span class="tile__title" data-lang="en">Trip plan</span><span class="tile__title" data-lang="es" hidden>El viaje</span>
+          <span class="tile__meta" data-lang="en">Two groups going, everyone coming home together: flights, hotels and things to do.</span>
+          <span class="tile__meta" data-lang="es" hidden>Dos grupos de ida, todos juntos de vuelta: vuelos, hoteles y actividades.</span>
+        </a>
+        <a class="tile" href="./games/" data-theme="spanish">
+          <span class="tile__emoji" aria-hidden="true">✈️</span>
+          <span class="tile__title" data-lang="en">Journey game</span><span class="tile__title" data-lang="es" hidden>Juego del viaje</span>
+          <span class="tile__meta" data-lang="en">Fly the plane, ride the train and collect stars on the way to Vitoria.</span>
+          <span class="tile__meta" data-lang="es" hidden>Pilota el avión, viaja en tren y recoge estrellas camino de Vitoria.</span>
+        </a>
+        <a class="tile" href="./quizzes/" data-theme="biology">
+          <span class="tile__emoji" aria-hidden="true">⭐</span>
+          <span class="tile__title" data-lang="en">Quizzes</span><span class="tile__title" data-lang="es" hidden>Preguntas</span>
+          <span class="tile__meta" data-lang="en">Hong Kong, our airlines, Madrid, the Alvia train and Vitoria – made for a 7-year-old explorer.</span>
+          <span class="tile__meta" data-lang="es" hidden>Hong Kong, nuestras aerolíneas, Madrid, el tren Alvia y Vitoria: pensadas para un explorador de 7 años.</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module">
+  import { getLang, pl } from "./engine/i18n.js?v=1";
+  const box = document.getElementById("countdown");
+  const trip = await fetch("./data/trip.json").then(r => r.json()).catch(() => ({}));
+  const es = getLang() === "es";
+  const d = trip.firstDeparture ? new Date(trip.firstDeparture + "T00:00:00") : null;
+  const days = d ? Math.ceil((d - new Date()) / 864e5) : null;
+  if (days !== null && days > 0) {
+    box.innerHTML = `<span class="countdown__n">${days}</span><span>${es ? "días para la aventura" : "days until the adventure"}</span>`;
+  } else {
+    box.innerHTML = `<span class="countdown__n">2027</span><span>${es ? "fechas por confirmar" : "dates to be confirmed"}</span>`;
+  }
+</script>
+</body>
+</html>

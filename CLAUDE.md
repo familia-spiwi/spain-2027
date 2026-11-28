@@ -1,0 +1,31 @@
+# Spain 2027 – family trip website
+
+Private family site (Diego, his wife and kids) to plan and get excited about the 2027 trip to Spain.
+Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted on GitHub Pages.
+**Separate from** Discovery Lab / MoreHuman Ed, Grupo Xatals and the other folders in `Documents\Claude` – do not mix them.
+
+## The trip
+- Two groups travel out separately, everyone returns together. Dates still to be confirmed.
+- Route: Dunedin → Auckland (Air New Zealand) → Hong Kong (Air New Zealand) → Madrid (Cathay Pacific) → Vitoria-Gasteiz (Renfe Alvia train from Madrid).
+- Audience includes a 7-year-old: short sentences, friendly, no pressure (the games never "fail" you).
+
+## Structure
+- `engine/` – design system and comfort engine copied from Discovery Lab (`style.css`, `brandplus.css`, `accessibility.js`, `natural-voice.js`, `i18n.js`, `vendor/fonts`, `vendor/piper`). Trimmed: no units/hemisphere, one voice accent per language (British English, Spain Spanish). Treat as shared code; change rarely. Cache-bust with `?v=` when edited.
+- `site/shell.js` – injects skip link, header, nav, footer, then loads i18n + accessibility on every page. Set `<body data-nav="home|plan|games|quizzes">`.
+- `site/site.css` – this site's styles (CSS variables only, so tints/fonts/spacing restyle everything).
+- `data/trip.json` – flights, hotels, activities (edit this to add content; `*_es` fields for Spanish).
+- `data/quizzes.json` – quiz content, bilingual (`q`/`q_es`, `o`/`o_es`, `why`/`why_es`, `a` = index of right answer).
+- `index.html`, `plan/`, `quizzes/` (`index.html` list + `play.html?q=id`), `games/` (journey game).
+
+## Conventions
+- Bilingual EN/ES: page text is paired elements (`data-lang="en"` / `data-lang="es" hidden`); data uses `_es` siblings with `pl()` from `engine/i18n.js`. Language saved in localStorage `dl-lang`; settings in `dl-a11y-v1`.
+- All reading goes through `speak()` / `speakerButton()` in `engine/accessibility.js`; never call `speechSynthesis` elsewhere.
+- Natural voice = Piper in the browser; models download once from Hugging Face (disclosed in the footer).
+- New sound-making features must offer a mute button (`setTTS`). The journey game has no sound.
+- Pages are `noindex` and `robots.txt` disallows all: it is private-by-obscurity, **not** secure. Never put booking references, passport numbers or addresses of the family home in the repo.
+- Local preview: `python -m http.server 8127` in this folder (pages fetch JSON, so `file://` will not work).
+
+## Hosting (not set up yet)
+- GitHub organisation `familia-spiwi` (free, separate from EducaDUG, owned by Diego's account). Repo: `familia-spiwi/spain-2027` (public), GitHub Pages from `main` root.
+- Live site (once published): https://familia-spiwi.github.io/spain-2027/
+- Keep personal emails and any private details out of this repo, since it is public.

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="spanish" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Journey game – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=2">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=1"></script>
+</head>
+<body data-nav="games">
+<main id="main"><div class="shell"><section class="block game">
+  <p class="eyebrow eyebrow--dot"><span data-lang="en">Journey game</span><span data-lang="es" hidden>Juego del viaje</span></p>
+  <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Fly to Vitoria!</span><span data-lang="es" hidden>¡Vuela hasta Vitoria!</span></h1>
+  <p class="lede" data-lang="en">Move up and down to catch the stars. Dodge the obstacles! Use the arrow keys, or drag your finger or mouse.</p>
+  <p class="lede" data-lang="es" hidden>Sube y baja para atrapar las estrellas. ¡Esquiva los obstáculos! Usa las flechas del teclado o arrastra con el dedo o el ratón.</p>
+  <ol class="legs" id="legs" style="margin-top:var(--sp-4)"></ol>
+  <div class="game__hud"><span id="hudLeg"></span><span id="hudStars">⭐ 0</span><span id="hudTime"></span></div>
+  <canvas id="cv" width="800" height="420" role="img" aria-label="Game"></canvas>
+  <div class="game__panel card" id="panel"></div>
+</section></div></main>
+<script type="module">
+  import { getLang } from "../engine/i18n.js?v=1";
+  import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+  const es = getLang() === "es";
+  const T = (en, esp) => es ? esp : en;
+  const LEGS = [
+    { from: "Dunedin", to: "Auckland", vehicle: "✈️", sky: ["#BFE3F2", "#EAF6FB"], star: "⭐", bad: "☁️", seconds: 25,
+      fact: T("Welcome to Auckland! It is called the City of Sails because of all the boats in its harbours.", "¡Bienvenidos a Auckland! La llaman la Ciudad de las Velas por todos los barcos de sus bahías.") },
+    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
+      fact: T("Welcome to Hong Kong! Look out of the window: tall skyscrapers, green mountains and the sea.", "¡Bienvenidos a Hong Kong! Mira por la ventana: rascacielos, montañas verdes y el mar.") },
+    { from: "Hong Kong", to: "Madrid", vehicle: "✈️", sky: ["#26335F", "#4A5C93"], star: "🌟", bad: "☁️", seconds: 30,
+      fact: T("¡Hola, Madrid! You have crossed Asia and flown over Europe to reach the capital of Spain.", "¡Hola, Madrid! Has cruzado Asia y volado sobre Europa hasta llegar a la capital de España.") },
+    { from: "Madrid", to: "Vitoria", vehicle: "🚆", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
+      fact: T("¡Kaixo, Vitoria! You made it on the Alvia train. Vitoria is full of green parks. Let the adventure begin!", "¡Kaixo, Vitoria! Lo has conseguido en el tren Alvia. Vitoria está llena de parques verdes. ¡Que empiece la aventura!") },
+  ];
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const legsEl = document.getElementById("legs"), panel = document.getElementById("panel");
+  const hudLeg = document.getElementById("hudLeg"), hudStars = document.getElementById("hudStars"), hudTime = document.getElementById("hudTime");
+  let leg = 0, total = 0, state = "idle", items = [], y = H / 2, targetY = H / 2, t0 = 0, got = 0, last = 0, spawn = 0, raf = 0;
+  const keys = {};
+  const reduce = () => document.documentElement.dataset.reducedMotion === "true";
+
+  function renderLegs() {
+    legsEl.innerHTML = LEGS.map((l, k) => `<li class="${k < leg ? "is-done" : k === leg ? "is-now" : ""}">${l.from} → ${l.to}</li>`).join("");
+  }
+  function intro() {
+    state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs();
+    const l = LEGS[leg];
+    hudLeg.textContent = `${l.vehicle} ${l.from} → ${l.to}`; hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
+    draw();
+    panel.innerHTML = `<p class="lede">${l.vehicle} ${T("Ready for the next part of the journey?", "¿Listo para la siguiente parte del viaje?")} <strong>${l.from} → ${l.to}</strong></p>
+      <p><button class="btn btn--lg" id="go">${T("Take off!", "¡Despegamos!")}</button></p>`;
+    document.getElementById("go").onclick = start;
+  }
+  function start() {
+    items = []; got = 0; y = targetY = H / 2; t0 = performance.now(); last = t0; spawn = 0; state = "play";
+    panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`;
+    cv.focus(); raf = requestAnimationFrame(loop);
+  }
+  function loop(now) {
+    if (state !== "play") return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const l = LEGS[leg], elapsed = (now - t0) / 1000, left = Math.max(0, l.seconds - elapsed);
+    if (keys.ArrowUp || keys.w) targetY -= 330 * dt;
+    if (keys.ArrowDown || keys.s) targetY += 330 * dt;
+    targetY = Math.max(40, Math.min(H - 40, targetY));
+    y += (targetY - y) * Math.min(1, dt * 10);
+    spawn -= dt;
+    if (spawn <= 0 && left > 2) {
+      spawn = 0.55 + Math.random() * 0.35;
+      items.push({ x: W + 30, y: 40 + Math.random() * (H - 80), bad: Math.random() < 0.42, hit: false });
+    }
+    const speed = 230;
+    items.forEach(it => {
+      it.x -= speed * dt;
+      if (!it.hit && Math.abs(it.x - 120) < 36 && Math.abs(it.y - y) < 38) {
+        it.hit = true;
+        if (it.bad) got = Math.max(0, got - 1); else got++;
+      }
+    });
+    items = items.filter(it => it.x > -50 && !(it.hit));
+    hudStars.textContent = "⭐ " + (total + got); hudTime.textContent = T("Arriving in ", "Llegamos en ") + Math.ceil(left) + " s";
+    draw();
+    if (left <= 0) return arrive();
+    raf = requestAnimationFrame(loop);
+  }
+  function draw() {
+    const l = LEGS[leg];
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, l.sky[0]); g.addColorStop(1, l.sky[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (l.vehicle === "🚆") { ctx.fillStyle = "#8FC46B"; ctx.fillRect(0, H - 60, W, 60); }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "44px serif";
+    items.forEach(it => ctx.fillText(it.bad ? l.bad : l.star, it.x, it.y));
+    ctx.font = "58px serif"; ctx.fillText(l.vehicle, 120, y);
+  }
+  function arrive() {
+    state = "done"; total += got; const l = LEGS[leg];
+    hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
+    const finalLeg = leg === LEGS.length - 1;
+    const best = Math.max(+localStorage.getItem("spain27-game-best") || 0, finalLeg ? total : 0);
+    if (finalLeg) localStorage.setItem("spain27-game-best", best);
+    panel.innerHTML = `<h2>🎉 ${l.to}!</h2><p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
+      <p>${T("Stars this leg", "Estrellas en este tramo")}: <strong>${got}</strong> · ${T("Total", "Total")}: <strong>${total}</strong></p>
+      <p><button class="btn btn--lg" id="nx">${finalLeg ? T("Play the whole journey again", "Jugar todo el viaje otra vez") : T("Next flight →", "Siguiente tramo →")}</button></p>`;
+    document.getElementById("sp").append(speakerButton(() => l.fact));
+    document.getElementById("nx").onclick = () => { if (finalLeg) { leg = 0; total = 0; } else leg++; intro(); };
+    document.getElementById("nx").focus();
+  }
+  addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown"].includes(e.key) && state === "play") e.preventDefault(); keys[e.key] = true; });
+  addEventListener("keyup", e => { keys[e.key] = false; });
+  const setFromPointer = e => { const r = cv.getBoundingClientRect(); targetY = (e.clientY - r.top) / r.height * H; };
+  cv.addEventListener("pointermove", e => { if (state === "play" && (e.buttons || e.pointerType === "mouse")) setFromPointer(e); });
+  cv.addEventListener("pointerdown", e => { if (state === "play") setFromPointer(e); });
+  intro();
+</script>
+</body>
+</html>

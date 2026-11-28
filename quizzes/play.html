@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="biology" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quiz – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=2">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=1"></script>
+</head>
+<body data-nav="quizzes">
+<main id="main"><div class="shell"><section class="block"><div class="quiz" id="quiz"></div></section></div></main>
+<script type="module">
+  import { getLang, pl } from "../engine/i18n.js?v=1";
+  import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
+  const es = getLang() === "es";
+  const id = new URLSearchParams(location.search).get("q");
+  const { quizzes } = await fetch("../data/quizzes.json").then(r => r.json());
+  const quiz = quizzes.find(q => q.id === id) || quizzes[0];
+  const root = document.getElementById("quiz");
+  document.title = pl(quiz, "title") + " – Spain 2027";
+  let i = 0, score = 0;
+  const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const text = (o, f) => es ? (o[f + "_es"] ?? o[f]) : o[f];
+
+  function show() {
+    stopSpeaking();
+    const q = quiz.questions[i];
+    const opts = text(q, "o").map((label, idx) => ({ label, right: idx === q.a }));
+    const order = shuffle(opts);
+    root.innerHTML = `<p class="eyebrow eyebrow--dot">${quiz.emoji} ${pl(quiz, "title")}</p>
+      <div class="quiz__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${quiz.questions.length}" aria-valuenow="${i}"><i style="width:${i / quiz.questions.length * 100}%"></i></div>
+      <div class="quiz__q"><span id="qtext">${text(q, "q")}</span><span id="spk"></span></div>
+      <div class="quiz__opts" id="opts"></div><div class="quiz__fb" id="fb" hidden></div>
+      <p class="cluster-gap"><button class="btn btn--lg" id="next" hidden></button></p>`;
+    document.getElementById("spk").append(speakerButton(() => text(q, "q") + ". " + order.map(o => o.label).join(". ")));
+    const box = document.getElementById("opts");
+    order.forEach(o => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.type = "button"; b.textContent = o.label;
+      b.addEventListener("click", () => {
+        box.querySelectorAll(".opt").forEach(x => x.disabled = true);
+        b.classList.add(o.right ? "is-right" : "is-wrong");
+        if (!o.right) [...box.children].find(x => x.textContent === opts.find(y => y.right).label)?.classList.add("is-right");
+        if (o.right) score++;
+        const fb = document.getElementById("fb");
+        fb.hidden = false;
+        fb.innerHTML = `<strong>${o.right ? (es ? "¡Correcto! 🎉" : "Correct! 🎉") : (es ? "¡Casi! 💪" : "Nearly! 💪")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
+        document.getElementById("fbspk").append(speakerButton(() => text(q, "why")));
+        const n = document.getElementById("next");
+        n.hidden = false; n.textContent = i + 1 < quiz.questions.length ? (es ? "Siguiente →" : "Next →") : (es ? "Ver mis estrellas" : "See my stars");
+        n.focus();
+        n.onclick = () => { i++; i < quiz.questions.length ? show() : finish(); };
+      });
+      box.append(b);
+    });
+  }
+
+  function finish() {
+    const total = quiz.questions.length;
+    const stars = score === total ? 3 : score >= Math.ceil(total * 0.6) ? 2 : score >= 1 ? 1 : 0;
+    const best = JSON.parse(localStorage.getItem("spain27-quiz-best") || "{}");
+    best[quiz.id] = Math.max(best[quiz.id] || 0, stars);
+    localStorage.setItem("spain27-quiz-best", JSON.stringify(best));
+    const msg = es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`;
+    root.innerHTML = `<p class="eyebrow eyebrow--dot">${quiz.emoji} ${pl(quiz, "title")}</p>
+      <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${stars} / 3">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</p>
+      <p class="cluster"><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button>
+      <a class="btn btn--ghost btn--lg" href="./">${es ? "Más cuestionarios" : "More quizzes"}</a></p>`;
+    document.getElementById("again").onclick = () => { i = 0; score = 0; show(); };
+  }
+  show();
+</script>
+</body>
+</html>

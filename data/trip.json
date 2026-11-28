@@ -1,0 +1,44 @@
+{
+  "_help": "Edit this file (or ask Claude: 'add this flight / hotel / activity'). Dates use YYYY-MM-DD. Leave a field out if unknown. Add *_es fields for Spanish. Do NOT put booking references or passport numbers here: the site is hosted publicly (but hidden from search).",
+  "firstDeparture": null,
+  "groups": [
+    {
+      "id": "group-1",
+      "name": "Group 1", "name_es": "Grupo 1",
+      "who": "To be confirmed", "who_es": "Por confirmar",
+      "departs": null,
+      "legs": [
+        { "from": "Dunedin", "to": "Auckland", "airline": "Air New Zealand", "date": null, "flight": null },
+        { "from": "Auckland", "to": "Hong Kong", "airline": "Air New Zealand", "date": null, "flight": null },
+        { "from": "Hong Kong", "to": "Madrid", "airline": "Cathay Pacific", "date": null, "flight": null },
+        { "from": "Madrid", "to": "Vitoria", "airline": "Renfe Alvia (train)", "date": null, "flight": null }
+      ]
+    },
+    {
+      "id": "group-2",
+      "name": "Group 2", "name_es": "Grupo 2",
+      "who": "To be confirmed", "who_es": "Por confirmar",
+      "departs": null,
+      "legs": [
+        { "from": "Dunedin", "to": "Auckland", "airline": "Air New Zealand", "date": null, "flight": null },
+        { "from": "Auckland", "to": "Hong Kong", "airline": "Air New Zealand", "date": null, "flight": null },
+        { "from": "Hong Kong", "to": "Madrid", "airline": "Cathay Pacific", "date": null, "flight": null },
+        { "from": "Madrid", "to": "Vitoria", "airline": "Renfe Alvia (train)", "date": null, "flight": null }
+      ]
+    }
+  ],
+  "returnTogether": {
+    "title": "Coming home together", "title_es": "Volvemos todos juntos",
+    "legs": []
+  },
+  "hotels": [],
+  "activities": [
+    { "place": "Hong Kong", "title": "Peak Tram up Victoria Peak", "title_es": "El tranvía del Peak hasta Victoria Peak", "status": "idea", "kidFriendly": true },
+    { "place": "Hong Kong", "title": "Star Ferry across the harbour", "title_es": "Star Ferry para cruzar la bahía", "status": "idea", "kidFriendly": true },
+    { "place": "Hong Kong", "title": "Big Buddha on Lantau Island", "title_es": "El Gran Buda en la isla de Lantau", "status": "idea", "kidFriendly": true },
+    { "place": "Madrid", "title": "Row a boat in Retiro Park", "title_es": "Pasear en barca en el parque del Retiro", "status": "idea", "kidFriendly": true },
+    { "place": "Madrid", "title": "Churros con chocolate", "title_es": "Churros con chocolate", "status": "idea", "kidFriendly": true },
+    { "place": "Vitoria", "title": "Walk the medieval old town (the Almendra)", "title_es": "Pasear por el casco medieval (la Almendra)", "status": "idea", "kidFriendly": true },
+    { "place": "Vitoria", "title": "Salburua wetlands and the Green Ring", "title_es": "Humedales de Salburua y Anillo Verde", "status": "idea", "kidFriendly": true }
+  ]
+}

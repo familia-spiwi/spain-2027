@@ -1,0 +1,389 @@
+{
+ "things": [
+  {
+   "id": "hkpark",
+   "name": "Hong Kong Park and Edward Youde Aviary",
+   "type": "free",
+   "area": "Central / Admiralty",
+   "cost": "Free",
+   "costNote": "Free entry",
+   "hot": "good",
+   "rain": "ok",
+   "why": "A walk-through aviary with hundreds of birds, a conservatory, ponds with turtles and a playground in the middle of the city.",
+   "tips": "Shaded and cool in the morning. The conservatory and covered walkways help if showers come.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "t-hkpark",
+   "fallback": "hk-skyline",
+   "url": "https://www.google.com/search?q=Hong%20Kong%20Park%20and%20Edward%20Youde%20Aviary%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Park%20and%20Edward%20Youde%20Aviary%20Hong%20Kong",
+   "prio": 1,
+   "wed": false
+  },
+  {
+   "id": "symphony",
+   "name": "Tsim Sha Tsui Promenade, Avenue of Stars and Symphony of Lights",
+   "type": "free",
+   "area": "Tsim Sha Tsui",
+   "cost": "Free",
+   "costNote": "The light show is nightly at 8 pm, about 13 minutes",
+   "hot": "good",
+   "rain": "avoid",
+   "why": "The harbour skyline, the Bruce Lee statue and a nightly light show: Leo already knows it from the Journey game.",
+   "tips": "Go at dusk for the cool air and the show. Skip it when it is raining or misty.",
+   "ai": [
+    "perplexity",
+    "claude"
+   ],
+   "photo": "hk-lights",
+   "fallback": "hk-lights",
+   "url": "https://www.google.com/search?q=Tsim%20Sha%20Tsui%20Promenade%2C%20Avenue%20of%20Stars%20and%20Symphony%20of%20Lights%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tsim%20Sha%20Tsui%20Promenade%2C%20Avenue%20of%20Stars%20and%20Symphony%20of%20Lights%20Hong%20Kong",
+   "prio": 2,
+   "wed": false
+  },
+  {
+   "id": "goldfish",
+   "name": "Mong Kok Goldfish Market and Flower Market",
+   "type": "free",
+   "area": "Mong Kok",
+   "cost": "Free",
+   "costNote": "Browsing is free; little fish bags are a few dollars to look at only",
+   "hot": "ok",
+   "rain": "ok",
+   "why": "Streets of bags full of bright fish and fresh flowers: a favourite with children.",
+   "tips": "Mostly under awnings. Pair it with a meal near Royal Plaza or Prince Edward.",
+   "ai": [
+    "gemini"
+   ],
+   "photo": "t-goldfish",
+   "fallback": "hk-market",
+   "url": "https://www.google.com/search?q=Mong%20Kok%20Goldfish%20Market%20and%20Flower%20Market%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Mong%20Kok%20Goldfish%20Market%20and%20Flower%20Market%20Hong%20Kong",
+   "prio": 3,
+   "wed": false
+  },
+  {
+   "id": "kowloonpark",
+   "name": "Kowloon Park",
+   "type": "free",
+   "area": "Tsim Sha Tsui",
+   "cost": "Free",
+   "costNote": "Free entry (the swimming complex is paid, skip it)",
+   "hot": "good",
+   "rain": "poor",
+   "why": "A bird lake with flamingos, gardens and playgrounds a few steps from the shops.",
+   "tips": "Shady paths, good for a toddler to run. Go before lunch in summer.",
+   "ai": [
+    "perplexity"
+   ],
+   "photo": "t-kowloonpark",
+   "fallback": "hk-skyline",
+   "url": "https://www.google.com/search?q=Kowloon%20Park%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kowloon%20Park%20Hong%20Kong",
+   "prio": 4,
+   "wed": false
+  },
+  {
+   "id": "museums",
+   "name": "Hong Kong Science Museum and Space Museum (free on Wednesdays)",
+   "type": "free",
+   "area": "Tsim Sha Tsui East",
+   "cost": "Free on Wednesdays",
+   "costNote": "Permanent exhibitions are free on Wednesdays (not the Space Theatre shows); under 4s are free with a paying adult. Each of your three stays includes a Wednesday: 26 May, 9 June and 14 July.",
+   "hot": "good",
+   "rain": "good",
+   "why": "Hands-on science for a 7-year-old, air-conditioned, and a perfect answer to heat or rain.",
+   "tips": "Check the LCSD website before going: the Wednesday rule comes from official notices dated 2021-2025.",
+   "ai": [
+    "perplexity",
+    "claude"
+   ],
+   "photo": "t-science",
+   "fallback": "hk-skyline",
+   "url": "https://www.google.com/search?q=Hong%20Kong%20Science%20Museum%20and%20Space%20Museum%20%28free%20on%20Wednesdays%29%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Science%20Museum%20and%20Space%20Museum%20%28free%20on%20Wednesdays%29%20Hong%20Kong",
+   "prio": 5,
+   "wed": true
+  },
+  {
+   "id": "history",
+   "name": "Hong Kong Museum of History",
+   "type": "free",
+   "area": "Tsim Sha Tsui East",
+   "cost": "Free (permanent exhibition)",
+   "costNote": "Government notices say admission is free; check the day",
+   "hot": "good",
+   "rain": "good",
+   "why": "The Story of Hong Kong from fishing villages to today, matching the Time machine game.",
+   "tips": "Air-conditioned. Combine with the Science Museum next door.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "t-history",
+   "fallback": "hk-taio",
+   "url": "https://www.google.com/search?q=Hong%20Kong%20Museum%20of%20History%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Museum%20of%20History%20Hong%20Kong",
+   "prio": 6,
+   "wed": false
+  },
+  {
+   "id": "manmo",
+   "name": "Man Mo Temple (Sheung Wan)",
+   "type": "free",
+   "area": "Sheung Wan",
+   "cost": "Free",
+   "costNote": "Free entry",
+   "hot": "ok",
+   "rain": "good",
+   "why": "Giant incense spirals hang from the ceiling of this old temple.",
+   "tips": "Smoky inside, so keep it short with a toddler. Covered, so good in the rain.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "hk-temple",
+   "fallback": "hk-temple",
+   "url": "https://www.google.com/search?q=Man%20Mo%20Temple%20%28Sheung%20Wan%29%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Man%20Mo%20Temple%20%28Sheung%20Wan%29%20Hong%20Kong",
+   "prio": 7,
+   "wed": false
+  },
+  {
+   "id": "nanlian",
+   "name": "Nan Lian Garden and Chi Lin Nunnery",
+   "type": "free",
+   "area": "Diamond Hill",
+   "cost": "Free",
+   "costNote": "Free entry to both",
+   "hot": "ok",
+   "rain": "ok",
+   "why": "A calm Tang-style garden with koi ponds and a huge wooden temple, right next to Diamond Hill MTR.",
+   "tips": "Some covered halls. Quiet, so good for a toddler's nap in the pushchair.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "t-nanlian",
+   "fallback": "hk-lantern",
+   "url": "https://www.google.com/search?q=Nan%20Lian%20Garden%20and%20Chi%20Lin%20Nunnery%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Nan%20Lian%20Garden%20and%20Chi%20Lin%20Nunnery%20Hong%20Kong",
+   "prio": 8,
+   "wed": false
+  },
+  {
+   "id": "walled",
+   "name": "Kowloon Walled City Park",
+   "type": "free",
+   "area": "Kowloon City",
+   "cost": "Free",
+   "costNote": "Free entry",
+   "hot": "good",
+   "rain": "ok",
+   "why": "A garden on the site of a famous crowded old city: great for the history questions.",
+   "tips": "Pair with Kowloon City for lunch.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "t-walled",
+   "fallback": "hk-taio",
+   "url": "https://www.google.com/search?q=Kowloon%20Walled%20City%20Park%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kowloon%20Walled%20City%20Park%20Hong%20Kong",
+   "prio": 9,
+   "wed": false
+  },
+  {
+   "id": "tsuenwan",
+   "name": "Tsuen Wan Park, waterfront and Nina Park fossil trees",
+   "type": "free",
+   "area": "Tsuen Wan (next to the hotel)",
+   "cost": "Free",
+   "costNote": "Free",
+   "hot": "good",
+   "rain": "good",
+   "why": "Outdoor play right by Nina Hotel, plus a park of fossilised trees; indoors the malls have playgrounds.",
+   "tips": "Morning or evening for the heat. If it rains, walk through the covered footbridges to Nina Mall.",
+   "ai": [
+    "chatgpt"
+   ],
+   "photo": "t-ninapark",
+   "fallback": "hk-skyline",
+   "url": "https://www.google.com/search?q=Tsuen%20Wan%20Park%2C%20waterfront%20and%20Nina%20Park%20fossil%20trees%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tsuen%20Wan%20Park%2C%20waterfront%20and%20Nina%20Park%20fossil%20trees%20Hong%20Kong",
+   "prio": 10,
+   "wed": false
+  },
+  {
+   "id": "buddha",
+   "name": "Big Buddha and Po Lin Monastery (Ngong Ping)",
+   "type": "free",
+   "area": "Lantau",
+   "cost": "Free (bus about HK$20, estimate)",
+   "costNote": "Climbing to the Buddha is free. Take bus 23 from Tung Chung instead of the cable car.",
+   "hot": "avoid",
+   "rain": "poor",
+   "why": "The giant bronze Buddha from the photo challenge: 268 steps and a mountain view.",
+   "tips": "Very exposed to the sun. Go as soon as it opens; a misty or rainy day hides the view.",
+   "ai": [
+    "gemini"
+   ],
+   "photo": "hk-buddha",
+   "fallback": "hk-buddha",
+   "url": "https://www.google.com/search?q=Big%20Buddha%20and%20Po%20Lin%20Monastery%20%28Ngong%20Ping%29%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Big%20Buddha%20and%20Po%20Lin%20Monastery%20%28Ngong%20Ping%29%20Hong%20Kong",
+   "prio": 11,
+   "wed": false
+  },
+  {
+   "id": "taio",
+   "name": "Tai O fishing village",
+   "type": "free",
+   "area": "Lantau",
+   "cost": "Free",
+   "costNote": "Wandering is free; boat rides are extra",
+   "hot": "ok",
+   "rain": "ok",
+   "why": "Houses on stilts, little shops and snacks: the village from the History card.",
+   "tips": "Shaded lanes and awnings. Reach it by bus from Ngong Ping or Tung Chung.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "hk-taio",
+   "fallback": "hk-taio",
+   "url": "https://www.google.com/search?q=Tai%20O%20fishing%20village%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tai%20O%20fishing%20village%20Hong%20Kong",
+   "prio": 12,
+   "wed": false
+  },
+  {
+   "id": "peakwalk",
+   "name": "Peak Circle Walk (Victoria Peak)",
+   "type": "free",
+   "area": "The Peak",
+   "cost": "Free (getting up costs money)",
+   "costNote": "Take the paid Peak Tram or bus 15; the walk itself is free and flat",
+   "hot": "avoid",
+   "rain": "avoid",
+   "why": "A flat 3.5 km loop with the best city views.",
+   "tips": "Only in cool, clear weather and early: it can be misty or very hot.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "t-peakcircle",
+   "fallback": "hk-peak",
+   "url": "https://www.google.com/search?q=Peak%20Circle%20Walk%20%28Victoria%20Peak%29%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Peak%20Circle%20Walk%20%28Victoria%20Peak%29%20Hong%20Kong",
+   "prio": 13,
+   "wed": false
+  },
+  {
+   "id": "disney",
+   "name": "Hong Kong Disneyland (the one guaranteed paid day)",
+   "type": "paid",
+   "area": "Lantau",
+   "cost": "About NZ$425 to NZ$595 for 2 adults + 1 child aged 7",
+   "costNote": "2026 prices: adult HK$669 to HK$939, child 3-11 HK$499 to HK$705, depending on the day's price tier. Check whether the 2-year-old is free. 2027 prices may be higher.",
+   "hot": "avoid",
+   "rain": "ok",
+   "why": "The day everyone is already counting on. Recommended by all five assistants.",
+   "tips": "Buy online for an off-peak tier day. It is very hot in July: go early, take water and use indoor rides at midday. Station platforms are open-air.",
+   "ai": [
+    "chatgpt",
+    "gemini",
+    "claude",
+    "perplexity",
+    "copilot"
+   ],
+   "photo": "hk-disney",
+   "fallback": "hk-disney",
+   "url": "https://www.hongkongdisneyland.com/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Hong%20Kong%20Disneyland%20%28the%20one%20guaranteed%20paid%20day%29%20Hong%20Kong",
+   "prio": 1,
+   "wed": false
+  },
+  {
+   "id": "peaktram",
+   "name": "Peak Tram",
+   "type": "paid",
+   "area": "Central to The Peak",
+   "cost": "About NZ$27 adult, NZ$17 child (return)",
+   "costNote": "Since 29 Dec 2025: return adult HK$116, child 3-11 HK$75; under 3s ride free. Sky Terrace 428 is extra.",
+   "hot": "ok",
+   "rain": "poor",
+   "why": "A historic tram that climbs a steep hill, then the city view. Only worth it on a clear day.",
+   "tips": "Skip the Sky Terrace. Use the free views instead.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "hk-peaktram",
+   "fallback": "hk-peaktram",
+   "url": "https://www.thepeak.com.hk/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Peak%20Tram%20Hong%20Kong",
+   "prio": 2,
+   "wed": false
+  },
+  {
+   "id": "starferry",
+   "name": "Star Ferry (Central or Wan Chai to Tsim Sha Tsui)",
+   "type": "paid",
+   "area": "Victoria Harbour",
+   "cost": "About NZ$1 per adult",
+   "costNote": "Roughly HK$4 per adult; I could not confirm the child fare",
+   "hot": "good",
+   "rain": "ok",
+   "why": "A short, cheap crossing with the best views of the skyline.",
+   "tips": "The lower deck is shaded and covered.",
+   "ai": [
+    "perplexity"
+   ],
+   "photo": "hk-ferry",
+   "fallback": "hk-ferry",
+   "url": "https://www.starferry.com.hk/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Star%20Ferry%20%28Central%20or%20Wan%20Chai%20to%20Tsim%20Sha%20Tsui%29%20Hong%20Kong",
+   "prio": 3,
+   "wed": false
+  },
+  {
+   "id": "tram",
+   "name": "Double-decker tram ride",
+   "type": "paid",
+   "area": "Hong Kong Island",
+   "cost": "Under NZ$1 per adult",
+   "costNote": "HK$3.3 for ages 12 and over, HK$1.6 for ages 3 to 11",
+   "hot": "good",
+   "rain": "good",
+   "why": "Leo will recognise it from the Photo challenge: sit upstairs at the front.",
+   "tips": "Slow and open-windowed, a nice breeze when hot.",
+   "ai": [
+    "claude"
+   ],
+   "photo": "hk-tram",
+   "fallback": "hk-tram",
+   "url": "https://hktramways.com/en/schedules-fares",
+   "map": "https://www.google.com/maps/search/?api=1&query=Double-decker%20tram%20ride%20Hong%20Kong",
+   "prio": 4,
+   "wed": false
+  },
+  {
+   "id": "ngong",
+   "name": "Ngong Ping 360 cable car (optional)",
+   "type": "paid",
+   "area": "Lantau",
+   "cost": "Roughly NZ$55 to NZ$70 per adult return (estimate)",
+   "costNote": "Not verified. Only if you have exhausted the free options; the bus gets you to the same Buddha.",
+   "hot": "ok",
+   "rain": "avoid",
+   "why": "Flying over the hills to the Big Buddha.",
+   "tips": "Closes in strong wind or heavy rain.",
+   "ai": [
+    "gemini"
+   ],
+   "photo": "hk-ngong",
+   "fallback": "hk-ngong",
+   "url": "https://www.google.com/search?q=Ngong%20Ping%20360%20cable%20car%20%28optional%29%20Hong%20Kong%20official%20information",
+   "map": "https://www.google.com/maps/search/?api=1&query=Ngong%20Ping%20360%20cable%20car%20%28optional%29%20Hong%20Kong",
+   "prio": 5,
+   "wed": false
+  }
+ ],
+ "usd": 0.23
+}

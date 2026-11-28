@@ -194,33 +194,38 @@
   "todo": [
     {
       "id": "akl-night",
-      "text": "Book a hotel in Auckland for the night of 24 May (Group 1) and 7 June (Group 2): we land at 17:05 and fly on at 10:10 next morning.",
-      "text_es": "Reservar hotel en Auckland para la noche del 24 de mayo (Grupo 1) y del 7 de junio (Grupo 2): aterrizamos a las 17:05 y seguimos a las 10:10 de la mañana siguiente."
+      "text": "Book an Auckland airport hotel for the night of 24 May (Group 1) and 7 June (Group 2): land at 17:05, fly on at 10:10 next morning. See Pending to book.",
+      "text_es": "Reservar hotel en el aeropuerto de Auckland para la noche del 24 de mayo (Grupo 1) y del 7 de junio (Grupo 2). Ver Pendiente de reservar."
     },
     {
       "id": "hk-out",
-      "text": "Book hotels in Hong Kong on the way out: 25–28 May (3 nights, Group 1) and 8–11 June (3 nights, Group 2).",
-      "text_es": "Reservar hoteles en Hong Kong a la ida: 25–28 de mayo (3 noches, Grupo 1) y 8–11 de junio (3 noches, Grupo 2)."
+      "text": "Book Hong Kong hotels: 25-27 May (2 nights, Group 1) and 8-10 June (2 nights, Group 2). Check out on the 27th/10th, leave the suitcases and explore until the 21:00 airport transfer for the 00:45 flight.",
+      "text_es": "Reservar hoteles en Hong Kong: 25-27 de mayo (2 noches, Grupo 1) y 8-10 de junio (2 noches, Grupo 2). Dejar las maletas el último día y explorar hasta el traslado de las 21:00."
     },
     {
       "id": "hk-back",
-      "text": "Book a hotel in Hong Kong on the way home: 13–17 July (4 nights, everyone together).",
-      "text_es": "Reservar hotel en Hong Kong a la vuelta: 13–17 de julio (4 noches, todos juntos)."
+      "text": "Book a Hong Kong hotel for 13-17 July (4 nights, everyone). Check out on 17 July and leave the luggage until about 16:00 for the 19:15 flight.",
+      "text_es": "Reservar hotel en Hong Kong del 13 al 17 de julio (4 noches, todos juntos)."
+    },
+    {
+      "id": "insurance",
+      "text": "Compare and buy travel insurance for both groups (24 May or 7 June to 18 July).",
+      "text_es": "Comparar y contratar el seguro de viaje para los dos grupos."
     },
     {
       "id": "alvia-out",
-      "text": "Buy Madrid → Vitoria Alvia tickets for 28 May (Group 1) and 11 June (Group 2). We land in Madrid at 09:15.",
-      "text_es": "Comprar billetes Alvia Madrid → Vitoria para el 28 de mayo (Grupo 1) y el 11 de junio (Grupo 2). Aterrizamos en Madrid a las 09:15."
+      "text": "Buy Madrid-Vitoria Alvia tickets for 28 May (Group 1) and 11 June (Group 2). We land in Madrid at 09:15.",
+      "text_es": "Comprar billetes Alvia Madrid-Vitoria para el 28 de mayo y el 11 de junio."
+    },
+    {
+      "id": "alvia-back",
+      "text": "Buy the Vitoria-Madrid train for 12 July (flight at 23:55).",
+      "text_es": "Comprar el tren Vitoria-Madrid para el 12 de julio."
     },
     {
       "id": "vitoria-stay",
       "text": "Decide where to stay in Vitoria-Gasteiz (28 May / 11 June to 12 July).",
       "text_es": "Decidir dónde alojarse en Vitoria-Gasteiz (del 28 de mayo / 11 de junio al 12 de julio)."
-    },
-    {
-      "id": "alvia-back",
-      "text": "Buy Vitoria → Madrid train tickets for 12 July. The flight leaves Madrid at 23:55, so plan to be at the airport early.",
-      "text_es": "Comprar billetes de tren Vitoria → Madrid para el 12 de julio. El vuelo sale de Madrid a las 23:55, así que hay que llegar pronto al aeropuerto."
     },
     {
       "id": "connection",

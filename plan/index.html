@@ -6,12 +6,13 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=14">
+<link rel="stylesheet" href="../site/site.css?v=15">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=4"></script>
 </head>
 <body data-nav="plan">
 <main id="main"><div class="shell">
+  <div id="subnav"></div>
   <section class="block">
     <p class="eyebrow eyebrow--dot"><span data-lang="en">For the grown-ups</span><span data-lang="es" hidden>Para los mayores</span></p>
     <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Trip plan: two groups out, one group home</span><span data-lang="es" hidden>Plan del viaje: dos grupos de ida, un grupo de vuelta</span></h1>
@@ -19,6 +20,11 @@
     <p class="lede" data-lang="es" hidden>Todas las horas son locales. Los vuelos vienen de los billetes electrónicos; faltan por reservar hoteles y trenes. Pídele a Claude que añada lo que haga falta.</p>
   </section>
 
+  <section class="block"><h2>Plan sections</h2><div class="plan-list">
+    <a class="card plan-card plan-link" href="./booking/"><h3>Pending to book</h3><p>Auckland airport hotels, Hong Kong hotels, travel insurance and the Madrid to Vitoria train.</p></a>
+    <a class="card plan-card plan-link" href="./things/"><h3>Hong Kong things to do</h3><p>Free first, paid only if essential, with plans for hot and wet days.</p></a>
+    <a class="card plan-card plan-link" href="./food/"><h3>Where to eat</h3><p>Cheap, clean, local food ranked by how many AIs recommended it.</p></a>
+    <a class="card plan-card plan-link" href="./maps/"><h3>Google Maps list</h3><p>Every place on one map.</p></a></div></section>
   <section class="block"><h2><span data-lang="en">At a glance</span><span data-lang="es" hidden>De un vistazo</span></h2><div id="glance" class="plan-list"></div></section>
   <section class="block"><h2><span data-lang="en">Trip missions</span><span data-lang="es" hidden>Misiones del viaje</span></h2>
     <p class="muted" data-lang="en">Complete every mission to get ready for take-off. Each one earns XP. Ticks are saved on this device only.</p><p class="muted" data-lang="es" hidden>Completa todas las misiones para estar listos para despegar. Cada una da XP. Las marcas se guardan solo en este dispositivo.</p>
@@ -31,6 +37,8 @@
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
   import { mark } from "../site/kit.js?v=1";
+  import { subnav } from "../site/planlib.js?v=1";
+  document.getElementById("subnav").innerHTML = subnav("overview");
   const es = getLang() === "es";
   const trip = await fetch("../data/trip.json").then(r => r.json());
   const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -54,8 +62,8 @@
   const spain = g => dayDiff(g[2].date, ret[0].date);
   const n = es ? "noches" : "nights";
   document.getElementById("glance").innerHTML = [
-    [es ? "Grupo 1" : "Group 1", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1)} ${n} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
-    [es ? "Grupo 2" : "Group 2", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2)} ${n} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
+    [es ? "Grupo 1" : "Group 1", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
+    [es ? "Grupo 2" : "Group 2", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
     [es ? "Vuelta juntos" : "Home together", `${fmt(ret[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkBack} ${n}`]
   ].map(([t, a, b]) => `<article class="card plan-card"><h3>${e(t)}</h3><p><strong>${e(a)}</strong></p><p class="muted">${e(b)}</p></article>`).join("");
 

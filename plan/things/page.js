@@ -1,0 +1,39 @@
+import { ROOT, esc } from "../../site/kit.js?v=1";
+import { chips, img, btn, subnav, tick, wireTicks, englishNote } from "../../site/planlib.js?v=1";
+
+document.getElementById("subnav").innerHTML = subnav("things");
+document.getElementById("english").innerHTML = englishNote;
+const { things } = await fetch(ROOT + "data/hk-things.json").then(r => r.json());
+const root = document.getElementById("root");
+const WORD = { good: "good", ok: "OK", poor: "poor", avoid: "avoid" };
+const wx = (hot, rain) => `<span class="wx wx-${hot}" title="In hot weather">Hot day: ${WORD[hot]}</span><span class="wx wx-${rain}" title="In wet weather">Wet day: ${WORD[rain]}</span>`;
+const card = t => `<article class="card plan-card thing" data-hot="${t.hot}" data-rain="${t.rain}" data-theme="${t.type === "free" ? "nz" : "spain"}">
+  ${img(t.photo, t.fallback, "plan-card__img")}
+  <p><span class="chip ${t.type === "free" ? "" : "chip--signal"}">${t.type === "free" ? "FREE" : "PAID"}</span> <span class="muted">${esc(t.area)}</span>${t.wed ? ` <span class="chip chip--signal">Free on Wednesdays</span>` : ""}</p>
+  <h3>${esc(t.name)}</h3><p>${esc(t.why)}</p>
+  <p class="thing__cost"><strong>${esc(t.cost)}</strong><br><small class="muted">${esc(t.costNote)}</small></p>
+  <p class="wx-row">${wx(t.hot, t.rain)}</p><p class="muted">${esc(t.tips)}</p>
+  <p class="ai-row"><strong>${t.ai.length} of 5:</strong> ${chips(t.ai)}</p>
+  <p class="cluster">${btn(t.url, "Website", false)} ${btn(t.map, "Google Maps")}</p>${tick("thing-" + t.id, "Done")}</article>`;
+const free = things.filter(t => t.type === "free").sort((a, b) => a.prio - b.prio), paid = things.filter(t => t.type === "paid").sort((a, b) => a.prio - b.prio);
+
+root.innerHTML = `
+<section class="block"><div class="card"><h2>The rules we are following</h2><ol><li>Free amazing things first, always.</li><li>Paid only when really essential, and only after the free options are used up.</li><li>Disneyland is the one guaranteed paid day (the July family day).</li><li>Everything works for a 7-year-old and a 2-year-old; under-3s are usually free.</li><li>Every day has a plan B for heat and for rain.</li></ol>
+<p class="muted">Prices are NZ$ estimates from 2026 information (HK$ converted at about 23 cents) and may rise by 2027. Check before you go. Each of your three stays includes a Wednesday (26 May, 9 June, 14 July), when the Science and Space museums are free.</p></div></section>
+<section class="block" id="weather"><h2>What is the weather like today?</h2>
+  <p class="cluster"><button class="btn" type="button" data-f="all">Show everything</button><button class="btn btn--ghost" type="button" data-f="hot">It is too hot</button><button class="btn btn--ghost" type="button" data-f="rain">It is wet or miserable</button></p>
+  <p id="wxhelp" class="muted"></p></section>
+<section class="block"><h2>Free (priority)</h2><div class="plan-list" id="free">${free.map(card).join("")}</div></section>
+<section class="block"><h2>Paid, only the essential ones</h2><div class="plan-list" id="paid">${paid.map(card).join("")}</div></section>
+<section class="block"><h2>Plan B quick lists</h2><div class="plan-list">
+  <article class="card plan-card"><h3>Too hot (go early or indoors)</h3><ul><li>Science Museum and Space Museum (free Wednesdays)</li><li>Museum of History</li><li>Hong Kong Park aviary in the morning</li><li>Nina Mall and Citygate playgrounds, food courts and supermarkets</li><li>Star Ferry lower deck and the tram's open windows</li><li>Symphony of Lights at dusk</li></ul></article>
+  <article class="card plan-card"><h3>Wet or miserable</h3><ul><li>Science Museum, Space Museum and Museum of History</li><li>Man Mo Temple and Chi Lin Nunnery's covered halls</li><li>Goldfish Market under awnings</li><li>Malls linked to the MTR (Nina Mall, MOKO, Citygate)</li><li>A tram ride, then a cha chaan teng breakfast</li><li>At Disneyland: indoor shows and rides</li></ul></article></div></section>`;
+
+const help = { all: "", hot: "Showing the things that work well in the heat. Go early and carry water.", rain: "Showing the things that still work in wet weather." };
+root.querySelector("#weather").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-f]"); if (!b) return; const f = b.dataset.f;
+  root.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("btn--ghost", x !== b));
+  root.querySelectorAll(".thing").forEach(c => { const v = f === "all" ? "good" : c.dataset[f]; c.hidden = !(v === "good" || v === "ok"); });
+  document.getElementById("wxhelp").textContent = help[f];
+});
+wireTicks(root, 4);

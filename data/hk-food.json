@@ -1,0 +1,492 @@
+{
+ "food": [
+  {
+   "id": "timhowan",
+   "name": "Tim Ho Wan",
+   "area": "Tsuen Wan Plaza, Sham Shui Po, Olympian City",
+   "cost": [
+    45,
+    75
+   ],
+   "what": "Baked BBQ pork buns, har gow, siu mai, rice rolls",
+   "kids": "Mild, share-friendly baskets",
+   "hygiene": "Busy, clean, Michelin-listed",
+   "ai": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "dish": "hk-dimsum",
+   "photo": "r-timhowan",
+   "url": "https://www.timhowan.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tim%20Ho%20Wan%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 5,
+   "note": "The Tsuen Wan Plaza branch is near Nina Hotel. Go before 11:00 or after 14:30 to avoid queues."
+  },
+  {
+   "id": "makmankee",
+   "name": "Mak Man Kee Noodle Shop",
+   "area": "Jordan (51 Parkes Street)",
+   "cost": [
+    35,
+    55
+   ],
+   "what": "Wonton noodles and beef brisket noodles",
+   "kids": "Clear mild broth",
+   "hygiene": "Basic, fast, air-conditioned; cards not accepted",
+   "ai": [
+    "gemini",
+    "chatgpt",
+    "perplexity"
+   ],
+   "dish": "hk-wonton",
+   "photo": "r-makmankee",
+   "url": "https://www.google.com/search?q=Mak+Man+Kee+Noodle+Shop+Jordan",
+   "map": "https://www.google.com/maps/search/?api=1&query=Mak%20Man%20Kee%20Noodle%20Shop%20Hong%20Kong",
+   "near": null,
+   "fit": 5,
+   "note": "Take cash or an Octopus card."
+  },
+  {
+   "id": "queenst",
+   "name": "Queen Street Cooked Food Market",
+   "area": "Sheung Wan",
+   "cost": [
+    35,
+    70
+   ],
+   "what": "Pick from 11 stalls: Cantonese stir-fries, noodles, even roast chicken and pasta",
+   "kids": "Different stalls for different tastes",
+   "hygiene": "Refurbished in 2024, 200+ seats; the cleanest cooked-food centre we found",
+   "ai": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "dish": "hk-congee",
+   "photo": "r-queenst",
+   "url": "https://www.fehd.gov.hk/tc_chi/map/market/market_pt.html?mapID=523&type=market",
+   "map": "https://www.google.com/maps/search/?api=1&query=Queen%20Street%20Cooked%20Food%20Market%20Hong%20Kong",
+   "near": null,
+   "fit": 4,
+   "note": "ChatGPT's deep research preferred it to older, rougher centres. An older review called it grimy before the refurbishment."
+  },
+  {
+   "id": "foodrepublic",
+   "name": "Food Republic (Citygate Outlets, Tung Chung)",
+   "area": "Tung Chung, 7/F",
+   "cost": [
+    50,
+    79
+   ],
+   "what": "Food court: baked pork chop rice, Hainanese chicken rice, omurice, beef brisket noodles",
+   "kids": "Pizza-style and mild options; high chairs",
+   "hygiene": "Clean, air-conditioned",
+   "ai": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "dish": "hk-charsiu",
+   "photo": "r-foodrep",
+   "url": "https://www.citygateoutlets.com.hk/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Food%20Republic%20%28Citygate%20Outlets%2C%20Tung%20Chung%29%20Hong%20Kong",
+   "near": "Novotel Citygate",
+   "fit": 5,
+   "note": "Claude found reviews mixed on taste: treat it as a safe fallback. ChatGPT listed the Silvercord branch in Tsim Sha Tsui."
+  },
+  {
+   "id": "ausdairy",
+   "name": "Australia Dairy Company",
+   "area": "Jordan (47 Parkes Street)",
+   "cost": [
+    30,
+    50
+   ],
+   "what": "Scrambled eggs on toast, macaroni soup, steamed milk pudding",
+   "kids": "Very mild, kids love it",
+   "hygiene": "Spotless, lightning-fast service",
+   "ai": [
+    "gemini",
+    "chatgpt"
+   ],
+   "dish": "hk-milktea",
+   "photo": "r-ausdairy",
+   "url": "https://www.google.com/search?q=Australia+Dairy+Company+Jordan",
+   "map": "https://www.google.com/maps/search/?api=1&query=Australia%20Dairy%20Company%20Hong%20Kong",
+   "near": null,
+   "fit": 4,
+   "note": "Brisk service can feel rushed with a toddler."
+  },
+  {
+   "id": "tsimchai",
+   "name": "Tsim Chai Kee Noodle",
+   "area": "Central (Wellington Street)",
+   "cost": [
+    37,
+    56
+   ],
+   "what": "Big prawn wontons, beef noodles, fish balls",
+   "kids": "Clear mild broth",
+   "hygiene": "Busy, Michelin Bib Gourmand",
+   "ai": [
+    "gemini",
+    "chatgpt"
+   ],
+   "dish": "hk-wonton",
+   "photo": "r-tsimchai",
+   "url": "https://www.google.com/search?q=Tsim+Chai+Kee+Noodle+Wellington+Street",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tsim%20Chai%20Kee%20Noodle%20Hong%20Kong",
+   "near": null,
+   "fit": 4,
+   "note": ""
+  },
+  {
+   "id": "joyhing",
+   "name": "Joy Hing Roasted Meat",
+   "area": "Wan Chai",
+   "cost": [
+    40,
+    65
+   ],
+   "what": "BBQ pork, roast pork and goose over rice",
+   "kids": "Plain rice and sweet BBQ pork suit kids",
+   "hygiene": "Small, busy, Bib Gourmand",
+   "ai": [
+    "chatgpt",
+    "claude"
+   ],
+   "dish": "hk-charsiu",
+   "photo": "r-joyhing",
+   "url": "https://www.google.com/search?q=Joy+Hing+Roasted+Meat+Wan+Chai",
+   "map": "https://www.google.com/maps/search/?api=1&query=Joy%20Hing%20Roasted%20Meat%20Hong%20Kong",
+   "near": null,
+   "fit": 3,
+   "note": ""
+  },
+  {
+   "id": "lanfong",
+   "name": "Lan Fong Yuen",
+   "area": "Central and Nathan Road",
+   "cost": [
+    25,
+    55
+   ],
+   "what": "Silk-stocking milk tea, pork chop bun, French toast",
+   "kids": "Easy Western-style food",
+   "hygiene": "Classic cha chaan teng; dine-in minimum about HK$40 per person",
+   "ai": [
+    "perplexity",
+    "claude"
+   ],
+   "dish": "hk-milktea",
+   "photo": "r-lanfong",
+   "url": "https://www.google.com/search?q=Lan+Fong+Yuen+Central",
+   "map": "https://www.google.com/maps/search/?api=1&query=Lan%20Fong%20Yuen%20Hong%20Kong",
+   "near": null,
+   "fit": 3,
+   "note": "The per-person minimum is awkward for a toddler who barely eats."
+  },
+  {
+   "id": "tsuiwah",
+   "name": "Tsui Wah and other cha chaan teng chains",
+   "area": "Everywhere, including Tsuen Wan and Tung Chung",
+   "cost": [
+    50,
+    70
+   ],
+   "what": "Baked rice, spaghetti, toast, macaroni soup, milk tea",
+   "kids": "English picture menus, booths, Western dishes",
+   "hygiene": "Clean, reliable chain",
+   "ai": [
+    "gemini",
+    "claude"
+   ],
+   "dish": "hk-milktea",
+   "photo": "r-tsuiwah",
+   "url": "https://www.google.com/search?q=Tsui+Wah+Restaurant+Hong+Kong",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tsui%20Wah%20and%20other%20cha%20chaan%20teng%20chains%20Hong%20Kong",
+   "near": "Any hotel",
+   "fit": 4,
+   "note": ""
+  },
+  {
+   "id": "menwah",
+   "name": "Men Wah Bing Teng",
+   "area": "Nina Mall 2, Tsuen Wan",
+   "cost": [
+    25,
+    70
+   ],
+   "what": "Hong Kong breakfast: French toast, BBQ pork rice, noodles, milk tea",
+   "kids": "Easy first night after landing",
+   "hygiene": "Indoors, air-conditioned",
+   "ai": [
+    "chatgpt"
+   ],
+   "dish": "hk-milktea",
+   "photo": "r-menwah",
+   "url": "https://www.google.com/search?q=Men+Wah+Bing+Teng+Nina+Mall",
+   "map": "https://www.google.com/maps/search/?api=1&query=Men%20Wah%20Bing%20Teng%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 5,
+   "note": "ChatGPT's deep research made this its top first-night choice."
+  },
+  {
+   "id": "trusty",
+   "name": "Trusty Congee King",
+   "area": "Nina Mall 2, Tsuen Wan (also Central)",
+   "cost": [
+    41,
+    64
+   ],
+   "what": "Soft congee and mild Cantonese dishes",
+   "kids": "Perfect for a tired toddler",
+   "hygiene": "Indoors, air-conditioned",
+   "ai": [
+    "claude",
+    "chatgpt"
+   ],
+   "dish": "hk-congee",
+   "photo": "r-trusty",
+   "url": "https://www.google.com/search?q=Trusty+Congee+King",
+   "map": "https://www.google.com/maps/search/?api=1&query=Trusty%20Congee%20King%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 5,
+   "note": ""
+  },
+  {
+   "id": "heungche",
+   "name": "Heung Che Street Cooked Food Centre",
+   "area": "Tsuen Wan (8 Tso Kung Street)",
+   "cost": [
+    25,
+    80
+   ],
+   "what": "Local wok dishes, noodles, congee, claypot rice",
+   "kids": "Basic seating, less English",
+   "hygiene": "Government-run, but check each stall; one visitor reported pests",
+   "ai": [
+    "chatgpt",
+    "gemini"
+   ],
+   "dish": "hk-fishball",
+   "photo": "r-heungche",
+   "url": "https://www.fehd.gov.hk/tc_chi/map/market/market_pt.html?mapID=523&type=market",
+   "map": "https://www.google.com/maps/search/?api=1&query=Heung%20Che%20Street%20Cooked%20Food%20Centre%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 2,
+   "note": "Not for the first night with a toddler. Note: Yeung Uk Road Market is a wet market for fruit, not a cooked-food centre."
+  },
+  {
+   "id": "eaton",
+   "name": "Eaton Food Hall",
+   "area": "Jordan (380 Nathan Road)",
+   "cost": [
+    60,
+    84
+   ],
+   "what": "Stylish food hall: local stalls, udon, New York-style pizza",
+   "kids": "Pizza and mild noodles",
+   "hygiene": "Clean, air-conditioned",
+   "ai": [
+    "gemini"
+   ],
+   "dish": "hk-fishball",
+   "photo": "r-eaton",
+   "url": "https://eatonfoodhall.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Eaton%20Food%20Hall%20Hong%20Kong",
+   "near": null,
+   "fit": 4,
+   "note": ""
+  },
+  {
+   "id": "onedimsum",
+   "name": "One Dim Sum",
+   "area": "Prince Edward, Central, Tsim Sha Tsui",
+   "cost": [
+    45,
+    75
+   ],
+   "what": "Pork buns, prawn dumplings, mango custard rolls",
+   "kids": "Share-friendly",
+   "hygiene": "Busy, 10% service charge",
+   "ai": [
+    "chatgpt"
+   ],
+   "dish": "hk-dimsum",
+   "photo": "r-onedimsum",
+   "url": "https://www.google.com/search?q=One+Dim+Sum+Prince+Edward",
+   "map": "https://www.google.com/maps/search/?api=1&query=One%20Dim%20Sum%20Hong%20Kong",
+   "near": null,
+   "fit": 3,
+   "note": ""
+  },
+  {
+   "id": "taicheong",
+   "name": "Tai Cheong Bakery",
+   "area": "Central (35 Lyndhurst Terrace)",
+   "cost": [
+    10,
+    12
+   ],
+   "what": "Shortcrust egg tarts",
+   "kids": "Snack: about NZ$11 for four",
+   "hygiene": "Bakery, takeaway",
+   "ai": [
+    "chatgpt"
+   ],
+   "dish": "hk-eggtart",
+   "photo": "r-taicheong",
+   "url": "https://www.google.com/search?q=Tai+Cheong+Bakery+Lyndhurst+Terrace",
+   "map": "https://www.google.com/maps/search/?api=1&query=Tai%20Cheong%20Bakery%20Hong%20Kong",
+   "near": null,
+   "fit": 5,
+   "note": ""
+  },
+  {
+   "id": "kamwah",
+   "name": "Kam Wah Cafe",
+   "area": "Prince Edward / Mong Kok",
+   "cost": [
+    35,
+    47
+   ],
+   "what": "Pineapple bun with butter, crispy French toast",
+   "kids": "Sweet and soft: Leo will love it",
+   "hygiene": "Busy cha chaan teng",
+   "ai": [
+    "gemini"
+   ],
+   "dish": "hk-milktea",
+   "photo": "r-kamwah",
+   "url": "https://www.google.com/search?q=Kam+Wah+Cafe+Mong+Kok",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kam%20Wah%20Cafe%20Hong%20Kong",
+   "near": "Royal Plaza",
+   "fit": 4,
+   "note": ""
+  },
+  {
+   "id": "kaikai",
+   "name": "Kai Kai Dessert",
+   "area": "Jordan (113-115 Parkes Street)",
+   "cost": [
+    28,
+    42
+   ],
+   "what": "Black sesame, almond and red bean sweet soups",
+   "kids": "Share three small bowls",
+   "hygiene": "Dessert shop (it has moved: check the address)",
+   "ai": [
+    "chatgpt"
+   ],
+   "dish": "hk-eggwaffle",
+   "photo": "r-kaikai",
+   "url": "https://www.google.com/search?q=Kai+Kai+Dessert+Jordan",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kai%20Kai%20Dessert%20Hong%20Kong",
+   "near": null,
+   "fit": 3,
+   "note": ""
+  },
+  {
+   "id": "honeymoon",
+   "name": "Honeymoon Dessert",
+   "area": "Tsuen Wan (19A Tai Pa Street)",
+   "cost": [
+    20,
+    35
+   ],
+   "what": "Mango pancakes, mango pomelo sago",
+   "kids": "Leo's likely favourite",
+   "hygiene": "Dessert shop",
+   "ai": [
+    "chatgpt"
+   ],
+   "dish": "hk-eggwaffle",
+   "photo": "r-honeymoon",
+   "url": "https://www.google.com/search?q=Honeymoon+Dessert+Tsuen+Wan",
+   "map": "https://www.google.com/maps/search/?api=1&query=Honeymoon%20Dessert%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 4,
+   "note": ""
+  },
+  {
+   "id": "mongkokcfc",
+   "name": "Mong Kok Cooked Food Market",
+   "area": "Mong Kok",
+   "cost": [
+    35,
+    70
+   ],
+   "what": "Cart noodles, rice dishes, milk tea",
+   "kids": "English menus may be limited",
+   "hygiene": "Air-conditioned municipal centre",
+   "ai": [
+    "perplexity"
+   ],
+   "dish": "hk-congee",
+   "photo": "r-mongkok",
+   "url": "https://www.fehd.gov.hk/tc_chi/map/market/market_pt.html?mapID=644&type=market",
+   "map": "https://www.google.com/maps/search/?api=1&query=Mong%20Kok%20Cooked%20Food%20Market%20Hong%20Kong",
+   "near": "Royal Plaza",
+   "fit": 3,
+   "note": ""
+  },
+  {
+   "id": "k11",
+   "name": "K11 MUSEA Food Playground",
+   "area": "Tsim Sha Tsui",
+   "cost": [
+    50,
+    100
+   ],
+   "what": "Wonton noodles, dumplings and many international kiosks",
+   "kids": "Easy for different tastes",
+   "hygiene": "Clean, air-conditioned, near the top of your budget",
+   "ai": [
+    "perplexity"
+   ],
+   "dish": "hk-dimsum",
+   "photo": "r-k11",
+   "url": "https://www.google.com/search?q=K11+MUSEA+Food+Playground",
+   "map": "https://www.google.com/maps/search/?api=1&query=K11%20MUSEA%20Food%20Playground%20Hong%20Kong",
+   "near": null,
+   "fit": 3,
+   "note": ""
+  },
+  {
+   "id": "yata",
+   "name": "YATA / Wellcome supermarket picnic",
+   "area": "Tsuen Wan Plaza and Nina Mall",
+   "cost": [
+    28,
+    58
+   ],
+   "what": "Fruit, yoghurt, bakery, drinks for one easy meal a day",
+   "kids": "Papaya, watermelon and mango for the hotel room",
+   "hygiene": "Supermarket",
+   "ai": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "dish": "hk-market",
+   "photo": "r-yata",
+   "url": "https://www.google.com/search?q=YATA+Tsuen+Wan+Plaza",
+   "map": "https://www.google.com/maps/search/?api=1&query=YATA%20/%20Wellcome%20supermarket%20picnic%20Hong%20Kong",
+   "near": "Nina",
+   "fit": 5,
+   "note": "Ask reception for plates and cutlery."
+  }
+ ],
+ "note": "Copilot's food list was not included, so the count is out of four assistants (ChatGPT, Gemini, Claude, Perplexity); the two deep-research reports are counted under their own assistant.",
+ "budget": "Your limit is NZ$100 for all four of you (about HK$430). Estimates are family totals with the 2-year-old sharing; 2027 prices may be 15-20% higher.",
+ "tips": [
+  "Carry cash and an Octopus card: some small shops take only those.",
+  "Ask for no chilli: m goi, m hou laat.",
+  "Go before 12:00 or after 14:00 to skip queues.",
+  "Order three dishes for four people and add more if hungry.",
+  "Hong Kong diners often add a 10% service charge."
+ ]
+}

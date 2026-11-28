@@ -1,0 +1,674 @@
+{
+ "ais": {
+  "chatgpt": "ChatGPT",
+  "gemini": "Gemini",
+  "claude": "Claude",
+  "perplexity": "Perplexity",
+  "copilot": "Copilot"
+ },
+ "fx": {
+  "eurToNzd": 2.0,
+  "usdToNzd": 1.8,
+  "hkdToNzd": 0.23,
+  "note": "Rough conversions from late November 2026: 1 EUR is about NZ$2.00, 1 USD about NZ$1.80, 100 HKD about NZ$23. Hong Kong hotels add a 10% service charge and a 3% accommodation tax to the advertised rate. All prices are planning estimates quoted by AI assistants on 29 November 2026, not live quotes."
+ },
+ "criteria": [
+  {
+   "id": "airport",
+   "name": "Easy airport link (up to 45 min, one shuttle or one big taxi)",
+   "w": 15
+  },
+  {
+   "id": "super",
+   "name": "Supermarket within a 10-minute walk",
+   "w": 10
+  },
+  {
+   "id": "food",
+   "name": "Cheap, clean local and Western food within 10 minutes",
+   "w": 10
+  },
+  {
+   "id": "transport",
+   "name": "Public transport (MTR/bus) within 10 minutes",
+   "w": 10
+  },
+  {
+   "id": "quiet",
+   "name": "Quiet, relaxed sleep",
+   "w": 10
+  },
+  {
+   "id": "pool",
+   "name": "Child-friendly swimming pool open May to July",
+   "w": 15
+  },
+  {
+   "id": "quality",
+   "name": "4-5 star quality without a premium-location price",
+   "w": 10
+  },
+  {
+   "id": "budget",
+   "name": "Within budget (EUR 150 a night outbound, EUR 200 a night for the four-night stay)",
+   "w": 10
+  },
+  {
+   "id": "room",
+   "name": "Family room for four without a cot (2 queens, or queen + 2 singles)",
+   "w": 10
+  }
+ ],
+ "hotels": [
+  {
+   "id": "nina",
+   "name": "Nina Hotel Tsuen Wan West",
+   "area": "Tsuen Wan West",
+   "stars": "5",
+   "url": "https://www.ninahotelgroup.com/en/nina-hotel-tsuen-wan-west",
+   "map": "https://www.google.com/maps/search/?api=1&query=Nina%20Hotel%20Tsuen%20Wan%20West%20Hong%20Kong",
+   "ai": {
+    "chatgpt": "Best overall fit. Booking.com rooms for your dates added up to about EUR 937 for all 8 nights, free cancellation. Two queens, 33 m2.",
+    "gemini": "#1 for value and space. Airport bus A31 stops outside, 2-queen rooms of 33-35 m2.",
+    "claude": "#3. Footbridges to malls and MTR; best value. Check the family rooms.",
+    "copilot": "#1. 25-30 min by taxi, MTR 5 min, big family rooms, large outdoor infinity pool."
+   },
+   "scores": {
+    "airport": 9,
+    "super": 10,
+    "food": 10,
+    "transport": 10,
+    "quiet": 7,
+    "pool": 8,
+    "quality": 9,
+    "budget": 9,
+    "room": 9
+   },
+   "costs": {
+    "may": [
+     370,
+     520
+    ],
+    "june": [
+     420,
+     520
+    ],
+    "july": [
+     1080,
+     1320
+    ]
+   },
+   "pros": [
+    "Connected by covered footbridges to malls, supermarkets (Wellcome, YATA) and Tsuen Wan West MTR",
+    "Rooms of 31-33 m2 are big for Hong Kong",
+    "Waterfront walks, Nina Park and a playground close by",
+    "Airport in about 25 minutes by taxi"
+   ],
+   "cons": [
+    "Huge hotel (1,608 rooms), some reviews mention dated rooms and reception queues",
+    "Pool had maintenance until March 2027: confirm it is open and that a 2-year-old can swim",
+    "Check July occupancy says 2 adults + 2 children",
+    "Luggage storage until 21:00 not confirmed in writing"
+   ],
+   "photo": "h-nina",
+   "fallback": "hk-neon",
+   "note": "Both deep-research reports also ranked it first."
+  },
+  {
+   "id": "novotel",
+   "name": "Novotel Citygate Hong Kong",
+   "area": "Tung Chung (Lantau)",
+   "stars": "4",
+   "url": "https://www.novotelcitygate.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Novotel%20Citygate%20Hong%20Kong%20Hong%20Kong",
+   "ai": {
+    "claude": "#1 pick. Linked to Citygate Outlets and Tung Chung MTR, free airport shuttle, kids' pool. A standard queen sleeps max 3, so book a family room.",
+    "perplexity": "Best airport-first alternative. 10-15 min taxi, supermarkets and restaurants in Citygate. Ask for two connecting rooms for July.",
+    "gemini": "#2. Free shuttle every 20 min, 56 m2 Family Room (1 queen + 2 singles), 2 MTR stops to Disneyland."
+   },
+   "scores": {
+    "airport": 10,
+    "super": 8,
+    "food": 9,
+    "transport": 10,
+    "quiet": 8,
+    "pool": 8,
+    "quality": 8,
+    "budget": 5,
+    "room": 8
+   },
+   "costs": {
+    "may": [
+     500,
+     620
+    ],
+    "june": [
+     500,
+     620
+    ],
+    "july": [
+     1320,
+     3600
+    ]
+   },
+   "pros": [
+    "Free airport shuttle, about 5 minutes",
+    "Everything indoors in Citygate Outlets, MTR next door",
+    "Closest base for Disneyland, Big Buddha and Tai O",
+    "56 m2 family room with queen + 2 singles"
+   ],
+   "cons": [
+    "Far from central sightseeing (about 30 min by MTR)",
+    "July family room price varies wildly: Gemini EUR 165-205 a night, ChatGPT saw over EUR 450 a night",
+    "Outdoor pool is unheated"
+   ],
+   "photo": "h-novotel",
+   "fallback": "hk-ngong",
+   "note": "Accor Black Friday offers and the ALL loyalty programme could lower the July price.",
+   "mixed": {
+    "chatgpt": "Looked at it but did not shortlist it: the July family room cost over EUR 1,800 for four nights."
+   }
+  },
+  {
+   "id": "royalplaza",
+   "name": "Royal Plaza Hotel",
+   "area": "Mong Kok East",
+   "stars": "5",
+   "url": "https://www.royalplaza.com.hk",
+   "map": "https://www.google.com/maps/search/?api=1&query=Royal%20Plaza%20Hotel%20Hong%20Kong",
+   "ai": {
+    "chatgpt": "#3, then #2 in the deep research. 5-star above MOKO mall and MTR, 2 queens 33 m2. EUR 326 / 380 / 749, too high for the outbound stays unless discounted.",
+    "gemini": "#4, best central location. 40 m heated pool, MOKO mall, Flower and Goldfish markets 5 minutes away."
+   },
+   "scores": {
+    "airport": 7,
+    "super": 10,
+    "food": 10,
+    "transport": 10,
+    "quiet": 7,
+    "pool": 9,
+    "quality": 9,
+    "budget": 4,
+    "room": 10
+   },
+   "costs": {
+    "may": [
+     540,
+     660
+    ],
+    "june": [
+     540,
+     760
+    ],
+    "july": [
+     1400,
+     1760
+    ]
+   },
+   "pros": [
+    "Directly connected to Mong Kok East MTR and MOKO mall",
+    "40 m outdoor pool, strong family reviews",
+    "Best base for markets and city life"
+   ],
+   "cons": [
+    "About 40 minutes and HK$300 by taxi to the airport",
+    "Over the outbound budget at the prices found",
+    "Its 4 pm late-checkout offer ends in 2026"
+   ],
+   "photo": "h-royalplaza",
+   "fallback": "hk-market",
+   "note": "Royal Fans direct booking promises up to 40% off: check it for your dates."
+  },
+  {
+   "id": "dorsett",
+   "name": "Dorsett Tsuen Wan",
+   "area": "Kwai Chung",
+   "stars": "4",
+   "url": "https://www.dorsetthotels.com/dorsett-tsuen-wan/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Dorsett%20Tsuen%20Wan%20Hong%20Kong",
+   "ai": {
+    "chatgpt": "#2, then #3 in the deep research. Built for families: indoor play area, family quad room 37 m2 with 2 queens, 24-hour laundry. About EUR 1,018 for all 8 nights. Weaker neighbourhood."
+   },
+   "scores": {
+    "airport": 9,
+    "super": 8,
+    "food": 7,
+    "transport": 6,
+    "quiet": 6,
+    "pool": 9,
+    "quality": 7,
+    "budget": 9,
+    "room": 10
+   },
+   "costs": {
+    "may": [
+     524,
+     590
+    ],
+    "june": [
+     328,
+     370
+    ],
+    "july": [
+     1184,
+     1340
+    ]
+   },
+   "pros": [
+    "Cheapest of the four-star options with a real family room",
+    "Indoor kids' play area and laundry",
+    "Concierge luggage storage is confirmed"
+   ],
+   "cons": [
+    "MTR walk is 8 minutes officially, one guest said 15",
+    "Mixed residential and industrial surroundings"
+   ],
+   "photo": "h-dorsett",
+   "fallback": "hk-mtr",
+   "note": ""
+  },
+  {
+   "id": "sheraton",
+   "name": "Sheraton Hong Kong Tung Chung Hotel",
+   "area": "Tung Chung (Lantau)",
+   "stars": "5",
+   "url": "https://www.google.com/search?q=Sheraton%20Hong%20Kong%20Tung%20Chung%20Hotel%20official%20site",
+   "map": "https://www.google.com/maps/search/?api=1&query=Sheraton%20Hong%20Kong%20Tung%20Chung%20Hotel%20Hong%20Kong",
+   "ai": {
+    "claude": "#2. Same Tung Chung base as Novotel with a shuttle and pool. Sample rate about NZ$253 a night. Pool and four-person rooms not verified."
+   },
+   "scores": {
+    "airport": 10,
+    "super": 7,
+    "food": 8,
+    "transport": 9,
+    "quiet": 8,
+    "pool": 7,
+    "quality": 10,
+    "budget": 4,
+    "room": 6
+   },
+   "costs": {
+    "may": [
+     500,
+     560
+    ],
+    "june": [
+     500,
+     560
+    ],
+    "july": null
+   },
+   "pros": [
+    "Five stars near Tung Chung MTR with a shuttle"
+   ],
+   "cons": [
+    "ChatGPT's search found it over the June budget",
+    "Family room options for four not verified"
+   ],
+   "photo": "h-sheraton",
+   "fallback": "hk-ngong",
+   "note": ""
+  },
+  {
+   "id": "alva",
+   "name": "ALVA Hotel by Royal",
+   "area": "Sha Tin (Shek Mun)",
+   "stars": "4.5",
+   "url": "https://www.alva.com.hk",
+   "map": "https://www.google.com/maps/search/?api=1&query=ALVA%20Hotel%20by%20Royal%20Hong%20Kong",
+   "ai": {
+    "gemini": "#3, and #3 again in the deep research. Quiet, modern, riverside; 2-queen family quad 31 m2; 25 m rooftop pool (April-October); free shuttle to Sha Tin."
+   },
+   "scores": {
+    "airport": 6,
+    "super": 6,
+    "food": 8,
+    "transport": 8,
+    "quiet": 9,
+    "pool": 8,
+    "quality": 9,
+    "budget": 7,
+    "room": 9
+   },
+   "costs": {
+    "may": [
+     380,
+     500
+    ],
+    "june": [
+     380,
+     500
+    ],
+    "july": [
+     1040,
+     1480
+    ]
+   },
+   "pros": [
+    "Very clean, quiet rooms, filtered water on every floor",
+    "Self-service laundry",
+    "Rooftop pool open in your months"
+   ],
+   "cons": [
+    "About 38 minutes to the airport; the airport bus is slow",
+    "Check-out at 11:00",
+    "Light-industrial surroundings"
+   ],
+   "photo": "h-alva",
+   "fallback": "hk-junk",
+   "note": ""
+  },
+  {
+   "id": "salisbury",
+   "name": "The Salisbury - YMCA of Hong Kong",
+   "area": "Tsim Sha Tsui",
+   "stars": "4",
+   "url": "https://thesalisbury.co-hongkong.com/en/",
+   "map": "https://www.google.com/maps/search/?api=1&query=The%20Salisbury%20-%20YMCA%20of%20Hong%20Kong%20Hong%20Kong",
+   "ai": {
+    "perplexity": "#1 pick. Indoor pool and children's pool, 49 m2 family suites (king + sofa bed, two adults and two children), walkable Tsim Sha Tsui. About 40 min from the airport; around US$171 a night."
+   },
+   "scores": {
+    "airport": 6,
+    "super": 8,
+    "food": 9,
+    "transport": 10,
+    "quiet": 6,
+    "pool": 9,
+    "quality": 7,
+    "budget": 4,
+    "room": 9
+   },
+   "costs": {
+    "may": [
+     600,
+     700
+    ],
+    "june": [
+     600,
+     700
+    ],
+    "july": null
+   },
+   "pros": [
+    "Walk to the harbour, Star Ferry, museums and Kowloon Park",
+    "Indoor pool plus children's pool",
+    "49 m2 family suite for July"
+   ],
+   "cons": [
+    "Airport transfer at the top of your limit; no hotel shuttle",
+    "Likely over the outbound budget"
+   ],
+   "photo": "h-salisbury",
+   "fallback": "hk-lights",
+   "note": ""
+  },
+  {
+   "id": "panda",
+   "name": "Panda Hotel",
+   "area": "Tsuen Wan",
+   "stars": "4",
+   "url": "https://www.pandahotel.hk/en/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Panda%20Hotel%20Hong%20Kong",
+   "ai": {
+    "chatgpt": "#4, a backup. AEON supermarket under the hotel, outdoor seasonal pool, suites with king + 2 singles; the quad has four singles."
+   },
+   "scores": {
+    "airport": 8,
+    "super": 9,
+    "food": 8,
+    "transport": 8,
+    "quiet": 5,
+    "pool": 7,
+    "quality": 6,
+    "budget": 9,
+    "room": 7
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "pros": [
+    "Supermarket and shopping centre underneath",
+    "Suites match your July bed layout"
+   ],
+   "cons": [
+    "Less consistent reviews, noise comments",
+    "No price was quoted by any assistant"
+   ],
+   "photo": "h-panda",
+   "fallback": "hk-market",
+   "note": ""
+  },
+  {
+   "id": "skycity",
+   "name": "Regal / Marriott SkyCity (airport)",
+   "area": "Hong Kong Airport (SkyCity)",
+   "stars": "5",
+   "url": "https://www.marriott.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Regal%20/%20Marriott%20SkyCity%20%28airport%29%20Hong%20Kong",
+   "ai": {
+    "copilot": "#2. Easiest airport logistics, free shuttle, indoor pool, big rooms. Isolated, so poor for neighbourhood life."
+   },
+   "scores": {
+    "airport": 10,
+    "super": 3,
+    "food": 5,
+    "transport": 6,
+    "quiet": 8,
+    "pool": 9,
+    "quality": 10,
+    "budget": 4,
+    "room": 8
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "pros": [
+    "Free shuttle and indoor pool"
+   ],
+   "cons": [
+    "No supermarket or local restaurants within walking distance",
+    "No price was quoted"
+   ],
+   "photo": "h-skycity",
+   "fallback": "hk-plane",
+   "note": ""
+  }
+ ],
+ "otherHotels": [
+  {
+   "name": "Royal View Hotel (Tsuen Wan)",
+   "ai": [
+    "copilot",
+    "perplexity"
+   ],
+   "why": "Great value and quiet, but the pool is seasonal July to October, so it fails your pool rule in May and June."
+  },
+  {
+   "name": "Harbour Plaza Metropolis (Hung Hom)",
+   "ai": [
+    "claude"
+   ],
+   "why": "Walk to the Tsim Sha Tsui promenade; no airport shuttle and pool not verified."
+  },
+  {
+   "name": "Harbour Plaza 8 Degrees",
+   "ai": [
+    "copilot"
+   ],
+   "why": "Good family hotel and pool but less convenient for the airport."
+  },
+  {
+   "name": "Regal Airport Hotel",
+   "ai": [
+    "claude"
+   ],
+   "why": "Linked to the airport, with pools, but nothing to walk to: fails the supermarket rule."
+  }
+ ],
+ "auckland": [
+  {
+   "id": "gateway",
+   "name": "Airport Gateway Hotel",
+   "area": "206 Kirkbride Road, Mangere",
+   "price": [
+    105,
+    225
+   ],
+   "photo": "a-gateway",
+   "fallback": "akl",
+   "url": "https://www.newzealand.com/int/plan/business/airport-gateway-hotel/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Airport%20Gateway%20Hotel%20Auckland%20Airport%20206%20Kirkbride%20Road",
+   "pros": [
+    "Family rooms (the hotel says spacious family rooms for six)",
+    "Free airport shuttle",
+    "Prices from NZ$105 up, some sites show lower"
+   ],
+   "cons": [
+    "Check the first shuttle time: we fly at 10:10, so we want to be at the airport around 07:15"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "name": "Airport Kiwi Hotel",
+   "area": "McKenzie Road, Mangere",
+   "price": [
+    89,
+    149
+   ],
+   "photo": "a-kiwi",
+   "fallback": "akl",
+   "url": "https://www.newzealand.com/ca/plan/business/airport-kiwi-hotel/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Airport%20Kiwi%20Hotel%20Auckland%20McKenzie%20Road",
+   "pros": [
+    "Lowest price found",
+    "Family rooms and suites",
+    "Complimentary shuttle"
+   ],
+   "cons": [
+    "Confirm shuttle hours and both terminals"
+   ]
+  },
+  {
+   "id": "ibis",
+   "name": "ibis Budget Auckland Airport",
+   "area": "About 800 m from the airport",
+   "price": null,
+   "photo": "a-ibis",
+   "fallback": "akl",
+   "url": "https://all.accor.com/7865",
+   "map": "https://www.google.com/maps/search/?api=1&query=ibis%20Budget%20Auckland%20Airport",
+   "pros": [
+    "Economical and family friendly",
+    "15-minute walk or 5 minutes by car; a shuttle costs NZ$8"
+   ],
+   "cons": [
+    "No nightly price found: check Accor"
+   ]
+  },
+  {
+   "id": "novotel",
+   "name": "Novotel Auckland Airport",
+   "area": "Airport precinct (4.5 stars on Accor)",
+   "price": null,
+   "photo": "a-novotel",
+   "fallback": "akl",
+   "url": "https://all.accor.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Novotel%20Auckland%20Airport",
+   "pros": [
+    "Higher-end option next to the airport"
+   ],
+   "cons": [
+    "No price or family-room details found"
+   ]
+  },
+  {
+   "id": "motel",
+   "name": "Auckland Airport Kiwi Motel",
+   "area": "Mangere",
+   "price": null,
+   "photo": "a-motel",
+   "fallback": "akl",
+   "url": "https://www.hotels.com/ho366564/auckland-airport-kiwi-motel-auckland-new-zealand/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Auckland%20Airport%20Kiwi%20Motel",
+   "pros": [
+    "Family room, family friendly",
+    "Free airport shuttle 05:00-10:30"
+   ],
+   "cons": [
+    "No nightly price found; shuttle stops at 10:30 so it is fine for a morning flight"
+   ]
+  }
+ ],
+ "train": {
+  "title": "Madrid Chamartin to Vitoria-Gasteiz (Renfe Alvia)",
+  "map": "https://www.google.com/maps/search/?api=1&query=Madrid%20Chamartin%20Clara%20Campoamor%20train%20station",
+  "url": "https://www.renfe.com",
+  "dates": [
+   [
+    "Group 1",
+    "Fri 28 May 2027",
+    "land in Madrid 09:15, so look for a train from about 12:00 onwards"
+   ],
+   [
+    "Group 2",
+    "Fri 11 June 2027",
+    "same"
+   ],
+   [
+    "Everyone, back",
+    "Mon 12 July 2027",
+    "Vitoria to Madrid; the flight leaves Madrid at 23:55, so an early-afternoon train is safest"
+   ]
+  ],
+  "facts": [
+   "Direct Alvia trains take roughly 3 h 20 to 3 h 45 (aggregator listings, not Renfe).",
+   "Tickets start from about EUR 25 (about NZ$50) for the cheapest non-refundable fare; there are four fare types (Basico, Elige Estandar, Elige Confort, Premium).",
+   "Nobody confirmed when Renfe opens sales for these dates: check renfe.com or the Renfe app now and again.",
+   "Ask Renfe about child fares and whether a 2-year-old needs a seat."
+  ],
+  "estimate": "Family one way: roughly NZ$150 to NZ$300 depending on fare and child discounts. Not a quote."
+ },
+ "insurance": {
+  "title": "Travel insurance",
+  "dates": "Group 1: 24 May to 18 July 2027. Group 2: 7 June to 18 July 2027. Two travellers each, one aged 2 and one aged 7.",
+  "checklist": [
+   "Cover from the day you pay for non-refundable flights and hotels, not just from departure",
+   "Two start dates: a policy for each group, or a family policy that allows different start dates",
+   "Cancellation and delay cover for the Hong Kong stopovers and the 2 h 40 min Auckland connection on 18 July",
+   "Medical cover in Hong Kong and Spain, including children",
+   "Baggage and pushchair/car-seat cover; check the single-item limits",
+   "Pre-existing conditions and any activity exclusions (Disneyland is fine; check hiking)"
+  ],
+  "providers": [
+   [
+    "Southern Cross Travel Insurance",
+    "https://www.google.com/maps/search/?api=1&query=Southern%20Cross%20Travel%20Insurance%20New%20Zealand"
+   ],
+   [
+    "Cover-More",
+    "https://www.google.com/maps/search/?api=1&query=Cover-More%20travel%20insurance%20New%20Zealand"
+   ],
+   [
+    "Allianz Travel (NZ)",
+    "https://www.google.com/maps/search/?api=1&query=Allianz%20Travel%20insurance%20New%20Zealand"
+   ],
+   [
+    "1Cover",
+    "https://www.google.com/maps/search/?api=1&query=1Cover%20travel%20insurance%20New%20Zealand"
+   ]
+  ],
+  "note": "None of the five AI assistants covered insurance, so there are no recommendations or prices here. Get at least three quotes and compare the excess and the cancellation limits."
+ },
+ "email": "Dear Reservations Team,\n\nWe are a family of four living in New Zealand and will be travelling to Spain next year, with three stopovers in Hong Kong.\n\nWe would love to stay at the same hotel on all three occasions to simplify our travel and give our children a familiar place.\n\n- 25-27 May 2027: one adult and one child aged 2, double or king room.\n- 8-10 June 2027: one adult and one child aged 7, double or twin room.\n- 13-17 July 2027: two adults and two children aged 2 and 7, ideally two queen beds, or one queen and two singles. No cot is needed.\n\nAs we intend to book eight nights across three stays, we would appreciate your best combined quotation including all taxes and service charges, and any direct-booking offers.\n\nPlease also tell us:\n- Will the swimming pool be open on all three stays, and may a 2-year-old use it?\n- Is complimentary luggage storage available until 9 pm on 27 May and 10 June, and until about 4 pm on 17 July?\n- Would a free late check-out be possible, subject to availability?\n- Do you offer airport transfers in a vehicle suitable for several suitcases and child car seats?\n- Can we have a quiet room away from the lifts, and plates, cutlery and a knife for eating fruit in the room?\n\nWe would welcome quotations with and without breakfast, ideally with flexible cancellation.\n\nKind regards,\n(your name)",
+ "caps": {
+  "outbound": 600,
+  "july": 1600,
+  "note": "EUR 150 a night is about NZ$300; EUR 200 a night about NZ$400. So the caps are about NZ$600 for each two-night stay and NZ$1,600 for the four-night stay (before 13% tax and service where not included)."
+ }
+}

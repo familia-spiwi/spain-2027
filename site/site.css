@@ -151,3 +151,27 @@ section.block > h2 { font-size: var(--step-3); margin-bottom: var(--sp-4); }
 /* pure white page: no pastel atmosphere or drifting clouds on the Paper tint */
 html[data-tint="paper"]::before, html[data-tint="paper"]::after,
 html[data-tint="paper"] body::before, html[data-tint="paper"] body::after { display: none; }
+
+/* photos */
+.photo-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.photo-card { padding: 0; overflow: hidden; margin: 0; }
+.photo-card__btn { display: block; width: 100%; padding: 0; border: 0; background: var(--surface-2); cursor: zoom-in; }
+.photo-card img, .place-cover { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.photo-card figcaption { padding: var(--sp-3) var(--sp-4) var(--sp-4); display: grid; gap: var(--sp-2); }
+.photo-card small { font-size: var(--step--1); }
+.place-cover { border-radius: var(--radius); margin-bottom: var(--sp-2); }
+.lightbox { max-width: min(92vw, 60rem); border: 0; border-radius: var(--radius-lg); padding: var(--sp-4); background: var(--surface); color: var(--ink); }
+.lightbox::backdrop { background: rgb(0 0 0 / .65); }
+.lightbox img { width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: var(--radius); }
+.lightbox p { margin: var(--sp-3) 0; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); margin-top: var(--sp-4); }
+.pick { padding: 0; border: 3px solid var(--line-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); cursor: pointer; min-height: 44px; }
+.pick img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.pick:hover:not(:disabled) { border-color: var(--accent); }
+.pick.is-right { border-color: var(--positive, #23805F); box-shadow: 0 0 0 3px var(--positive, #23805F); }
+.pick.is-wrong { border-color: var(--negative, #C0392F); opacity: .45; }
+.credits { padding-left: 1.2rem; font-size: var(--step--1); color: var(--ink-2); }
+.credits li { max-width: none; margin-bottom: .35rem; }
+.quiz__img { width: 100%; max-height: 22rem; object-fit: cover; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); margin-bottom: var(--sp-4); background: var(--surface-2); }
+.photo-credit { font-size: var(--step--1); color: var(--ink-3); }
+@media (min-width: 40rem) { .pick-grid { gap: var(--sp-4); } }

@@ -6,6 +6,7 @@ const V = "?v=1";
 const NAV = [
   ["home", "", "Home", "Inicio"],
   ["plan", "plan/", "Trip plan", "El viaje"],
+  ["places", "places/", "Places", "Lugares"],
   ["games", "games/", "Games", "Juegos"],
   ["quizzes", "quizzes/", "Quizzes", "Preguntas"],
 ];
@@ -35,8 +36,8 @@ document.body.insertAdjacentHTML("afterbegin", `
 document.body.insertAdjacentHTML("beforeend", `
 <footer class="site-foot">
   <div class="shell site-foot__inner">
-    <span data-lang="en">Spain 2027 – a family trip planner. Private: please don't share the link.</span>
-    <span data-lang="es" hidden>España 2027 – el planificador del viaje en familia. Privado: por favor, no compartas el enlace.</span>
+    <span data-lang="en">Spain 2027 – a family trip planner. Private: please don't share the link. <a href="${ROOT}credits/">Photo credits</a></span>
+    <span data-lang="es" hidden>España 2027 – el planificador del viaje en familia. Privado: por favor, no compartas el enlace. <a href="${ROOT}credits/">Créditos de las fotos</a></span>
     <span data-lang="en">Your settings stay on this device. Read-aloud text never leaves it; the only outside request is the one-time voice download from Hugging Face.</span>
     <span data-lang="es" hidden>Tus ajustes se quedan en este dispositivo. El texto de la lectura en voz alta nunca sale de él; lo único que se pide fuera es la descarga de la voz, una sola vez, desde Hugging Face.</span>
   </div>

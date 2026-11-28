@@ -29,3 +29,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - GitHub organisation `familia-spiwi` (free, separate from EducaDUG, owned by Diego's account). Repo: `familia-spiwi/spain-2027` (public), GitHub Pages from `main` root.
 - Live site (once published): https://familia-spiwi.github.io/spain-2027/
 - Keep personal emails and any private details out of this repo, since it is public.
+
+## Photos (added 2026-11-29)
+- 25 real photos from Wikimedia Commons (CC BY, CC BY-SA, CC0, public domain) in `photos/`, 1200 px wide; metadata, bilingual names/captions and licence/author in `data/photos.json`. Pages: `places/` (index), `places/hong-kong/`, `places/vitoria/` (gallery + "tap the right photo" game via `site/gallery.js`), `credits/` (all credits).
+- Photo quizzes `spot-hk` and `spot-vitoria` (questions carry an `img` path; `draw: 8` picks 8 at random each attempt). The Alvia quiz and two game arrivals also show photos.
+- To add a photo: check its licence on Commons, download a 1200 px version into `photos/`, add an entry to `data/photos.json` (author + licence + source URL are required for the credits).
+- Itineraries: not provided yet. Plan: turn them into a "put the days in order" game and quiz.

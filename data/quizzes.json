@@ -227,6 +227,252 @@
    "theme": "hk"
   },
   {
+   "id": "spot-hk",
+   "emoji": "📸",
+   "title": "Spot it! Hong Kong",
+   "title_es": "¡Adivina! Hong Kong",
+   "intro": "Look at the photo and pick the right name.",
+   "intro_es": "Mira la foto y elige el nombre correcto.",
+   "theme": "hk",
+   "draw": 8,
+   "questions": [
+    {
+     "img": "photos/hk-harbour.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Victoria Harbour at night",
+      "Hong Kong Island skyline",
+      "A double-decker tram"
+     ],
+     "o_es": [
+      "La bahía Victoria de noche",
+      "El perfil de la isla de Hong Kong",
+      "Un tranvía de dos pisos"
+     ],
+     "a": 0,
+     "why": "Skyscrapers glow all around Victoria Harbour after dark.",
+     "why_es": "Los rascacielos brillan alrededor de la bahía Victoria al caer la noche."
+    },
+    {
+     "img": "photos/hk-skyline.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Hong Kong Island skyline",
+      "The Star Ferry",
+      "Dim sum"
+     ],
+     "o_es": [
+      "El perfil de la isla de Hong Kong",
+      "El Star Ferry",
+      "Dim sum"
+     ],
+     "a": 0,
+     "why": "Tall towers with green mountains right behind them.",
+     "why_es": "Torres altísimas con montañas verdes justo detrás."
+    },
+    {
+     "img": "photos/hk-peak.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "View from Victoria Peak",
+      "Symphony of Lights",
+      "Cathay Pacific plane"
+     ],
+     "o_es": [
+      "Vista desde Victoria Peak",
+      "Sinfonía de Luces",
+      "Avión de Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "From the top of Victoria Peak you can see the whole city and the sea.",
+     "why_es": "Desde lo alto de Victoria Peak se ve toda la ciudad y el mar."
+    },
+    {
+     "img": "photos/hk-buddha.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Big Buddha (Tian Tan Buddha)",
+      "Red taxis",
+      "Hong Kong Island skyline"
+     ],
+     "o_es": [
+      "El Gran Buda (Tian Tan)",
+      "Taxis rojos",
+      "El perfil de la isla de Hong Kong"
+     ],
+     "a": 0,
+     "why": "The giant bronze Buddha sits on a hill on Lantau Island.",
+     "why_es": "El enorme Buda de bronce está sentado en una colina de la isla de Lantau."
+    },
+    {
+     "img": "photos/hk-ferry.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Star Ferry",
+      "Victoria Harbour at night",
+      "A double-decker tram"
+     ],
+     "o_es": [
+      "El Star Ferry",
+      "La bahía Victoria de noche",
+      "Un tranvía de dos pisos"
+     ],
+     "a": 0,
+     "why": "The Star Ferry carries people across the harbour.",
+     "why_es": "El Star Ferry lleva a la gente de una orilla de la bahía a la otra."
+    },
+    {
+     "img": "photos/hk-tram.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "A double-decker tram",
+      "The Big Buddha (Tian Tan Buddha)",
+      "Dim sum"
+     ],
+     "o_es": [
+      "Un tranvía de dos pisos",
+      "El Gran Buda (Tian Tan)",
+      "Dim sum"
+     ],
+     "a": 0,
+     "why": "Hong Kong's trams have two floors. People call them “ding ding”.",
+     "why_es": "Los tranvías de Hong Kong tienen dos pisos. La gente los llama «ding ding»."
+    },
+    {
+     "img": "photos/hk-peaktram.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Peak Tram",
+      "Symphony of Lights",
+      "Cathay Pacific plane"
+     ],
+     "o_es": [
+      "El tranvía del Peak",
+      "Sinfonía de Luces",
+      "Avión de Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "The Peak Tram climbs the steep hill up to Victoria Peak.",
+     "why_es": "El tranvía del Peak sube la empinada colina hasta Victoria Peak."
+    },
+    {
+     "img": "photos/hk-lights.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Symphony of Lights",
+      "Red taxis",
+      "Hong Kong Island skyline"
+     ],
+     "o_es": [
+      "Sinfonía de Luces",
+      "Taxis rojos",
+      "El perfil de la isla de Hong Kong"
+     ],
+     "a": 0,
+     "why": "Every night the buildings by the harbour join in a light show.",
+     "why_es": "Cada noche los edificios junto a la bahía forman un espectáculo de luces."
+    },
+    {
+     "img": "photos/hk-dimsum.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Dim sum",
+      "Victoria Harbour at night",
+      "The Star Ferry"
+     ],
+     "o_es": [
+      "Dim sum",
+      "La bahía Victoria de noche",
+      "El Star Ferry"
+     ],
+     "a": 0,
+     "why": "Small tasty bites, often steamed in bamboo baskets.",
+     "why_es": "Bocaditos ricos, muchos cocinados al vapor en cestas de bambú."
+    },
+    {
+     "img": "photos/hk-ngong.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Ngong Ping 360 cable car",
+      "The Big Buddha (Tian Tan Buddha)",
+      "Symphony of Lights"
+     ],
+     "o_es": [
+      "Teleférico Ngong Ping 360",
+      "El Gran Buda (Tian Tan)",
+      "Sinfonía de Luces"
+     ],
+     "a": 0,
+     "why": "A cable car flies over the hills to the Big Buddha.",
+     "why_es": "Un teleférico vuela sobre las colinas hasta el Gran Buda."
+    },
+    {
+     "img": "photos/hk-taxi.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Red taxis",
+      "The Peak Tram",
+      "Cathay Pacific plane"
+     ],
+     "o_es": [
+      "Taxis rojos",
+      "El tranvía del Peak",
+      "Avión de Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "City taxis in Hong Kong are red.",
+     "why_es": "Los taxis de la ciudad de Hong Kong son rojos."
+    },
+    {
+     "img": "photos/hk-plane.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Cathay Pacific plane",
+      "Ngong Ping 360 cable car",
+      "Hong Kong Island skyline"
+     ],
+     "o_es": [
+      "Avión de Cathay Pacific",
+      "Teleférico Ngong Ping 360",
+      "El perfil de la isla de Hong Kong"
+     ],
+     "a": 0,
+     "why": "A Cathay Pacific plane at Hong Kong International Airport.",
+     "why_es": "Un avión de Cathay Pacific en el aeropuerto internacional de Hong Kong."
+    },
+    {
+     "img": "photos/hk-temple.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Man Mo Temple",
+      "Victoria Harbour at night",
+      "The Star Ferry"
+     ],
+     "o_es": [
+      "Templo Man Mo",
+      "La bahía Victoria de noche",
+      "El Star Ferry"
+     ],
+     "a": 0,
+     "why": "Giant spirals of incense hang from the ceiling of the temple.",
+     "why_es": "Enormes espirales de incienso cuelgan del techo del templo."
+    }
+   ]
+  },
+  {
    "id": "airlines",
    "emoji": "✈️",
    "title": "Our airlines",
@@ -461,6 +707,24 @@
    "intro_es": "De Madrid a Vitoria en tren.",
    "questions": [
     {
+     "img": "photos/mad-alvia.jpg",
+     "q": "Which train is in this photo?",
+     "q_es": "¿Qué tren aparece en esta foto?",
+     "o": [
+      "An Alvia train",
+      "A tram",
+      "A cable car"
+     ],
+     "o_es": [
+      "Un tren Alvia",
+      "Un tranvía",
+      "Un teleférico"
+     ],
+     "a": 0,
+     "why": "Alvia trains are fast trains run by Renfe.",
+     "why_es": "Los Alvia son trenes rápidos de Renfe."
+    },
+    {
      "q": "The Alvia is a…",
      "q_es": "El Alvia es un…",
      "o": [
@@ -677,6 +941,180 @@
     }
    ],
    "theme": "vitoria"
+  },
+  {
+   "id": "spot-vitoria",
+   "emoji": "📸",
+   "title": "Spot it! Vitoria",
+   "title_es": "¡Adivina! Vitoria",
+   "intro": "Look at the photo and pick the right name.",
+   "intro_es": "Mira la foto y elige el nombre correcto.",
+   "theme": "vitoria",
+   "draw": 8,
+   "questions": [
+    {
+     "img": "photos/vi-virgen.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Plaza de la Virgen Blanca",
+      "San Miguel church",
+      "Calle Correría"
+     ],
+     "o_es": [
+      "Plaza de la Virgen Blanca",
+      "Iglesia de San Miguel",
+      "Calle Correría"
+     ],
+     "a": 0,
+     "why": "The main square of Vitoria, where the fiestas begin in August.",
+     "why_es": "La plaza principal de Vitoria, donde empiezan las fiestas de agosto."
+    },
+    {
+     "img": "photos/vi-sanmiguel.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "San Miguel church",
+      "The Green Ring",
+      "La Florida Park"
+     ],
+     "o_es": [
+      "Iglesia de San Miguel",
+      "El Anillo Verde",
+      "Parque de La Florida"
+     ],
+     "a": 0,
+     "why": "Every August, Celedón comes down from this church tower holding an umbrella.",
+     "why_es": "Cada agosto, Celedón baja de la torre de esta iglesia con su paraguas."
+    },
+    {
+     "img": "photos/vi-newcathedral.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The New Cathedral",
+      "Artium Museum",
+      "Salburua wetlands"
+     ],
+     "o_es": [
+      "La Catedral Nueva",
+      "Museo Artium",
+      "Humedales de Salburua"
+     ],
+     "a": 0,
+     "why": "The New Cathedral stands next to a park with neatly clipped trees.",
+     "why_es": "La Catedral Nueva está junto a un parque con árboles muy bien recortados."
+    },
+    {
+     "img": "photos/vi-salburua.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Salburua wetlands",
+      "San Miguel church",
+      "The medieval wall"
+     ],
+     "o_es": [
+      "Humedales de Salburua",
+      "Iglesia de San Miguel",
+      "La muralla medieval"
+     ],
+     "a": 0,
+     "why": "A calm wetland full of birds and frogs, right next to the city.",
+     "why_es": "Un humedal tranquilo lleno de pájaros y ranas, junto a la ciudad."
+    },
+    {
+     "img": "photos/vi-anillo.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Green Ring",
+      "Calle Correría",
+      "Plaza de la Virgen Blanca"
+     ],
+     "o_es": [
+      "El Anillo Verde",
+      "Calle Correría",
+      "Plaza de la Virgen Blanca"
+     ],
+     "a": 0,
+     "why": "The Green Ring is a circle of parks and paths around the city.",
+     "why_es": "El Anillo Verde es un círculo de parques y caminos alrededor de la ciudad."
+    },
+    {
+     "img": "photos/vi-correria.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Calle Correría",
+      "La Florida Park",
+      "Salburua wetlands"
+     ],
+     "o_es": [
+      "Calle Correría",
+      "Parque de La Florida",
+      "Humedales de Salburua"
+     ],
+     "a": 0,
+     "why": "A street in the medieval “Almendra” (the almond-shaped old town).",
+     "why_es": "Una calle de la «Almendra» medieval, el casco antiguo con forma de almendra."
+    },
+    {
+     "img": "photos/vi-wall.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The medieval wall",
+      "The New Cathedral",
+      "Artium Museum"
+     ],
+     "o_es": [
+      "La muralla medieval",
+      "La Catedral Nueva",
+      "Museo Artium"
+     ],
+     "a": 0,
+     "why": "Parts of the old city wall are still standing.",
+     "why_es": "Todavía se conservan partes de la antigua muralla."
+    },
+    {
+     "img": "photos/vi-artium.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Artium Museum",
+      "Calle Correría",
+      "San Miguel church"
+     ],
+     "o_es": [
+      "Museo Artium",
+      "Calle Correría",
+      "Iglesia de San Miguel"
+     ],
+     "a": 0,
+     "why": "A modern art museum with colourful exhibitions.",
+     "why_es": "Un museo de arte moderno con exposiciones muy coloridas."
+    },
+    {
+     "img": "photos/vi-florida.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "La Florida Park",
+      "Plaza de la Virgen Blanca",
+      "The Green Ring"
+     ],
+     "o_es": [
+      "Parque de La Florida",
+      "Plaza de la Virgen Blanca",
+      "El Anillo Verde"
+     ],
+     "a": 0,
+     "why": "A leafy park close to the centre, great for a picnic.",
+     "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
+    }
+   ]
   }
  ]
 }

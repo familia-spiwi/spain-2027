@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo credits – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=6">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=2"></script>
+</head>
+<body data-nav="places">
+<main id="main"><div class="shell"><section class="block">
+  <h1><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></h1>
+  <p class="lede" data-lang="en">All photos come from Wikimedia Commons and are used under their free licences (CC BY, CC BY-SA, CC0 or public domain). They are stored on this site.</p>
+  <p class="lede" data-lang="es" hidden>Todas las fotos vienen de Wikimedia Commons y se usan con sus licencias libres (CC BY, CC BY-SA, CC0 o dominio público). Están guardadas en esta web.</p>
+  <ul class="credits" id="all"></ul>
+</section></div></main>
+<script type="module">
+  const { photos } = await fetch("../data/photos.json").then(r => r.json());
+  const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  document.getElementById("all").innerHTML = photos.map(p => `<li>${e(p.name)} – ${e(p.author)}, <a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.license)}</a></li>`).join("");
+</script>
+</body>
+</html>

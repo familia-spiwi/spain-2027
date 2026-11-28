@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=4">
+<link rel="stylesheet" href="../site/site.css?v=6">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=1"></script>
+<script type="module" src="../site/shell.js?v=2"></script>
 </head>
 <body data-nav="games">
 <main id="main"><div class="shell"><section class="block game">
@@ -29,13 +29,14 @@
   const LEGS = [
     { from: "Dunedin", to: "Auckland", vehicle: "✈️", theme: "nz", sky: ["#BFE3F2", "#EAF6FB"], star: "⭐", bad: "☁️", seconds: 25,
       fact: T("Welcome to Auckland! It is called the City of Sails because of all the boats in its harbours.", "¡Bienvenidos a Auckland! La llaman la Ciudad de las Velas por todos los barcos de sus bahías.") },
-    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
+    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", photo: "hk-skyline", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
       fact: T("Welcome to Hong Kong! Look out of the window: tall skyscrapers, green mountains and the sea.", "¡Bienvenidos a Hong Kong! Mira por la ventana: rascacielos, montañas verdes y el mar.") },
     { from: "Hong Kong", to: "Madrid", vehicle: "✈️", theme: "spain", sky: ["#26335F", "#4A5C93"], star: "🌟", bad: "☁️", seconds: 30,
       fact: T("¡Hola, Madrid! You have crossed Asia and flown over Europe to reach the capital of Spain.", "¡Hola, Madrid! Has cruzado Asia y volado sobre Europa hasta llegar a la capital de España.") },
-    { from: "Madrid", to: "Vitoria", vehicle: "🚆", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
+    { from: "Madrid", to: "Vitoria", vehicle: "🚆", photo: "vi-virgen", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
       fact: T("¡Kaixo, Vitoria! You made it on the Alvia train. Vitoria is full of green parks. Let the adventure begin!", "¡Kaixo, Vitoria! Lo has conseguido en el tren Alvia. Vitoria está llena de parques verdes. ¡Que empiece la aventura!") },
   ];
+  const PH = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos).catch(() => []);
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
   const legsEl = document.getElementById("legs"), panel = document.getElementById("panel");
@@ -105,7 +106,7 @@
     const finalLeg = leg === LEGS.length - 1;
     const best = Math.max(+localStorage.getItem("spain27-game-best") || 0, finalLeg ? total : 0);
     if (finalLeg) localStorage.setItem("spain27-game-best", best);
-    panel.innerHTML = `<h2>🎉 ${l.to}!</h2><p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
+    panel.innerHTML = `<h2>🎉 ${l.to}!</h2>${(() => { const p = PH.find(x => x.id === l.photo); return p ? `<img class="quiz__img" src="../${p.file}" alt="${p.name}"><p class="photo-credit">📷 ${p.author}, ${p.license}</p>` : ""; })()}<p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
       <p>${T("Stars this leg", "Estrellas en este tramo")}: <strong>${got}</strong> · ${T("Total", "Total")}: <strong>${total}</strong></p>
       <p><button class="btn btn--lg" id="nx">${finalLeg ? T("Play the whole journey again", "Jugar todo el viaje otra vez") : T("Next flight →", "Siguiente tramo →")}</button></p>`;
     document.getElementById("sp").append(speakerButton(() => l.fact));

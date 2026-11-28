@@ -22,7 +22,9 @@
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-  import { award, pk } from "../site/kit.js?v=7";
+  import { award, pk, gameWin, gameMiss } from "../site/kit.js?v=7";
+  import { createArcade, loadImg, rr, reduced, controlsHTML, getLook, drawAvatar } from "../site/arcade.js?v=1";
+  import { speak } from "../engine/accessibility.js?v=1";
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
@@ -81,36 +83,67 @@
     }).join("") + `</div>`;
     stage.querySelectorAll(".pick").forEach(b => b.onclick = () => play(AIRPORTS.find(a => a.id === b.dataset.id)));
   }
-  function play(a) {
-    document.documentElement.dataset.theme = a.theme;
-    const order = a.steps.map((s, i) => i);
-    let next = 0;
-    const cards = shuffle(order);
-    const ph = P.find(p => p.id === a.photo);
-    const f = a.flight;
-    const board = f ? `<p class="flightboard"><strong>${f.flight}</strong> ${e(f.to)} · ${f.dep}${f.date ? "" : ""}</p>` : "";
-    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${a.code} · ${e(a.name)}</p>
-      <img class="quiz__img" src="../${ph.file}" alt="${e(ph.name)}">${board}
-      <p class="quiz__q"><span>${a.arrival ? T("Tap the steps in order. What happens first?", "Toca los pasos en orden. ¿Qué pasa primero?") : T("Tap the steps in order. What do we do first?", "Toca los pasos en orden. ¿Qué hacemos primero?")}</span><span id="aspk"></span></p>
-      <div class="steps" id="steps">${cards.map(i => `<button class="step" type="button" data-i="${i}">${a.steps[i][0]}<span>${e(a.steps[i][1])}</span></button>`).join("")}</div>
-      <p class="quiz__fb" id="fb" hidden></p><p><button class="btn btn--ghost" id="back">${T("← Other airports", "← Otros aeropuertos")}</button></p>`;
-    document.getElementById("aspk").append(speakerButton(() => a.steps.length ? T("Tap the steps in order, from first to last.", "Toca los pasos en orden, del primero al último.") : ""));
-    document.getElementById("back").onclick = menu;
-    const fb = document.getElementById("fb");
-    stage.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => {
-      const i = +b.dataset.i;
-      if (i === next) {
-        b.classList.add("is-done"); b.disabled = true; b.insertAdjacentHTML("afterbegin", `<span class="step__n">${next + 1}</span>`);
-        fb.hidden = false; fb.innerHTML = `<strong>${a.steps[i][1]}.</strong> ${e(a.steps[i][2])}<span id="fsp"></span>`;
-        document.getElementById("fsp").append(speakerButton(() => a.steps[i][1] + ". " + a.steps[i][2]));
-        next++;
-        if (next === a.steps.length) {
-          const s = stamps(); if (!s.includes(a.id)) { s.push(a.id); localStorage.setItem(KEY, JSON.stringify(s)); }
-          passport(); award("airport", Math.min(3, stamps().length));
-          fb.innerHTML = `<strong>${T("You did it! A stamp for your passport:", "¡Lo lograste! Un sello para tu pasaporte:")} ${a.code}</strong><br>${e(a.fun)}`;
+  async function play(a) {
+    document.documentElement.dataset.theme = a.theme; stopSpeaking();
+    const ph = P.find(p => p.id === a.photo), bgImg = await loadImg("../" + ph.file), look = getLook(), N = a.steps.length;
+    const f = a.flight, board = f ? `${f.flight} ${f.to} ${f.dep}` : "";
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${a.code} · ${e(a.name)}</p><div class="arcade" id="host"></div>${controlsHTML(`<span id="aspk"></span>`)}
+      <div class="pad"><span></span><button class="btn" id="bu" type="button" aria-label="${T("Up", "Arriba")}">^</button><span></span><span></span><button class="btn" id="bd" type="button" aria-label="${T("Down", "Abajo")}">v</button><span></span></div>
+      <p class="quiz__fb" id="fb" aria-live="polite">${T("Run through the door that is the NEXT step. Use Up and Down.", "Corre por la puerta del SIGUIENTE paso. Usa Arriba y Abajo.")}</p>
+      <p><button class="btn btn--ghost" id="back" type="button">${T("← Other airports", "← Otros aeropuertos")}</button></p>`;
+    const fb = document.getElementById("fb"), LANES = [250, 340, 430];
+    document.getElementById("aspk").append(speakerButton(() => T("Run through the door that is the next step of the airport.", "Corre por la puerta que es el siguiente paso del aeropuerto.")));
+    let step = 0, lane = 1, mistakes = 0, gate = null, me = { y: LANES[1] }, finished = false;
+    const newGate = () => {
+      const wrongs = shuffle(a.steps.map((s, i) => i).filter(i => i !== step)).slice(0, 2), opts = shuffle([step, ...wrongs]);
+      gate = { x: 1100, opts, used: false, ok: false, flash: 0 };
+    };
+    newGate();
+    const move = d => { lane = Math.max(0, Math.min(2, lane + d)); };
+    document.getElementById("bu").onclick = () => move(-1); document.getElementById("bd").onclick = () => move(1);
+    const kd = ev => { if (ev.key === "ArrowUp" || ev.key === "w") move(-1); if (ev.key === "ArrowDown" || ev.key === "s") move(1); };
+    addEventListener("keydown", kd);
+    const A = createArcade(document.getElementById("host"), {
+      update(dt) {
+        if (finished) return; me.y += (LANES[lane] - me.y) * Math.min(1, dt * 12);
+        if (!gate) return; gate.x -= (reduced() ? 150 : 210) * dt; gate.flash = Math.max(0, gate.flash - dt);
+        if (!gate.used && gate.x < 260) {
+          gate.used = true; const i = gate.opts[lane];
+          if (i === step) {
+            gate.ok = true; A.burst(260, me.y, "#43a047"); gameWin(A.cv); fb.innerHTML = `<strong>${a.steps[i][1]}.</strong> ${e(a.steps[i][2])}`; speak(a.steps[i][1] + ". " + a.steps[i][2]); step++;
+            if (step === N) { finished = true; setTimeout(done, 1200); return; } setTimeout(newGate, 1200);
+          } else { mistakes++; A.shake(); gameMiss(); fb.textContent = T(`That door is for later. Now we need: ${a.steps[step][1]}.`, `Esa puerta es para después. Ahora toca: ${a.steps[step][1]}.`); setTimeout(newGate, 900); }
         }
-      } else { b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 700); fb.hidden = false; fb.textContent = T("Nearly! Think about what comes first. Try another one.", "¡Casi! Piensa qué va primero. Prueba con otro."); }
-    }));
+      },
+      draw(c) {
+        c.fillStyle = "#14213d"; c.fillRect(0, 0, 960, 540);
+        if (bgImg) { const s = Math.max(960 / bgImg.width, 540 / bgImg.height), off = (A.t * 12) % 80; c.drawImage(bgImg, -off, 0, bgImg.width * s, bgImg.height * s); }
+        c.fillStyle = "rgba(20,33,61,.62)"; c.fillRect(0, 0, 960, 540); c.fillStyle = "#6b7a99"; c.fillRect(0, 205, 960, 280); c.fillStyle = "#7e8cab"; for (let k = 0; k < 3; k++) c.fillRect(0, 205 + k * 90 + 84, 960, 4);
+        const mov = (A.t * 210) % 120; c.fillStyle = "#8997b4"; for (let x = -120; x < 1080; x += 120) c.fillRect(x - mov, 470, 60, 8);
+        c.fillStyle = "#fff8e1"; rr(c, 20, 14, 920, 60, 12); c.fill(); c.fillStyle = "#14213d"; c.textAlign = "left"; c.font = "800 22px system-ui, sans-serif";
+        c.fillText(step < N ? `${T("Next step", "Siguiente paso")} ${step + 1} / ${N}` : T("All steps done!", "¡Todos los pasos!"), 36, 40); c.font = "600 16px system-ui, sans-serif"; c.fillText(step > 0 ? a.steps[step - 1][1] : (board || T("Start here", "Empieza aquí")), 36, 62);
+        for (let i = 0; i < N; i++) { c.fillStyle = i < step ? "#43a047" : "#cfd8dc"; c.beginPath(); c.arc(700 + i * 36, 44, 12, 0, 7); c.fill(); }
+        if (gate) gate.opts.forEach((i, k) => {
+          const y = LANES[k] - 38, ok = gate.used && i === step - (gate.ok ? 1 : 0) && gate.ok; c.fillStyle = ok ? "#43a047" : "#37474f"; rr(c, gate.x, y, 230, 76, 12); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 3; c.stroke();
+          c.fillStyle = "#fff"; c.font = "700 18px system-ui, sans-serif"; c.textAlign = "center"; const words = a.steps[i][1].split(" "); let l1 = "", l2 = ""; words.forEach(w => { if ((l1 + w).length < 17 && !l2) l1 += w + " "; else l2 += w + " "; });
+          c.fillText(l1.trim(), gate.x + 115, y + (l2 ? 32 : 44)); if (l2) c.fillText(l2.trim(), gate.x + 115, y + 56);
+        });
+        drawAvatar(c, 200, me.y + 4, 78, look, A.t, 1);
+      },
+      onPause(v) { document.getElementById("apause").textContent = v ? T("Play", "Seguir") : T("Pause", "Pausa"); }
+    });
+    A.cv.setAttribute("aria-label", T("Airport run game", "Juego de carrera por el aeropuerto"));
+    document.getElementById("apause").onclick = () => A.pause();
+    document.getElementById("back").onclick = () => { removeEventListener("keydown", kd); A.stop(); menu(); };
+    function done() {
+      removeEventListener("keydown", kd); A.stop();
+      const s = stamps(); if (!s.includes(a.id)) { s.push(a.id); localStorage.setItem(KEY, JSON.stringify(s)); }
+      passport(); award("airport", Math.min(3, stamps().length));
+      stage.innerHTML = `<h2>${T("You did it! A stamp for your passport:", "¡Lo lograste! Un sello para tu pasaporte:")} ${a.code}</h2><p>${e(a.fun)}</p><p>${T(`Wrong doors: ${mistakes}`, `Puertas equivocadas: ${mistakes}`)}</p>
+        <p><button class="btn btn--lg" id="again" type="button">${T("Run again", "Correr otra vez")}</button> <button class="btn btn--ghost" id="back2" type="button">${T("← Other airports", "← Otros aeropuertos")}</button></p>`;
+      document.getElementById("again").onclick = () => play(a); document.getElementById("back2").onclick = menu;
+    }
+    A.start();
   }
   menu();
 </script>

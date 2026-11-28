@@ -89,5 +89,5 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 
 ## Video-game rebuild (started 2026-11-29)
 - Diego wants every game to be a real video game (formats from his Discovery Lab brief: no fail state, ~2 min play, real photos, avatar, juice, no flashing, no sound without a mute). Shared Canvas-2D engine: `site/arcade.js` (`createArcade`, particles, shake, pause, `photoCard`, avatar + `pickAvatar`, keyboard + on-screen buttons). Games call `gameWin(el)` / `gameMiss()` from kit.js to feed the score bar.
-- Rebuilt so far: Sort = sorting conveyor (`games/sort.js`), Spain dolls = obby platformer (`games/spain.js`), Spanish words = Letter Runner maze (`games/words.js`).
-- Still old-style (to rebuild one at a time, each a DIFFERENT format): memory, jigsaw, spy, market, airport, time-machine, quizzes (boss battle idea), learn cards (creature-collector idea). Journey is already a driving game.
+- Rebuilt so far: Sort = sorting conveyor, Spain dolls = obby platformer, Spanish words = Letter Runner maze, Market = Market Rush (time-management), I spy = Photo Safari (open-world hunt), Airport = Airport Dash (lane runner).
+- Still old-style (rebuild one at a time, each a DIFFERENT format): memory, jigsaw, time-machine, quizzes (boss battle idea), learn cards (creature-collector idea). Journey is already a driving game.

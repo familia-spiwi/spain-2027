@@ -163,13 +163,49 @@ export function celebrate(anchor) {
   }
   document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
 }
+/* ---------- game bar: score, combo multiplier, power meter and levels, like a video game ----------
+   Added to every game and quiz page. Wrong answers only reset the combo: you never lose points or lives. */
+const G = { score: 0, combo: 0, best: 0, power: 0, lvl: 1, bar: null };
+const POWER = 5;
+function hud() {
+  if (G.bar || !/\/(games|quizzes)\/[^/]+\.html$|\/quizzes\/(play\.html)?$|\/learn\/$/.test(location.pathname)) return;
+  const main = document.querySelector("main"); if (!main) return;
+  const b = document.createElement("div"); b.className = "hud"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "off");
+  b.innerHTML = `<span class="hud__cell"><small>${T("SCORE", "PUNTOS")}</small><b data-h="score">0</b></span>
+    <span class="hud__cell"><small>${T("COMBO", "COMBO")}</small><b data-h="combo">x1</b></span>
+    <span class="hud__cell"><small>${T("LEVEL", "NIVEL")}</small><b data-h="lvl">1</b></span>
+    <span class="hud__power" title="${T("Power meter", "Barra de poder")}"><i data-h="power"></i></span>`;
+  main.insertBefore(b, main.firstChild); G.bar = b;
+}
+function hudDraw() {
+  hud(); if (!G.bar) return;
+  G.bar.querySelector('[data-h="score"]').textContent = G.score;
+  G.bar.querySelector('[data-h="combo"]').textContent = "x" + Math.min(1 + Math.floor(G.combo / 3), 5);
+  G.bar.querySelector('[data-h="lvl"]').textContent = G.lvl;
+  G.bar.querySelector('[data-h="power"]').style.width = (G.power / POWER * 100) + "%";
+}
+function pop(el, text) {
+  const r = el.getBoundingClientRect(), s = document.createElement("div"); s.className = "pts"; s.textContent = text; s.setAttribute("aria-hidden", "true");
+  s.style.left = Math.min(Math.max(r.left + r.width / 2, 30), innerWidth - 60) + "px"; s.style.top = Math.max(r.top, 60) + "px";
+  document.body.appendChild(s); setTimeout(() => s.remove(), 1500);
+}
+function win(el) {
+  const mult = Math.min(1 + Math.floor(G.combo / 3), 5), gain = 10 * mult;
+  G.combo++; G.best = Math.max(G.best, G.combo); G.score += gain; G.power++; pop(el, "+" + gain);
+  if (G.combo === 3 || G.combo === 6 || G.combo === 9 || G.combo === 12) toast(T(`Combo x${Math.min(1 + Math.floor(G.combo / 3), 5)}! Keep going!`, `¡Combo x${Math.min(1 + Math.floor(G.combo / 3), 5)}! ¡Sigue así!`));
+  if (G.power >= POWER) { G.power = 0; G.lvl++; const p = progress(); p.xp += 2; save(p); toast(T(`LEVEL UP! You reached game level ${G.lvl} (+2 XP)`, `¡SUBES DE NIVEL! Nivel de juego ${G.lvl} (+2 XP)`)); }
+  hudDraw(); celebrate(el);
+}
+function miss() { G.combo = 0; hudDraw(); }
 try {
   new MutationObserver(list => {
     for (const m of list) {
-      const el = m.target, was = (m.oldValue || "").split(/\s+/);
-      if (el.classList && (el.classList.contains("is-right") && !was.includes("is-right") || el.classList.contains("is-done") && !was.includes("is-done") && el.matches(".mem-card,.step"))) { celebrate(el); break; }
+      const el = m.target, was = (m.oldValue || "").split(/\s+/); if (!el.classList) continue;
+      if (el.classList.contains("is-right") && !was.includes("is-right") || el.classList.contains("is-done") && !was.includes("is-done") && el.matches(".mem-card,.step")) { win(el); break; }
+      if (el.classList.contains("is-wrong") && !was.includes("is-wrong")) { miss(); break; }
     }
   }).observe(document.body, { attributes: true, attributeFilter: ["class"], attributeOldValue: true, subtree: true });
+  addEventListener("DOMContentLoaded", hudDraw); setTimeout(hudDraw, 800);
 } catch {}
 
 /* ---------- reset progress: warning, then a multiplication to prove a grown-up means it ---------- */

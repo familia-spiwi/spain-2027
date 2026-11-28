@@ -487,3 +487,23 @@ html[data-reduced-motion="on"] .celebrate span { animation-name: celfade; }
 .wx-card h3 { margin: 0; } .wx-time { font-size: var(--step-2); font-weight: 700; margin: 0; } .wx-date { margin: 0; }
 .wx-temp { font-size: var(--step-1); margin-block: var(--sp-2); }
 .wx-card h4 { margin: var(--sp-3) 0 var(--sp-1); } .wx-next { margin: 0; padding-left: 1.1rem; } .wx-note { margin-block: var(--sp-4); }
+
+/* who is travelling: Aimee and Sergio = greens (pale to dark), Diego and Leo = rainbow. Static colours, nothing moves or flashes. */
+[data-who="green"] { background: linear-gradient(135deg, #eaf8ea 0%, #c4ebc4 45%, #8fd08f 100%); color: #0a3a17; border: 2px solid #1e6b32; }
+[data-who="green"] h3, [data-who="green"] strong, [data-who="green"] b { color: #0a3a17; }
+[data-who="green"] .muted, [data-who="green"] .timer__digits span, [data-who="green"] p { color: #124d22; }
+[data-who="rainbow"] { background: linear-gradient(135deg, #ffd9d9 0%, #ffe9c7 20%, #fff8c2 38%, #d6f5d0 56%, #cfe8ff 76%, #e6d6ff 100%); color: #1d1a33; border: 3px solid transparent;
+  background-clip: padding-box, border-box; background-origin: border-box;
+  background-image: linear-gradient(135deg, #ffd9d9 0%, #ffe9c7 20%, #fff8c2 38%, #d6f5d0 56%, #cfe8ff 76%, #e6d6ff 100%), linear-gradient(135deg, #e53935, #fb8c00, #fdd835, #43a047, #1e88e5, #8e24aa); }
+[data-who="rainbow"] h3, [data-who="rainbow"] strong, [data-who="rainbow"] b, [data-who="rainbow"] p, [data-who="rainbow"] .muted, [data-who="rainbow"] .timer__digits span { color: #1d1a33; }
+.timer[data-who] .timer__digits b { color: inherit; }
+
+/* game bar (video-game style) */
+.hud { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-4); margin-bottom: var(--sp-4); border-radius: 14px; background: #14213d; color: #fff; border: 3px solid #fca311; font-family: var(--font-display); }
+.hud__cell { display: grid; text-align: center; min-width: 4.2rem; } .hud__cell small { font-size: .7rem; letter-spacing: .12em; color: #ffd98a; } .hud__cell b { font-size: var(--step-2); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hud__power { flex: 1 1 8rem; height: 1rem; border-radius: 99px; background: #33436b; overflow: hidden; border: 2px solid #fff; } .hud__power i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #43a047, #fdd835, #fb8c00); transition: width .4s ease; }
+.pts { position: fixed; z-index: 91; font: 800 1.6rem var(--font-display); color: #fca311; text-shadow: 0 2px 0 #14213d, 0 0 6px #fff; pointer-events: none; transform: translateX(-50%); animation: ptsup 1.3s ease-out forwards; }
+@keyframes ptsup { 0% { opacity: 0; margin-top: 0; } 20% { opacity: 1; } 100% { opacity: 0; margin-top: -60px; } }
+@media (prefers-reduced-motion: reduce) { .pts { animation-name: celfade; } .hud__power i { transition: none; } }
+html[data-reduced-motion="on"] .pts { animation-name: celfade; } html[data-reduced-motion="on"] .hud__power i { transition: none; }
+[data-who] dt { color: inherit; }

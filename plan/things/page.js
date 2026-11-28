@@ -1,4 +1,4 @@
-import { ROOT, esc } from "../../site/kit.js?v=5";
+import { ROOT, esc } from "../../site/kit.js?v=6";
 import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
 
 document.getElementById("subnav").innerHTML = subnav("things");
@@ -7,7 +7,7 @@ const { things } = await fetch(ROOT + "data/hk-things.json").then(r => r.json())
 const root = document.getElementById("root");
 const WORD = { good: "good", ok: "OK", poor: "poor", avoid: "avoid" };
 const wx = (hot, rain) => `<span class="wx wx-${hot}" title="In hot weather">Hot day: ${WORD[hot]}</span><span class="wx wx-${rain}" title="In wet weather">Wet day: ${WORD[rain]}</span>`;
-const card = t => `<article class="card plan-card thing" data-hot="${t.hot}" data-rain="${t.rain}" data-theme="${t.type === "free" ? "nz" : "spain"}">
+const card = t => `<article class="card plan-card thing" data-hot="${t.hot}" data-rain="${t.rain}" data-theme="hk">
   ${img(t.photo, t.fallback, "plan-card__img")}
   <p><span class="chip ${t.type === "free" ? "" : "chip--signal"}">${t.type === "free" ? "FREE" : "PAID"}</span> <span class="muted">${esc(t.area)}</span>${t.wed ? ` <span class="chip chip--signal">Free on Wednesdays</span>` : ""}</p>
   <h3>${esc(t.name)}</h3><p>${esc(t.why)}</p>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=20">
+<link rel="stylesheet" href="../site/site.css?v=21">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -36,7 +36,7 @@
 </div></main>
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
-  import { mark } from "../site/kit.js?v=5";
+  import { mark } from "../site/kit.js?v=6";
   import { subnav, loadEs, translateDom } from "../site/planlib.js?v=3";
   await loadEs();
   document.getElementById("subnav").innerHTML = subnav("overview");
@@ -68,7 +68,7 @@
     [es ? "Aimee y Sergio" : "Aimee and Sergio", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
     [es ? "Diego y Leo" : "Diego and Leo", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
     [es ? "Vuelta juntos" : "Home together", `${fmt(ret[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkBack} ${n}`]
-  ].map(([t, a, b]) => `<article class="card plan-card"><h3>${e(t)}</h3><p><strong>${e(a)}</strong></p><p class="muted">${e(b)}</p></article>`).join("");
+  ].map(([t, a, b], k) => `<article class="card plan-card"${k < 2 ? ` data-who="${k === 0 ? "green" : "rainbow"}"` : ""}><h3>${e(t)}</h3><p><strong>${e(a)}</strong></p><p class="muted">${e(b)}</p></article>`).join("");
 
   /* checklist */
   const KEY = "spain27-todo", saved = JSON.parse(localStorage.getItem(KEY) || "{}");
@@ -82,7 +82,7 @@
   tl.addEventListener("change", ev => { saved[ev.target.dataset.id] = ev.target.checked; localStorage.setItem(KEY, JSON.stringify(saved)); if (ev.target.checked) mark("missions", ev.target.dataset.id, 5); drawReady(); });
   drawReady();
 
-  document.getElementById("groups").innerHTML = trip.groups.map(g => `<article class="card plan-card"><h3>${e(pl(g, "name"))}</h3>
+  document.getElementById("groups").innerHTML = trip.groups.map((g, gi) => `<article class="card plan-card" data-who="${gi === 0 ? "green" : "rainbow"}"><h3>${e(pl(g, "name"))}</h3>
       <p class="muted">${e(pl(g, "who"))}</p>${g.legs.map(leg).join("")}</article>`).join("");
   const rt = trip.returnTogether;
   document.getElementById("together").innerHTML = `<article class="card plan-card"><h3>${e(pl(rt, "title"))}</h3>` + rt.legs.map(leg).join("") + `</article>`;

@@ -81,3 +81,8 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Celebration: `celebrate()` in `site/kit.js`; a MutationObserver fires it whenever `is-right` (or `is-done` on `.mem-card`/`.step`) is added, plus on `award()`. Calm float, no flashing; fades only under Reduce motion.
 - Reset: `openReset()` in kit.js (warning + multiplication check), button on `about/` and in the "Who is playing?" dialog; clears only the current player's data via `removePlayerData`.
 - Madrid to Vitoria for Diego and Leo: Plan A Alvia train the NEXT day (12 June, one night in Madrid), Plan B Alsa bus from Madrid Barajas T4 on 11 June (from about EUR 19, 4-6 h, check alsa.com). Not booked.
+
+## Traveller colours, game bar (added 2026-11-29)
+- `data-who="green"` (Aimee and Sergio: pale to dark greens) and `data-who="rainbow"` (Diego and Leo: soft static rainbow) in site.css. Use them on any new card, timer or banner about either trip. Static colours only.
+- Hong Kong things cards use `data-theme="hk"` (they showed the NZ flag by mistake).
+- Game bar: `hud()` in kit.js adds score, combo multiplier (x1 to x5), game level and power meter to every page under games/ and quizzes/ and learn/, driven by `is-right`/`is-wrong` classes. Wrong answers only reset the combo. Level-up gives +2 XP.

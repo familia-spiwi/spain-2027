@@ -1,4 +1,4 @@
-import { T, esc, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=4";
+import { T, esc, openReset, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=5";
 
 const p = progress(), L = levelInfo(p.xp);
 const done = Object.entries(p.done);
@@ -34,3 +34,5 @@ document.getElementById("aboutRoot").innerHTML = `
 <li>${T("More quizzes and games as we learn more about Hong Kong, Madrid and Vitoria.", "Más cuestionarios y juegos a medida que aprendamos más de Hong Kong, Madrid y Vitoria.")}</li>
 <li>${T("Updated plans: train tickets, activities and where everyone stays.", "Planes actualizados: billetes de tren, actividades y dónde se queda cada uno.")}</li></ul>
 <p><a href="../credits/">${T("Photo and flag credits", "Créditos de fotos y banderas")}</a></p></section>`;
+document.getElementById("aboutRoot").insertAdjacentHTML("beforeend", `<section class="block"><h2>${T("Start again", "Empezar de nuevo")}</h2><p>${T("Clear the games, XP, badges and cards for the current player.", "Borra los juegos, el XP, las insignias y las tarjetas del jugador actual.")}</p><p><button class="btn btn--ghost" type="button" id="resetBtn">${T("Reset progress", "Reiniciar progreso")}</button></p></section>`);
+document.getElementById("resetBtn").addEventListener("click", openReset);

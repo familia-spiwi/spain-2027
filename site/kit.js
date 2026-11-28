@@ -47,6 +47,7 @@ export function toast(msg) {
 }
 /* award(id, stars): first time = 10 XP per star, each extra star later = 5 XP, a replay = 2 XP */
 export function award(id, starsEarned = 1) {
+  setTimeout(() => celebrate(), 150);
   const p = progress(), before = levelInfo(p.xp).index, best = p.done[id] || 0;
   let gain = starsEarned > best ? (best === 0 ? 10 * starsEarned : 5 * (starsEarned - best)) : 2;
   p.done[id] = Math.max(best, starsEarned); p.xp += gain; save(p);
@@ -123,7 +124,8 @@ export function openPlayers() {
   d.innerHTML = `<h2>${T("Who is playing?", "¿Quién juega?")}</h2><p class="muted">${T("Each player keeps their own XP, level, badges, cards and streak on this device.", "Cada jugador guarda sus propios XP, nivel, insignias, tarjetas y racha en este dispositivo.")}</p>
     <div class="player-list">${players().map(p => `<div class="player-row"><button class="opt ${p.id === cur ? "is-right" : ""}" type="button" data-id="${esc(p.id)}">${esc(p.name)} <small>${xpOf(p.id)} XP</small></button><button class="btn btn--ghost player-edit" type="button" data-rename="${esc(p.id)}">${T("Rename", "Cambiar nombre")}</button><button class="btn btn--ghost player-edit" type="button" data-remove="${esc(p.id)}">${T("Remove", "Quitar")}</button></div>`).join("")}</div>
     <form class="player-add"><label>${T("Add a player", "Añadir un jugador")}<input name="n" maxlength="20" required autocomplete="off"></label><button class="btn" type="submit">${T("Add", "Añadir")}</button></form>
-    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`;
+    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button> <button class="btn btn--ghost" type="button" data-reset>${T("Reset my progress", "Reiniciar mi progreso")}</button></p>`;
+  d.querySelector("[data-reset]").addEventListener("click", () => { d.close(); openReset(); });
   const pickPlayer = id => { localStorage.setItem(CUR_KEY, id); localStorage.setItem("spain27-player-chosen", "1"); location.reload(); };
   d.querySelectorAll(".player-row .opt").forEach(b => b.addEventListener("click", () => pickPlayer(b.dataset.id)));
   d.querySelectorAll("[data-rename]").forEach(b => b.addEventListener("click", () => {
@@ -143,3 +145,49 @@ export function openPlayers() {
   if (!d.open) d.showModal();
 }
 if (!chosen()) setTimeout(openPlayers, 500);
+
+/* ---------- celebration: a small, calm pop of emoji when something is answered right ----------
+   One observer watches for the "is-right" / "is-done" class being added anywhere, so every game and quiz gets it.
+   No flashing: the emoji float up slowly and fade. With Reduce motion on they just appear and fade without moving. */
+const CEL = ["🎆", "🎉", "✨", "🎇", "🎊", "⭐"];
+let celLast = 0;
+export function celebrate(anchor) {
+  const now = Date.now(); if (now - celLast < 500) return; celLast = now;
+  const r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  const box = document.createElement("div"); box.className = "celebrate"; box.setAttribute("aria-hidden", "true");
+  box.style.left = Math.min(Math.max(r.left + r.width / 2, 40), innerWidth - 40) + "px";
+  box.style.top = Math.min(Math.max(r.top + r.height / 2, 40), innerHeight - 40) + "px";
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement("span"); s.textContent = CEL[(i + now) % CEL.length];
+    s.style.setProperty("--dx", ((i - 2) * 22) + "px"); s.style.animationDelay = (i * 60) + "ms"; box.appendChild(s);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
+}
+try {
+  new MutationObserver(list => {
+    for (const m of list) {
+      const el = m.target, was = (m.oldValue || "").split(/\s+/);
+      if (el.classList && (el.classList.contains("is-right") && !was.includes("is-right") || el.classList.contains("is-done") && !was.includes("is-done") && el.matches(".mem-card,.step"))) { celebrate(el); break; }
+    }
+  }).observe(document.body, { attributes: true, attributeFilter: ["class"], attributeOldValue: true, subtree: true });
+} catch {}
+
+/* ---------- reset progress: warning, then a multiplication to prove a grown-up means it ---------- */
+export function openReset() {
+  const who = playerName(), a = 6 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
+  let d = document.getElementById("reset-dlg"); if (d) d.remove();
+  d = document.createElement("dialog"); d.id = "reset-dlg"; d.className = "lightbox qdlg";
+  d.innerHTML = `<form method="dialog" class="dlg__body"><h2>${T("Erase all progress?", "¿Borrar todo el progreso?")}</h2>
+    <p><strong>${T("Clicking this button will erase all progress, are you sure?", "Pulsar este botón borrará todo el progreso, ¿seguro?")}</strong></p>
+    <p>${T(`This clears the games, XP, badges, streak and cards for ${esc(who)} on this device. It cannot be undone.`, `Esto borra los juegos, el XP, las insignias, la racha y las tarjetas de ${esc(who)} en este dispositivo. No se puede deshacer.`)}</p>
+    <p>${T("To continue, solve this multiplication:", "Para continuar, resuelve esta multiplicación:")} <strong class="reset-sum">${a} × ${b} = ?</strong></p>
+    <p><label class="sr-only" for="reset-ans">${T("Answer", "Respuesta")}</label><input id="reset-ans" class="reset-input" type="number" inputmode="numeric" autocomplete="off"></p>
+    <p id="reset-msg" class="muted" role="status"></p>
+    <p class="dlg__actions"><button class="btn btn--ghost" value="cancel">${T("No, keep my progress", "No, conservar mi progreso")}</button> <button class="btn" type="button" id="reset-go">${T("Yes, erase it", "Sí, borrarlo")}</button></p></form>`;
+  document.body.appendChild(d); d.showModal();
+  d.querySelector("#reset-go").addEventListener("click", () => {
+    if (+d.querySelector("#reset-ans").value === a * b) { removePlayerData(playerId()); location.reload(); }
+    else d.querySelector("#reset-msg").textContent = T("That is not the answer. Nothing was erased.", "Esa no es la respuesta. No se ha borrado nada.");
+  });
+  d.addEventListener("close", () => d.remove());
+}

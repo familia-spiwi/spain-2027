@@ -76,8 +76,8 @@
      "airline": "Car (Aimee, Sergio, Nene and Tita)",
      "airline_es": "Coche (Aimee, Sergio, Nene y Tita)",
      "date": "2027-06-11",
-     "note": "On 11 June they drive to Vitoria while Diego and Leo take the Alvia train.",
-     "note_es": "El 11 de junio van en coche a Vitoria mientras Diego y Leo van en el tren Alvia."
+     "note": "On 11 June they drive to Vitoria while Diego and Leo take the Alsa bus (or the Alvia train on 12 June).",
+     "note_es": "El 11 de junio van en coche a Vitoria mientras Diego y Leo van en el autobús Alsa (o en el tren Alvia el 12 de junio)."
     }
    ]
   },
@@ -140,10 +140,10 @@
      "from": "Madrid",
      "to": "Vitoria-Gasteiz",
      "airline": "Renfe Alvia (train)",
-     "date": "2027-06-11",
+     "date": "2027-06-12",
      "status": "to book",
-     "note": "Diego and Leo take the Alvia train from Madrid Chamartín. Train tickets not booked yet.",
-     "note_es": "Diego y Leo van en el tren Alvia desde Madrid Chamartín. Los billetes aún no están comprados."
+     "note": "Plan A: the Alvia train from Madrid Chamartín must be the NEXT day (12 June), so Diego and Leo sleep one night in Madrid. Plan B: the Alsa bus from Madrid Barajas T4 to Vitoria on 11 June. Nothing booked yet.",
+     "note_es": "Plan A: el tren Alvia desde Madrid Chamartín tiene que ser al DÍA SIGUIENTE (12 de junio), así que Diego y Leo duermen una noche en Madrid. Plan B: el autobús Alsa desde Madrid Barajas T4 a Vitoria el 11 de junio. Aún no hay nada reservado."
     }
    ]
   }
@@ -227,8 +227,8 @@
   },
   {
    "id": "alvia-out",
-   "text": "Buy the Madrid-Vitoria Alvia tickets for Diego and Leo on 11 June (they land in Madrid at 09:15). Aimee, Sergio, Nene and Tita go by car.",
-   "text_es": "Comprar los billetes Alvia Madrid-Vitoria de Diego y Leo para el 11 de junio. Aimee, Sergio, Nene y Tita van en coche."
+   "text": "Madrid to Vitoria for Diego and Leo: the Alvia train has to be the following day (12 June), with one night in Madrid. Otherwise take the Alsa bus from Madrid Barajas on 11 June. Aimee, Sergio, Nene and Tita go by car.",
+   "text_es": "Madrid a Vitoria para Diego y Leo: el tren Alvia tiene que ser al día siguiente (12 de junio), con una noche en Madrid. Si no, el autobús Alsa desde Madrid Barajas el 11 de junio. Aimee, Sergio, Nene y Tita van en coche."
   },
   {
    "id": "alvia-back",

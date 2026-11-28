@@ -1,5 +1,5 @@
 /* Game type 6: MARKET MATHS - pay the exact price in (game) Hong Kong dollars. */
-import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars } from "../site/kit.js?v=4";
+import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars } from "../site/kit.js?v=5";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

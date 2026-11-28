@@ -1,5 +1,5 @@
 /* Game type 4: SORT THE BASKETS - drag (or tap) each card into the right basket. */
-import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=4";
+import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=5";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

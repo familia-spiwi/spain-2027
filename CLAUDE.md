@@ -74,3 +74,10 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Players can be renamed and removed from the "Who is playing?" dialog; removing deletes that player's data on this device.
 - Verified on 29 Nov 2026: Ngong Ping 360 standard cabin return HK$295 adult / HK$150 child; Star Ferry HK$4.0-6.5 adult, HK$2.8-3.9 child (3-11); Disneyland child ticket ages 3-11, most sources say under 3 free. Still unverified: Disneyland under-3 rule for Sergio, 2027 prices, hotel pool access for a 2-year-old, luggage storage times.
 - A Google My Map exists (empty, "Untitled map") in Diego's Gmail account; Google's import picker cannot be driven by automation, so `maps/hong-kong-2027.csv` must be imported by hand. Never write personal email addresses into this repo: it is public.
+
+## Weather, language by location, celebration, reset, Alsa plan B (added 2026-11-29)
+- `site/weather.js` (`renderWeather(el)`, on home and `places/`): Open-Meteo, one request for the five places (Dunedin Airport, Auckland Airport, Hong Kong, Madrid, Vitoria-Gasteiz): current temperature, next three days, local time, season (hemisphere-aware; Hong Kong flagged as having mild seasons), day/night card (sun or moon). Only coordinates are sent; footer text discloses it. Cached 15 min in sessionStorage.
+- Language default: an inline script in every page head sets `dl-lang` once if unset (browser language starts with `es`, or time zone is Spain/Latin America), else `en`. The flag switcher still overrides. New pages must copy that head script.
+- Celebration: `celebrate()` in `site/kit.js`; a MutationObserver fires it whenever `is-right` (or `is-done` on `.mem-card`/`.step`) is added, plus on `award()`. Calm float, no flashing; fades only under Reduce motion.
+- Reset: `openReset()` in kit.js (warning + multiplication check), button on `about/` and in the "Who is playing?" dialog; clears only the current player's data via `removePlayerData`.
+- Madrid to Vitoria for Diego and Leo: Plan A Alvia train the NEXT day (12 June, one night in Madrid), Plan B Alsa bus from Madrid Barajas T4 on 11 June (from about EUR 19, 4-6 h, check alsa.com). Not booked.

@@ -1,5 +1,5 @@
 /* Game type 2: PHOTO PUZZLE - tap two pieces to swap them until the real photo appears. */
-import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=4";
+import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=5";
 import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

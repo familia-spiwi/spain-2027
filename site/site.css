@@ -466,3 +466,24 @@ html[data-theme="nz"] .wordmark::after, html[data-theme="hk"] .wordmark::after, 
 .player-row { display: flex; gap: var(--sp-2); align-items: stretch; } .player-row .opt { flex: 1; margin: 0 !important; width: auto !important; }
 .player-edit { padding: .4rem .8rem; min-height: 44px; font-size: var(--step--1); }
 @media (max-width: 480px) { .player-row { flex-wrap: wrap; } .player-row .opt { flex: 1 1 100%; } }
+
+/* celebration pop-up: gentle, no flashing */
+.celebrate { position: fixed; z-index: 90; width: 0; height: 0; pointer-events: none; }
+.celebrate span { position: absolute; left: 0; top: 0; font-size: 1.9rem; opacity: 0; transform: translate(var(--dx), 0); animation: celfloat 1.8s ease-out forwards; }
+@keyframes celfloat { 0% { opacity: 0; transform: translate(var(--dx), 10px) scale(.7); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -70px) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .celebrate span { animation-name: celfade; } }
+html[data-reduced-motion="on"] .celebrate span { animation-name: celfade; }
+@keyframes celfade { 0% { opacity: 0; } 20%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.reset-input { font-size: var(--step-1); padding: .5rem .8rem; width: 8rem; min-height: 44px; border-radius: var(--r-2, 10px); border: 2px solid currentColor; }
+.reset-sum { font-size: var(--step-1); }
+
+/* weather cards: day = warm light, night = deep blue; text colours chosen for contrast */
+.wx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-4); margin-block: var(--sp-4); }
+.wx-card { border-width: 2px; }
+.wx-card[data-dn="day"] { background: #fff6d8; color: #2a2208; }
+.wx-card[data-dn="night"] { background: #17254a; color: #f4f1e4; }
+.wx-card[data-dn="night"] .muted { color: #c9cfe6; }
+.wx-card__top { display: flex; justify-content: space-between; gap: var(--sp-3); align-items: flex-start; }
+.wx-card h3 { margin: 0; } .wx-time { font-size: var(--step-2); font-weight: 700; margin: 0; } .wx-date { margin: 0; }
+.wx-temp { font-size: var(--step-1); margin-block: var(--sp-2); }
+.wx-card h4 { margin: var(--sp-3) 0 var(--sp-1); } .wx-next { margin: 0; padding-left: 1.1rem; } .wx-note { margin-block: var(--sp-4); }

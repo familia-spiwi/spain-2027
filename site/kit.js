@@ -227,3 +227,5 @@ export function openReset() {
   });
   d.addEventListener("close", () => d.remove());
 }
+
+export { win as gameWin, miss as gameMiss };

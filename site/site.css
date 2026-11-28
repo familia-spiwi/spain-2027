@@ -507,3 +507,11 @@ html[data-reduced-motion="on"] .celebrate span { animation-name: celfade; }
 @media (prefers-reduced-motion: reduce) { .pts { animation-name: celfade; } .hud__power i { transition: none; } }
 html[data-reduced-motion="on"] .pts { animation-name: celfade; } html[data-reduced-motion="on"] .hud__power i { transition: none; }
 [data-who] dt { color: inherit; }
+
+/* arcade canvas games */
+.arcade { max-width: 960px; margin-inline: auto; } .arcade__cv { display: block; width: 100%; height: auto; border-radius: 14px; border: 3px solid #14213d; background: #14213d; touch-action: manipulation; }
+.arcade__bar { display: flex; gap: var(--sp-2); justify-content: center; margin: var(--sp-2) 0; flex-wrap: wrap; }
+.arcade__bins { max-width: 960px; margin-inline: auto; } .arcade__bins .basket { min-height: 56px; }
+.avatar-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); justify-content: center; } .avatar-btn { background: #fff; border: 3px solid var(--line-strong); border-radius: 14px; padding: .4rem; cursor: pointer; min-width: 90px; min-height: 120px; } .avatar-btn:hover, .avatar-btn:focus-visible { border-color: #fca311; }
+.pad { display: grid; grid-template-columns: repeat(3, 4.2rem); gap: .4rem; justify-content: center; margin: var(--sp-2) auto; } .pad button { min-height: 56px; font-size: 1.4rem; }
+.word-head { display: flex; gap: var(--sp-3); align-items: center; max-width: 960px; margin: 0 auto var(--sp-2); } .word-pic__img { width: 110px; height: 80px; object-fit: cover; border-radius: 10px; border: 3px solid #14213d; }

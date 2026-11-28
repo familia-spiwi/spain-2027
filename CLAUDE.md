@@ -86,3 +86,8 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - `data-who="green"` (Aimee and Sergio: pale to dark greens) and `data-who="rainbow"` (Diego and Leo: soft static rainbow) in site.css. Use them on any new card, timer or banner about either trip. Static colours only.
 - Hong Kong things cards use `data-theme="hk"` (they showed the NZ flag by mistake).
 - Game bar: `hud()` in kit.js adds score, combo multiplier (x1 to x5), game level and power meter to every page under games/ and quizzes/ and learn/, driven by `is-right`/`is-wrong` classes. Wrong answers only reset the combo. Level-up gives +2 XP.
+
+## Video-game rebuild (started 2026-11-29)
+- Diego wants every game to be a real video game (formats from his Discovery Lab brief: no fail state, ~2 min play, real photos, avatar, juice, no flashing, no sound without a mute). Shared Canvas-2D engine: `site/arcade.js` (`createArcade`, particles, shake, pause, `photoCard`, avatar + `pickAvatar`, keyboard + on-screen buttons). Games call `gameWin(el)` / `gameMiss()` from kit.js to feed the score bar.
+- Rebuilt so far: Sort = sorting conveyor (`games/sort.js`), Spain dolls = obby platformer (`games/spain.js`), Spanish words = Letter Runner maze (`games/words.js`).
+- Still old-style (to rebuild one at a time, each a DIFFERENT format): memory, jigsaw, spy, market, airport, time-machine, quizzes (boss battle idea), learn cards (creature-collector idea). Journey is already a driving game.

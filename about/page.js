@@ -1,4 +1,4 @@
-import { T, esc, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=2";
+import { T, esc, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=3";
 
 const p = progress(), L = levelInfo(p.xp);
 const done = Object.entries(p.done);
@@ -20,7 +20,7 @@ document.getElementById("aboutRoot").innerHTML = `
 <li><strong>${T("Real things", "Cosas reales")}</strong>: ${T("real photos, real flags and the real flights, so Leo can recognise them when we arrive.", "fotos reales, banderas reales y los vuelos reales, para que Leo los reconozca al llegar.")}</li>
 <li><strong>${T("Calm and safe", "Tranquilo y seguro")}</strong>: ${T("nothing flashes, games can be paused, and everything can be read aloud in English or Spanish.", "nada parpadea, los juegos se pueden pausar y todo se puede leer en voz alta en inglés o español.")}</li></ul>
 <p class="muted">${T("This is a family experiment, not a scientific study. We make no claims about results. Everything you see below is stored only on this device.", "Es un experimento familiar, no un estudio científico. No afirmamos ningún resultado. Todo lo que ves abajo se guarda solo en este dispositivo.")}</p></section>
-<section class="block"><h2>${T("Learning journal (this device)", "Diario de aprendizaje (este dispositivo)")}</h2>
+<section class="block"><h2>${T("Learning journal: ", "Diario de aprendizaje: ") + esc(playerName())}</h2>
 <div class="plan-list">
 <article class="card plan-card"><h3>${T("Explorer", "Explorador")}</h3><p><strong>${esc(L.name)}</strong>, ${p.xp} XP</p><p class="muted">${T("Streak", "Racha")}: ${p.streak.count || 0}</p></article>
 <article class="card plan-card"><h3>${T("Questions answered", "Preguntas respondidas")}</h3><p><strong>${p.stats.attempts}</strong> ${T("attempts", "intentos")}${acc === null ? "" : `, ${acc}% ${T("right the first time they were asked", "bien")}`}</p><p class="muted">${T("From the fact-card questions.", "De las preguntas de las tarjetas.")}</p></article>

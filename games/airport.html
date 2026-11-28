@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Airport adventure – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=16">
+<link rel="stylesheet" href="../site/site.css?v=17">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=5"></script>
 </head>
@@ -22,7 +22,7 @@
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-  import { award } from "../site/kit.js?v=2";
+  import { award, pk } from "../site/kit.js?v=3";
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
@@ -64,7 +64,7 @@
     { id: "hkg", code: "HKG", name: "Hong Kong", photo: "hkg", theme: "hk", steps: DEPART, flight: L[2], fun: T("Hong Kong's airport is built on an island people made bigger!", "¡El aeropuerto de Hong Kong está en una isla que la gente agrandó!") },
     { id: "mad", code: "MAD", name: "Madrid", photo: "mad", theme: "madrid", steps: ARRIVE, arrival: true, fun: T("Madrid's Terminal 4 has a wavy bamboo ceiling!", "¡La Terminal 4 de Madrid tiene un techo ondulado de bambú!") }
   ];
-  const KEY = "spain27-stamps";
+  const KEY = pk("spain27-stamps");
   const stamps = () => JSON.parse(localStorage.getItem(KEY) || "[]");
   const stage = document.getElementById("stage"), pp = document.getElementById("passport");
   const t2 = d => d ? d : "";

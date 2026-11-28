@@ -1,5 +1,5 @@
 /* Helpers shared by the grown-ups' planning pages: AI badges, thumbnails, NZ$ ranges, sub-menu, "done" ticks with XP. */
-import { ROOT, esc, mark } from "./kit.js?v=2";
+import { ROOT, esc, mark } from "./kit.js?v=3";
 
 export const AINAME = { chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude", perplexity: "Perplexity", copilot: "Copilot" };
 export const chips = ai => (ai || []).map(a => `<span class="ai-chip ai-${a}">${AINAME[a]}</span>`).join("");

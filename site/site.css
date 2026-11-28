@@ -455,3 +455,10 @@ html[data-theme="nz"] .wordmark::after, html[data-theme="hk"] .wordmark::after, 
 .qdlg { max-width: min(92vw, 36rem); } .qdlg .opt { margin-bottom: var(--sp-2); width: 100%; }
 .about-list { display: grid; gap: var(--sp-2); }
 @media (max-width: 480px) { .timer__digits b { font-size: var(--step-2); } .timer__digits span { min-width: 2.6rem; } }
+
+/* players */
+.player-btn { font: inherit; font-size: var(--step--1); font-weight: 700; padding: .25rem .8rem; border-radius: 99px; border: 2px solid var(--accent); background: var(--surface); color: var(--ink); cursor: pointer; min-height: 2rem; white-space: nowrap; }
+.player-btn:hover { background: var(--accent-wash); }
+.player-list { display: grid; gap: var(--sp-2); margin-block: var(--sp-3); } .player-list .opt small { color: var(--ink-3); margin-left: .5rem; }
+.player-add { display: flex; gap: var(--sp-2); align-items: end; flex-wrap: wrap; margin-bottom: var(--sp-3); } .player-add label { display: grid; gap: .2rem; font-weight: 600; flex: 1 1 10rem; } .player-add input { font: inherit; padding: .6rem .8rem; border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); min-height: 44px; }
+@media (max-width: 900px) { .player-btn { order: 2; } }

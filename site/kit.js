@@ -18,7 +18,13 @@ export async function play() { return fetch(ROOT + "data/play.json").then(r => r
 export const photoSrc = p => ROOT + p.file;
 
 /* ---------- explorer progress ---------- */
-const KEY = "spain27-progress";
+/* each player has their own progress on this device; Leo keeps the original keys so nothing is lost */
+const PL_KEY = "spain27-players", CUR_KEY = "spain27-player";
+export const players = () => { try { const p = JSON.parse(localStorage.getItem(PL_KEY) || "null"); if (Array.isArray(p) && p.length) return p; } catch { /* ignore */ } return [{ id: "leo", name: "Leo" }, { id: "diego", name: "Diego" }, { id: "aimee", name: "Aimee" }]; };
+export const playerId = () => localStorage.getItem(CUR_KEY) || "leo";
+export const playerName = () => (players().find(p => p.id === playerId()) || players()[0]).name;
+export const pk = (base, id = playerId()) => id === "leo" ? base : base + ":" + id;
+const kKey = () => pk("spain27-progress");
 export const LEVELS = [
   { xp: 0, en: "Suitcase Packer", es: "Preparador de maletas" },
   { xp: 30, en: "Plane Spotter", es: "Observador de aviones" },
@@ -27,8 +33,8 @@ export const LEVELS = [
   { xp: 250, en: "Tram Captain", es: "Capitán del tranvía" },
   { xp: 400, en: "Super Explorer", es: "Superexplorador" }
 ];
-export const progress = () => { const d = { xp: 0, done: {}, facts: {}, found: {}, missions: {}, streak: { last: "", count: 0 }, stats: { attempts: 0, correct: 0 } }; try { return { ...d, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return d; } };
-const save = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ } renderPill(); };
+export const progress = () => { const d = { xp: 0, done: {}, facts: {}, found: {}, missions: {}, streak: { last: "", count: 0 }, stats: { attempts: 0, correct: 0 } }; try { return { ...d, ...JSON.parse(localStorage.getItem(kKey()) || "{}") }; } catch { return d; } };
+const save = p => { try { localStorage.setItem(kKey(), JSON.stringify(p)); } catch { /* private mode */ } renderPill(); };
 export function levelInfo(xp = progress().xp) {
   let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; });
   const cur = LEVELS[i], nxt = LEVELS[i + 1];
@@ -56,7 +62,7 @@ export function mark(kind, id, xp = 3) { /* kind: "facts" | "found" | "missions"
 /* ---------- badges ---------- */
 export const BADGES = [
   { id: "journey", photo: "nz787", en: "Sky Pilot", es: "Piloto del cielo", how: "Finish the Journey game", how_es: "Termina el juego del viaje", test: p => p.done.journey },
-  { id: "airport", photo: "hkg", en: "Airport Ace", es: "As del aeropuerto", how: "Get a passport stamp", how_es: "Consigue un sello del pasaporte", test: () => (JSON.parse(localStorage.getItem("spain27-stamps") || "[]")).length > 0 },
+  { id: "airport", photo: "hkg", en: "Airport Ace", es: "As del aeropuerto", how: "Get a passport stamp", how_es: "Consigue un sello del pasaporte", test: () => (JSON.parse(localStorage.getItem(pk("spain27-stamps")) || "[]")).length > 0 },
   { id: "time", photo: "hk-taio", en: "Time Traveller", es: "Viajero del tiempo", how: "Play the Time machine", how_es: "Juega a la máquina del tiempo", test: p => p.done.time },
   { id: "memory", photo: "hk-dimsum", en: "Memory Master", es: "Maestro de la memoria", how: "Win a Memory match", how_es: "Gana una partida de memoria", test: p => p.done.memory },
   { id: "jigsaw", photo: "hk-skyline", en: "Puzzle Pro", es: "Experto en puzles", how: "Solve a puzzle", how_es: "Resuelve un puzle", test: p => p.done.jigsaw },
@@ -78,6 +84,9 @@ export function renderPill() {
   const host = document.querySelector(".site-head__inner"); if (!host) return;
   let a = document.getElementById("xp-pill");
   if (!a) { a = document.createElement("a"); a.id = "xp-pill"; a.className = "xp-pill"; a.href = ROOT + "#explorer"; host.insertBefore(a, host.querySelector(".lang-switch") || null); }
+  let pb = document.getElementById("player-btn");
+  if (!pb) { pb = document.createElement("button"); pb.id = "player-btn"; pb.type = "button"; pb.className = "player-btn"; pb.addEventListener("click", () => openPlayers()); host.insertBefore(pb, a); }
+  pb.textContent = playerName(); pb.setAttribute("aria-label", T(`Player: ${playerName()}. Press to change player.`, `Jugador: ${playerName()}. Pulsa para cambiar de jugador.`));
   const L = levelInfo();
   a.setAttribute("aria-label", T(`Explorer level ${L.index + 1}: ${L.name}, ${L.xp} XP`, `Nivel de explorador ${L.index + 1}: ${L.name}, ${L.xp} XP`));
   a.innerHTML = `<span class="xp-pill__lvl">${T("Lv", "Nv")} ${L.index + 1}</span><span class="xp-pill__bar"><i style="width:${L.pct}%"></i></span><span class="xp-pill__name">${esc(L.name)}</span>`;
@@ -95,4 +104,26 @@ export function touchStreak() {
   const bonus = Math.min(p.streak.count, 5) * 2; p.xp += bonus; save(p);
   toast(T(`Day ${p.streak.count} in a row! +${bonus} XP`, `¡Día ${p.streak.count} seguido! +${bonus} XP`));
 }
-touchStreak();
+const chosen = () => !!localStorage.getItem("spain27-player-chosen");
+if (chosen()) touchStreak();
+
+/* ---------- who is playing? ---------- */
+const xpOf = id => { try { return JSON.parse(localStorage.getItem(pk("spain27-progress", id)) || "{}").xp || 0; } catch { return 0; } };
+export function openPlayers() {
+  let d = document.getElementById("player-dlg");
+  if (!d) { d = document.createElement("dialog"); d.id = "player-dlg"; d.className = "lightbox qdlg"; document.body.appendChild(d);
+    d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest("[data-close]")) d.close(); });
+    d.addEventListener("close", () => { if (!chosen()) { localStorage.setItem("spain27-player-chosen", "1"); location.reload(); } }); }
+  const cur = playerId();
+  d.innerHTML = `<h2>${T("Who is playing?", "¿Quién juega?")}</h2><p class="muted">${T("Each player keeps their own XP, level, badges, cards and streak on this device.", "Cada jugador guarda sus propios XP, nivel, insignias, tarjetas y racha en este dispositivo.")}</p>
+    <div class="player-list">${players().map(p => `<button class="opt ${p.id === cur ? "is-right" : ""}" type="button" data-id="${esc(p.id)}">${esc(p.name)} <small>${xpOf(p.id)} XP</small></button>`).join("")}</div>
+    <form class="player-add"><label>${T("Add a player", "Añadir un jugador")}<input name="n" maxlength="20" required autocomplete="off"></label><button class="btn" type="submit">${T("Add", "Añadir")}</button></form>
+    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`;
+  const pickPlayer = id => { localStorage.setItem(CUR_KEY, id); localStorage.setItem("spain27-player-chosen", "1"); location.reload(); };
+  d.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => pickPlayer(b.dataset.id)));
+  d.querySelector("form").addEventListener("submit", ev => { ev.preventDefault(); const name = ev.target.n.value.trim(); if (!name) return;
+    const list = players(); let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "player"; while (list.some(p => p.id === id)) id += "x";
+    list.push({ id, name }); localStorage.setItem(PL_KEY, JSON.stringify(list)); pickPlayer(id); });
+  if (!d.open) d.showModal();
+}
+if (!chosen()) setTimeout(openPlayers, 500);

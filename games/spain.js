@@ -1,5 +1,5 @@
 /* Game: SPAIN'S RUSSIAN DOLLS - country, comunidad autónoma, province, city. Real flags, explained for a 7-year-old. */
-import { T, esc, shuffle, ROOT, award, stars } from "../site/kit.js?v=2";
+import { T, esc, shuffle, ROOT, award, stars } from "../site/kit.js?v=3";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const stage = document.getElementById("stage");

@@ -1,5 +1,5 @@
 /* Game type 3: I SPY - read the riddle, then find the matching photo in the grid. */
-import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars } from "../site/kit.js?v=2";
+import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars } from "../site/kit.js?v=3";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

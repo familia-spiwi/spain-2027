@@ -1,5 +1,5 @@
 /* Game type 1: MEMORY MATCH - flip cards to pair each photo with its name. */
-import { T, es, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=2";
+import { T, es, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=3";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

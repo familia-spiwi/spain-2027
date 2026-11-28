@@ -65,3 +65,6 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Home has two live countdown timers (days/hours/minutes/seconds to Dunedin departure, `departures` in trip.json, NZST +12:00), the quest map (five stops unlocked by XP with story chapters), and a daily streak (kit.js `touchStreak`). `about/` explains the design and shows the local learning journal (no data leaves the device).
 - Hotels: booking.json has a `status` note; setting `"chosen": true` on a hotel moves the others to "Other hotels we had in mind (for future trips)".
 - Explain Spain's structure at a 7-year-old level: country, comunidad autonoma, province, city (game `games/spain.html`).
+
+## Players (added 2026-11-29)
+- Several people can share one device: `kit.js` has `players()`, `playerId()`, `playerName()` and `pk(base)`. All per-person data (XP, done, facts, found, streak, stats, airport stamps, quiz best, journey best, learn question state and cooldowns) uses `pk("spain27-...")`. Leo is the default player and keeps the original un-suffixed keys; others use `key:<id>`. The header has a player button (opens "Who is playing?", can add players); the first visit asks. Grown-up plan ticks (`spain27-plan-ticks`, `spain27-todo`) stay shared on purpose. Any new per-person data must go through `pk()`.

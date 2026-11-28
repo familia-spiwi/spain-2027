@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -17,7 +17,7 @@
   <p class="lede" data-lang="en">Move up and down to catch the stars. Dodge the obstacles! Use the arrow keys, or drag your finger or mouse.</p>
   <p class="lede" data-lang="es" hidden>Sube y baja para atrapar las estrellas. ¡Esquiva los obstáculos! Usa las flechas del teclado o arrastra con el dedo o el ratón.</p>
   <ol class="legs" id="legs" style="margin-top:var(--sp-4)"></ol>
-  <div class="game__hud"><span id="hudLeg"></span><span id="hudStars">⭐ 0</span><span id="hudTime"></span></div>
+  <div class="game__hud"><span id="hudLeg"></span><span id="hudStars"></span><span id="hudTime"></span></div>
   <canvas id="cv" width="800" height="420" role="img" aria-label="Game"></canvas>
   <div class="game__controls" id="controls">
     <button class="btn btn--ghost btn--lg" id="up" type="button" aria-label="Up">▲</button>
@@ -34,13 +34,13 @@
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const LEGS = [
-    { from: "Dunedin", to: "Auckland", vehicle: "✈️", photo: "akl", theme: "nz", sky: ["#BFE3F2", "#EAF6FB"], star: "⭐", bad: "☁️", seconds: 25,
+    { from: "Dunedin", to: "Auckland", vehicle: "plane", photo: "akl", theme: "nz", sky: ["#BFE3F2", "#EAF6FB"], star: "star", bad: "cloud", seconds: 25,
       fact: T("Welcome to Auckland! We landed at the Domestic terminal. Tomorrow we go to the International terminal for the big flight to Hong Kong. Auckland is called the City of Sails because of all its boats.", "¡Bienvenidos a Auckland! Hemos aterrizado en la terminal Doméstica. Mañana iremos a la terminal Internacional para el gran vuelo a Hong Kong. A Auckland la llaman la Ciudad de las Velas por todos sus barcos.") },
-    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", photo: "hkg", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
+    { from: "Auckland", to: "Hong Kong", vehicle: "plane", photo: "hkg", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "star", bad: "cloud", seconds: 30,
       fact: T("Welcome to Hong Kong! The airport is built on an island that people made bigger. Look out of the window: tall skyscrapers, green mountains and the sea.", "¡Bienvenidos a Hong Kong! El aeropuerto está en una isla que la gente agrandó. Mira por la ventana: rascacielos, montañas verdes y el mar.") },
-    { from: "Hong Kong", to: "Madrid", vehicle: "✈️", photo: "mad", theme: "spain", sky: ["#26335F", "#4A5C93"], star: "🌟", bad: "☁️", seconds: 30,
+    { from: "Hong Kong", to: "Madrid", vehicle: "plane", photo: "mad", theme: "spain", sky: ["#26335F", "#4A5C93"], star: "star", bad: "cloud", seconds: 30,
       fact: T("¡Hola, Madrid! You flew for 14 hours and 30 minutes with Cathay Pacific. Terminal 4 has a wavy bamboo ceiling. A little train takes us from the Satellite to the main building.", "¡Hola, Madrid! Has volado 14 horas y 30 minutos con Cathay Pacific. La Terminal 4 tiene un techo ondulado de bambú. Un trenecito nos lleva del Satélite al edificio principal.") },
-    { from: "Madrid", to: "Vitoria", vehicle: "🚆", photo: "vi-virgen", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
+    { from: "Madrid", to: "Vitoria", vehicle: "train", photo: "vi-virgen", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "apple", bad: "sheep", seconds: 30,
       fact: T("¡Kaixo, Vitoria! You made it on the Alvia train. Vitoria is full of green parks. Let the adventure begin!", "¡Kaixo, Vitoria! Lo has conseguido en el tren Alvia. Vitoria está llena de parques verdes. ¡Que empiece la aventura!") },
   ];
   const PH = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos).catch(() => []);
@@ -55,7 +55,7 @@
   const calm = () => { const m = document.documentElement.dataset.reducedMotion; return m === "on" || (m !== "off" && matchMedia("(prefers-reduced-motion: reduce)").matches); };
   let pausedAt = 0;
   const pauseBtn = document.getElementById("pause");
-  const setPauseLabel = () => { pauseBtn.textContent = state === "paused" ? T("▶ Play", "▶ Seguir") : T("⏸ Pause", "⏸ Pausa"); };
+  const setPauseLabel = () => { pauseBtn.textContent = state === "paused" ? T("Play", "Seguir") : T("Pause", "Pausa"); };
   function togglePause() {
     if (state === "play") { state = "paused"; pausedAt = performance.now(); cancelAnimationFrame(raf); panel.innerHTML = `<p class="lede">${T("Paused. Take a breath!", "En pausa. ¡Respira hondo!")}</p>`; }
     else if (state === "paused") { const now = performance.now(); t0 += now - pausedAt; last = now; state = "play"; panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`; raf = requestAnimationFrame(loop); }
@@ -75,9 +75,9 @@
     state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs(); setPauseLabel();
     const l = LEGS[leg];
     document.documentElement.dataset.theme = l.theme;
-    hudLeg.textContent = `${l.vehicle} ${l.from} → ${l.to}`; hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
+    hudLeg.textContent = `${l.from} → ${l.to}`; hudStars.textContent = T("Stars: ", "Estrellas: ") + total; hudTime.textContent = "";
     draw();
-    panel.innerHTML = `<p class="lede">${l.vehicle} ${T("Ready for the next part of the journey?", "¿Listo para la siguiente parte del viaje?")} <strong>${l.from} → ${l.to}</strong></p>
+    panel.innerHTML = `<p class="lede">${T("Ready for the next part of the journey?", "¿Listo para la siguiente parte del viaje?")} <strong>${l.from} → ${l.to}</strong></p>
       <p class="muted">${INFO[leg] || ""}</p>
       <p><button class="btn btn--lg" id="go">${T("Take off!", "¡Despegamos!")}</button></p>`;
     document.getElementById("go").onclick = start;
@@ -109,7 +109,7 @@
       }
     });
     items = items.filter(it => it.x > -50 && !(it.hit));
-    hudStars.textContent = "⭐ " + (total + got); hudTime.textContent = T("Arriving in ", "Llegamos en ") + Math.ceil(left) + " s";
+    hudStars.textContent = T("Stars: ", "Estrellas: ") + (total + got); hudTime.textContent = T("Arriving in ", "Llegamos en ") + Math.ceil(left) + " s";
     draw();
     if (left <= 0) return arrive();
     raf = requestAnimationFrame(loop);
@@ -118,19 +118,46 @@
     const l = LEGS[leg];
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, l.sky[0]); g.addColorStop(1, l.sky[1]);
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    if (l.vehicle === "🚆") { ctx.fillStyle = "#8FC46B"; ctx.fillRect(0, H - 60, W, 60); }
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "44px serif";
-    items.forEach(it => ctx.fillText(it.bad ? l.bad : l.star, it.x, it.y));
-    ctx.font = "58px serif"; ctx.fillText(l.vehicle, 120, y);
+    if (l.vehicle === "train") { ctx.fillStyle = "#8FC46B"; ctx.fillRect(0, H - 60, W, 60); ctx.fillStyle = "#6B6B6B"; ctx.fillRect(0, H - 34, W, 6); }
+    items.forEach(it => shape(it.bad ? l.bad : l.star, it.x, it.y, 1));
+    shape(l.vehicle, 120, y, 1.5);
+  }
+  /* pieces are drawn as simple solid shapes: no emoji, no flicker */
+  function shape(kind, x, y, k) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = "round"; ctx.lineWidth = 2; ctx.strokeStyle = "#23282D";
+    if (kind === "plane") {
+      ctx.fillStyle = "#1F3F8F"; ctx.beginPath(); ctx.moveTo(-26, -3); ctx.lineTo(-34, -19); ctx.lineTo(-22, -19); ctx.lineTo(-10, -3); ctx.closePath(); ctx.fill(); ctx.stroke();   /* tail fin */
+      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.ellipse(0, 0, 33, 9, 0, 0, 7); ctx.fill(); ctx.stroke();                                                            /* body */
+      ctx.fillStyle = "#1F3F8F"; ctx.beginPath(); ctx.moveTo(-8, 3); ctx.lineTo(-20, 22); ctx.lineTo(-8, 22); ctx.lineTo(10, 3); ctx.closePath(); ctx.fill(); ctx.stroke();      /* wing */
+      ctx.fillStyle = "#9CC9E8"; for (let i = -14; i < 22; i += 8) { ctx.beginPath(); ctx.arc(i, -2, 2.2, 0, 7); ctx.fill(); }                                              /* windows */
+      ctx.beginPath(); ctx.moveTo(22, -6); ctx.quadraticCurveTo(30, -6, 31, -1); ctx.fillStyle = "#9CC9E8"; ctx.fill();                                                    /* cockpit */
+    } else if (kind === "train") {
+      ctx.fillStyle = "#E8E8E8"; ctx.beginPath(); ctx.roundRect(-34, -14, 68, 28, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#AA151B"; ctx.fillRect(-32, 4, 64, 5);
+      ctx.fillStyle = "#4A7FB5"; for (let i = -26; i < 24; i += 14) ctx.fillRect(i, -9, 9, 8);
+      ctx.fillStyle = "#23282D"; ctx.beginPath(); ctx.arc(-20, 16, 4, 0, 7); ctx.arc(20, 16, 4, 0, 7); ctx.fill();
+    } else if (kind === "star") {
+      ctx.fillStyle = "#F1BF00"; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 20, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (kind === "cloud") {
+      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-14, 4, 12, 0, 7); ctx.arc(0, -4, 16, 0, 7); ctx.arc(16, 4, 12, 0, 7); ctx.rect(-14, 4, 30, 12); ctx.fill(); ctx.strokeStyle = "#8FA3B3"; ctx.stroke();
+    } else if (kind === "apple") {
+      ctx.fillStyle = "#C0392F"; ctx.beginPath(); ctx.arc(-6, 2, 11, 0, 7); ctx.arc(6, 2, 11, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#3C8C4A"; ctx.beginPath(); ctx.ellipse(4, -10, 7, 4, -0.5, 0, 7); ctx.fill();
+    } else if (kind === "sheep") {
+      ctx.fillStyle = "#FAFAFA"; ctx.beginPath(); ctx.arc(-9, 0, 10, 0, 7); ctx.arc(2, -5, 11, 0, 7); ctx.arc(12, 1, 10, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#3B3B3B"; ctx.beginPath(); ctx.arc(-20, -2, 7, 0, 7); ctx.fill();
+    }
+    ctx.restore();
   }
   function arrive() {
     state = "done"; total += got; const l = LEGS[leg];
-    hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
+    hudStars.textContent = T("Stars: ", "Estrellas: ") + total; hudTime.textContent = "";
     const finalLeg = leg === LEGS.length - 1;
     const best = Math.max(+localStorage.getItem("spain27-game-best") || 0, finalLeg ? total : 0);
     if (finalLeg) localStorage.setItem("spain27-game-best", best);
-    panel.innerHTML = `<h2>🎉 ${l.to}!</h2>${(() => { const p = PH.find(x => x.id === l.photo); return p ? `<img class="quiz__img" src="../${p.file}" alt="${p.name}"><p class="photo-credit">📷 ${p.author}, ${p.license}</p>` : ""; })()}<p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
+    panel.innerHTML = `<h2>${l.to}!</h2>${(() => { const p = PH.find(x => x.id === l.photo); return p ? `<img class="quiz__img" src="../${p.file}" alt="${p.name}"><p class="photo-credit">Photo: ${p.author}, ${p.license}</p>` : ""; })()}<p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
       <p>${T("Stars this leg", "Estrellas en este tramo")}: <strong>${got}</strong> · ${T("Total", "Total")}: <strong>${total}</strong></p>
       <p><button class="btn btn--lg" id="nx">${finalLeg ? T("Play the whole journey again", "Jugar todo el viaje otra vez") : T("Next flight →", "Siguiente tramo →")}</button></p>`;
     document.getElementById("sp").append(speakerButton(() => l.fact));

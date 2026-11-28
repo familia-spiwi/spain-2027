@@ -2,7 +2,6 @@
  "quizzes": [
   {
    "id": "airports",
-   "emoji": "🛫",
    "title": "Airport explorers",
    "title_es": "Exploradores de aeropuertos",
    "theme": "nz",
@@ -132,11 +131,11 @@
      "why": "14 hours and 30 minutes. Time to sleep and watch films!",
      "why_es": "14 horas y 30 minutos. ¡Tiempo para dormir y ver películas!"
     }
-   ]
+   ],
+   "thumb": "photos/hkg.jpg"
   },
   {
    "id": "history",
-   "emoji": "⏳",
    "title": "Time machine quiz",
    "title_es": "Cuestionario máquina del tiempo",
    "theme": "trip",
@@ -263,11 +262,11 @@
      "why_es": "Un oso apoyado en un madroño.",
      "img": "photos/mad-bear.jpg"
     }
-   ]
+   ],
+   "thumb": "photos/hk-taio.jpg"
   },
   {
    "id": "hk-where",
-   "emoji": "🌏",
    "title": "Where is Hong Kong?",
    "title_es": "¿Dónde está Hong Kong?",
    "intro": "Find Hong Kong on the map of the world.",
@@ -376,11 +375,11 @@
      "why_es": "Allí se habla cantonés e inglés."
     }
    ],
-   "theme": "hk"
+   "theme": "hk",
+   "thumb": "photos/hk-skyline.jpg"
   },
   {
    "id": "hk-explore",
-   "emoji": "🚋",
    "title": "Hong Kong explorers",
    "title_es": "Exploradores de Hong Kong",
    "intro": "Trams, buddhas and dim sum!",
@@ -489,11 +488,11 @@
      "why_es": "La Sinfonía de Luces es un espectáculo de luces sobre la bahía."
     }
    ],
-   "theme": "hk"
+   "theme": "hk",
+   "thumb": "photos/hk-tram.jpg"
   },
   {
    "id": "spot-hk",
-   "emoji": "📸",
    "title": "Spot it! Hong Kong",
    "title_es": "¡Adivina! Hong Kong",
    "intro": "Look at the photo and pick the right name.",
@@ -771,11 +770,11 @@
      "why": "Houses on stilts over the water: a fishing village like the ones long ago.",
      "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo."
     }
-   ]
+   ],
+   "thumb": "photos/hk-peak.jpg"
   },
   {
    "id": "airlines",
-   "emoji": "✈️",
    "title": "Our airlines",
    "title_es": "Nuestras aerolíneas",
    "intro": "Air New Zealand and Cathay Pacific.",
@@ -884,11 +883,11 @@
      "why_es": "El agua y un pequeño paseo nos hacen sentir bien."
     }
    ],
-   "theme": "nz"
+   "theme": "nz",
+   "thumb": "photos/nz787.jpg"
   },
   {
    "id": "madrid",
-   "emoji": "🏙️",
    "title": "¡Hola, Madrid!",
    "title_es": "¡Hola, Madrid!",
    "intro": "Our first stop in Spain.",
@@ -997,11 +996,11 @@
      "why_es": "¡Siempre «por favor» y «gracias»!"
     }
    ],
-   "theme": "madrid"
+   "theme": "madrid",
+   "thumb": "photos/mad-plaza.jpg"
   },
   {
    "id": "alvia",
-   "emoji": "🚆",
    "title": "The Alvia train",
    "title_es": "El tren Alvia",
    "intro": "Madrid to Vitoria by train.",
@@ -1128,11 +1127,11 @@
      "why_es": "Tren: ¡casi la misma palabra que en inglés!"
     }
    ],
-   "theme": "spain"
+   "theme": "spain",
+   "thumb": "photos/mad-alvia.jpg"
   },
   {
    "id": "vitoria",
-   "emoji": "🌳",
    "title": "Vitoria for kids",
    "title_es": "Vitoria para peques",
    "intro": "Our final destination.",
@@ -1241,11 +1240,11 @@
      "why_es": "Abre bien ojos y oídos: allí viven pájaros y ranas."
     }
    ],
-   "theme": "vitoria"
+   "theme": "vitoria",
+   "thumb": "photos/vi-virgen.jpg"
   },
   {
    "id": "spot-vitoria",
-   "emoji": "📸",
    "title": "Spot it! Vitoria",
    "title_es": "¡Adivina! Vitoria",
    "intro": "Look at the photo and pick the right name.",
@@ -1415,11 +1414,11 @@
      "why": "A leafy park close to the centre, great for a picnic.",
      "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
     }
-   ]
+   ],
+   "thumb": "photos/vi-wall.jpg"
   },
   {
    "id": "spot-madrid",
-   "emoji": "📸",
    "title": "Spot it! Madrid",
    "title_es": "¡Adivina! Madrid",
    "intro": "Look at the photo and pick the right name.",
@@ -1535,7 +1534,8 @@
      "why": "A giant palace in Madrid.",
      "why_es": "Un palacio gigante en Madrid."
     }
-   ]
+   ],
+   "thumb": "photos/mad-palace.jpg"
   }
  ]
 }

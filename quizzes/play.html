@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quiz – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -33,9 +33,9 @@
     const q = qs[i];
     const opts = text(q, "o").map((label, idx) => ({ label, right: idx === q.a }));
     const order = shuffle(opts);
-    root.innerHTML = `<p class="eyebrow eyebrow--dot">${quiz.emoji} ${pl(quiz, "title")}</p>
+    root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
       <div class="quiz__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${i}"><i style="width:${i / qs.length * 100}%"></i></div>
-      ${q.img ? `<img class="quiz__img" src="${ROOT}${q.img}" alt="" loading="eager">` : ""}
+      ${q.img ? `<img class="quiz__img" src="${ROOT}${q.img}" alt="" loading="eager">` : (quiz.thumb ? `<img class="quiz__img quiz__img--banner" src="${ROOT}${quiz.thumb}" alt="" loading="eager">` : "")}
       <div class="quiz__q"><span id="qtext">${text(q, "q")}</span><span id="spk"></span></div>
       <div class="quiz__opts" id="opts"></div><div class="quiz__fb" id="fb" hidden></div>
       <p class="cluster-gap"><button class="btn btn--lg" id="next" hidden></button></p>`;
@@ -51,7 +51,7 @@
         if (o.right) score++;
         const fb = document.getElementById("fb");
         fb.hidden = false;
-        fb.innerHTML = `<strong>${o.right ? (es ? "¡Correcto! 🎉" : "Correct! 🎉") : (es ? "¡Casi! 💪" : "Nearly! 💪")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
+        fb.innerHTML = `<strong>${o.right ? (es ? "¡Correcto!" : "Correct!") : (es ? "¡Casi!" : "Nearly!")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
         document.getElementById("fbspk").append(speakerButton(() => text(q, "why")));
         const n = document.getElementById("next");
         n.hidden = false; n.textContent = i + 1 < qs.length ? (es ? "Siguiente →" : "Next →") : (es ? "Ver mis estrellas" : "See my stars");
@@ -69,8 +69,8 @@
     best[quiz.id] = Math.max(best[quiz.id] || 0, stars);
     localStorage.setItem("spain27-quiz-best", JSON.stringify(best));
     const msg = es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`;
-    root.innerHTML = `<p class="eyebrow eyebrow--dot">${quiz.emoji} ${pl(quiz, "title")}</p>
-      <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${stars} / 3">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</p>
+    root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
+      <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${stars} / 3"><span class="star-on">${"★".repeat(stars)}</span><span class="star-off">${"☆".repeat(3 - stars)}</span></p>
       <p class="cluster"><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button>
       <a class="btn btn--ghost btn--lg" href="./">${es ? "Más cuestionarios" : "More quizzes"}</a></p>`;
     document.getElementById("again").onclick = () => { i = 0; score = 0; qs = quiz.draw ? shuffle(all).slice(0, quiz.draw) : all; show(); };

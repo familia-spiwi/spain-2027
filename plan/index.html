@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -36,7 +36,8 @@
   const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString(es ? "es-ES" : "en-NZ", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : tbc;
   const dayDiff = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
-  const leg = l => `<div class="leg leg--big">
+  const thumbFor = l => /Cathay/.test(l.airline) ? "cx350" : /Renfe/.test(l.airline) ? "mad-alvia" : "nz787";
+  const leg = l => `<div class="leg leg--big"><img class="leg__thumb" src="../photos/${thumbFor(l)}.jpg" alt="" loading="lazy">
       <div class="leg__route"><span class="leg__code">${e(l.fromCode || "")}</span> ${e(l.from)} → <span class="leg__code">${e(l.toCode || "")}</span> ${e(l.to)}</div>
       <div class="leg__times">${l.dep ? `<strong>${e(l.dep)}</strong> → <strong>${e(l.arr)}</strong>${l.arrDate ? ` <span class="chip chip--signal">${es ? "al día siguiente" : "next day"}</span>` : ""}` : `<span class="chip chip--signal">${es ? "por reservar" : "to book"}</span>`}</div>
       <div class="muted">${e(l.airline)}${l.flight ? " · " + e(l.flight) : ""}${l.aircraft ? " · " + e(l.aircraft) : ""}${l.duration ? " · " + e(l.duration) : ""}</div>
@@ -70,7 +71,7 @@
       <p class="muted">${e(pl(h, "city") || "")}</p>${h.notes ? `<p>${e(pl(h, "notes"))}</p>` : ""}
       ${h.link ? `<p><a class="btn btn--ghost" href="${e(h.link)}" target="_blank" rel="noopener">${es ? "Ver el hotel" : "View hotel"}</a></p>` : ""}</article>`).join("")
     : `<div class="empty">${es ? "Todavía no hay hoteles. Dile a Claude: «añade este hotel» y pega el enlace." : "No hotels yet. Tell Claude “add this hotel” and paste the link."}</div>`;
-  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card" data-theme="${({ "Hong Kong": "hk", "Madrid": "madrid", "Vitoria": "vitoria" })[a.place] || "trip"}"><span class="chip">${e(a.place)}</span>
+  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card" data-theme="${({ "Hong Kong": "hk", "Madrid": "madrid", "Vitoria": "vitoria" })[a.place] || "trip"}"><img class="plan-card__img" src="../${a.photo}" alt="" loading="lazy"><span class="chip">${e(a.place)}</span>
       <h3 style="margin-top:var(--sp-3)">${e(pl(a, "title"))}</h3><span class="chip chip--signal">idea</span></article>`).join("");
 </script>
 </body>

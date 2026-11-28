@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Airport adventure – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -30,20 +30,32 @@
   const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  const SV = (d) => `<svg class="step__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    doc: SV('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
+    bag: SV('<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3M4 13h16"/>'),
+    scan: SV('<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>'),
+    screen: SV('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+    plane: SV('<path d="M3 13l18-7-4 14-5-5-3 3v-5z"/>'),
+    land: SV('<path d="M3 17h18M5 12l12-5 2 4-14 3z"/>'),
+    walk: SV('<circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 11l-4 3M12 11l4 3M12 14l-3 6M12 14l3 6"/>'),
+    train: SV('<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>'),
+    flag: SV('<path d="M6 21V4M6 5h12l-3 4 3 4H6"/>')
+  };
   const DEPART = [
-    ["🛂", T("Check in", "Hacer el check-in"), T("Show your passport and get your boarding pass.", "Enseña tu pasaporte y recibe tu tarjeta de embarque.")],
-    ["🧳", T("Drop the big bag", "Dejar la maleta grande"), T("The big bag rides on a belt to the plane.", "La maleta grande viaja en una cinta hasta el avión.")],
-    ["🔍", T("Go through security", "Pasar el control de seguridad"), T("Bags go through the scanner and you walk through the arch.", "Las mochilas pasan por el escáner y tú pasas por el arco.")],
-    ["🖥️", T("Find your gate", "Buscar tu puerta de embarque"), T("Look at the big screen to find your flight and gate.", "Mira la pantalla grande para encontrar tu vuelo y tu puerta.")],
-    ["✈️", T("Board the plane", "Subir al avión"), T("Show your boarding pass and find your seat.", "Enseña tu tarjeta de embarque y busca tu asiento.")]
+    [IC.doc, T("Check in", "Hacer el check-in"), T("Show your passport and get your boarding pass.", "Enseña tu pasaporte y recibe tu tarjeta de embarque.")],
+    [IC.bag, T("Drop the big bag", "Dejar la maleta grande"), T("The big bag rides on a belt to the plane.", "La maleta grande viaja en una cinta hasta el avión.")],
+    [IC.scan, T("Go through security", "Pasar el control de seguridad"), T("Bags go through the scanner and you walk through the arch.", "Las mochilas pasan por el escáner y tú pasas por el arco.")],
+    [IC.screen, T("Find your gate", "Buscar tu puerta de embarque"), T("Look at the big screen to find your flight and gate.", "Mira la pantalla grande para encontrar tu vuelo y tu puerta.")],
+    [IC.plane, T("Board the plane", "Subir al avión"), T("Show your boarding pass and find your seat.", "Enseña tu tarjeta de embarque y busca tu asiento.")]
   ];
   const ARRIVE = [
-    ["🛬", T("The plane lands", "El avión aterriza"), T("The plane touches down and slows down.", "El avión toca la pista y frena.")],
-    ["🚶", T("Walk off the plane", "Bajar del avión"), T("Take your backpack and follow the signs.", "Coge tu mochila y sigue las señales.")],
-    ["🚝", T("Ride the little train", "Subir al trenecito"), T("A little train takes you from the Satellite to the main building.", "Un trenecito te lleva del Satélite al edificio principal.")],
-    ["🛂", T("Show your passport", "Enseñar el pasaporte"), T("A friendly officer says hello and checks your passport.", "Un agente simpático te saluda y mira tu pasaporte.")],
-    ["🧳", T("Collect your bags", "Recoger las maletas"), T("Watch the belt until your bag comes round.", "Mira la cinta hasta que llegue tu maleta.")],
-    ["👋", T("Say “¡Hola, España!”", "Decir «¡Hola, España!»"), T("Walk out of the doors. We are in Spain!", "Sal por las puertas. ¡Estamos en España!")]
+    [IC.land, T("The plane lands", "El avión aterriza"), T("The plane touches down and slows down.", "El avión toca la pista y frena.")],
+    [IC.walk, T("Walk off the plane", "Bajar del avión"), T("Take your backpack and follow the signs.", "Coge tu mochila y sigue las señales.")],
+    [IC.train, T("Ride the little train", "Subir al trenecito"), T("A little train takes you from the Satellite to the main building.", "Un trenecito te lleva del Satélite al edificio principal.")],
+    [IC.doc, T("Show your passport", "Enseñar el pasaporte"), T("A friendly officer says hello and checks your passport.", "Un agente simpático te saluda y mira tu pasaporte.")],
+    [IC.bag, T("Collect your bags", "Recoger las maletas"), T("Watch the belt until your bag comes round.", "Mira la cinta hasta que llegue tu maleta.")],
+    [IC.flag, T("Say “¡Hola, España!”", "Decir «¡Hola, España!»"), T("Walk out of the doors. We are in Spain!", "Sal por las puertas. ¡Estamos en España!")]
   ];
   const AIRPORTS = [
     { id: "dud", code: "DUD", name: "Dunedin", photo: "dud", theme: "nz", steps: DEPART, flight: L[0], fun: T("Dunedin Airport is small, so it is quick to walk through.", "El aeropuerto de Dunedin es pequeño, así que se recorre rápido.") },
@@ -79,7 +91,7 @@
     stage.innerHTML = `<p class="eyebrow eyebrow--dot">${a.code} · ${e(a.name)}</p>
       <img class="quiz__img" src="../${ph.file}" alt="${e(ph.name)}">${board}
       <p class="quiz__q"><span>${a.arrival ? T("Tap the steps in order. What happens first?", "Toca los pasos en orden. ¿Qué pasa primero?") : T("Tap the steps in order. What do we do first?", "Toca los pasos en orden. ¿Qué hacemos primero?")}</span><span id="aspk"></span></p>
-      <div class="steps" id="steps">${cards.map(i => `<button class="step" type="button" data-i="${i}"><span class="step__emoji" aria-hidden="true">${a.steps[i][0]}</span><span>${e(a.steps[i][1])}</span></button>`).join("")}</div>
+      <div class="steps" id="steps">${cards.map(i => `<button class="step" type="button" data-i="${i}">${a.steps[i][0]}<span>${e(a.steps[i][1])}</span></button>`).join("")}</div>
       <p class="quiz__fb" id="fb" hidden></p><p><button class="btn btn--ghost" id="back">${T("← Other airports", "← Otros aeropuertos")}</button></p>`;
     document.getElementById("aspk").append(speakerButton(() => a.steps.length ? T("Tap the steps in order, from first to last.", "Toca los pasos en orden, del primero al último.") : ""));
     document.getElementById("back").onclick = menu;
@@ -94,7 +106,7 @@
         if (next === a.steps.length) {
           const s = stamps(); if (!s.includes(a.id)) { s.push(a.id); localStorage.setItem(KEY, JSON.stringify(s)); }
           passport();
-          fb.innerHTML = `<strong>🎉 ${T("You did it! A stamp for your passport:", "¡Lo lograste! Un sello para tu pasaporte:")} ${a.code}</strong><br>${e(a.fun)}`;
+          fb.innerHTML = `<strong>${T("You did it! A stamp for your passport:", "¡Lo lograste! Un sello para tu pasaporte:")} ${a.code}</strong><br>${e(a.fun)}`;
         }
       } else { b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 700); fb.hidden = false; fb.textContent = T("Nearly! Think about what comes first. Try another one.", "¡Casi! Piensa qué va primero. Prueba con otro."); }
     }));

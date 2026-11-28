@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Time machine – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -47,7 +47,7 @@
     stopSpeaking();
     if (round >= pairs.length) return end();
     const [a, b] = pairs[round];
-    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${round + 1}/${pairs.length} · ⭐ ${score}</p>
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${round + 1}/${pairs.length} · ${T("Stars", "Estrellas")}: ${score}</p>
       <p class="quiz__q"><span>${T("Which is OLDER?", "¿Cuál es más ANTIGUO?")}</span><span id="tspk"></span></p>
       <div class="pick-grid">${card(a)}${card(b)}</div><p class="quiz__fb" id="fb" hidden></p>`;
     document.getElementById("tspk").append(speakerButton(() => T("Which is older? ", "¿Cuál es más antiguo? ") + a.name + ". " + T("Or", "O") + " " + b.name));
@@ -68,7 +68,7 @@
   function end() {
     const sorted = EV.slice().sort((x, y) => x.year - y.year);
     stage.innerHTML = `<h2>${T(`You got ${score} of ${pairs.length} stars on the first try!`, `¡Has ganado ${score} de ${pairs.length} estrellas a la primera!`)}</h2>
-      <p class="stars" aria-hidden="true">${"⭐".repeat(score)}</p>
+      <p class="stars" aria-hidden="true"><span class="star-on">${"★".repeat(score)}</span></p>
       <h3>${T("The timeline, oldest to newest", "La línea del tiempo, de la más antigua a la más nueva")}</h3>
       <ol class="timeline">${sorted.map(ev => `<li data-theme="${ev.theme}"><strong>${ev.year}</strong> ${e(ev.name)}</li>`).join("")}</ol>
       <p><button class="btn btn--lg" id="again">${T("Play again", "Jugar otra vez")}</button></p>`;

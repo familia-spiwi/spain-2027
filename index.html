@@ -8,7 +8,7 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=9">
+<link rel="stylesheet" href="./site/site.css?v=11">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="./site/shell.js?v=3"></script>
@@ -36,23 +36,23 @@
     <section class="block">
       <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
       <ol class="route">
-        <li data-theme="nz"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Dunedin → Auckland</div></li>
-        <li data-theme="hk"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
-        <li data-theme="madrid"><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
-        <li data-theme="vitoria"><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
+        <li data-theme="nz"><img class="route__img" src="./photos/dud.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Dunedin → Auckland</div></li>
+        <li data-theme="hk"><img class="route__img" src="./photos/nz787.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
+        <li data-theme="madrid"><img class="route__img" src="./photos/cx350.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
+        <li data-theme="vitoria"><img class="route__img" src="./photos/mad-alvia.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
       </ol>
     </section>
 
     <section class="block">
       <div class="grid-tiles">
         <a class="tile" href="./plan/">
-          <span class="tile__emoji" aria-hidden="true">🗺️</span>
+          <img class="place-cover" src="./photos/nz787.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Trip plan</span><span class="tile__title" data-lang="es" hidden>El viaje</span>
           <span class="tile__meta" data-lang="en">Two groups going, everyone coming home together: flights, hotels and things to do.</span>
           <span class="tile__meta" data-lang="es" hidden>Dos grupos de ida, todos juntos de vuelta: vuelos, hoteles y actividades.</span>
         </a>
         <a class="tile" href="./learn/">
-          <span class="tile__emoji" aria-hidden="true">🎓</span>
+          <img class="place-cover" src="./photos/hkg.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Learn</span><span class="tile__title" data-lang="es" hidden>Aprende</span>
           <span class="tile__meta" data-lang="en">The airports, the airlines, the Alvia train and the history of the places we will visit.</span>
           <span class="tile__meta" data-lang="es" hidden>Los aeropuertos, las aerolíneas, el tren Alvia y la historia de los lugares que visitaremos.</span>
@@ -64,13 +64,13 @@
           <span class="tile__meta" data-lang="es" hidden>Fotos de verdad de Hong Kong y Vitoria, y un reto de fotos.</span>
         </a>
         <a class="tile" href="./games/">
-          <span class="tile__emoji" aria-hidden="true">✈️</span>
+          <img class="place-cover" src="./photos/cx350.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Journey game</span><span class="tile__title" data-lang="es" hidden>Juego del viaje</span>
           <span class="tile__meta" data-lang="en">Fly the plane, ride the train and collect stars on the way to Vitoria.</span>
           <span class="tile__meta" data-lang="es" hidden>Pilota el avión, viaja en tren y recoge estrellas camino de Vitoria.</span>
         </a>
         <a class="tile" href="./quizzes/">
-          <span class="tile__emoji" aria-hidden="true">⭐</span>
+          <img class="place-cover" src="./photos/vi-sanmiguel.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Quizzes</span><span class="tile__title" data-lang="es" hidden>Preguntas</span>
           <span class="tile__meta" data-lang="en">Hong Kong, our airlines, Madrid, the Alvia train and Vitoria – made for a 7-year-old explorer.</span>
           <span class="tile__meta" data-lang="es" hidden>Hong Kong, nuestras aerolíneas, Madrid, el tren Alvia y Vitoria: pensadas para un explorador de 7 años.</span>

@@ -19,7 +19,7 @@ grid.innerHTML = mine.map(p => `<figure class="card photo-card">
     <button class="photo-card__btn" type="button" data-id="${p.id}" aria-label="${e(txt(p, "name"))} – ${es ? "ampliar" : "enlarge"}">
       <img src="${ROOT}${p.file}" alt="${e(txt(p, "name"))}" loading="lazy" width="1200" height="800"></button>
     <figcaption><strong>${e(txt(p, "name"))}</strong><br><span class="speak-row"><span>${e(txt(p, "caption"))}</span><span data-spk="${p.id}"></span></span>
-      <small class="muted">📷 ${e(short(p))}</small></figcaption></figure>`).join("");
+      <small class="muted">Photo: ${e(short(p))}</small></figcaption></figure>`).join("");
 mine.forEach(p => grid.querySelector(`[data-spk="${p.id}"]`).append(speakerButton(() => txt(p, "name") + ". " + txt(p, "caption"))));
 
 const dlg = document.getElementById("lightbox");
@@ -27,7 +27,7 @@ grid.addEventListener("click", ev => {
   const b = ev.target.closest(".photo-card__btn"); if (!b) return;
   const p = mine.find(x => x.id === b.dataset.id);
   dlg.querySelector("img").src = ROOT + p.file; dlg.querySelector("img").alt = txt(p, "name");
-  dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>📷 ${e(short(p))}</small>`;
+  dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>Photo: ${e(short(p))}</small>`;
   dlg.showModal();
 });
 dlg.addEventListener("click", ev => { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
@@ -43,7 +43,7 @@ function next() {
   const target = order[round];
   const choices = shuffle([target, ...shuffle(mine.filter(p => p.id !== target.id && txt(p, "name") !== txt(target, "name"))).slice(0, 3)]);
   const prompt = (es ? "Toca la foto de: " : "Tap the photo of: ") + txt(target, "name");
-  box.innerHTML = `<p class="eyebrow eyebrow--dot">${es ? "Reto de fotos" : "Photo challenge"} ${round + 1}/${order.length} · ⭐ ${stars}</p>
+  box.innerHTML = `<p class="eyebrow eyebrow--dot">${es ? "Reto de fotos" : "Photo challenge"} ${round + 1}/${order.length} · ${es ? "Estrellas" : "Stars"}: ${stars}</p>
     <p class="quiz__q"><span>${e(prompt)}</span><span id="pspk"></span></p>
     <div class="pick-grid">${choices.map(c => `<button class="pick" type="button" data-id="${c.id}"><img src="${ROOT}${c.file}" alt="${e(txt(c, "name"))}" loading="lazy"></button>`).join("")}</div>
     <p class="quiz__fb" id="pfb" hidden></p>`;
@@ -64,7 +64,7 @@ function next() {
 }
 function end() {
   box.innerHTML = `<h3>${es ? `¡Has ganado ${stars} de ${order.length} estrellas a la primera!` : `You got ${stars} of ${order.length} stars on the first try!`}</h3>
-    <p class="stars" aria-hidden="true">${"⭐".repeat(Math.min(stars, 8))}</p>
+    <p class="stars" aria-hidden="true"><span class="star-on">${"★".repeat(Math.min(stars, 8))}</span></p>
     <p><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button></p>`;
   document.getElementById("again").onclick = start;
 }

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quizzes – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=9">
+<link rel="stylesheet" href="../site/site.css?v=11">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -15,8 +15,8 @@
   <section class="block">
     <p class="eyebrow eyebrow--dot"><span data-lang="en">Quizzes</span><span data-lang="es" hidden>Preguntas</span></p>
     <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Quiz explorers</span><span data-lang="es" hidden>Exploradores de preguntas</span></h1>
-    <p class="lede" data-lang="en">Pick a quiz. Turn on read aloud (the gear button) and tap 🔊 to hear any question.</p>
-    <p class="lede" data-lang="es" hidden>Elige un cuestionario. Activa la lectura en voz alta (el botón del engranaje) y toca 🔊 para oír cada pregunta.</p>
+    <p class="lede" data-lang="en">Pick a quiz. Turn on read aloud (the gear button) and press the speaker button to hear any question.</p>
+    <p class="lede" data-lang="es" hidden>Elige un cuestionario. Activa la lectura en voz alta (el botón del engranaje) y pulsa el botón del altavoz para oír cada pregunta.</p>
   </section>
   <section class="block"><div id="list" class="grid-tiles"></div></section>
 </div></main>
@@ -27,9 +27,9 @@
   const best = JSON.parse(localStorage.getItem("spain27-quiz-best") || "{}");
   const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   document.getElementById("list").innerHTML = quizzes.map(q => `<a class="tile" data-theme="${q.theme}" href="./play.html?q=${q.id}">
-      <span class="tile__emoji" aria-hidden="true">${q.emoji}</span><span class="tile__title">${e(pl(q, "title"))}</span>
+      <img class="place-cover" src="../${q.thumb}" alt="" loading="lazy"><span class="tile__title">${e(pl(q, "title"))}</span>
       <span class="tile__meta">${e(pl(q, "intro"))}</span>
-      <span class="tile__meta">${best[q.id] != null ? "⭐".repeat(best[q.id]) + "☆".repeat(3 - best[q.id]) : (es ? "Aún sin jugar" : "Not played yet")}</span></a>`).join("");
+      <span class="tile__meta">${best[q.id] != null ? `<span class="star-on">${"★".repeat(best[q.id])}</span><span class="star-off">${"☆".repeat(3 - best[q.id])}</span>` : (es ? "Aún sin jugar" : "Not played yet")}</span></a>`).join("");
 </script>
 </body>
 </html>

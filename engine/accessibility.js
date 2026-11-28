@@ -385,11 +385,11 @@ function buildPanel(prefs, update) {
       ["any", L("Any", "Cualquiera")], ["female", L("Female", "Mujer")], ["male", L("Male", "Hombre")]], prefs.esGender || "any", v => update({ esGender: v })));
     voxEn.append(segmented(L("English voice", "Voz en inglés"), [
       ["any", L("Any", "Cualquiera")], ["female", L("Female", "Mujer")], ["male", L("Male", "Hombre")]], prefs.enGender || "any", v => update({ enGender: v })));
-    const testEn = el("button", "a11y-panel__reset", L("▶ Test English voice", "▶ Probar la voz en inglés"));
+    const testEn = el("button", "a11y-panel__reset", L("Test English voice", "Probar la voz en inglés"));
     testEn.type = "button";
     testEn.addEventListener("click", () => { ttsOn = true; speak("Hello! This is your reading voice. Let's explore together.", "en"); });
     voxEn.append(testEn);
-    const test = el("button", "a11y-panel__reset", L("▶ Test Spanish voice", "▶ Probar la voz en español"));
+    const test = el("button", "a11y-panel__reset", L("Test Spanish voice", "Probar la voz en español"));
     test.type = "button";
     test.addEventListener("click", () => { ttsOn = true; speak("Hola, soy tu voz en español. ¿Cómo estás hoy?", "es"); });
     voxEs.append(test);

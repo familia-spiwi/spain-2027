@@ -6,6 +6,7 @@ const V = "?v=1";
 const NAV = [
   ["home", "", "Home", "Inicio"],
   ["plan", "plan/", "Trip plan", "El viaje"],
+  ["learn", "learn/", "Learn", "Aprende"],
   ["places", "places/", "Places", "Lugares"],
   ["games", "games/", "Games", "Juegos"],
   ["quizzes", "quizzes/", "Quizzes", "Preguntas"],

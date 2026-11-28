@@ -175,3 +175,42 @@ html[data-tint="paper"] body::before, html[data-tint="paper"] body::after { disp
 .quiz__img { width: 100%; max-height: 22rem; object-fit: cover; aspect-ratio: 3 / 2; border-radius: var(--radius-lg); margin-bottom: var(--sp-4); background: var(--surface-2); }
 .photo-credit { font-size: var(--step--1); color: var(--ink-3); }
 @media (min-width: 40rem) { .pick-grid { gap: var(--sp-4); } }
+
+/* plan page */
+.leg--big { display: grid; gap: .3rem; }
+.leg__code { font-family: var(--font-data); font-size: var(--step--1); color: var(--accent); letter-spacing: .08em; }
+.leg__times { font-family: var(--font-display); font-size: var(--step-2); }
+.leg__note { background: var(--signal-wash); border-radius: var(--radius); padding: var(--sp-2) var(--sp-3); font-size: var(--step--1); margin: 0; }
+.todo { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
+.todo li { max-width: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--sp-3) var(--sp-4); }
+.todo label { display: flex; gap: var(--sp-3); align-items: flex-start; cursor: pointer; }
+.todo input { width: 1.3rem; height: 1.3rem; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+.todo input:checked + span { color: var(--ink-3); text-decoration: line-through; }
+
+/* learn + games */
+.learn-grid { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.learn-card { padding: 0; overflow: hidden; border-top: 4px solid var(--accent); }
+.learn-card__img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.learn-card__body { padding: var(--sp-4) var(--sp-5) var(--sp-5); }
+.learn-card h3 { font-size: var(--step-1); display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.learn-card ul { padding-left: 1.2rem; display: grid; gap: var(--sp-2); margin-block: var(--sp-3); }
+.learn-card li { max-width: none; font-size: var(--step-0); }
+.learn-card__fact { background: var(--accent-wash); border-radius: var(--radius); padding: var(--sp-3); }
+.passport { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-bottom: var(--sp-4); }
+.stamp { border: 2px dashed var(--line-strong); border-radius: 99px; padding: .2em .9em; font-family: var(--font-data); font-weight: 700; color: var(--ink-3); transform: rotate(-3deg); }
+.stamp.is-on { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-wash); }
+.pick--labelled { display: flex; flex-direction: column; text-align: left; font: inherit; color: var(--ink); }
+.pick__label { padding: var(--sp-2) var(--sp-3) var(--sp-3); font-weight: 600; font-size: var(--step-0); }
+.steps { display: grid; gap: var(--sp-3); margin-top: var(--sp-4); }
+.step { display: flex; align-items: center; gap: var(--sp-3); text-align: left; font: inherit; font-size: var(--step-1); font-weight: 600; padding: var(--sp-3) var(--sp-4); min-height: 56px; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--line-strong); border-radius: var(--radius-lg); }
+.step:hover:not(:disabled) { border-color: var(--accent); }
+.step__emoji { font-size: 1.8rem; }
+.step__n { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.step.is-done { border-color: var(--positive, #23805F); background: color-mix(in srgb, var(--positive, #23805F) 12%, var(--surface)); cursor: default; }
+.step.is-wrong { border-color: var(--negative, #C0392F); animation: shake calc(.4s * var(--motion)) 1; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.flightboard { background: #111; color: #FFD34D; font-family: var(--font-data); border-radius: var(--radius); padding: var(--sp-2) var(--sp-4); display: inline-block; }
+.timeline { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
+.timeline li { max-width: none; border-left: 6px solid var(--accent); padding: var(--sp-2) var(--sp-4); background: var(--surface); border-radius: var(--radius); }
+.timeline strong { color: var(--accent); margin-right: var(--sp-2); }

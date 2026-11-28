@@ -6,18 +6,23 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=6">
+<link rel="stylesheet" href="../site/site.css?v=7">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=2"></script>
+<script type="module" src="../site/shell.js?v=3"></script>
 </head>
 <body data-nav="plan">
 <main id="main"><div class="shell">
   <section class="block">
-    <p class="eyebrow eyebrow--dot"><span data-lang="en">Trip plan</span><span data-lang="es" hidden>El viaje</span></p>
-    <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Two groups out, one group home</span><span data-lang="es" hidden>Dos grupos de ida, un grupo de vuelta</span></h1>
-    <p class="lede" data-lang="en">Flights, hotels and things to do. Ask Claude to add to this page any time.</p>
-    <p class="lede" data-lang="es" hidden>Vuelos, hoteles y actividades. Pídele a Claude que añada cosas aquí cuando quieras.</p>
+    <p class="eyebrow eyebrow--dot"><span data-lang="en">For the grown-ups</span><span data-lang="es" hidden>Para los mayores</span></p>
+    <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Trip plan: two groups out, one group home</span><span data-lang="es" hidden>Plan del viaje: dos grupos de ida, un grupo de vuelta</span></h1>
+    <p class="lede" data-lang="en">All times are local. Flights come from the e-tickets; hotels and trains are still to book. Ask Claude to add anything.</p>
+    <p class="lede" data-lang="es" hidden>Todas las horas son locales. Los vuelos vienen de los billetes electrónicos; faltan por reservar hoteles y trenes. Pídele a Claude que añada lo que haga falta.</p>
   </section>
+
+  <section class="block"><h2><span data-lang="en">At a glance</span><span data-lang="es" hidden>De un vistazo</span></h2><div id="glance" class="plan-list"></div></section>
+  <section class="block"><h2><span data-lang="en">To do</span><span data-lang="es" hidden>Por hacer</span></h2>
+    <p class="muted" data-lang="en">Ticks are saved on this device only.</p><p class="muted" data-lang="es" hidden>Las marcas se guardan solo en este dispositivo.</p>
+    <ul class="todo" id="todo"></ul></section>
   <section class="block"><h2><span data-lang="en">Flights and trains</span><span data-lang="es" hidden>Vuelos y trenes</span></h2><div id="groups" class="plan-list"></div><div id="together" class="cluster-gap"></div></section>
   <section class="block"><h2><span data-lang="en">Hotels</span><span data-lang="es" hidden>Hoteles</span></h2><div id="hotels" class="plan-list"></div></section>
   <section class="block"><h2><span data-lang="en">Things to do</span><span data-lang="es" hidden>Qué hacer</span></h2><div id="acts" class="plan-list"></div></section>
@@ -28,21 +33,45 @@
   const trip = await fetch("../data/trip.json").then(r => r.json());
   const e = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tbc = es ? "por confirmar" : "to be confirmed";
-  const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString(es ? "es-ES" : "en-NZ", { day: "numeric", month: "long", year: "numeric" }) : tbc;
-  const legs = ls => ls.map(l => `<div class="leg"><span class="leg__route">${e(l.from)} → ${e(l.to)}</span>
-      <span class="muted">${e(l.airline || "")}${l.flight ? " · " + e(l.flight) : ""}</span><span class="chip">${fmt(l.date)}</span></div>`).join("");
+  const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString(es ? "es-ES" : "en-NZ", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : tbc;
+  const dayDiff = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+
+  const leg = l => `<div class="leg leg--big">
+      <div class="leg__route"><span class="leg__code">${e(l.fromCode || "")}</span> ${e(l.from)} → <span class="leg__code">${e(l.toCode || "")}</span> ${e(l.to)}</div>
+      <div class="leg__times">${l.dep ? `<strong>${e(l.dep)}</strong> → <strong>${e(l.arr)}</strong>${l.arrDate ? ` <span class="chip chip--signal">${es ? "al día siguiente" : "next day"}</span>` : ""}` : `<span class="chip chip--signal">${es ? "por reservar" : "to book"}</span>`}</div>
+      <div class="muted">${e(l.airline)}${l.flight ? " · " + e(l.flight) : ""}${l.aircraft ? " · " + e(l.aircraft) : ""}${l.duration ? " · " + e(l.duration) : ""}</div>
+      ${l.termFrom || l.termTo ? `<div class="muted">${e(l.termFrom || "")}${l.termFrom && l.termTo ? " → " : ""}${e(l.termTo || "")}</div>` : ""}
+      <span class="chip">${fmt(l.date)}</span>
+      ${l.note ? `<p class="leg__note">${e(es ? (l.note_es || l.note) : l.note)}</p>` : ""}</div>`;
+
+  /* at a glance */
+  const g1 = trip.groups[0].legs, g2 = trip.groups[1].legs, ret = trip.returnTogether.legs;
+  const hkOut = g => dayDiff(g[1].date, g[2].date);
+  const hkBack = dayDiff(ret[0].arrDate, ret[1].date);
+  const spain = g => dayDiff(g[2].date, ret[0].date);
+  const n = es ? "noches" : "nights";
+  document.getElementById("glance").innerHTML = [
+    [es ? "Grupo 1" : "Group 1", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1)} ${n} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
+    [es ? "Grupo 2" : "Group 2", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2)} ${n} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
+    [es ? "Vuelta juntos" : "Home together", `${fmt(ret[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkBack} ${n}`]
+  ].map(([t, a, b]) => `<article class="card plan-card"><h3>${e(t)}</h3><p><strong>${e(a)}</strong></p><p class="muted">${e(b)}</p></article>`).join("");
+
+  /* checklist */
+  const KEY = "spain27-todo", saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  const tl = document.getElementById("todo");
+  tl.innerHTML = trip.todo.map(t => `<li><label><input type="checkbox" data-id="${t.id}" ${saved[t.id] ? "checked" : ""}> <span>${e(pl(t, "text"))}</span></label></li>`).join("");
+  tl.addEventListener("change", ev => { saved[ev.target.dataset.id] = ev.target.checked; localStorage.setItem(KEY, JSON.stringify(saved)); });
+
   document.getElementById("groups").innerHTML = trip.groups.map(g => `<article class="card plan-card"><h3>${e(pl(g, "name"))}</h3>
-      <p class="muted">${e(pl(g, "who"))}</p>${legs(g.legs)}</article>`).join("");
+      <p class="muted">${e(pl(g, "who"))}</p>${g.legs.map(leg).join("")}</article>`).join("");
   const rt = trip.returnTogether;
-  document.getElementById("together").innerHTML = `<article class="card plan-card"><h3>${e(pl(rt, "title"))}</h3>` +
-    (rt.legs.length ? legs(rt.legs) : `<p class="muted">${es ? "Aún no hay vuelos de vuelta añadidos." : "No return flights added yet."}</p>`) + `</article>`;
+  document.getElementById("together").innerHTML = `<article class="card plan-card"><h3>${e(pl(rt, "title"))}</h3>` + rt.legs.map(leg).join("") + `</article>`;
   document.getElementById("hotels").innerHTML = trip.hotels.length ? trip.hotels.map(h => `<article class="card plan-card"><h3>${e(pl(h, "name"))}</h3>
       <p class="muted">${e(pl(h, "city") || "")}</p>${h.notes ? `<p>${e(pl(h, "notes"))}</p>` : ""}
       ${h.link ? `<p><a class="btn btn--ghost" href="${e(h.link)}" target="_blank" rel="noopener">${es ? "Ver el hotel" : "View hotel"}</a></p>` : ""}</article>`).join("")
     : `<div class="empty">${es ? "Todavía no hay hoteles. Dile a Claude: «añade este hotel» y pega el enlace." : "No hotels yet. Tell Claude “add this hotel” and paste the link."}</div>`;
-  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card" data-theme="${({"Hong Kong":"hk","Madrid":"madrid","Vitoria":"vitoria"})[a.place] || "trip"}"><span class="chip">${e(a.place)}</span>
-      <h3 style="margin-top:var(--sp-3)">${e(pl(a, "title"))}</h3>
-      <span class="chip chip--signal">${a.status === "idea" ? (es ? "idea" : "idea") : e(a.status)}</span></article>`).join("");
+  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card" data-theme="${({ "Hong Kong": "hk", "Madrid": "madrid", "Vitoria": "vitoria" })[a.place] || "trip"}"><span class="chip">${e(a.place)}</span>
+      <h3 style="margin-top:var(--sp-3)">${e(pl(a, "title"))}</h3><span class="chip chip--signal">idea</span></article>`).join("");
 </script>
 </body>
 </html>

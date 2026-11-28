@@ -1,0 +1,254 @@
+{
+ "groups": [
+  {
+   "id": "airport",
+   "title": "Airports",
+   "title_es": "Aeropuertos"
+  },
+  {
+   "id": "airline",
+   "title": "Airlines",
+   "title_es": "Aerolíneas"
+  },
+  {
+   "id": "train",
+   "title": "The train",
+   "title_es": "El tren"
+  },
+  {
+   "id": "history",
+   "title": "A trip through time",
+   "title_es": "Un viaje en el tiempo"
+  }
+ ],
+ "topics": [
+  {
+   "id": "dud",
+   "group": "airport",
+   "theme": "nz",
+   "emoji": "🛫",
+   "photo": "dud",
+   "title": "Dunedin Airport (DUD)",
+   "title_es": "Aeropuerto de Dunedin (DUD)",
+   "bullets": [
+    "Our adventure starts here!",
+    "Dunedin Airport is in a place called Momona, a drive from the city.",
+    "Every airport has a secret code of three letters. Dunedin's code is D-U-D.",
+    "Our first plane is an Air New Zealand Airbus A320. It flies to Auckland in 1 hour 50 minutes."
+   ],
+   "bullets_es": [
+    "¡Nuestra aventura empieza aquí!",
+    "El aeropuerto de Dunedin está en un lugar llamado Momona, a un trayecto en coche de la ciudad.",
+    "Cada aeropuerto tiene un código secreto de tres letras. El de Dunedin es D-U-D.",
+    "Nuestro primer avión es un Airbus A320 de Air New Zealand. Vuela a Auckland en 1 hora y 50 minutos."
+   ],
+   "fact": "A small airport is quick to walk through, so we can be at the gate in no time.",
+   "fact_es": "Un aeropuerto pequeño se recorre rápido, así que llegamos enseguida a la puerta de embarque."
+  },
+  {
+   "id": "akl",
+   "group": "airport",
+   "theme": "nz",
+   "emoji": "🛬",
+   "photo": "akl",
+   "title": "Auckland Airport (AKL)",
+   "title_es": "Aeropuerto de Auckland (AKL)",
+   "bullets": [
+    "Auckland Airport is the biggest airport in New Zealand.",
+    "It has two terminals. The Domestic terminal is for flights inside New Zealand. The International terminal is for flights to other countries.",
+    "We land at the Domestic terminal and sleep one night in Auckland.",
+    "Next morning we go to the International terminal for our long flight to Hong Kong."
+   ],
+   "bullets_es": [
+    "El aeropuerto de Auckland es el más grande de Nueva Zelanda.",
+    "Tiene dos terminales. La terminal Doméstica es para vuelos dentro de Nueva Zelanda. La terminal Internacional es para vuelos a otros países.",
+    "Aterrizamos en la terminal Doméstica y dormimos una noche en Auckland.",
+    "A la mañana siguiente vamos a la terminal Internacional para nuestro vuelo largo a Hong Kong."
+   ],
+   "fact": "Domestic means inside your own country. International means between countries.",
+   "fact_es": "Doméstico significa dentro de tu propio país. Internacional significa entre países."
+  },
+  {
+   "id": "hkg",
+   "group": "airport",
+   "theme": "hk",
+   "emoji": "🏝️",
+   "photo": "hkg",
+   "title": "Hong Kong Airport (HKG)",
+   "title_es": "Aeropuerto de Hong Kong (HKG)",
+   "bullets": [
+    "Hong Kong's airport is built on an island that people flattened and made bigger.",
+    "It is right next to Lantau Island, where the Big Buddha sits.",
+    "Its code is H-K-G. We land at Terminal 1.",
+    "Planes land here from all over the world, and many carry cargo too."
+   ],
+   "bullets_es": [
+    "El aeropuerto de Hong Kong está construido sobre una isla que la gente allanó y agrandó.",
+    "Está justo al lado de la isla de Lantau, donde está sentado el Gran Buda.",
+    "Su código es H-K-G. Aterrizamos en la Terminal 1.",
+    "Aquí aterrizan aviones de todo el mundo, y muchos llevan también mercancías."
+   ],
+   "fact": "People made new land from the sea to build it. Imagine building an island!",
+   "fact_es": "La gente creó tierra nueva en el mar para construirlo. ¡Imagina construir una isla!"
+  },
+  {
+   "id": "mad",
+   "group": "airport",
+   "theme": "madrid",
+   "emoji": "🌈",
+   "photo": "mad",
+   "title": "Madrid Airport (MAD)",
+   "title_es": "Aeropuerto de Madrid (MAD)",
+   "bullets": [
+    "Madrid's airport is called Madrid-Barajas. Its code is M-A-D.",
+    "Terminal 4 has a wavy ceiling covered in bamboo, and bright coloured beams.",
+    "We land at Terminal 4 Satellite. A little train carries us to the main building.",
+    "From here we take the Alvia train to Vitoria."
+   ],
+   "bullets_es": [
+    "El aeropuerto de Madrid se llama Madrid-Barajas. Su código es M-A-D.",
+    "La Terminal 4 tiene un techo ondulado cubierto de bambú y vigas de colores vivos.",
+    "Aterrizamos en la Terminal 4 Satélite. Un trenecito nos lleva al edificio principal.",
+    "Desde aquí tomamos el tren Alvia a Vitoria."
+   ],
+   "fact": "The ceiling looks like waves, and the colours change from one end to the other.",
+   "fact_es": "El techo parece olas, y los colores cambian de un extremo al otro."
+  },
+  {
+   "id": "airnz",
+   "group": "airline",
+   "theme": "nz",
+   "emoji": "🌿",
+   "photo": "nz787",
+   "title": "Air New Zealand",
+   "title_es": "Air New Zealand",
+   "bullets": [
+    "Air New Zealand is New Zealand's own airline.",
+    "Its logo is a koru. A koru is a curly young fern. It means new life.",
+    "To Hong Kong we fly in a Boeing 787-9. It is nicknamed the Dreamliner.",
+    "That flight is called NZ 81. It takes 11 hours and 35 minutes."
+   ],
+   "bullets_es": [
+    "Air New Zealand es la aerolínea de Nueva Zelanda.",
+    "Su logotipo es un koru. Un koru es un helecho joven enroscado. Significa vida nueva.",
+    "A Hong Kong volamos en un Boeing 787-9. Lo llaman el Dreamliner.",
+    "Ese vuelo se llama NZ 81. Dura 11 horas y 35 minutos."
+   ],
+   "fact": "On the way home we fly NZ 80 from Hong Kong, and then NZ 675 from Auckland to Dunedin.",
+   "fact_es": "A la vuelta volamos en el NZ 80 desde Hong Kong, y luego en el NZ 675 de Auckland a Dunedin."
+  },
+  {
+   "id": "cathay",
+   "group": "airline",
+   "theme": "hk",
+   "emoji": "🪽",
+   "photo": "cx350",
+   "title": "Cathay Pacific",
+   "title_es": "Cathay Pacific",
+   "bullets": [
+    "Cathay Pacific is the airline of Hong Kong.",
+    "Its logo is a brushwing, a wing painted with one brush stroke. The planes are white with green.",
+    "To Madrid we fly an Airbus A350-900. The flight is CX 315.",
+    "It leaves just after midnight and flies for 14 hours and 30 minutes. We eat dinner and breakfast on board!"
+   ],
+   "bullets_es": [
+    "Cathay Pacific es la aerolínea de Hong Kong.",
+    "Su logotipo es un brushwing, un ala pintada con un solo trazo de pincel. Los aviones son blancos y verdes.",
+    "A Madrid volamos en un Airbus A350-900. El vuelo es el CX 315.",
+    "Sale justo después de medianoche y vuela 14 horas y 30 minutos. ¡Cenamos y desayunamos a bordo!"
+   ],
+   "fact": "This is our longest flight. We will sleep, watch films and stretch our legs.",
+   "fact_es": "Es nuestro vuelo más largo. Dormiremos, veremos películas y estiraremos las piernas."
+  },
+  {
+   "id": "alvia",
+   "group": "train",
+   "theme": "spain",
+   "emoji": "🚆",
+   "photo": "mad-alvia",
+   "title": "The Alvia train",
+   "title_es": "El tren Alvia",
+   "bullets": [
+    "Alvia trains are fast trains. They are run by Renfe, Spain's railway company.",
+    "Our train goes from Madrid to Vitoria-Gasteiz, in the north of Spain.",
+    "The trip takes a few hours. We can look out of the window, read and have a snack.",
+    "In Spanish, train is “tren” and station is “estación”."
+   ],
+   "bullets_es": [
+    "Los Alvia son trenes rápidos. Los lleva Renfe, la compañía de ferrocarril de España.",
+    "Nuestro tren va de Madrid a Vitoria-Gasteiz, en el norte de España.",
+    "El viaje dura unas horas. Podemos mirar por la ventana, leer y merendar.",
+    "En español, tren es «tren» y estación es «estación»."
+   ],
+   "fact": "Keep your ticket safe. You need it to get on the train!",
+   "fact_es": "Guarda bien tu billete. ¡Lo necesitas para subir al tren!"
+  },
+  {
+   "id": "hk-history",
+   "group": "history",
+   "theme": "hk",
+   "emoji": "⛵",
+   "photo": "hk-taio",
+   "title": "Hong Kong long ago",
+   "title_es": "Hong Kong hace mucho tiempo",
+   "bullets": [
+    "Long ago, many people in Hong Kong were fishers. They lived in small villages by the sea.",
+    "The name Hong Kong is often said to mean “Fragrant Harbour”.",
+    "Then Hong Kong was ruled by Britain for a long time, and in 1997 it became part of China again, with its own special rules.",
+    "The Peak Tram opened in 1888. The trams on the streets began in 1904. The Big Buddha was finished in 1993."
+   ],
+   "bullets_es": [
+    "Hace mucho tiempo, muchas personas de Hong Kong eran pescadores. Vivían en pequeños pueblos junto al mar.",
+    "A menudo se dice que el nombre Hong Kong significa «Puerto Fragante».",
+    "Después Hong Kong estuvo gobernado por Gran Bretaña durante mucho tiempo y en 1997 volvió a ser parte de China, con sus propias normas especiales.",
+    "El tranvía del Peak se abrió en 1888. Los tranvías de las calles empezaron en 1904. El Gran Buda se terminó en 1993."
+   ],
+   "fact": "A city can have old things and new things at the same time. Look for both!",
+   "fact_es": "Una ciudad puede tener cosas antiguas y nuevas a la vez. ¡Busca las dos!"
+  },
+  {
+   "id": "madrid-history",
+   "group": "history",
+   "theme": "madrid",
+   "emoji": "🐻",
+   "photo": "mad-bear",
+   "title": "Madrid, the capital",
+   "title_es": "Madrid, la capital",
+   "bullets": [
+    "Madrid became the capital of Spain in 1561. The capital is the most important city of a country.",
+    "The symbol of Madrid is a bear leaning on a strawberry tree.",
+    "There is a statue of the bear and the tree in the Puerta del Sol."
+   ],
+   "bullets_es": [
+    "Madrid se convirtió en la capital de España en 1561. La capital es la ciudad más importante de un país.",
+    "El símbolo de Madrid es un oso apoyado en un madroño.",
+    "Hay una estatua del oso y el madroño en la Puerta del Sol."
+   ],
+   "fact": "Look for the bear when you are in Madrid!",
+   "fact_es": "¡Busca al oso cuando estés en Madrid!"
+  },
+  {
+   "id": "vitoria-history",
+   "group": "history",
+   "theme": "vitoria",
+   "emoji": "🏰",
+   "photo": "vi-correria",
+   "title": "Vitoria-Gasteiz long ago",
+   "title_es": "Vitoria-Gasteiz hace mucho tiempo",
+   "bullets": [
+    "Before it was a city, Gasteiz was a small village on a hill.",
+    "In the year 1181 King Sancho VI of Navarre founded a new town there called Nueva Victoria.",
+    "The old town is shaped like an almond and had walls around it. Parts of the wall are still there.",
+    "That was more than 800 years ago!"
+   ],
+   "bullets_es": [
+    "Antes de ser una ciudad, Gasteiz era un pueblo pequeño en una colina.",
+    "En el año 1181 el rey Sancho VI de Navarra fundó allí una villa nueva llamada Nueva Victoria.",
+    "El casco antiguo tiene forma de almendra y estaba rodeado por murallas. Todavía quedan partes de la muralla.",
+    "¡De eso hace más de 800 años!"
+   ],
+   "fact": "Walk along the old streets and try to find the medieval wall.",
+   "fact_es": "Pasea por las calles antiguas e intenta encontrar la muralla medieval."
+  }
+ ]
+}

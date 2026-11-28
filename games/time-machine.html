@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Time machine – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=7">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=3"></script>
+</head>
+<body data-nav="games">
+<main id="main"><div class="shell"><section class="block game">
+  <p class="eyebrow eyebrow--dot"><span data-lang="en">Time machine</span><span data-lang="es" hidden>Máquina del tiempo</span></p>
+  <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Which came first?</span><span data-lang="es" hidden>¿Qué fue primero?</span></h1>
+  <p class="lede" data-lang="en">Two things from our trip. Tap the one that is OLDER.</p>
+  <p class="lede" data-lang="es" hidden>Dos cosas de nuestro viaje. Toca la más ANTIGUA.</p>
+  <div id="stage" class="card"></div>
+</section></div></main>
+<script type="module">
+  import { getLang } from "../engine/i18n.js?v=1";
+  import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+  const es = getLang() === "es";
+  const T = (en, esp) => es ? esp : en;
+  const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
+  const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const EV = [
+    { year: 1181, photo: "vi-correria", theme: "vitoria", name: T("Vitoria is founded", "Se funda Vitoria"), line: T("King Sancho VI of Navarre founded the new town of Vitoria.", "El rey Sancho VI de Navarra fundó la villa nueva de Vitoria.") },
+    { year: 1561, photo: "mad-bear", theme: "madrid", name: T("Madrid becomes the capital", "Madrid se convierte en la capital"), line: T("Madrid became the capital of Spain.", "Madrid se convirtió en la capital de España.") },
+    { year: 1888, photo: "hk-peaktram", theme: "hk", name: T("The Peak Tram opens", "Se abre el tranvía del Peak"), line: T("The Peak Tram started carrying people up Victoria Peak.", "El tranvía del Peak empezó a subir gente a Victoria Peak.") },
+    { year: 1904, photo: "hk-tram", theme: "hk", name: T("Trams start in Hong Kong", "Empiezan los tranvías en Hong Kong"), line: T("The double-decker trams began rolling along the streets.", "Los tranvías de dos pisos empezaron a rodar por las calles.") },
+    { year: 1993, photo: "hk-buddha", theme: "hk", name: T("The Big Buddha is finished", "Se termina el Gran Buda"), line: T("The giant bronze Big Buddha was finished on Lantau Island.", "Se terminó el gigantesco Gran Buda de bronce en la isla de Lantau.") }
+  ];
+  const stage = document.getElementById("stage");
+  const ROUNDS = 8;
+  let round = 0, score = 0, pairs = [];
+  function mkPairs() {
+    const all = [];
+    for (let i = 0; i < EV.length; i++) for (let j = i + 1; j < EV.length; j++) all.push([EV[i], EV[j]]);
+    return shuffle(all).slice(0, ROUNDS).map(p => shuffle(p));
+  }
+  const card = ev => { const ph = P.find(p => p.id === ev.photo); return `<button class="pick pick--labelled" type="button" data-year="${ev.year}" data-theme="${ev.theme}"><img src="../${ph.file}" alt=""><span class="pick__label">${e(ev.name)}</span></button>`; };
+  function start() { pairs = mkPairs(); round = 0; score = 0; show(); }
+  function show() {
+    stopSpeaking();
+    if (round >= pairs.length) return end();
+    const [a, b] = pairs[round];
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${round + 1}/${pairs.length} · ⭐ ${score}</p>
+      <p class="quiz__q"><span>${T("Which is OLDER?", "¿Cuál es más ANTIGUO?")}</span><span id="tspk"></span></p>
+      <div class="pick-grid">${card(a)}${card(b)}</div><p class="quiz__fb" id="fb" hidden></p>`;
+    document.getElementById("tspk").append(speakerButton(() => T("Which is older? ", "¿Cuál es más antiguo? ") + a.name + ". " + T("Or", "O") + " " + b.name));
+    let tries = 0;
+    stage.querySelectorAll(".pick").forEach(btn => btn.addEventListener("click", () => {
+      const fb = document.getElementById("fb"); fb.hidden = false;
+      const older = Math.min(a.year, b.year);
+      if (+btn.dataset.year === older) {
+        btn.classList.add("is-right"); if (tries === 0) score++;
+        stage.querySelectorAll(".pick").forEach(x => x.disabled = true);
+        const o = a.year === older ? a : b, n = a.year === older ? b : a;
+        fb.innerHTML = `<strong>${T("Yes!", "¡Sí!")}</strong> ${e(o.name)}: <strong>${o.year}</strong>. ${e(n.name)}: <strong>${n.year}</strong>. ${T("That is", "Son")} ${n.year - o.year} ${T("years apart.", "años de diferencia.")}<span id="tsp"></span><br><button class="btn" id="nx">${T("Next →", "Siguiente →")}</button>`;
+        document.getElementById("tsp").append(speakerButton(() => o.line));
+        const nx = document.getElementById("nx"); nx.focus(); nx.onclick = () => { round++; show(); };
+      } else { tries++; btn.classList.add("is-wrong"); btn.disabled = true; fb.textContent = T("Nearly! The other one is older. Try again.", "¡Casi! El otro es más antiguo. Inténtalo otra vez."); }
+    }));
+  }
+  function end() {
+    const sorted = EV.slice().sort((x, y) => x.year - y.year);
+    stage.innerHTML = `<h2>${T(`You got ${score} of ${pairs.length} stars on the first try!`, `¡Has ganado ${score} de ${pairs.length} estrellas a la primera!`)}</h2>
+      <p class="stars" aria-hidden="true">${"⭐".repeat(score)}</p>
+      <h3>${T("The timeline, oldest to newest", "La línea del tiempo, de la más antigua a la más nueva")}</h3>
+      <ol class="timeline">${sorted.map(ev => `<li data-theme="${ev.theme}"><strong>${ev.year}</strong> ${e(ev.name)}</li>`).join("")}</ol>
+      <p><button class="btn btn--lg" id="again">${T("Play again", "Jugar otra vez")}</button></p>`;
+    document.getElementById("again").onclick = start;
+  }
+  start();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Learn – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=7">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=3"></script>
+</head>
+<body data-nav="learn">
+<main id="main"><div class="shell">
+  <section class="block">
+    <p class="eyebrow eyebrow--dot"><span data-lang="en">Learn</span><span data-lang="es" hidden>Aprende</span></p>
+    <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Get ready for our journey</span><span data-lang="es" hidden>Prepárate para nuestro viaje</span></h1>
+    <p class="lede" data-lang="en">Meet the airports, the airlines, the train and the places. Press 🔊 on a card and it reads to you.</p>
+    <p class="lede" data-lang="es" hidden>Conoce los aeropuertos, las aerolíneas, el tren y los lugares. Pulsa 🔊 en una tarjeta y te la lee.</p>
+    <p class="cluster"><a class="btn" href="../quizzes/play.html?q=airports"><span data-lang="en">Airport quiz</span><span data-lang="es" hidden>Cuestionario de aeropuertos</span></a>
+      <a class="btn btn--ghost" href="../games/airport.html"><span data-lang="en">Airport adventure game</span><span data-lang="es" hidden>Juego: aventura en el aeropuerto</span></a>
+      <a class="btn btn--ghost" href="../games/time-machine.html"><span data-lang="en">Time machine game</span><span data-lang="es" hidden>Juego: máquina del tiempo</span></a></p>
+  </section>
+  <div id="topics"></div>
+  <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
+</div></main>
+<script type="module">
+  import { getLang } from "../engine/i18n.js?v=1";
+  import { speakerButton } from "../engine/accessibility.js?v=1";
+  const es = getLang() === "es";
+  const L = await fetch("../data/learn.json").then(r => r.json());
+  const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
+  const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const t = (o, f) => (es ? o[f + "_es"] : null) ?? o[f];
+  const root = document.getElementById("topics");
+  const speakers = [];
+  root.innerHTML = L.groups.map(g => `<section class="block"><h2>${e(t(g, "title"))}</h2><div class="learn-grid">` +
+    L.topics.filter(x => x.group === g.id).map(x => {
+      const ph = P.find(p => p.id === x.photo);
+      const bl = t(x, "bullets");
+      return `<article class="card learn-card" data-theme="${x.theme}" id="${x.id}">
+        ${ph ? `<img class="learn-card__img" src="../${ph.file}" alt="${e(t(ph, "name"))}" loading="lazy">` : ""}
+        <div class="learn-card__body">
+          <h3><span aria-hidden="true">${x.emoji}</span> ${e(t(x, "title"))} <span data-spk="${x.id}"></span></h3>
+          <ul>${bl.map(b => `<li>${e(b)}</li>`).join("")}</ul>
+          <p class="learn-card__fact"><strong>${es ? "¿Sabías que…?" : "Did you know?"}</strong> ${e(t(x, "fact"))}</p>
+          ${ph ? `<small class="photo-credit">📷 ${e(ph.author)}, ${e(ph.license)}</small>` : ""}
+        </div></article>`;
+    }).join("") + `</div></section>`).join("");
+  L.topics.forEach(x => root.querySelector(`[data-spk="${x.id}"]`).append(speakerButton(() => t(x, "title") + ". " + t(x, "bullets").join(" ") + " " + t(x, "fact"))));
+</script>
+</body>
+</html>

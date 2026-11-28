@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nz" data-tint="paper" data-text-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Airport adventure – Spain 2027</title>
+<link rel="stylesheet" href="../engine/style.css?v=1">
+<link rel="stylesheet" href="../site/site.css?v=7">
+<script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
+<script type="module" src="../site/shell.js?v=3"></script>
+</head>
+<body data-nav="games">
+<main id="main"><div class="shell"><section class="block game">
+  <p class="eyebrow eyebrow--dot"><span data-lang="en">Airport adventure</span><span data-lang="es" hidden>Aventura en el aeropuerto</span></p>
+  <h1 style="margin-top:var(--sp-3)"><span data-lang="en">What happens at the airport?</span><span data-lang="es" hidden>¿Qué pasa en el aeropuerto?</span></h1>
+  <p class="lede" data-lang="en">Pick an airport. Then tap the steps in the right order, from first to last.</p>
+  <p class="lede" data-lang="es" hidden>Elige un aeropuerto. Luego toca los pasos en el orden correcto, del primero al último.</p>
+  <div id="passport" class="passport"></div>
+  <div id="stage" class="card"></div>
+</section></div></main>
+<script type="module">
+  import { getLang } from "../engine/i18n.js?v=1";
+  import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+  const es = getLang() === "es";
+  const T = (en, esp) => es ? esp : en;
+  const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
+  const TRIP = await fetch("../data/trip.json").then(r => r.json());
+  const L = TRIP.groups[1].legs;
+  const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const DEPART = [
+    ["🛂", T("Check in", "Hacer el check-in"), T("Show your passport and get your boarding pass.", "Enseña tu pasaporte y recibe tu tarjeta de embarque.")],
+    ["🧳", T("Drop the big bag", "Dejar la maleta grande"), T("The big bag rides on a belt to the plane.", "La maleta grande viaja en una cinta hasta el avión.")],
+    ["🔍", T("Go through security", "Pasar el control de seguridad"), T("Bags go through the scanner and you walk through the arch.", "Las mochilas pasan por el escáner y tú pasas por el arco.")],
+    ["🖥️", T("Find your gate", "Buscar tu puerta de embarque"), T("Look at the big screen to find your flight and gate.", "Mira la pantalla grande para encontrar tu vuelo y tu puerta.")],
+    ["✈️", T("Board the plane", "Subir al avión"), T("Show your boarding pass and find your seat.", "Enseña tu tarjeta de embarque y busca tu asiento.")]
+  ];
+  const ARRIVE = [
+    ["🛬", T("The plane lands", "El avión aterriza"), T("The plane touches down and slows down.", "El avión toca la pista y frena.")],
+    ["🚶", T("Walk off the plane", "Bajar del avión"), T("Take your backpack and follow the signs.", "Coge tu mochila y sigue las señales.")],
+    ["🚝", T("Ride the little train", "Subir al trenecito"), T("A little train takes you from the Satellite to the main building.", "Un trenecito te lleva del Satélite al edificio principal.")],
+    ["🛂", T("Show your passport", "Enseñar el pasaporte"), T("A friendly officer says hello and checks your passport.", "Un agente simpático te saluda y mira tu pasaporte.")],
+    ["🧳", T("Collect your bags", "Recoger las maletas"), T("Watch the belt until your bag comes round.", "Mira la cinta hasta que llegue tu maleta.")],
+    ["👋", T("Say “¡Hola, España!”", "Decir «¡Hola, España!»"), T("Walk out of the doors. We are in Spain!", "Sal por las puertas. ¡Estamos en España!")]
+  ];
+  const AIRPORTS = [
+    { id: "dud", code: "DUD", name: "Dunedin", photo: "dud", theme: "nz", steps: DEPART, flight: L[0], fun: T("Dunedin Airport is small, so it is quick to walk through.", "El aeropuerto de Dunedin es pequeño, así que se recorre rápido.") },
+    { id: "akl", code: "AKL", name: "Auckland", photo: "akl", theme: "nz", steps: DEPART, flight: L[1], fun: T("Auckland has a Domestic and an International terminal.", "Auckland tiene una terminal Doméstica y otra Internacional.") },
+    { id: "hkg", code: "HKG", name: "Hong Kong", photo: "hkg", theme: "hk", steps: DEPART, flight: L[2], fun: T("Hong Kong's airport is built on an island people made bigger!", "¡El aeropuerto de Hong Kong está en una isla que la gente agrandó!") },
+    { id: "mad", code: "MAD", name: "Madrid", photo: "mad", theme: "madrid", steps: ARRIVE, arrival: true, fun: T("Madrid's Terminal 4 has a wavy bamboo ceiling!", "¡La Terminal 4 de Madrid tiene un techo ondulado de bambú!") }
+  ];
+  const KEY = "spain27-stamps";
+  const stamps = () => JSON.parse(localStorage.getItem(KEY) || "[]");
+  const stage = document.getElementById("stage"), pp = document.getElementById("passport");
+  const t2 = d => d ? d : "";
+
+  function passport() {
+    const s = stamps();
+    pp.innerHTML = `<strong>${T("My passport stamps", "Mis sellos del pasaporte")}:</strong> ` + AIRPORTS.map(a => `<span class="stamp ${s.includes(a.id) ? "is-on" : ""}" data-theme="${a.theme}">${a.code}</span>`).join("");
+  }
+  function menu() {
+    stopSpeaking(); passport(); document.documentElement.dataset.theme = "nz";
+    stage.innerHTML = `<h2>${T("Where are we?", "¿Dónde estamos?")}</h2><div class="pick-grid">` + AIRPORTS.map(a => {
+      const ph = P.find(p => p.id === a.photo);
+      return `<button class="pick pick--labelled" type="button" data-id="${a.id}" data-theme="${a.theme}"><img src="../${ph.file}" alt=""><span class="pick__label"><strong>${a.code}</strong> ${e(a.name)} ${a.arrival ? T("(arriving)", "(llegada)") : T("(leaving)", "(salida)")}</span></button>`;
+    }).join("") + `</div>`;
+    stage.querySelectorAll(".pick").forEach(b => b.onclick = () => play(AIRPORTS.find(a => a.id === b.dataset.id)));
+  }
+  function play(a) {
+    document.documentElement.dataset.theme = a.theme;
+    const order = a.steps.map((s, i) => i);
+    let next = 0;
+    const cards = shuffle(order);
+    const ph = P.find(p => p.id === a.photo);
+    const f = a.flight;
+    const board = f ? `<p class="flightboard"><strong>${f.flight}</strong> ${e(f.to)} · ${f.dep}${f.date ? "" : ""}</p>` : "";
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${a.code} · ${e(a.name)}</p>
+      <img class="quiz__img" src="../${ph.file}" alt="${e(ph.name)}">${board}
+      <p class="quiz__q"><span>${a.arrival ? T("Tap the steps in order. What happens first?", "Toca los pasos en orden. ¿Qué pasa primero?") : T("Tap the steps in order. What do we do first?", "Toca los pasos en orden. ¿Qué hacemos primero?")}</span><span id="aspk"></span></p>
+      <div class="steps" id="steps">${cards.map(i => `<button class="step" type="button" data-i="${i}"><span class="step__emoji" aria-hidden="true">${a.steps[i][0]}</span><span>${e(a.steps[i][1])}</span></button>`).join("")}</div>
+      <p class="quiz__fb" id="fb" hidden></p><p><button class="btn btn--ghost" id="back">${T("← Other airports", "← Otros aeropuertos")}</button></p>`;
+    document.getElementById("aspk").append(speakerButton(() => a.steps.length ? T("Tap the steps in order, from first to last.", "Toca los pasos en orden, del primero al último.") : ""));
+    document.getElementById("back").onclick = menu;
+    const fb = document.getElementById("fb");
+    stage.querySelectorAll(".step").forEach(b => b.addEventListener("click", () => {
+      const i = +b.dataset.i;
+      if (i === next) {
+        b.classList.add("is-done"); b.disabled = true; b.insertAdjacentHTML("afterbegin", `<span class="step__n">${next + 1}</span>`);
+        fb.hidden = false; fb.innerHTML = `<strong>${a.steps[i][1]}.</strong> ${e(a.steps[i][2])}<span id="fsp"></span>`;
+        document.getElementById("fsp").append(speakerButton(() => a.steps[i][1] + ". " + a.steps[i][2]));
+        next++;
+        if (next === a.steps.length) {
+          const s = stamps(); if (!s.includes(a.id)) { s.push(a.id); localStorage.setItem(KEY, JSON.stringify(s)); }
+          passport();
+          fb.innerHTML = `<strong>🎉 ${T("You did it! A stamp for your passport:", "¡Lo lograste! Un sello para tu pasaporte:")} ${a.code}</strong><br>${e(a.fun)}`;
+        }
+      } else { b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 700); fb.hidden = false; fb.textContent = T("Nearly! Think about what comes first. Try another one.", "¡Casi! Piensa qué va primero. Prueba con otro."); }
+    }));
+  }
+  menu();
+</script>
+</body>
+</html>

@@ -1,6 +1,271 @@
 {
  "quizzes": [
   {
+   "id": "airports",
+   "emoji": "🛫",
+   "title": "Airport explorers",
+   "title_es": "Exploradores de aeropuertos",
+   "theme": "nz",
+   "intro": "Dunedin, Auckland, Hong Kong and Madrid airports.",
+   "intro_es": "Los aeropuertos de Dunedin, Auckland, Hong Kong y Madrid.",
+   "questions": [
+    {
+     "q": "What is Dunedin Airport's code?",
+     "q_es": "¿Cuál es el código del aeropuerto de Dunedin?",
+     "o": [
+      "DUD",
+      "ABC",
+      "NZL"
+     ],
+     "o_es": [
+      "DUD",
+      "ABC",
+      "NZL"
+     ],
+     "a": 0,
+     "why": "D-U-D! Every airport has a code of three letters.",
+     "why_es": "¡D-U-D! Cada aeropuerto tiene un código de tres letras.",
+     "img": "photos/dud.jpg"
+    },
+    {
+     "q": "Which Auckland terminal is for flights inside New Zealand?",
+     "q_es": "¿Qué terminal de Auckland es para vuelos dentro de Nueva Zelanda?",
+     "o": [
+      "The Domestic terminal",
+      "The International terminal",
+      "The Underwater terminal"
+     ],
+     "o_es": [
+      "La terminal Doméstica",
+      "La terminal Internacional",
+      "La terminal Submarina"
+     ],
+     "a": 0,
+     "why": "Domestic means inside your own country.",
+     "why_es": "Doméstico significa dentro de tu propio país.",
+     "img": "photos/akl.jpg"
+    },
+    {
+     "q": "Hong Kong's airport is built on…",
+     "q_es": "El aeropuerto de Hong Kong está construido sobre…",
+     "o": [
+      "An island people made bigger",
+      "The top of a mountain",
+      "A giant boat"
+     ],
+     "o_es": [
+      "Una isla que la gente agrandó",
+      "La cima de una montaña",
+      "Un barco gigante"
+     ],
+     "a": 0,
+     "why": "People flattened an island and made it bigger with new land.",
+     "why_es": "La gente allanó una isla y la agrandó con tierra nueva.",
+     "img": "photos/hkg.jpg"
+    },
+    {
+     "q": "What is the ceiling made of in Madrid's Terminal 4?",
+     "q_es": "¿De qué está hecho el techo de la Terminal 4 de Madrid?",
+     "o": [
+      "Bamboo",
+      "Chocolate",
+      "Ice"
+     ],
+     "o_es": [
+      "Bambú",
+      "Chocolate",
+      "Hielo"
+     ],
+     "a": 0,
+     "why": "The wavy ceiling is covered in bamboo.",
+     "why_es": "El techo ondulado está cubierto de bambú.",
+     "img": "photos/mad.jpg"
+    },
+    {
+     "q": "What is Madrid's airport code?",
+     "q_es": "¿Cuál es el código del aeropuerto de Madrid?",
+     "o": [
+      "MAD",
+      "SPA",
+      "HKG"
+     ],
+     "o_es": [
+      "MAD",
+      "SPA",
+      "HKG"
+     ],
+     "a": 0,
+     "why": "M-A-D. Madrid!",
+     "why_es": "M-A-D. ¡Madrid!"
+    },
+    {
+     "q": "What takes us from the Satellite building to the main terminal in Madrid?",
+     "q_es": "¿Qué nos lleva del edificio Satélite a la terminal principal de Madrid?",
+     "o": [
+      "A little train",
+      "A camel",
+      "A rowing boat"
+     ],
+     "o_es": [
+      "Un trenecito",
+      "Un camello",
+      "Una barca de remos"
+     ],
+     "a": 0,
+     "why": "A little train carries passengers between the buildings.",
+     "why_es": "Un trenecito lleva a los pasajeros entre los edificios."
+    },
+    {
+     "q": "Our longest flight is Hong Kong to Madrid. How long is it?",
+     "q_es": "Nuestro vuelo más largo es de Hong Kong a Madrid. ¿Cuánto dura?",
+     "o": [
+      "About 14 hours",
+      "About 2 hours",
+      "About 40 hours"
+     ],
+     "o_es": [
+      "Unas 14 horas",
+      "Unas 2 horas",
+      "Unas 40 horas"
+     ],
+     "a": 0,
+     "why": "14 hours and 30 minutes. Time to sleep and watch films!",
+     "why_es": "14 horas y 30 minutos. ¡Tiempo para dormir y ver películas!"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "emoji": "⏳",
+   "title": "Time machine quiz",
+   "title_es": "Cuestionario máquina del tiempo",
+   "theme": "trip",
+   "intro": "Hong Kong, Madrid and Vitoria long ago.",
+   "intro_es": "Hong Kong, Madrid y Vitoria hace mucho tiempo.",
+   "questions": [
+    {
+     "q": "Vitoria's old town was founded in 1181. That is more than…",
+     "q_es": "El casco antiguo de Vitoria se fundó en 1181. De eso hace más de…",
+     "o": [
+      "800 years",
+      "80 years",
+      "8 years"
+     ],
+     "o_es": [
+      "800 años",
+      "80 años",
+      "8 años"
+     ],
+     "a": 0,
+     "why": "800 years ago! Older than your great-great-great-grandparents.",
+     "why_es": "¡Hace más de 800 años! Mucho más que tus tatarabuelos.",
+     "img": "photos/vi-correria.jpg"
+    },
+    {
+     "q": "What does the name Hong Kong often mean?",
+     "q_es": "¿Qué se dice que significa el nombre Hong Kong?",
+     "o": [
+      "Fragrant Harbour",
+      "Big Buddha",
+      "Red Taxi"
+     ],
+     "o_es": [
+      "Puerto Fragante",
+      "Gran Buda",
+      "Taxi Rojo"
+     ],
+     "a": 0,
+     "why": "Fragrant Harbour.",
+     "why_es": "Puerto Fragante."
+    },
+    {
+     "q": "Long ago, many people in Hong Kong worked as…",
+     "q_es": "Hace mucho tiempo, muchas personas de Hong Kong trabajaban como…",
+     "o": [
+      "Fishers",
+      "Pilots",
+      "Video game makers"
+     ],
+     "o_es": [
+      "Pescadores",
+      "Pilotos",
+      "Creadores de videojuegos"
+     ],
+     "a": 0,
+     "why": "They lived in fishing villages by the sea.",
+     "why_es": "Vivían en pueblos pesqueros junto al mar.",
+     "img": "photos/hk-taio.jpg"
+    },
+    {
+     "q": "Which came first in Hong Kong?",
+     "q_es": "¿Qué fue primero en Hong Kong?",
+     "o": [
+      "The Peak Tram (1888)",
+      "The Big Buddha (1993)"
+     ],
+     "o_es": [
+      "El tranvía del Peak (1888)",
+      "El Gran Buda (1993)"
+     ],
+     "a": 0,
+     "why": "The Peak Tram is more than 100 years older than the Big Buddha.",
+     "why_es": "El tranvía del Peak es más de 100 años más antiguo que el Gran Buda."
+    },
+    {
+     "q": "The Star Ferry started in 1888. Is that…",
+     "q_es": "El Star Ferry empezó en 1888. ¿Eso fue…?",
+     "o": [
+      "More than 100 years ago",
+      "Last week",
+      "Yesterday"
+     ],
+     "o_es": [
+      "Hace más de 100 años",
+      "La semana pasada",
+      "Ayer"
+     ],
+     "a": 0,
+     "why": "More than 100 years ago, and it still crosses the harbour today.",
+     "why_es": "Hace más de 100 años, y todavía cruza la bahía hoy."
+    },
+    {
+     "q": "What is a capital?",
+     "q_es": "¿Qué es una capital?",
+     "o": [
+      "The most important city of a country",
+      "A big hat",
+      "A kind of train"
+     ],
+     "o_es": [
+      "La ciudad más importante de un país",
+      "Un sombrero grande",
+      "Un tipo de tren"
+     ],
+     "a": 0,
+     "why": "Madrid became the capital of Spain in 1561.",
+     "why_es": "Madrid se convirtió en la capital de España en 1561."
+    },
+    {
+     "q": "Which animal is on Madrid's symbol?",
+     "q_es": "¿Qué animal aparece en el símbolo de Madrid?",
+     "o": [
+      "A bear",
+      "A lion",
+      "A panda"
+     ],
+     "o_es": [
+      "Un oso",
+      "Un león",
+      "Un panda"
+     ],
+     "a": 0,
+     "why": "A bear leaning on a strawberry tree.",
+     "why_es": "Un oso apoyado en un madroño.",
+     "img": "photos/mad-bear.jpg"
+    }
+   ]
+  },
+  {
    "id": "hk-where",
    "emoji": "🌏",
    "title": "Where is Hong Kong?",
@@ -297,12 +562,12 @@
      "o": [
       "The Big Buddha (Tian Tan Buddha)",
       "Red taxis",
-      "Hong Kong Island skyline"
+      "Tai O fishing village"
      ],
      "o_es": [
       "El Gran Buda (Tian Tan)",
       "Taxis rojos",
-      "El perfil de la isla de Hong Kong"
+      "Pueblo pesquero de Tai O"
      ],
      "a": 0,
      "why": "The giant bronze Buddha sits on a hill on Lantau Island.",
@@ -314,13 +579,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "The Star Ferry",
-      "Victoria Harbour at night",
-      "A double-decker tram"
+      "Hong Kong Airport, Terminal 1",
+      "View from Victoria Peak"
      ],
      "o_es": [
       "El Star Ferry",
-      "La bahía Victoria de noche",
-      "Un tranvía de dos pisos"
+      "Aeropuerto de Hong Kong, Terminal 1",
+      "Vista desde Victoria Peak"
      ],
      "a": 0,
      "why": "The Star Ferry carries people across the harbour.",
@@ -332,13 +597,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "A double-decker tram",
-      "The Big Buddha (Tian Tan Buddha)",
-      "Dim sum"
+      "Hong Kong Island skyline",
+      "The Peak Tram"
      ],
      "o_es": [
       "Un tranvía de dos pisos",
-      "El Gran Buda (Tian Tan)",
-      "Dim sum"
+      "El perfil de la isla de Hong Kong",
+      "El tranvía del Peak"
      ],
      "a": 0,
      "why": "Hong Kong's trams have two floors. People call them “ding ding”.",
@@ -350,13 +615,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "The Peak Tram",
-      "Symphony of Lights",
-      "Cathay Pacific plane"
+      "The Star Ferry",
+      "Ngong Ping 360 cable car"
      ],
      "o_es": [
       "El tranvía del Peak",
-      "Sinfonía de Luces",
-      "Avión de Cathay Pacific"
+      "El Star Ferry",
+      "Teleférico Ngong Ping 360"
      ],
      "a": 0,
      "why": "The Peak Tram climbs the steep hill up to Victoria Peak.",
@@ -368,13 +633,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Symphony of Lights",
-      "Red taxis",
-      "Hong Kong Island skyline"
+      "Dim sum",
+      "Man Mo Temple"
      ],
      "o_es": [
       "Sinfonía de Luces",
-      "Taxis rojos",
-      "El perfil de la isla de Hong Kong"
+      "Dim sum",
+      "Templo Man Mo"
      ],
      "a": 0,
      "why": "Every night the buildings by the harbour join in a light show.",
@@ -386,13 +651,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Dim sum",
-      "Victoria Harbour at night",
-      "The Star Ferry"
+      "Cathay Pacific plane",
+      "Victoria Harbour at night"
      ],
      "o_es": [
       "Dim sum",
-      "La bahía Victoria de noche",
-      "El Star Ferry"
+      "Avión de Cathay Pacific",
+      "La bahía Victoria de noche"
      ],
      "a": 0,
      "why": "Small tasty bites, often steamed in bamboo baskets.",
@@ -404,13 +669,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Ngong Ping 360 cable car",
-      "The Big Buddha (Tian Tan Buddha)",
-      "Symphony of Lights"
+      "Tai O fishing village",
+      "The Big Buddha (Tian Tan Buddha)"
      ],
      "o_es": [
       "Teleférico Ngong Ping 360",
-      "El Gran Buda (Tian Tan)",
-      "Sinfonía de Luces"
+      "Pueblo pesquero de Tai O",
+      "El Gran Buda (Tian Tan)"
      ],
      "a": 0,
      "why": "A cable car flies over the hills to the Big Buddha.",
@@ -422,13 +687,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Red taxis",
-      "The Peak Tram",
-      "Cathay Pacific plane"
+      "View from Victoria Peak",
+      "The Peak Tram"
      ],
      "o_es": [
       "Taxis rojos",
-      "El tranvía del Peak",
-      "Avión de Cathay Pacific"
+      "Vista desde Victoria Peak",
+      "El tranvía del Peak"
      ],
      "a": 0,
      "why": "City taxis in Hong Kong are red.",
@@ -440,13 +705,13 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Cathay Pacific plane",
-      "Ngong Ping 360 cable car",
-      "Hong Kong Island skyline"
+      "A double-decker tram",
+      "Ngong Ping 360 cable car"
      ],
      "o_es": [
       "Avión de Cathay Pacific",
-      "Teleférico Ngong Ping 360",
-      "El perfil de la isla de Hong Kong"
+      "Un tranvía de dos pisos",
+      "Teleférico Ngong Ping 360"
      ],
      "a": 0,
      "why": "A Cathay Pacific plane at Hong Kong International Airport.",
@@ -458,17 +723,53 @@
      "q_es": "¿Qué hay en esta foto?",
      "o": [
       "Man Mo Temple",
-      "Victoria Harbour at night",
-      "The Star Ferry"
+      "Dim sum",
+      "Hong Kong Airport, Terminal 1"
      ],
      "o_es": [
       "Templo Man Mo",
-      "La bahía Victoria de noche",
-      "El Star Ferry"
+      "Dim sum",
+      "Aeropuerto de Hong Kong, Terminal 1"
      ],
      "a": 0,
      "why": "Giant spirals of incense hang from the ceiling of the temple.",
      "why_es": "Enormes espirales de incienso cuelgan del techo del templo."
+    },
+    {
+     "img": "photos/hkg.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Hong Kong Airport, Terminal 1",
+      "Cathay Pacific plane",
+      "Hong Kong Island skyline"
+     ],
+     "o_es": [
+      "Aeropuerto de Hong Kong, Terminal 1",
+      "Avión de Cathay Pacific",
+      "El perfil de la isla de Hong Kong"
+     ],
+     "a": 0,
+     "why": "Inside Terminal 1, where we land in Hong Kong.",
+     "why_es": "Dentro de la Terminal 1, donde aterrizamos en Hong Kong."
+    },
+    {
+     "img": "photos/hk-taio.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Tai O fishing village",
+      "Victoria Harbour at night",
+      "The Star Ferry"
+     ],
+     "o_es": [
+      "Pueblo pesquero de Tai O",
+      "La bahía Victoria de noche",
+      "El Star Ferry"
+     ],
+     "a": 0,
+     "why": "Houses on stilts over the water: a fishing village like the ones long ago.",
+     "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo."
     }
    ]
   },
@@ -1113,6 +1414,126 @@
      "a": 0,
      "why": "A leafy park close to the centre, great for a picnic.",
      "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
+    }
+   ]
+  },
+  {
+   "id": "spot-madrid",
+   "emoji": "📸",
+   "title": "Spot it! Madrid",
+   "title_es": "¡Adivina! Madrid",
+   "intro": "Look at the photo and pick the right name.",
+   "intro_es": "Mira la foto y elige el nombre correcto.",
+   "theme": "madrid",
+   "draw": 8,
+   "questions": [
+    {
+     "img": "photos/mad.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Madrid Airport, Terminal 4",
+      "Terminal 4 Satellite",
+      "Royal Palace"
+     ],
+     "o_es": [
+      "Aeropuerto de Madrid, Terminal 4",
+      "Terminal 4 Satélite",
+      "Palacio Real"
+     ],
+     "a": 0,
+     "why": "Terminal 4 has a wavy roof with bright colours.",
+     "why_es": "La Terminal 4 tiene un techo ondulado de colores vivos."
+    },
+    {
+     "img": "photos/mad-t4s.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Terminal 4 Satellite",
+      "The Bear and the Strawberry Tree",
+      "Plaza Mayor"
+     ],
+     "o_es": [
+      "Terminal 4 Satélite",
+      "El Oso y el Madroño",
+      "Plaza Mayor"
+     ],
+     "a": 0,
+     "why": "The Satellite building, where we get off the plane.",
+     "why_es": "El edificio Satélite, donde bajamos del avión."
+    },
+    {
+     "img": "photos/mad-chamartin.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Chamartín train station",
+      "Terminal 4 Satellite",
+      "Madrid Airport, Terminal 4"
+     ],
+     "o_es": [
+      "Estación de Chamartín",
+      "Terminal 4 Satélite",
+      "Aeropuerto de Madrid, Terminal 4"
+     ],
+     "a": 0,
+     "why": "A big train station in Madrid.",
+     "why_es": "Una gran estación de tren de Madrid."
+    },
+    {
+     "img": "photos/mad-plaza.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Plaza Mayor",
+      "Royal Palace",
+      "The Bear and the Strawberry Tree"
+     ],
+     "o_es": [
+      "Plaza Mayor",
+      "Palacio Real",
+      "El Oso y el Madroño"
+     ],
+     "a": 0,
+     "why": "A big square with arcades, right in the middle of old Madrid.",
+     "why_es": "Una gran plaza con soportales, en pleno centro del Madrid antiguo."
+    },
+    {
+     "img": "photos/mad-bear.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "The Bear and the Strawberry Tree",
+      "Chamartín train station",
+      "Terminal 4 Satellite"
+     ],
+     "o_es": [
+      "El Oso y el Madroño",
+      "Estación de Chamartín",
+      "Terminal 4 Satélite"
+     ],
+     "a": 0,
+     "why": "The bear is the symbol of Madrid.",
+     "why_es": "El oso es el símbolo de Madrid."
+    },
+    {
+     "img": "photos/mad-palace.jpg",
+     "q": "What is in this photo?",
+     "q_es": "¿Qué hay en esta foto?",
+     "o": [
+      "Royal Palace",
+      "Madrid Airport, Terminal 4",
+      "The Bear and the Strawberry Tree"
+     ],
+     "o_es": [
+      "Palacio Real",
+      "Aeropuerto de Madrid, Terminal 4",
+      "El Oso y el Madroño"
+     ],
+     "a": 0,
+     "why": "A giant palace in Madrid.",
+     "why_es": "Un palacio gigante en Madrid."
     }
    ]
   }

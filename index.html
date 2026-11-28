@@ -8,10 +8,10 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=6">
+<link rel="stylesheet" href="./site/site.css?v=7">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="./site/shell.js?v=2"></script>
+<script type="module" src="./site/shell.js?v=3"></script>
 </head>
 <body data-nav="home">
 <main id="main">
@@ -21,12 +21,12 @@
       <div data-lang="en">
         <p class="eyebrow eyebrow--dot">Our family adventure</p>
         <h1>Dunedin to Vitoria, <span class="mark-signal">via the sky</span>.</h1>
-        <p class="trip-hero__lede">Plan the trip, play the journey and learn about Hong Kong, Madrid and Vitoria before we go.</p>
+        <p class="trip-hero__lede">Plan the trip for the grown-ups, and for our young explorer: learn, play and quiz your way to Hong Kong, Madrid and Vitoria.</p>
       </div>
       <div data-lang="es" hidden>
         <p class="eyebrow eyebrow--dot">Nuestra aventura en familia</p>
         <h1>De Dunedin a Vitoria, <span class="mark-signal">por el cielo</span>.</h1>
-        <p class="trip-hero__lede">Prepara el viaje, juega el recorrido y aprende sobre Hong Kong, Madrid y Vitoria antes de salir.</p>
+        <p class="trip-hero__lede">Planifica el viaje para los mayores y, para nuestro joven explorador, aprende, juega y haz cuestionarios camino de Hong Kong, Madrid y Vitoria.</p>
       </div>
       <div class="countdown" id="countdown" aria-live="polite"></div>
     </div>
@@ -36,7 +36,7 @@
     <section class="block">
       <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
       <ol class="route">
-        <li data-theme="nz"><span class="route__how" data-lang="en">Plane</span><span class="route__how" data-lang="es" hidden>Avión</span><div class="route__place">Dunedin → Auckland</div></li>
+        <li data-theme="nz"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Dunedin → Auckland</div></li>
         <li data-theme="hk"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
         <li data-theme="madrid"><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
         <li data-theme="vitoria"><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
@@ -50,6 +50,12 @@
           <span class="tile__title" data-lang="en">Trip plan</span><span class="tile__title" data-lang="es" hidden>El viaje</span>
           <span class="tile__meta" data-lang="en">Two groups going, everyone coming home together: flights, hotels and things to do.</span>
           <span class="tile__meta" data-lang="es" hidden>Dos grupos de ida, todos juntos de vuelta: vuelos, hoteles y actividades.</span>
+        </a>
+        <a class="tile" href="./learn/">
+          <span class="tile__emoji" aria-hidden="true">🎓</span>
+          <span class="tile__title" data-lang="en">Learn</span><span class="tile__title" data-lang="es" hidden>Aprende</span>
+          <span class="tile__meta" data-lang="en">The airports, the airlines, the Alvia train and the history of the places we will visit.</span>
+          <span class="tile__meta" data-lang="es" hidden>Los aeropuertos, las aerolíneas, el tren Alvia y la historia de los lugares que visitaremos.</span>
         </a>
         <a class="tile" href="./places/">
           <img class="place-cover" src="./photos/hk-skyline.jpg" alt="" loading="lazy">

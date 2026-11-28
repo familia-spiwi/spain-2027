@@ -35,3 +35,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Photo quizzes `spot-hk` and `spot-vitoria` (questions carry an `img` path; `draw: 8` picks 8 at random each attempt). The Alvia quiz and two game arrivals also show photos.
 - To add a photo: check its licence on Commons, download a 1200 px version into `photos/`, add an entry to `data/photos.json` (author + licence + source URL are required for the credits).
 - Itineraries: not provided yet. Plan: turn them into a "put the days in order" game and quiz.
+
+## Itineraries and learning content (added 2026-11-29)
+- Real flights are in `data/trip.json` (flight numbers, times, terminals, aircraft only). **Never** commit reservation codes, e-ticket numbers, frequent-flyer numbers, passenger names or the travel agent's details from the PDFs: the repo is public. Groups are labelled "Group 1" (leaves 24 May) and "Group 2" (leaves 7 June, with the 7-year-old); everyone returns together 12-18 July. The Madrid-Vitoria Alvia tickets and all hotels are still to book (see `todo` in trip.json).
+- Audience: grown-ups use `plan/`; the young explorer (age 6, turning 7) uses `learn/`, `places/`, `games/`, `quizzes/`. Kid text: short sentences, read-aloud on everything, no losing in games.
+- `data/learn.json` = learn cards (airports DUD/AKL/HKG/MAD, Air New Zealand, Cathay Pacific, Alvia, history of Hong Kong/Madrid/Vitoria). Games: `games/journey.html` (uses trip.json), `games/airport.html` (order the airport steps, passport stamps in localStorage), `games/time-machine.html` (which came first). Quizzes include `airports`, `history`, `spot-hk`, `spot-vitoria`, `spot-madrid`.
+- Not built yet: hyper-realistic 3D landmark scenes (Discovery Lab uses three.js via `engine/vendor/three.min.js` and `make3D` in `engine/revision-kit.js`), PDF booklet, bigger practice exam.

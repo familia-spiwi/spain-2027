@@ -1,41 +1,55 @@
 {
-  "_help": "Edit this file (or ask Claude: 'add this flight / hotel / activity'). Dates use YYYY-MM-DD. Leave a field out if unknown. Add *_es fields for Spanish. Do NOT put booking references or passport numbers here: the site is hosted publicly (but hidden from search).",
-  "firstDeparture": null,
+  "_help": "Edit this file (or ask Claude: 'add this hotel / activity'). Dates use YYYY-MM-DD, times 24h. Add *_es fields for Spanish. NEVER put booking references, ticket numbers, frequent-flyer numbers, passport details or names here: the repository is public.",
+  "firstDeparture": "2027-05-24",
   "groups": [
     {
       "id": "group-1",
-      "name": "Group 1", "name_es": "Grupo 1",
-      "who": "To be confirmed", "who_es": "Por confirmar",
-      "departs": null,
+      "name": "Group 1 – leaves 24 May", "name_es": "Grupo 1 – sale el 24 de mayo",
+      "who": "One adult and the youngest child", "who_es": "Un adulto y el más pequeño",
       "legs": [
-        { "from": "Dunedin", "to": "Auckland", "airline": "Air New Zealand", "date": null, "flight": null },
-        { "from": "Auckland", "to": "Hong Kong", "airline": "Air New Zealand", "date": null, "flight": null },
-        { "from": "Hong Kong", "to": "Madrid", "airline": "Cathay Pacific", "date": null, "flight": null },
-        { "from": "Madrid", "to": "Vitoria", "airline": "Renfe Alvia (train)", "date": null, "flight": null }
+        { "from": "Dunedin", "fromCode": "DUD", "to": "Auckland", "toCode": "AKL", "airline": "Air New Zealand", "flight": "NZ 660", "aircraft": "Airbus A320", "date": "2027-05-24", "dep": "15:15", "arr": "17:05", "termTo": "Domestic terminal", "duration": "1 h 50" },
+        { "from": "Auckland", "fromCode": "AKL", "to": "Hong Kong", "toCode": "HKG", "airline": "Air New Zealand", "flight": "NZ 81", "aircraft": "Boeing 787-9", "date": "2027-05-25", "dep": "10:10", "arr": "17:45", "termFrom": "International terminal", "termTo": "Terminal 1", "duration": "11 h 35", "meal": "Dinner" },
+        { "from": "Hong Kong", "fromCode": "HKG", "to": "Madrid", "toCode": "MAD", "airline": "Cathay Pacific", "flight": "CX 315", "aircraft": "Airbus A350-900", "date": "2027-05-28", "dep": "00:45", "arr": "09:15", "termFrom": "Terminal 1", "termTo": "Terminal 4 (satellite)", "duration": "14 h 30", "meal": "Dinner, breakfast", "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 27 May.", "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 27 de mayo." },
+        { "from": "Madrid", "to": "Vitoria-Gasteiz", "airline": "Renfe Alvia (train)", "date": null, "status": "to book", "note": "Train tickets not booked yet.", "note_es": "Los billetes de tren aún no están comprados." }
       ]
     },
     {
       "id": "group-2",
-      "name": "Group 2", "name_es": "Grupo 2",
-      "who": "To be confirmed", "who_es": "Por confirmar",
-      "departs": null,
+      "name": "Group 2 – leaves 7 June", "name_es": "Grupo 2 – sale el 7 de junio",
+      "who": "One adult and the 7-year-old", "who_es": "Un adulto y el de 7 años",
       "legs": [
-        { "from": "Dunedin", "to": "Auckland", "airline": "Air New Zealand", "date": null, "flight": null },
-        { "from": "Auckland", "to": "Hong Kong", "airline": "Air New Zealand", "date": null, "flight": null },
-        { "from": "Hong Kong", "to": "Madrid", "airline": "Cathay Pacific", "date": null, "flight": null },
-        { "from": "Madrid", "to": "Vitoria", "airline": "Renfe Alvia (train)", "date": null, "flight": null }
+        { "from": "Dunedin", "fromCode": "DUD", "to": "Auckland", "toCode": "AKL", "airline": "Air New Zealand", "flight": "NZ 660", "aircraft": "Airbus A320", "date": "2027-06-07", "dep": "15:15", "arr": "17:05", "termTo": "Domestic terminal", "duration": "1 h 50" },
+        { "from": "Auckland", "fromCode": "AKL", "to": "Hong Kong", "toCode": "HKG", "airline": "Air New Zealand", "flight": "NZ 81", "aircraft": "Boeing 787-9", "date": "2027-06-08", "dep": "10:10", "arr": "17:45", "termFrom": "International terminal", "termTo": "Terminal 1", "duration": "11 h 35", "meal": "Dinner" },
+        { "from": "Hong Kong", "fromCode": "HKG", "to": "Madrid", "toCode": "MAD", "airline": "Cathay Pacific", "flight": "CX 315", "aircraft": "Airbus A350-900", "date": "2027-06-11", "dep": "00:45", "arr": "09:15", "termFrom": "Terminal 1", "termTo": "Terminal 4 (satellite)", "duration": "14 h 30", "meal": "Dinner, breakfast", "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 10 June.", "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 10 de junio." },
+        { "from": "Madrid", "to": "Vitoria-Gasteiz", "airline": "Renfe Alvia (train)", "date": null, "status": "to book", "note": "Train tickets not booked yet.", "note_es": "Los billetes de tren aún no están comprados." }
       ]
     }
   ],
   "returnTogether": {
     "title": "Coming home together", "title_es": "Volvemos todos juntos",
-    "legs": []
+    "legs": [
+      { "from": "Madrid", "fromCode": "MAD", "to": "Hong Kong", "toCode": "HKG", "airline": "Cathay Pacific", "flight": "CX 298", "aircraft": "Airbus A350-900", "date": "2027-07-12", "dep": "23:55", "arr": "18:25", "arrDate": "2027-07-13", "termFrom": "Terminal 4 (satellite)", "termTo": "Terminal 1", "duration": "12 h 30", "meal": "Breakfast, dinner" },
+      { "from": "Hong Kong", "fromCode": "HKG", "to": "Auckland", "toCode": "AKL", "airline": "Air New Zealand", "flight": "NZ 80", "aircraft": "Boeing 787-9", "date": "2027-07-17", "dep": "19:15", "arr": "09:55", "arrDate": "2027-07-18", "termFrom": "Terminal 1", "termTo": "International terminal", "duration": "10 h 40", "meal": "Dinner, breakfast" },
+      { "from": "Auckland", "fromCode": "AKL", "to": "Dunedin", "toCode": "DUD", "airline": "Air New Zealand", "flight": "NZ 675", "aircraft": "Airbus A321neo", "date": "2027-07-18", "dep": "12:35", "arr": "14:30", "termFrom": "Domestic terminal", "duration": "1 h 55", "note": "Only 2 h 40 min to get from the international arrival to the domestic departure (immigration, bags, biosecurity, change terminal). Worth checking with Air New Zealand how bags are handled.", "note_es": "Solo hay 2 h 40 min entre la llegada internacional y la salida nacional (inmigración, maletas, control biológico y cambio de terminal). Conviene preguntar a Air New Zealand cómo se gestionan las maletas." }
+    ]
   },
+  "todo": [
+    { "id": "akl-night", "text": "Book a hotel in Auckland for the night of 24 May (Group 1) and 7 June (Group 2): we land at 17:05 and fly on at 10:10 next morning.", "text_es": "Reservar hotel en Auckland para la noche del 24 de mayo (Grupo 1) y del 7 de junio (Grupo 2): aterrizamos a las 17:05 y seguimos a las 10:10 de la mañana siguiente." },
+    { "id": "hk-out", "text": "Book hotels in Hong Kong on the way out: 25–28 May (3 nights, Group 1) and 8–11 June (3 nights, Group 2).", "text_es": "Reservar hoteles en Hong Kong a la ida: 25–28 de mayo (3 noches, Grupo 1) y 8–11 de junio (3 noches, Grupo 2)." },
+    { "id": "hk-back", "text": "Book a hotel in Hong Kong on the way home: 13–17 July (4 nights, everyone together).", "text_es": "Reservar hotel en Hong Kong a la vuelta: 13–17 de julio (4 noches, todos juntos)." },
+    { "id": "alvia-out", "text": "Buy Madrid → Vitoria Alvia tickets for 28 May (Group 1) and 11 June (Group 2). We land in Madrid at 09:15.", "text_es": "Comprar billetes Alvia Madrid → Vitoria para el 28 de mayo (Grupo 1) y el 11 de junio (Grupo 2). Aterrizamos en Madrid a las 09:15." },
+    { "id": "vitoria-stay", "text": "Decide where to stay in Vitoria-Gasteiz (28 May / 11 June to 12 July).", "text_es": "Decidir dónde alojarse en Vitoria-Gasteiz (del 28 de mayo / 11 de junio al 12 de julio)." },
+    { "id": "alvia-back", "text": "Buy Vitoria → Madrid train tickets for 12 July. The flight leaves Madrid at 23:55, so plan to be at the airport early.", "text_es": "Comprar billetes de tren Vitoria → Madrid para el 12 de julio. El vuelo sale de Madrid a las 23:55, así que hay que llegar pronto al aeropuerto." },
+    { "id": "connection", "text": "Check the 18 July Auckland connection (2 h 40 min) with Air New Zealand.", "text_es": "Consultar con Air New Zealand la conexión del 18 de julio en Auckland (2 h 40 min)." },
+    { "id": "seats", "text": "Choose seats and check in online when it opens. Seats are not yet assigned on the tickets.", "text_es": "Elegir asientos y hacer el check-in online cuando abra. Los asientos todavía no están asignados." },
+    { "id": "docs", "text": "Check passports are valid and the entry rules for Hong Kong and Spain for every traveller.", "text_es": "Comprobar que los pasaportes estén en vigor y las condiciones de entrada a Hong Kong y España de cada viajero." }
+  ],
   "hotels": [],
   "activities": [
     { "place": "Hong Kong", "title": "Peak Tram up Victoria Peak", "title_es": "El tranvía del Peak hasta Victoria Peak", "status": "idea", "kidFriendly": true },
     { "place": "Hong Kong", "title": "Star Ferry across the harbour", "title_es": "Star Ferry para cruzar la bahía", "status": "idea", "kidFriendly": true },
-    { "place": "Hong Kong", "title": "Big Buddha on Lantau Island", "title_es": "El Gran Buda en la isla de Lantau", "status": "idea", "kidFriendly": true },
+    { "place": "Hong Kong", "title": "Big Buddha on Lantau Island (Ngong Ping cable car)", "title_es": "El Gran Buda en la isla de Lantau (teleférico Ngong Ping)", "status": "idea", "kidFriendly": true },
+    { "place": "Hong Kong", "title": "Ride a double-decker tram", "title_es": "Montar en un tranvía de dos pisos", "status": "idea", "kidFriendly": true },
     { "place": "Madrid", "title": "Row a boat in Retiro Park", "title_es": "Pasear en barca en el parque del Retiro", "status": "idea", "kidFriendly": true },
     { "place": "Madrid", "title": "Churros con chocolate", "title_es": "Churros con chocolate", "status": "idea", "kidFriendly": true },
     { "place": "Vitoria", "title": "Walk the medieval old town (the Almendra)", "title_es": "Pasear por el casco medieval (la Almendra)", "status": "idea", "kidFriendly": true },

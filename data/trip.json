@@ -1,313 +1,343 @@
 {
-  "_help": "Edit this file (or ask Claude: 'add this hotel / activity'). Dates use YYYY-MM-DD, times 24h. Add *_es fields for Spanish. NEVER put booking references, ticket numbers, frequent-flyer numbers, passport details or names here: the repository is public.",
-  "firstDeparture": "2027-05-24",
-  "groups": [
+ "_help": "Edit this file (or ask Claude: 'add this hotel / activity'). Dates use YYYY-MM-DD, times 24h. Add *_es fields for Spanish. NEVER put booking references, ticket numbers, frequent-flyer numbers, passport details or names here: the repository is public.",
+ "firstDeparture": "2027-05-24",
+ "groups": [
+  {
+   "id": "group-1",
+   "name": "Aimee and Sergio – leave Dunedin 24 May",
+   "name_es": "Aimee y Sergio – salen de Dunedin el 24 de mayo",
+   "who": "Aimee and Sergio",
+   "who_es": "Aimee y Sergio",
+   "legs": [
     {
-      "id": "group-1",
-      "name": "Group 1 – leaves 24 May",
-      "name_es": "Grupo 1 – sale el 24 de mayo",
-      "who": "One adult and the youngest child",
-      "who_es": "Un adulto y el más pequeño",
-      "legs": [
-        {
-          "from": "Dunedin",
-          "fromCode": "DUD",
-          "to": "Auckland",
-          "toCode": "AKL",
-          "airline": "Air New Zealand",
-          "flight": "NZ 660",
-          "aircraft": "Airbus A320",
-          "date": "2027-05-24",
-          "dep": "15:15",
-          "arr": "17:05",
-          "termTo": "Domestic terminal",
-          "duration": "1 h 50"
-        },
-        {
-          "from": "Auckland",
-          "fromCode": "AKL",
-          "to": "Hong Kong",
-          "toCode": "HKG",
-          "airline": "Air New Zealand",
-          "flight": "NZ 81",
-          "aircraft": "Boeing 787-9",
-          "date": "2027-05-25",
-          "dep": "10:10",
-          "arr": "17:45",
-          "termFrom": "International terminal",
-          "termTo": "Terminal 1",
-          "duration": "11 h 35",
-          "meal": "Dinner"
-        },
-        {
-          "from": "Hong Kong",
-          "fromCode": "HKG",
-          "to": "Madrid",
-          "toCode": "MAD",
-          "airline": "Cathay Pacific",
-          "flight": "CX 315",
-          "aircraft": "Airbus A350-900",
-          "date": "2027-05-28",
-          "dep": "00:45",
-          "arr": "09:15",
-          "termFrom": "Terminal 1",
-          "termTo": "Terminal 4 (satellite)",
-          "duration": "14 h 30",
-          "meal": "Dinner, breakfast",
-          "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 27 May.",
-          "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 27 de mayo."
-        },
-        {
-          "from": "Madrid",
-          "to": "Vitoria-Gasteiz",
-          "airline": "Renfe Alvia (train)",
-          "date": null,
-          "status": "to book",
-          "note": "Train tickets not booked yet.",
-          "note_es": "Los billetes de tren aún no están comprados."
-        }
-      ]
+     "from": "Dunedin",
+     "fromCode": "DUD",
+     "to": "Auckland",
+     "toCode": "AKL",
+     "airline": "Air New Zealand",
+     "flight": "NZ 660",
+     "aircraft": "Airbus A320",
+     "date": "2027-05-24",
+     "dep": "15:15",
+     "arr": "17:05",
+     "termTo": "Domestic terminal",
+     "duration": "1 h 50"
     },
     {
-      "id": "group-2",
-      "name": "Group 2 – leaves 7 June",
-      "name_es": "Grupo 2 – sale el 7 de junio",
-      "who": "One adult and the 7-year-old",
-      "who_es": "Un adulto y el de 7 años",
-      "legs": [
-        {
-          "from": "Dunedin",
-          "fromCode": "DUD",
-          "to": "Auckland",
-          "toCode": "AKL",
-          "airline": "Air New Zealand",
-          "flight": "NZ 660",
-          "aircraft": "Airbus A320",
-          "date": "2027-06-07",
-          "dep": "15:15",
-          "arr": "17:05",
-          "termTo": "Domestic terminal",
-          "duration": "1 h 50"
-        },
-        {
-          "from": "Auckland",
-          "fromCode": "AKL",
-          "to": "Hong Kong",
-          "toCode": "HKG",
-          "airline": "Air New Zealand",
-          "flight": "NZ 81",
-          "aircraft": "Boeing 787-9",
-          "date": "2027-06-08",
-          "dep": "10:10",
-          "arr": "17:45",
-          "termFrom": "International terminal",
-          "termTo": "Terminal 1",
-          "duration": "11 h 35",
-          "meal": "Dinner"
-        },
-        {
-          "from": "Hong Kong",
-          "fromCode": "HKG",
-          "to": "Madrid",
-          "toCode": "MAD",
-          "airline": "Cathay Pacific",
-          "flight": "CX 315",
-          "aircraft": "Airbus A350-900",
-          "date": "2027-06-11",
-          "dep": "00:45",
-          "arr": "09:15",
-          "termFrom": "Terminal 1",
-          "termTo": "Terminal 4 (satellite)",
-          "duration": "14 h 30",
-          "meal": "Dinner, breakfast",
-          "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 10 June.",
-          "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 10 de junio."
-        },
-        {
-          "from": "Madrid",
-          "to": "Vitoria-Gasteiz",
-          "airline": "Renfe Alvia (train)",
-          "date": null,
-          "status": "to book",
-          "note": "Train tickets not booked yet.",
-          "note_es": "Los billetes de tren aún no están comprados."
-        }
-      ]
+     "from": "Auckland",
+     "fromCode": "AKL",
+     "to": "Hong Kong",
+     "toCode": "HKG",
+     "airline": "Air New Zealand",
+     "flight": "NZ 81",
+     "aircraft": "Boeing 787-9",
+     "date": "2027-05-25",
+     "dep": "10:10",
+     "arr": "17:45",
+     "termFrom": "International terminal",
+     "termTo": "Terminal 1",
+     "duration": "11 h 35",
+     "meal": "Dinner"
+    },
+    {
+     "from": "Hong Kong",
+     "fromCode": "HKG",
+     "to": "Madrid",
+     "toCode": "MAD",
+     "airline": "Cathay Pacific",
+     "flight": "CX 315",
+     "aircraft": "Airbus A350-900",
+     "date": "2027-05-28",
+     "dep": "00:45",
+     "arr": "09:15",
+     "termFrom": "Terminal 1",
+     "termTo": "Terminal 4 (satellite)",
+     "duration": "14 h 30",
+     "meal": "Dinner, breakfast",
+     "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 27 May.",
+     "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 27 de mayo."
+    },
+    {
+     "kind": "stay",
+     "from": "Madrid",
+     "to": "Madrid",
+     "airline": "",
+     "place": "Near Universidad Autónoma de Madrid (UAM), with Nene and Tita (the grandparents)",
+     "place_es": "Cerca de la Universidad Autónoma de Madrid (UAM), con Nene y Tita (los abuelos)",
+     "date": "2027-05-28",
+     "dateTo": "2027-06-11",
+     "note": "Aimee and Sergio stay here while Nene and Tita are in Madrid: about 10 working days (31 May to 11 June), until Diego and Leo arrive.",
+     "note_es": "Aimee y Sergio se quedan aquí mientras Nene y Tita están en Madrid: unos 10 días laborables (del 31 de mayo al 11 de junio), hasta que lleguen Diego y Leo."
+    },
+    {
+     "kind": "car",
+     "from": "Madrid",
+     "to": "Vitoria-Gasteiz",
+     "airline": "Car (Aimee, Sergio, Nene and Tita)",
+     "airline_es": "Coche (Aimee, Sergio, Nene y Tita)",
+     "date": "2027-06-11",
+     "note": "On 11 June they drive to Vitoria while Diego and Leo take the Alvia train.",
+     "note_es": "El 11 de junio van en coche a Vitoria mientras Diego y Leo van en el tren Alvia."
     }
-  ],
-  "returnTogether": {
-    "title": "Coming home together",
-    "title_es": "Volvemos todos juntos",
-    "legs": [
-      {
-        "from": "Madrid",
-        "fromCode": "MAD",
-        "to": "Hong Kong",
-        "toCode": "HKG",
-        "airline": "Cathay Pacific",
-        "flight": "CX 298",
-        "aircraft": "Airbus A350-900",
-        "date": "2027-07-12",
-        "dep": "23:55",
-        "arr": "18:25",
-        "arrDate": "2027-07-13",
-        "termFrom": "Terminal 4 (satellite)",
-        "termTo": "Terminal 1",
-        "duration": "12 h 30",
-        "meal": "Breakfast, dinner"
-      },
-      {
-        "from": "Hong Kong",
-        "fromCode": "HKG",
-        "to": "Auckland",
-        "toCode": "AKL",
-        "airline": "Air New Zealand",
-        "flight": "NZ 80",
-        "aircraft": "Boeing 787-9",
-        "date": "2027-07-17",
-        "dep": "19:15",
-        "arr": "09:55",
-        "arrDate": "2027-07-18",
-        "termFrom": "Terminal 1",
-        "termTo": "International terminal",
-        "duration": "10 h 40",
-        "meal": "Dinner, breakfast"
-      },
-      {
-        "from": "Auckland",
-        "fromCode": "AKL",
-        "to": "Dunedin",
-        "toCode": "DUD",
-        "airline": "Air New Zealand",
-        "flight": "NZ 675",
-        "aircraft": "Airbus A321neo",
-        "date": "2027-07-18",
-        "dep": "12:35",
-        "arr": "14:30",
-        "termFrom": "Domestic terminal",
-        "duration": "1 h 55",
-        "note": "Only 2 h 40 min to get from the international arrival to the domestic departure (immigration, bags, biosecurity, change terminal). Worth checking with Air New Zealand how bags are handled.",
-        "note_es": "Solo hay 2 h 40 min entre la llegada internacional y la salida nacional (inmigración, maletas, control biológico y cambio de terminal). Conviene preguntar a Air New Zealand cómo se gestionan las maletas."
-      }
-    ]
+   ]
   },
-  "todo": [
+  {
+   "id": "group-2",
+   "name": "Diego and Leo – leave Dunedin 7 June",
+   "name_es": "Diego y Leo – salen de Dunedin el 7 de junio",
+   "who": "Diego and Leo",
+   "who_es": "Diego y Leo",
+   "legs": [
     {
-      "id": "akl-night",
-      "text": "Book an Auckland airport hotel for the night of 24 May (Group 1) and 7 June (Group 2): land at 17:05, fly on at 10:10 next morning. See Pending to book.",
-      "text_es": "Reservar hotel en el aeropuerto de Auckland para la noche del 24 de mayo (Grupo 1) y del 7 de junio (Grupo 2). Ver Pendiente de reservar."
+     "from": "Dunedin",
+     "fromCode": "DUD",
+     "to": "Auckland",
+     "toCode": "AKL",
+     "airline": "Air New Zealand",
+     "flight": "NZ 660",
+     "aircraft": "Airbus A320",
+     "date": "2027-06-07",
+     "dep": "15:15",
+     "arr": "17:05",
+     "termTo": "Domestic terminal",
+     "duration": "1 h 50"
     },
     {
-      "id": "hk-out",
-      "text": "Book Hong Kong hotels: 25-27 May (2 nights, Group 1) and 8-10 June (2 nights, Group 2). Check out on the 27th/10th, leave the suitcases and explore until the 21:00 airport transfer for the 00:45 flight.",
-      "text_es": "Reservar hoteles en Hong Kong: 25-27 de mayo (2 noches, Grupo 1) y 8-10 de junio (2 noches, Grupo 2). Dejar las maletas el último día y explorar hasta el traslado de las 21:00."
+     "from": "Auckland",
+     "fromCode": "AKL",
+     "to": "Hong Kong",
+     "toCode": "HKG",
+     "airline": "Air New Zealand",
+     "flight": "NZ 81",
+     "aircraft": "Boeing 787-9",
+     "date": "2027-06-08",
+     "dep": "10:10",
+     "arr": "17:45",
+     "termFrom": "International terminal",
+     "termTo": "Terminal 1",
+     "duration": "11 h 35",
+     "meal": "Dinner"
     },
     {
-      "id": "hk-back",
-      "text": "Book a Hong Kong hotel for 13-17 July (4 nights, everyone). Check out on 17 July and leave the luggage until about 16:00 for the 19:15 flight.",
-      "text_es": "Reservar hotel en Hong Kong del 13 al 17 de julio (4 noches, todos juntos)."
+     "from": "Hong Kong",
+     "fromCode": "HKG",
+     "to": "Madrid",
+     "toCode": "MAD",
+     "airline": "Cathay Pacific",
+     "flight": "CX 315",
+     "aircraft": "Airbus A350-900",
+     "date": "2027-06-11",
+     "dep": "00:45",
+     "arr": "09:15",
+     "termFrom": "Terminal 1",
+     "termTo": "Terminal 4 (satellite)",
+     "duration": "14 h 30",
+     "meal": "Dinner, breakfast",
+     "note": "Leaves just after midnight, so the last night in Hong Kong is the night of 10 June.",
+     "note_es": "Sale justo después de medianoche, así que la última noche en Hong Kong es la del 10 de junio."
     },
     {
-      "id": "insurance",
-      "text": "Compare and buy travel insurance for both groups (24 May or 7 June to 18 July).",
-      "text_es": "Comparar y contratar el seguro de viaje para los dos grupos."
-    },
-    {
-      "id": "alvia-out",
-      "text": "Buy Madrid-Vitoria Alvia tickets for 28 May (Group 1) and 11 June (Group 2). We land in Madrid at 09:15.",
-      "text_es": "Comprar billetes Alvia Madrid-Vitoria para el 28 de mayo y el 11 de junio."
-    },
-    {
-      "id": "alvia-back",
-      "text": "Buy the Vitoria-Madrid train for 12 July (flight at 23:55).",
-      "text_es": "Comprar el tren Vitoria-Madrid para el 12 de julio."
-    },
-    {
-      "id": "vitoria-stay",
-      "text": "Decide where to stay in Vitoria-Gasteiz (28 May / 11 June to 12 July).",
-      "text_es": "Decidir dónde alojarse en Vitoria-Gasteiz (del 28 de mayo / 11 de junio al 12 de julio)."
-    },
-    {
-      "id": "connection",
-      "text": "Check the 18 July Auckland connection (2 h 40 min) with Air New Zealand.",
-      "text_es": "Consultar con Air New Zealand la conexión del 18 de julio en Auckland (2 h 40 min)."
-    },
-    {
-      "id": "seats",
-      "text": "Choose seats and check in online when it opens. Seats are not yet assigned on the tickets.",
-      "text_es": "Elegir asientos y hacer el check-in online cuando abra. Los asientos todavía no están asignados."
-    },
-    {
-      "id": "docs",
-      "text": "Check passports are valid and the entry rules for Hong Kong and Spain for every traveller.",
-      "text_es": "Comprobar que los pasaportes estén en vigor y las condiciones de entrada a Hong Kong y España de cada viajero."
+     "from": "Madrid",
+     "to": "Vitoria-Gasteiz",
+     "airline": "Renfe Alvia (train)",
+     "date": "2027-06-11",
+     "status": "to book",
+     "note": "Diego and Leo take the Alvia train from Madrid Chamartín. Train tickets not booked yet.",
+     "note_es": "Diego y Leo van en el tren Alvia desde Madrid Chamartín. Los billetes aún no están comprados."
     }
-  ],
-  "hotels": [],
-  "activities": [
-    {
-      "place": "Hong Kong",
-      "title": "Peak Tram up Victoria Peak",
-      "title_es": "El tranvía del Peak hasta Victoria Peak",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/hk-peaktram.jpg"
-    },
-    {
-      "place": "Hong Kong",
-      "title": "Star Ferry across the harbour",
-      "title_es": "Star Ferry para cruzar la bahía",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/hk-ferry.jpg"
-    },
-    {
-      "place": "Hong Kong",
-      "title": "Big Buddha on Lantau Island (Ngong Ping cable car)",
-      "title_es": "El Gran Buda en la isla de Lantau (teleférico Ngong Ping)",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/hk-buddha.jpg"
-    },
-    {
-      "place": "Hong Kong",
-      "title": "Ride a double-decker tram",
-      "title_es": "Montar en un tranvía de dos pisos",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/hk-tram.jpg"
-    },
-    {
-      "place": "Madrid",
-      "title": "Row a boat in Retiro Park",
-      "title_es": "Pasear en barca en el parque del Retiro",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/mad-plaza.jpg"
-    },
-    {
-      "place": "Madrid",
-      "title": "Churros con chocolate",
-      "title_es": "Churros con chocolate",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/mad-bear.jpg"
-    },
-    {
-      "place": "Vitoria",
-      "title": "Walk the medieval old town (the Almendra)",
-      "title_es": "Pasear por el casco medieval (la Almendra)",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/vi-correria.jpg"
-    },
-    {
-      "place": "Vitoria",
-      "title": "Salburua wetlands and the Green Ring",
-      "title_es": "Humedales de Salburua y Anillo Verde",
-      "status": "idea",
-      "kidFriendly": true,
-      "photo": "photos/vi-salburua.jpg"
-    }
+   ]
+  }
+ ],
+ "returnTogether": {
+  "title": "Coming home together",
+  "title_es": "Volvemos todos juntos",
+  "legs": [
+   {
+    "from": "Madrid",
+    "fromCode": "MAD",
+    "to": "Hong Kong",
+    "toCode": "HKG",
+    "airline": "Cathay Pacific",
+    "flight": "CX 298",
+    "aircraft": "Airbus A350-900",
+    "date": "2027-07-12",
+    "dep": "23:55",
+    "arr": "18:25",
+    "arrDate": "2027-07-13",
+    "termFrom": "Terminal 4 (satellite)",
+    "termTo": "Terminal 1",
+    "duration": "12 h 30",
+    "meal": "Breakfast, dinner"
+   },
+   {
+    "from": "Hong Kong",
+    "fromCode": "HKG",
+    "to": "Auckland",
+    "toCode": "AKL",
+    "airline": "Air New Zealand",
+    "flight": "NZ 80",
+    "aircraft": "Boeing 787-9",
+    "date": "2027-07-17",
+    "dep": "19:15",
+    "arr": "09:55",
+    "arrDate": "2027-07-18",
+    "termFrom": "Terminal 1",
+    "termTo": "International terminal",
+    "duration": "10 h 40",
+    "meal": "Dinner, breakfast"
+   },
+   {
+    "from": "Auckland",
+    "fromCode": "AKL",
+    "to": "Dunedin",
+    "toCode": "DUD",
+    "airline": "Air New Zealand",
+    "flight": "NZ 675",
+    "aircraft": "Airbus A321neo",
+    "date": "2027-07-18",
+    "dep": "12:35",
+    "arr": "14:30",
+    "termFrom": "Domestic terminal",
+    "duration": "1 h 55",
+    "note": "Only 2 h 40 min to get from the international arrival to the domestic departure (immigration, bags, biosecurity, change terminal). Worth checking with Air New Zealand how bags are handled.",
+    "note_es": "Solo hay 2 h 40 min entre la llegada internacional y la salida nacional (inmigración, maletas, control biológico y cambio de terminal). Conviene preguntar a Air New Zealand cómo se gestionan las maletas."
+   }
   ]
+ },
+ "todo": [
+  {
+   "id": "akl-night",
+   "text": "Book an Auckland airport hotel for the night of 24 May (Aimee and Sergio) and 7 June (Diego and Leo): land at 17:05, fly on at 10:10 next morning. See Pending to book.",
+   "text_es": "Reservar hotel en el aeropuerto de Auckland para la noche del 24 de mayo (Aimee y Sergio) y del 7 de junio (Diego y Leo). Ver Pendiente de reservar."
+  },
+  {
+   "id": "hk-out",
+   "text": "Book Hong Kong hotels: 25-27 May (2 nights, Aimee and Sergio) and 8-10 June (2 nights, Diego and Leo). Check out on the 27th/10th, leave the suitcases and explore until the 21:00 airport transfer for the 00:45 flight.",
+   "text_es": "Reservar hoteles en Hong Kong: 25-27 de mayo (2 noches, Aimee y Sergio) y 8-10 de junio (2 noches, Diego y Leo). Dejar las maletas el último día y explorar hasta el traslado de las 21:00."
+  },
+  {
+   "id": "hk-back",
+   "text": "Book a Hong Kong hotel for 13-17 July (4 nights, everyone). Check out on 17 July and leave the luggage until about 16:00 for the 19:15 flight.",
+   "text_es": "Reservar hotel en Hong Kong del 13 al 17 de julio (4 noches, todos juntos)."
+  },
+  {
+   "id": "insurance",
+   "text": "Compare and buy travel insurance for both groups (24 May or 7 June to 18 July).",
+   "text_es": "Comparar y contratar el seguro de viaje para los dos grupos."
+  },
+  {
+   "id": "alvia-out",
+   "text": "Buy the Madrid-Vitoria Alvia tickets for Diego and Leo on 11 June (they land in Madrid at 09:15). Aimee, Sergio, Nene and Tita go by car.",
+   "text_es": "Comprar los billetes Alvia Madrid-Vitoria de Diego y Leo para el 11 de junio. Aimee, Sergio, Nene y Tita van en coche."
+  },
+  {
+   "id": "alvia-back",
+   "text": "Decide and book how everyone gets from Vitoria to Madrid on 12 July (car or train): the flight leaves Madrid at 23:55.",
+   "text_es": "Decidir y reservar cómo van todos de Vitoria a Madrid el 12 de julio (coche o tren): el vuelo sale de Madrid a las 23:55."
+  },
+  {
+   "id": "vitoria-stay",
+   "text": "Decide where to stay in Vitoria-Gasteiz (28 May / 11 June to 12 July).",
+   "text_es": "Decidir dónde alojarse en Vitoria-Gasteiz (del 28 de mayo / 11 de junio al 12 de julio)."
+  },
+  {
+   "id": "connection",
+   "text": "Check the 18 July Auckland connection (2 h 40 min) with Air New Zealand.",
+   "text_es": "Consultar con Air New Zealand la conexión del 18 de julio en Auckland (2 h 40 min)."
+  },
+  {
+   "id": "seats",
+   "text": "Choose seats and check in online when it opens. Seats are not yet assigned on the tickets.",
+   "text_es": "Elegir asientos y hacer el check-in online cuando abra. Los asientos todavía no están asignados."
+  },
+  {
+   "id": "docs",
+   "text": "Check passports are valid and the entry rules for Hong Kong and Spain for every traveller.",
+   "text_es": "Comprobar que los pasaportes estén en vigor y las condiciones de entrada a Hong Kong y España de cada viajero."
+  },
+  {
+   "id": "uam-stay",
+   "text": "Confirm the plan with Nene and Tita: Aimee and Sergio stay near the Universidad Autónoma de Madrid from 28 May to 11 June.",
+   "text_es": "Confirmar el plan con Nene y Tita: Aimee y Sergio se quedan cerca de la Universidad Autónoma de Madrid del 28 de mayo al 11 de junio."
+  }
+ ],
+ "hotels": [],
+ "activities": [
+  {
+   "place": "Hong Kong",
+   "title": "Peak Tram up Victoria Peak",
+   "title_es": "El tranvía del Peak hasta Victoria Peak",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/hk-peaktram.jpg"
+  },
+  {
+   "place": "Hong Kong",
+   "title": "Star Ferry across the harbour",
+   "title_es": "Star Ferry para cruzar la bahía",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/hk-ferry.jpg"
+  },
+  {
+   "place": "Hong Kong",
+   "title": "Big Buddha on Lantau Island (Ngong Ping cable car)",
+   "title_es": "El Gran Buda en la isla de Lantau (teleférico Ngong Ping)",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/hk-buddha.jpg"
+  },
+  {
+   "place": "Hong Kong",
+   "title": "Ride a double-decker tram",
+   "title_es": "Montar en un tranvía de dos pisos",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/hk-tram.jpg"
+  },
+  {
+   "place": "Madrid",
+   "title": "Row a boat in Retiro Park",
+   "title_es": "Pasear en barca en el parque del Retiro",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/mad-plaza.jpg"
+  },
+  {
+   "place": "Madrid",
+   "title": "Churros con chocolate",
+   "title_es": "Churros con chocolate",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/mad-bear.jpg"
+  },
+  {
+   "place": "Vitoria",
+   "title": "Walk the medieval old town (the Almendra)",
+   "title_es": "Pasear por el casco medieval (la Almendra)",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/vi-correria.jpg"
+  },
+  {
+   "place": "Vitoria",
+   "title": "Salburua wetlands and the Green Ring",
+   "title_es": "Humedales de Salburua y Anillo Verde",
+   "status": "idea",
+   "kidFriendly": true,
+   "photo": "photos/vi-salburua.jpg"
+  }
+ ],
+ "departures": [
+  {
+   "who": "Aimee and Sergio",
+   "who_es": "Aimee y Sergio",
+   "at": "2027-05-24T15:15:00+12:00"
+  },
+  {
+   "who": "Diego and Leo",
+   "who_es": "Diego y Leo",
+   "at": "2027-06-07T15:15:00+12:00"
+  }
+ ]
 }

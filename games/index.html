@@ -6,18 +6,22 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Games – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=15">
+<link rel="stylesheet" href="../site/site.css?v=16">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=4"></script>
+<script type="module" src="../site/shell.js?v=5"></script>
 </head>
 <body data-nav="games">
 <main id="main"><div class="shell"><section class="block game">
   <p class="eyebrow eyebrow--dot"><span data-lang="en">Games</span><span data-lang="es" hidden>Juegos</span></p>
   <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Play and learn</span><span data-lang="es" hidden>Juega y aprende</span></h1>
-  <p class="lede" data-lang="en">Ten games for our young explorer. Win stars, earn XP and collect badges. There is no losing, only learning.</p>
-  <p class="lede" data-lang="es" hidden>Diez juegos para nuestro joven explorador. Gana estrellas, consigue XP y colecciona insignias. No se pierde nunca: solo se aprende.</p>
+  <p class="lede" data-lang="en">Eleven games for Leo. Win stars, earn XP and collect badges. There is no losing, only learning.</p>
+  <p class="lede" data-lang="es" hidden>Diez juegos para Leo. Gana estrellas, consigue XP y colecciona insignias. No se pierde nunca: solo se aprende.</p>
   <h2><span data-lang="en">Games to try</span><span data-lang="es" hidden>Juegos para probar</span></h2>
   <div class="grid-tiles">
+    <a class="tile" data-theme="spain" href="./spain.html"><img class="place-cover" src="../flags/es.png" alt="" loading="lazy">
+      <span class="tile__title"><span data-lang="en">Spain's Russian dolls</span><span data-lang="es" hidden>Las muñecas rusas de España</span></span>
+      <span class="tile__meta"><span data-lang="en">Country, comunidad, province, city: learn how Spain is organised with the real flags.</span><span data-lang="es" hidden>País, comunidad, provincia, ciudad: aprende cómo se organiza España con las banderas de verdad.</span></span>
+      <span class="tile__stars" data-game="spain"></span></a>
     <a class="tile" data-theme="hk" href="./memory.html"><img class="place-cover" src="../photos/hk-dimsum.jpg" alt="" loading="lazy">
       <span class="tile__title"><span data-lang="en">Memory match</span><span data-lang="es" hidden>Juego de memoria</span></span>
       <span class="tile__meta"><span data-lang="en">Flip the cards and pair every photo with its name.</span><span data-lang="es" hidden>Da la vuelta a las cartas y une cada foto con su nombre.</span></span>
@@ -64,7 +68,7 @@
   </div>
 </section></div></main>
 <script type="module">
-  import { progress, stars } from "../site/kit.js?v=1";
+  import { progress, stars } from "../site/kit.js?v=2";
   const p = progress();
   document.querySelectorAll(".tile__stars").forEach(el => { const s = p.done[el.dataset.game] || 0; el.innerHTML = s ? stars(s) : ""; });
 </script>

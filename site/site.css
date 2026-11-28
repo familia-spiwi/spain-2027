@@ -417,3 +417,41 @@ html[data-reduced-motion="on"] .mem-card__inner { transition: none; }
 .facts { padding-left: 1.1rem; font-size: var(--step--1); }
 .maplist { padding-left: 1.1rem; display: grid; gap: .3rem; }
 .thing[hidden], .food-card[hidden] { display: none; }
+
+/* ================= real flags, timers, quest ================= */
+[data-theme="nz"] { --flag: url("../flags/nz.png"); }
+[data-theme="hk"] { --flag: url("../flags/hk.png"); }
+[data-theme="spain"] { --flag: url("../flags/es.png"); }
+[data-theme="madrid"] { --flag: url("../flags/madrid.png"); }
+[data-theme="vitoria"] { --flag: url("../flags/vitoria.png"); }
+.flag { display: inline-block; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; vertical-align: middle; object-fit: cover; box-shadow: 0 1px 3px rgb(0 0 0 / .18); }
+.flag--md { width: 3.4rem; height: 2.3rem; } .flag--h1 { width: 3.2rem; height: 2.15rem; margin-right: var(--sp-2); }
+.tile[data-theme]::after, .learn-card[data-theme]::before, .route li[data-theme]::before, .pick[data-theme]::after, .plan-card[data-theme]::before {
+  content: ""; position: absolute; top: .6rem; right: .6rem; width: 2.8rem; height: 1.9rem; background: var(--flag, none) center / cover no-repeat; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 1px 5px rgb(0 0 0 / .4); z-index: 3; pointer-events: none; }
+.learn-card, .pick, .plan-card[data-theme] { position: relative; }
+html[data-theme] .wordmark::after { content: ""; display: var(--flag-on, none); }
+.wordmark { position: relative; }
+html[data-theme="nz"] .wordmark::after, html[data-theme="hk"] .wordmark::after, html[data-theme="spain"] .wordmark::after, html[data-theme="madrid"] .wordmark::after, html[data-theme="vitoria"] .wordmark::after {
+  display: inline-block; width: 1.9rem; height: 1.3rem; margin-left: .5rem; background: var(--flag) center / cover no-repeat; border: 1px solid var(--line-strong); border-radius: 3px; }
+.site-head::after { background: var(--accent) !important; height: 4px !important; box-shadow: none !important; }
+.mem-card__face img[src*="/flags/"] { object-fit: contain; background: #fff; }
+
+.timers { display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); margin-top: var(--sp-5); max-width: 48rem; }
+.timer { padding: var(--sp-3) var(--sp-4); }
+.timer__who { margin: 0 0 var(--sp-2); font-weight: 600; }
+.timer__digits { display: flex; gap: var(--sp-3); margin: 0; flex-wrap: wrap; }
+.timer__digits span { display: grid; text-align: center; min-width: 3.4rem; font-size: var(--step--1); color: var(--ink-3); }
+.timer__digits b { font-family: var(--font-display); font-size: var(--step-3); color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+.timer__digits--solo b { font-size: var(--step-4); }
+.growing { background: var(--signal-wash); border-left: 6px solid var(--signal); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); margin-top: var(--sp-4); }
+.callout { background: var(--signal-wash); border-left: 6px solid var(--signal); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); }
+.quest-map { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--sp-3); }
+.quest-stop { max-width: none; display: grid; gap: .3rem; justify-items: center; text-align: center; padding: var(--sp-3); border: 2px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.quest-stop.is-done { border-color: var(--positive, #23805F); } .quest-stop.is-now { border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-wash); } .quest-stop.is-locked { opacity: .55; filter: grayscale(.6); }
+.quest-stop small { color: var(--ink-3); }
+.quest-story { margin-top: var(--sp-3); }
+.dolls-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; margin-block: var(--sp-3); }
+.doll { align-items: center; } .doll .flag { width: 3.2rem; height: 2.1rem; flex: none; } .doll__noflag { width: 3.2rem; height: 2.1rem; flex: none; border: 2px dashed var(--line-strong); border-radius: 4px; }
+.qdlg { max-width: min(92vw, 36rem); } .qdlg .opt { margin-bottom: var(--sp-2); width: 100%; }
+.about-list { display: grid; gap: var(--sp-2); }
+@media (max-width: 480px) { .timer__digits b { font-size: var(--step-2); } .timer__digits span { min-width: 2.6rem; } }

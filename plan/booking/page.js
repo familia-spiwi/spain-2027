@@ -1,4 +1,4 @@
-import { ROOT, esc } from "../../site/kit.js?v=1";
+import { ROOT, esc } from "../../site/kit.js?v=2";
 import { chips, img, nz, btn, subnav, tick, wireTicks, englishNote, AINAME } from "../../site/planlib.js?v=1";
 
 document.getElementById("subnav").innerHTML = subnav("booking");
@@ -14,12 +14,13 @@ const ranked = B.hotels.map(h => {
   return { ...h, crit, n, agree, final: 0.6 * crit + 0.4 * agree };
 }).sort((a, b) => b.final - a.final);
 
+const decided = ranked.some(h => h.chosen);
 const cap = (r, c) => r == null ? "" : r[1] <= c ? "cap-ok" : r[0] <= c ? "cap-maybe" : "cap-over";
 const total = h => { const v = ["may", "june", "july"].map(k => h.costs[k]); return v.every(Boolean) ? [v[0][0] + v[1][0] + v[2][0], v[0][1] + v[1][1] + v[2][1]] : null; };
 
 const pending = `<section class="block" id="pending"><h2>Pending to book</h2>
   <div class="plan-list">
-   <article class="card plan-card"><h3>Auckland airport hotels</h3><p>Night of 24 May (Group 1) and 7 June (Group 2). Land 17:05 at the domestic terminal, fly 10:10 from the international terminal.</p>${tick("book-akl", "Booked")}<p><a href="#auckland">See the options</a></p></article>
+   <article class="card plan-card"><h3>Auckland airport hotels</h3><p>Night of 24 May (Aimee and Sergio) and 7 June (Diego and Leo). Land 17:05 at the domestic terminal, fly 10:10 from the international terminal.</p>${tick("book-akl", "Booked")}<p><a href="#auckland">See the options</a></p></article>
    <article class="card plan-card"><h3>Hong Kong hotels</h3><p>25-27 May (2 nights), 8-10 June (2 nights) and 13-17 July (4 nights). The same hotel all three times.</p>${tick("book-hk", "Booked")}<p><a href="#hotels">See the ranking</a></p></article>
    <article class="card plan-card"><h3>Travel insurance</h3><p>Two groups, different start dates, children aged 2 and 7.</p>${tick("book-ins", "Bought")}<p><a href="#insurance">See the checklist</a></p></article>
    <article class="card plan-card"><h3>Train Madrid to Vitoria</h3><p>28 May and 11 June out, 12 July back (Alvia from Madrid Chamartin).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
@@ -30,7 +31,7 @@ const critTable = `<section class="block" id="method"><h2>How the hotels are ran
   <div class="table-wrap"><table class="plain"><thead><tr><th>Criterion from your brief</th><th>Weight</th></tr></thead><tbody>${B.criteria.map(c => `<tr><td>${esc(c.name)}</td><td>${c.w}</td></tr>`).join("")}</tbody></table></div>
   <p class="muted">${esc(B.fx.note)} ${esc(B.caps.note)}</p></section>`;
 
-const hotelCards = ranked.map((h, i) => `<article class="card hotel-card ${i === 0 ? "is-top" : ""}" id="h-${h.id}">
+const cardsArr = ranked.map((h, i) => `<article class="card hotel-card ${i === 0 ? "is-top" : ""}" id="h-${h.id}">
   <div class="hotel-card__media">${img(h.photo, h.fallback, "hotel-img")}<span class="rank">#${i + 1}</span></div>
   <div class="hotel-card__body">
     <h3>${esc(h.name)} <small class="muted">${h.stars}-star, ${esc(h.area)}</small></h3>
@@ -43,11 +44,14 @@ const hotelCards = ranked.map((h, i) => `<article class="card hotel-card ${i ===
     ${h.note ? `<p class="muted">${esc(h.note)}</p>` : ""}
     <p class="cluster">${btn(h.url, "Hotel website", false)} ${btn(h.map, "Open in Google Maps")}</p>
     <p class="photo-credit">Photo is illustrative, from Wikimedia Commons: see the photo credits page.</p>
-  </div></article>`).join("");
+  </div></article>`);
+const hotelCards = cardsArr.join("");
 
 const hotels = `<section class="block" id="hotels"><h2>Hong Kong hotels, ranked</h2>
   <p class="muted">Cost colours: green = inside your budget cap, amber = might fit, red = over. All amounts are NZ$ for the whole stay.</p>
-  <div class="hotel-list">${hotelCards}</div>
+  ${B.status ? `<p class="callout">${esc(B.status)}</p>` : ""}
+  <div class="hotel-list">${decided ? ranked.map((h, i) => h.chosen ? cardsArr[i] : "").join("") : hotelCards}</div>
+  ${decided ? `<h3>Other hotels we had in mind (for future trips)</h3><div class="hotel-list">${ranked.map((h, i) => h.chosen ? "" : cardsArr[i]).join("")}</div>` : ""}
   <h3>Also mentioned, but not scored</h3>
   <ul>${B.otherHotels.map(o => `<li><strong>${esc(o.name)}</strong> ${chips(o.ai)}: ${esc(o.why)}</li>`).join("")}</ul>
   <h3>Email to send to the top hotels (from ChatGPT)</h3>

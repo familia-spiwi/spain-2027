@@ -1,6 +1,241 @@
 {
  "quizzes": [
   {
+   "id": "flags",
+   "title": "Flag quiz",
+   "title_es": "Cuestionario de banderas",
+   "intro": "Which place has this flag?",
+   "intro_es": "¿Qué lugar tiene esta bandera?",
+   "theme": "trip",
+   "thumb": "flags/es.png",
+   "draw": 6,
+   "questions": [
+    {
+     "img": "flags/nz.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "New Zealand",
+      "Spain",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "Nueva Zelanda",
+      "España",
+      "Hong Kong"
+     ],
+     "a": 0,
+     "why": "Blue with four red stars and the Union Jack.",
+     "why_es": "Azul con cuatro estrellas rojas y la Union Jack."
+    },
+    {
+     "img": "flags/hk.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "Hong Kong",
+      "Madrid",
+      "New Zealand"
+     ],
+     "o_es": [
+      "Hong Kong",
+      "Madrid",
+      "Nueva Zelanda"
+     ],
+     "a": 0,
+     "why": "Red with a white five-petal flower.",
+     "why_es": "Roja con una flor blanca de cinco pétalos."
+    },
+    {
+     "img": "flags/es.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "Spain",
+      "Hong Kong",
+      "New Zealand"
+     ],
+     "o_es": [
+      "España",
+      "Hong Kong",
+      "Nueva Zelanda"
+     ],
+     "a": 0,
+     "why": "Red, yellow, red.",
+     "why_es": "Roja, amarilla y roja."
+    },
+    {
+     "img": "flags/madrid.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "Comunidad de Madrid",
+      "Vitoria-Gasteiz",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "Comunidad de Madrid",
+      "Vitoria-Gasteiz",
+      "Hong Kong"
+     ],
+     "a": 0,
+     "why": "Red with seven white stars.",
+     "why_es": "Roja con siete estrellas blancas."
+    },
+    {
+     "img": "flags/vitoria.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "Vitoria-Gasteiz",
+      "Comunidad de Madrid",
+      "Spain"
+     ],
+     "o_es": [
+      "Vitoria-Gasteiz",
+      "Comunidad de Madrid",
+      "España"
+     ],
+     "a": 0,
+     "why": "A red X on white with the city's coat of arms.",
+     "why_es": "Una X roja sobre blanco con el escudo de la ciudad."
+    },
+    {
+     "img": "flags/basque.png",
+     "q": "Which place has this flag?",
+     "q_es": "¿Qué lugar tiene esta bandera?",
+     "o": [
+      "Basque Country",
+      "Spain",
+      "New Zealand"
+     ],
+     "o_es": [
+      "País Vasco",
+      "España",
+      "Nueva Zelanda"
+     ],
+     "a": 0,
+     "why": "The ikurriña: red with green and white crosses.",
+     "why_es": "La ikurriña: roja con cruces verde y blanca."
+    }
+   ]
+  },
+  {
+   "id": "spain-org",
+   "title": "How Spain is organised",
+   "title_es": "Cómo se organiza España",
+   "intro": "Country, comunidad, province, city.",
+   "intro_es": "País, comunidad, provincia, ciudad.",
+   "theme": "spain",
+   "thumb": "flags/es.png",
+   "questions": [
+    {
+     "q": "Spain is split into big regions called…",
+     "q_es": "España se divide en grandes regiones llamadas…",
+     "o": [
+      "Comunidades autónomas",
+      "Planets",
+      "Pizzas"
+     ],
+     "o_es": [
+      "Comunidades autónomas",
+      "Planetas",
+      "Pizzas"
+     ],
+     "a": 0,
+     "why": "There are 17 of them, like País Vasco and the Comunidad de Madrid.",
+     "why_es": "Hay 17, como el País Vasco y la Comunidad de Madrid."
+    },
+    {
+     "img": "flags/basque.png",
+     "q": "This is the flag of the comunidad where Vitoria is. Which one?",
+     "q_es": "Esta es la bandera de la comunidad donde está Vitoria. ¿Cuál?",
+     "o": [
+      "País Vasco",
+      "Comunidad de Madrid",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "País Vasco",
+      "Comunidad de Madrid",
+      "Hong Kong"
+     ],
+     "a": 0,
+     "why": "Vitoria-Gasteiz is the capital of the País Vasco.",
+     "why_es": "Vitoria-Gasteiz es la capital del País Vasco."
+    },
+    {
+     "q": "How many provinces does the País Vasco have?",
+     "q_es": "¿Cuántas provincias tiene el País Vasco?",
+     "o": [
+      "Three",
+      "One",
+      "Seventeen"
+     ],
+     "o_es": [
+      "Tres",
+      "Una",
+      "Diecisiete"
+     ],
+     "a": 0,
+     "why": "Álava, Bizkaia and Gipuzkoa.",
+     "why_es": "Álava, Bizkaia y Gipuzkoa."
+    },
+    {
+     "q": "Vitoria-Gasteiz is a city in the province of…",
+     "q_es": "Vitoria-Gasteiz es una ciudad de la provincia de…",
+     "o": [
+      "Álava",
+      "Madrid",
+      "Gipuzkoa"
+     ],
+     "o_es": [
+      "Álava",
+      "Madrid",
+      "Gipuzkoa"
+     ],
+     "a": 0,
+     "why": "It is the capital of Álava.",
+     "why_es": "Es la capital de Álava."
+    },
+    {
+     "img": "flags/madrid.png",
+     "q": "The Comunidad de Madrid has just one province. What is it called?",
+     "q_es": "La Comunidad de Madrid solo tiene una provincia. ¿Cómo se llama?",
+     "o": [
+      "Madrid",
+      "Álava",
+      "Bizkaia"
+     ],
+     "o_es": [
+      "Madrid",
+      "Álava",
+      "Bizkaia"
+     ],
+     "a": 0,
+     "why": "Madrid is a comunidad, a province and a city.",
+     "why_es": "Madrid es una comunidad, una provincia y una ciudad."
+    },
+    {
+     "q": "Which is the biggest: country, province or city?",
+     "q_es": "¿Cuál es más grande: país, provincia o ciudad?",
+     "o": [
+      "Country",
+      "Province",
+      "City"
+     ],
+     "o_es": [
+      "País",
+      "Provincia",
+      "Ciudad"
+     ],
+     "a": 0,
+     "why": "Like Russian dolls: country, comunidad, province, city.",
+     "why_es": "Como muñecas rusas: país, comunidad, provincia, ciudad."
+    }
+   ]
+  },
+  {
    "id": "airports",
    "title": "Airport explorers",
    "title_es": "Exploradores de aeropuertos",

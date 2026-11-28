@@ -611,19 +611,14 @@
   "url": "https://www.renfe.com",
   "dates": [
    [
-    "Group 1",
-    "Fri 28 May 2027",
-    "land in Madrid 09:15, so look for a train from about 12:00 onwards"
-   ],
-   [
-    "Group 2",
+    "Diego and Leo",
     "Fri 11 June 2027",
-    "same"
+    "land in Madrid 09:15, so look for a train from about 12:00 onwards. Aimee, Sergio, Nene and Tita drive to Vitoria by car"
    ],
    [
-    "Everyone, back",
+    "Everyone, back (to decide)",
     "Mon 12 July 2027",
-    "Vitoria to Madrid; the flight leaves Madrid at 23:55, so an early-afternoon train is safest"
+    "Vitoria to Madrid by car or train; the flight leaves Madrid at 23:55, so an early-afternoon departure is safest"
    ]
   ],
   "facts": [
@@ -632,11 +627,11 @@
    "Nobody confirmed when Renfe opens sales for these dates: check renfe.com or the Renfe app now and again.",
    "Ask Renfe about child fares and whether a 2-year-old needs a seat."
   ],
-  "estimate": "Family one way: roughly NZ$150 to NZ$300 depending on fare and child discounts. Not a quote."
+  "estimate": "For Diego and Leo one way: roughly NZ$75 to NZ$150 depending on the fare and child discounts. Not a quote."
  },
  "insurance": {
   "title": "Travel insurance",
-  "dates": "Group 1: 24 May to 18 July 2027. Group 2: 7 June to 18 July 2027. Two travellers each, one aged 2 and one aged 7.",
+  "dates": "Aimee and Sergio: 24 May to 18 July 2027. Diego and Leo: 7 June to 18 July 2027. Two travellers each, one aged 2 and one aged 7.",
   "checklist": [
    "Cover from the day you pay for non-refundable flights and hotels, not just from departure",
    "Two start dates: a policy for each group, or a family policy that allows different start dates",
@@ -670,5 +665,6 @@
   "outbound": 600,
   "july": 1600,
   "note": "EUR 150 a night is about NZ$300; EUR 200 a night about NZ$400. So the caps are about NZ$600 for each two-night stay and NZ$1,600 for the four-night stay (before 13% tax and service where not included)."
- }
+ },
+ "status": "We are still comparing hotels and will decide in the next few days. Until then every option stays here. Once we choose, the others move to \"Other hotels we had in mind\" for future trips."
 }

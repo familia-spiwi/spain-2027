@@ -6,28 +6,28 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Learn – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=15">
+<link rel="stylesheet" href="../site/site.css?v=16">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=4"></script>
+<script type="module" src="../site/shell.js?v=5"></script>
 </head>
 <body data-nav="learn">
 <main id="main"><div class="shell">
   <section class="block">
     <p class="eyebrow eyebrow--dot"><span data-lang="en">Learn</span><span data-lang="es" hidden>Aprende</span></p>
     <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Get ready for our journey</span><span data-lang="es" hidden>Prepárate para nuestro viaje</span></h1>
-    <p class="lede" data-lang="en">Meet the airports, the airlines, the train and the places. Press the speaker button on a card and it reads to you.</p>
-    <p class="lede" data-lang="es" hidden>Conoce los aeropuertos, las aerolíneas, el tren y los lugares. Pulsa el botón del altavoz en una tarjeta y te la lee.</p>
+    <p class="lede" data-lang="en">Meet the airports, the airlines, the train and the places. Press the speaker button on a card and it reads to you. To collect a card and win XP, answer its question correctly. A wrong answer? Wait one minute and a new question appears.</p>
+    <p class="lede" data-lang="es" hidden>Conoce los aeropuertos, las aerolíneas, el tren y los lugares. Pulsa el botón del altavoz en una tarjeta y te la lee. Para coleccionar una tarjeta y ganar XP, responde bien a su pregunta. ¿Fallaste? Espera un minuto y saldrá otra pregunta.</p>
     <p class="cluster"><a class="btn" href="../quizzes/play.html?q=airports"><span data-lang="en">Airport quiz</span><span data-lang="es" hidden>Cuestionario de aeropuertos</span></a>
       <a class="btn btn--ghost" href="../games/airport.html"><span data-lang="en">Airport adventure game</span><span data-lang="es" hidden>Juego: aventura en el aeropuerto</span></a>
       <a class="btn btn--ghost" href="../games/time-machine.html"><span data-lang="en">Time machine game</span><span data-lang="es" hidden>Juego: máquina del tiempo</span></a></p>
   </section>
   <div id="topics"></div>
   <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
-</div></main>
+<dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog></div></main>
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton } from "../engine/accessibility.js?v=1";
-  import { mark, progress, T } from "../site/kit.js?v=1";
+  import { mark, progress, T, shuffle, log, esc as kesc } from "../site/kit.js?v=2";
   const es = getLang() === "es";
   const L = await fetch("../data/learn.json").then(r => r.json());
   const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
@@ -53,8 +53,34 @@
   const meter = document.createElement("p"); meter.className = "meter-line"; root.before(meter);
   const refresh = () => { const f = progress().facts, n = L.topics.filter(x => f[x.id]).length;
     meter.innerHTML = `<strong>${T("Fact cards collected", "Tarjetas de datos coleccionadas")}: ${n} / ${L.topics.length}</strong><span class="meter"><i style="width:${Math.round(n / L.topics.length * 100)}%"></i></span>`;
-    root.querySelectorAll(".collect").forEach(b => { const on = !!f[b.dataset.id]; b.textContent = on ? T("Collected", "Coleccionada") : T("Collect this card (+3 XP)", "Coleccionar esta tarjeta (+3 XP)"); b.classList.toggle("is-collected", on); b.closest(".learn-card").classList.toggle("is-collected", on); }); };
-  root.addEventListener("click", ev => { const b = ev.target.closest(".collect"); if (b) { mark("facts", b.dataset.id, 3); refresh(); } });
+    root.querySelectorAll(".collect").forEach(b => { const on = !!f[b.dataset.id]; b.textContent = on ? T("Collected", "Coleccionada") : T("Answer to collect (+3 XP)", "Responde para coleccionar (+3 XP)"); b.classList.toggle("is-collected", on); b.closest(".learn-card").classList.toggle("is-collected", on); }); };
+  /* collecting a card means answering its question; a wrong answer starts a one-minute cool-down, then a NEW question appears */
+  const dlg = document.getElementById("qdlg"), qbody = document.getElementById("qbody");
+  const asked = JSON.parse(localStorage.getItem("spain27-asked") || "{}");
+  const cdKey = id => "spain27-cd-" + id;
+  let timerId = 0;
+  function ask(x) { const until = +localStorage.getItem(cdKey(x.id)) || 0; clearInterval(timerId); if (Date.now() < until) countdown(x, until); else question(x); if (!dlg.open) dlg.showModal(); }
+  function question(x) {
+    const i = (asked[x.id] || 0) % x.quiz.length, q = x.quiz[i];
+    const opts = shuffle(t(q, "o").map((label, k) => ({ label, right: k === 0 })));
+    qbody.innerHTML = `<p class="eyebrow eyebrow--dot">${T("Question to collect", "Pregunta para coleccionar")}: ${kesc(t(x, "title"))}</p><p class="quiz__q"><span>${kesc(t(q, "q"))}</span></p>
+      <div class="quiz__opts">${opts.map(o => `<button class="opt" type="button" data-r="${o.right ? 1 : 0}">${kesc(o.label)}</button>`).join("")}</div><p class="muted">${T("Not sure? Read the card again, then answer.", "¿No estás seguro? Lee la tarjeta otra vez y responde.")}</p>
+      <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`;
+    qbody.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+      const ok = b.dataset.r === "1"; log(ok);
+      if (ok) { mark("facts", x.id, 3); dlg.close(); refresh(); }
+      else { asked[x.id] = i + 1; localStorage.setItem("spain27-asked", JSON.stringify(asked)); const until = Date.now() + 60000; localStorage.setItem(cdKey(x.id), until); countdown(x, until); }
+    }));
+  }
+  function countdown(x, until) {
+    const draw = () => { const s = Math.max(0, Math.ceil((until - Date.now()) / 1000)); if (s <= 0) { clearInterval(timerId); localStorage.removeItem(cdKey(x.id)); question(x); return; }
+      qbody.innerHTML = `<h3>${T("Not quite! Read the card again.", "¡Casi! Lee la tarjeta otra vez.")}</h3><p class="lede">${T("You can try a new question in", "Podrás probar con una pregunta nueva en")}</p><p class="timer__digits timer__digits--solo"><span><b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</b></span></p>
+        <p class="muted">${T("A different question will appear when the timer reaches zero.", "Saldrá una pregunta distinta cuando el contador llegue a cero.")}</p><p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`; };
+    draw(); timerId = setInterval(draw, 1000);
+  }
+  dlg.addEventListener("click", ev => { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });
+  dlg.addEventListener("close", () => clearInterval(timerId));
+  root.addEventListener("click", ev => { const b = ev.target.closest(".collect"); if (b) ask(L.topics.find(x => x.id === b.dataset.id)); });
   refresh();
 </script>
 </body>

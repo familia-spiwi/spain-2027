@@ -27,7 +27,7 @@ export const LEVELS = [
   { xp: 250, en: "Tram Captain", es: "Capitán del tranvía" },
   { xp: 400, en: "Super Explorer", es: "Superexplorador" }
 ];
-export const progress = () => { try { return { xp: 0, done: {}, facts: {}, found: {}, missions: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { xp: 0, done: {}, facts: {}, found: {}, missions: {} }; } };
+export const progress = () => { const d = { xp: 0, done: {}, facts: {}, found: {}, missions: {}, streak: { last: "", count: 0 }, stats: { attempts: 0, correct: 0 } }; try { return { ...d, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return d; } };
 const save = p => { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch { /* private mode */ } renderPill(); };
 export function levelInfo(xp = progress().xp) {
   let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; });
@@ -66,6 +66,9 @@ export const BADGES = [
   { id: "market", photo: "hk-ngong", en: "Market Master", es: "Maestro del mercado", how: "Pay at the market", how_es: "Paga en el mercado", test: p => p.done.market },
   { id: "facts", photo: "vi-correria", en: "Fact Collector", es: "Coleccionista de datos", how: "Collect 10 fact cards", how_es: "Colecciona 10 tarjetas de datos", test: p => Object.keys(p.facts).length >= 10 },
   { id: "photos", photo: "hk-peak", en: "Photo Hunter", es: "Cazador de fotos", how: "Discover 20 photos", how_es: "Descubre 20 fotos", test: p => Object.keys(p.found).length >= 20 },
+  { id: "spain", photo: "flag-es", en: "Map Master", es: "Maestro del mapa", how: "Play Spain's Russian dolls", how_es: "Juega a las muñecas rusas de España", test: p => p.done.spain },
+  { id: "flags", photo: "flag-nz", en: "Flag Finder", es: "Buscador de banderas", how: "Take the flag quiz", how_es: "Haz el cuestionario de banderas", test: p => p.done["quiz-flags"] },
+  { id: "streak", photo: "hkg", en: "On a Roll", es: "En racha", how: "Come back 3 days in a row", how_es: "Vuelve 3 días seguidos", test: p => (p.streak && p.streak.count >= 3) },
   { id: "quiz", photo: "vi-virgen", en: "Quiz Star", es: "Estrella de los cuestionarios", how: "Get 3 stars in any quiz", how_es: "Consigue 3 estrellas en un cuestionario", test: p => Object.entries(p.done).some(([k, v]) => k.startsWith("quiz-") && v >= 3) }
 ];
 export const unlockedBadges = (p = progress()) => BADGES.filter(b => b.test(p));
@@ -81,3 +84,15 @@ export function renderPill() {
 }
 renderPill();
 document.addEventListener("shell-ready", renderPill);
+
+/* ---------- learning journal and streak ---------- */
+export function log(correct) { const p = progress(); p.stats.attempts++; if (correct) p.stats.correct++; save(p); }
+const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+export function touchStreak() {
+  const p = progress(), now = new Date(), today = dayKey(now), y = new Date(now); y.setDate(y.getDate() - 1);
+  if (p.streak.last === today) return;
+  p.streak = { last: today, count: p.streak.last === dayKey(y) ? p.streak.count + 1 : 1 };
+  const bonus = Math.min(p.streak.count, 5) * 2; p.xp += bonus; save(p);
+  toast(T(`Day ${p.streak.count} in a row! +${bonus} XP`, `¡Día ${p.streak.count} seguido! +${bonus} XP`));
+}
+touchStreak();

@@ -2,7 +2,7 @@
    Used by places/hong-kong and places/vitoria (<body data-place="hk|vitoria">). */
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { mark, award, progress, T } from "./kit.js?v=1";
+import { mark, award, progress, T } from "./kit.js?v=2";
 
 const ROOT = new URL("../", import.meta.url).href;
 const es = getLang() === "es";

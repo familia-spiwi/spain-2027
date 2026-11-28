@@ -1,5 +1,5 @@
 /* Game type 5: WORD BUILDER - build a Spanish word from letter tiles, and hear it. */
-import { T, es, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=1";
+import { T, es, txt, esc, shuffle, photos, play, photoSrc, award, stars } from "../site/kit.js?v=2";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
 
 const P = await photos(), D = await play();

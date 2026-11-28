@@ -947,6 +947,78 @@
    "author": "Ahsleuen Yaumings",
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:HK_TWD_%E8%8D%83%E7%81%A3%E5%85%AC%E5%9C%92_Tsuen_Wan_Park_%E8%8D%83%E7%81%A3%E6%B5%B7%E6%BF%B1%E8%8A%B1%E5%9C%92_Tsuen_Wan_Riviera_Park_waterfront_promenade_December_2022_Px3_02.jpg"
+  },
+  {
+   "id": "flag-nz",
+   "file": "flags/nz.png",
+   "place": "flag",
+   "name": "New Zealand",
+   "name_es": "Nueva Zelanda",
+   "caption": "The New Zealand flag: a blue flag with the Union Jack in the corner and four red stars.",
+   "caption_es": "La bandera de Nueva Zelanda: azul, con la Union Jack en la esquina y cuatro estrellas rojas.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "flag-hk",
+   "file": "flags/hk.png",
+   "place": "flag",
+   "name": "Hong Kong",
+   "name_es": "Hong Kong",
+   "caption": "The Hong Kong flag: red with a white bauhinia flower of five petals.",
+   "caption_es": "La bandera de Hong Kong: roja, con una flor blanca de bauhinia de cinco pétalos.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "flag-es",
+   "file": "flags/es.png",
+   "place": "flag",
+   "name": "Spain",
+   "name_es": "España",
+   "caption": "The flag of Spain: red, yellow, red, with the coat of arms.",
+   "caption_es": "La bandera de España: roja, amarilla y roja, con el escudo.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "flag-madrid",
+   "file": "flags/madrid.png",
+   "place": "flag",
+   "name": "Comunidad de Madrid",
+   "name_es": "Comunidad de Madrid",
+   "caption": "The flag of the Comunidad de Madrid: red with seven white stars.",
+   "caption_es": "La bandera de la Comunidad de Madrid: roja con siete estrellas blancas.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "flag-vitoria",
+   "file": "flags/vitoria.png",
+   "place": "flag",
+   "name": "Vitoria-Gasteiz",
+   "name_es": "Vitoria-Gasteiz",
+   "caption": "The flag of Vitoria-Gasteiz: a red cross shaped like an X, with the city's coat of arms.",
+   "caption_es": "La bandera de Vitoria-Gasteiz: una cruz roja en forma de X, con el escudo de la ciudad.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "flag-basque",
+   "file": "flags/basque.png",
+   "place": "flag",
+   "name": "Basque Country",
+   "name_es": "País Vasco",
+   "caption": "The Basque flag, the ikurriña: red with a green cross and a white cross.",
+   "caption_es": "La bandera vasca, la ikurriña: roja con una cruz verde y una cruz blanca.",
+   "author": "Wikimedia Commons contributors (flag image supplied by the family)",
+   "license": "Flag image",
+   "source": "https://commons.wikimedia.org/wiki/Category:Flags"
   }
  ]
 }

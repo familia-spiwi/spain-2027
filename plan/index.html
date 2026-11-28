@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=15">
+<link rel="stylesheet" href="../site/site.css?v=16">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=4"></script>
+<script type="module" src="../site/shell.js?v=5"></script>
 </head>
 <body data-nav="plan">
 <main id="main"><div class="shell">
@@ -36,7 +36,7 @@
 </div></main>
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
-  import { mark } from "../site/kit.js?v=1";
+  import { mark } from "../site/kit.js?v=2";
   import { subnav } from "../site/planlib.js?v=1";
   document.getElementById("subnav").innerHTML = subnav("overview");
   const es = getLang() === "es";
@@ -47,7 +47,7 @@
   const dayDiff = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
 
   const thumbFor = l => /Cathay/.test(l.airline) ? "cx350" : /Renfe/.test(l.airline) ? "mad-alvia" : "nz787";
-  const leg = l => `<div class="leg leg--big"><img class="leg__thumb" src="../photos/${thumbFor(l)}.jpg" alt="" loading="lazy">
+  const legCard = l => `<div class="leg leg--big"><img class="leg__thumb" src="../photos/${thumbFor(l)}.jpg" alt="" loading="lazy">
       <div class="leg__route"><span class="leg__code">${e(l.fromCode || "")}</span> ${e(l.from)} → <span class="leg__code">${e(l.toCode || "")}</span> ${e(l.to)}</div>
       <div class="leg__times">${l.dep ? `<strong>${e(l.dep)}</strong> → <strong>${e(l.arr)}</strong>${l.arrDate ? ` <span class="chip chip--signal">${es ? "al día siguiente" : "next day"}</span>` : ""}` : `<span class="chip chip--signal">${es ? "por reservar" : "to book"}</span>`}</div>
       <div class="muted">${e(l.airline)}${l.flight ? " · " + e(l.flight) : ""}${l.aircraft ? " · " + e(l.aircraft) : ""}${l.duration ? " · " + e(l.duration) : ""}</div>
@@ -55,6 +55,8 @@
       <span class="chip">${fmt(l.date)}</span>
       ${l.note ? `<p class="leg__note">${e(es ? (l.note_es || l.note) : l.note)}</p>` : ""}</div>`;
 
+  const leg = l => l.kind === "stay" ? `<div class="leg leg--big leg--stay"><div class="leg__route">${es ? "Estancia" : "Stay"}: ${e(es ? (l.place_es || l.place) : l.place)}</div><span class="chip">${fmt(l.date)} → ${fmt(l.dateTo)}</span><p class="leg__note">${e(es ? (l.note_es || l.note) : l.note)}</p></div>`
+    : l.kind === "car" ? `<div class="leg leg--big"><div class="leg__route">${e(l.from)} → ${e(l.to)}</div><div class="muted">${e(es ? (l.airline_es || l.airline) : l.airline)}</div><span class="chip">${fmt(l.date)}</span><p class="leg__note">${e(es ? (l.note_es || l.note) : l.note)}</p></div>` : legCard(l);
   /* at a glance */
   const g1 = trip.groups[0].legs, g2 = trip.groups[1].legs, ret = trip.returnTogether.legs;
   const hkOut = g => dayDiff(g[1].date, g[2].date);
@@ -62,8 +64,8 @@
   const spain = g => dayDiff(g[2].date, ret[0].date);
   const n = es ? "noches" : "nights";
   document.getElementById("glance").innerHTML = [
-    [es ? "Grupo 1" : "Group 1", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
-    [es ? "Grupo 2" : "Group 2", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
+    [es ? "Aimee y Sergio" : "Aimee and Sergio", `${fmt(g1[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g1) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g1)} ${n}`],
+    [es ? "Diego y Leo" : "Diego and Leo", `${fmt(g2[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkOut(g2) - 1} ${es ? "noches de hotel + último día" : "hotel nights + last day"} · ${es ? "España" : "Spain"} ${spain(g2)} ${n}`],
     [es ? "Vuelta juntos" : "Home together", `${fmt(ret[0].date)} → ${fmt(ret[2].date)}`, `Hong Kong ${hkBack} ${n}`]
   ].map(([t, a, b]) => `<article class="card plan-card"><h3>${e(t)}</h3><p><strong>${e(a)}</strong></p><p class="muted">${e(b)}</p></article>`).join("");
 

@@ -1,6 +1,16 @@
 {
  "groups": [
   {
+   "id": "spain",
+   "title": "How Spain is organised",
+   "title_es": "Cómo se organiza España"
+  },
+  {
+   "id": "flags",
+   "title": "Flags we will see",
+   "title_es": "Banderas que veremos"
+  },
+  {
    "id": "airport",
    "title": "Airports",
    "title_es": "Aeropuertos"
@@ -23,6 +33,465 @@
  ],
  "topics": [
   {
+   "id": "spain-org",
+   "group": "spain",
+   "theme": "spain",
+   "photo": "flag-es",
+   "flag": "es",
+   "title": "Spain is like a set of Russian dolls",
+   "title_es": "España es como unas muñecas rusas",
+   "bullets": [
+    "Spain is a country. It is the biggest doll.",
+    "Inside Spain there are 17 big regions called comunidades autónomas, like País Vasco and the Comunidad de Madrid. Each has its own flag.",
+    "Inside a comunidad there are provinces. País Vasco has three: Álava, Bizkaia and Gipuzkoa. The Comunidad de Madrid has just one: Madrid.",
+    "Inside a province there are cities and towns. Vitoria-Gasteiz is in the province of Álava. Madrid city is in the province of Madrid.",
+    "So Vitoria's address is: Spain, País Vasco, Álava, Vitoria-Gasteiz."
+   ],
+   "bullets_es": [
+    "España es un país. Es la muñeca más grande.",
+    "Dentro de España hay 17 grandes regiones llamadas comunidades autónomas, como el País Vasco y la Comunidad de Madrid. Cada una tiene su bandera.",
+    "Dentro de una comunidad hay provincias. El País Vasco tiene tres: Álava, Bizkaia y Gipuzkoa. La Comunidad de Madrid tiene solo una: Madrid.",
+    "Dentro de una provincia hay ciudades y pueblos. Vitoria-Gasteiz está en la provincia de Álava. La ciudad de Madrid está en la provincia de Madrid.",
+    "Así que la dirección de Vitoria es: España, País Vasco, Álava, Vitoria-Gasteiz."
+   ],
+   "fact": "Play the game \"Spain's Russian dolls\" to practise.",
+   "fact_es": "Juega a «Las muñecas rusas de España» para practicar.",
+   "quiz": [
+    {
+     "q": "Spain is split into 17 big regions called…",
+     "q_es": "España se divide en 17 grandes regiones llamadas…",
+     "o": [
+      "Comunidades autónomas",
+      "Planets",
+      "Pizzas"
+     ],
+     "o_es": [
+      "Comunidades autónomas",
+      "Planetas",
+      "Pizzas"
+     ]
+    },
+    {
+     "q": "Vitoria-Gasteiz is in the province of…",
+     "q_es": "Vitoria-Gasteiz está en la provincia de…",
+     "o": [
+      "Álava",
+      "Madrid",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "Álava",
+      "Madrid",
+      "Hong Kong"
+     ]
+    },
+    {
+     "q": "Which is the biggest doll?",
+     "q_es": "¿Cuál es la muñeca más grande?",
+     "o": [
+      "The country",
+      "The city",
+      "The province"
+     ],
+     "o_es": [
+      "El país",
+      "La ciudad",
+      "La provincia"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-nz",
+   "group": "flags",
+   "theme": "nz",
+   "photo": "flag-nz",
+   "flag": "nz",
+   "title": "The flag of New Zealand",
+   "title_es": "La bandera de Nueva Zelanda",
+   "bullets": [
+    "It is blue with four red stars. The stars show the Southern Cross.",
+    "In the top corner is the Union Jack.",
+    "We see it at Dunedin and Auckland airports."
+   ],
+   "bullets_es": [
+    "Es azul con cuatro estrellas rojas. Las estrellas son la Cruz del Sur.",
+    "En la esquina de arriba está la Union Jack.",
+    "La veremos en los aeropuertos de Dunedin y Auckland."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "How many red stars are on New Zealand's flag?",
+     "q_es": "¿Cuántas estrellas rojas tiene la bandera de Nueva Zelanda?",
+     "o": [
+      "Four",
+      "Seven",
+      "Two"
+     ],
+     "o_es": [
+      "Cuatro",
+      "Siete",
+      "Dos"
+     ]
+    },
+    {
+     "q": "What colour is the New Zealand flag's background?",
+     "q_es": "¿De qué color es el fondo de la bandera de Nueva Zelanda?",
+     "o": [
+      "Blue",
+      "Yellow",
+      "Green"
+     ],
+     "o_es": [
+      "Azul",
+      "Amarillo",
+      "Verde"
+     ]
+    },
+    {
+     "q": "Where do we see this flag first?",
+     "q_es": "¿Dónde vemos primero esta bandera?",
+     "o": [
+      "At Dunedin Airport",
+      "On the Alvia train",
+      "In Vitoria"
+     ],
+     "o_es": [
+      "En el aeropuerto de Dunedin",
+      "En el tren Alvia",
+      "En Vitoria"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-hk",
+   "group": "flags",
+   "theme": "hk",
+   "photo": "flag-hk",
+   "flag": "hk",
+   "title": "The flag of Hong Kong",
+   "title_es": "La bandera de Hong Kong",
+   "bullets": [
+    "It is red with a white flower in the middle.",
+    "The flower is a bauhinia, with five petals.",
+    "We will see it all over Hong Kong."
+   ],
+   "bullets_es": [
+    "Es roja con una flor blanca en el centro.",
+    "La flor es una bauhinia, con cinco pétalos.",
+    "La veremos por todo Hong Kong."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "What is on Hong Kong's flag?",
+     "q_es": "¿Qué hay en la bandera de Hong Kong?",
+     "o": [
+      "A white flower",
+      "A yellow sun",
+      "A blue fish"
+     ],
+     "o_es": [
+      "Una flor blanca",
+      "Un sol amarillo",
+      "Un pez azul"
+     ]
+    },
+    {
+     "q": "How many petals does the flower have?",
+     "q_es": "¿Cuántos pétalos tiene la flor?",
+     "o": [
+      "Five",
+      "Two",
+      "Ten"
+     ],
+     "o_es": [
+      "Cinco",
+      "Dos",
+      "Diez"
+     ]
+    },
+    {
+     "q": "What colour is the background?",
+     "q_es": "¿De qué color es el fondo?",
+     "o": [
+      "Red",
+      "Blue",
+      "Green"
+     ],
+     "o_es": [
+      "Rojo",
+      "Azul",
+      "Verde"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-es",
+   "group": "flags",
+   "theme": "spain",
+   "photo": "flag-es",
+   "flag": "es",
+   "title": "The flag of Spain",
+   "title_es": "La bandera de España",
+   "bullets": [
+    "It has three stripes: red, yellow and red. The yellow stripe is the widest.",
+    "On the left is the coat of arms.",
+    "We will see it when we land in Madrid."
+   ],
+   "bullets_es": [
+    "Tiene tres franjas: roja, amarilla y roja. La amarilla es la más ancha.",
+    "A la izquierda está el escudo.",
+    "La veremos al aterrizar en Madrid."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "What colours are on Spain's flag?",
+     "q_es": "¿Qué colores tiene la bandera de España?",
+     "o": [
+      "Red and yellow",
+      "Blue and white",
+      "Green and black"
+     ],
+     "o_es": [
+      "Rojo y amarillo",
+      "Azul y blanco",
+      "Verde y negro"
+     ]
+    },
+    {
+     "q": "Which stripe is the widest?",
+     "q_es": "¿Qué franja es la más ancha?",
+     "o": [
+      "The yellow one",
+      "The red one",
+      "The blue one"
+     ],
+     "o_es": [
+      "La amarilla",
+      "La roja",
+      "La azul"
+     ]
+    },
+    {
+     "q": "What is on the left of the yellow stripe?",
+     "q_es": "¿Qué hay a la izquierda de la franja amarilla?",
+     "o": [
+      "The coat of arms",
+      "A flower",
+      "A star"
+     ],
+     "o_es": [
+      "El escudo",
+      "Una flor",
+      "Una estrella"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-madrid",
+   "group": "flags",
+   "theme": "madrid",
+   "photo": "flag-madrid",
+   "flag": "madrid",
+   "title": "The flag of the Comunidad de Madrid",
+   "title_es": "La bandera de la Comunidad de Madrid",
+   "bullets": [
+    "It is red with seven white stars.",
+    "The Comunidad de Madrid is one of Spain's 17 comunidades autónomas.",
+    "Its capital is the city of Madrid, which is also the capital of Spain."
+   ],
+   "bullets_es": [
+    "Es roja con siete estrellas blancas.",
+    "La Comunidad de Madrid es una de las 17 comunidades autónomas de España.",
+    "Su capital es la ciudad de Madrid, que además es la capital de España."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "How many white stars does the flag have?",
+     "q_es": "¿Cuántas estrellas blancas tiene la bandera?",
+     "o": [
+      "Seven",
+      "Three",
+      "Twelve"
+     ],
+     "o_es": [
+      "Siete",
+      "Tres",
+      "Doce"
+     ]
+    },
+    {
+     "q": "What colour is the background?",
+     "q_es": "¿De qué color es el fondo?",
+     "o": [
+      "Red",
+      "Yellow",
+      "Blue"
+     ],
+     "o_es": [
+      "Rojo",
+      "Amarillo",
+      "Azul"
+     ]
+    },
+    {
+     "q": "What is the Comunidad de Madrid?",
+     "q_es": "¿Qué es la Comunidad de Madrid?",
+     "o": [
+      "One of Spain's big regions",
+      "A kind of train",
+      "A plane"
+     ],
+     "o_es": [
+      "Una de las grandes regiones de España",
+      "Un tipo de tren",
+      "Un avión"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-vitoria",
+   "group": "flags",
+   "theme": "vitoria",
+   "photo": "flag-vitoria",
+   "flag": "vitoria",
+   "title": "The flag of Vitoria-Gasteiz",
+   "title_es": "La bandera de Vitoria-Gasteiz",
+   "bullets": [
+    "It is white with a big red cross shaped like an X.",
+    "In the middle is the coat of arms of the city, with a castle, two ravens and two red lions.",
+    "This is the flag of the city where we will stay."
+   ],
+   "bullets_es": [
+    "Es blanca con una gran cruz roja en forma de X.",
+    "En el centro está el escudo de la ciudad, con un castillo, dos cuervos y dos leones rojos.",
+    "Es la bandera de la ciudad donde nos quedaremos."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "What shape is the red cross?",
+     "q_es": "¿Qué forma tiene la cruz roja?",
+     "o": [
+      "An X",
+      "A plus sign",
+      "A circle"
+     ],
+     "o_es": [
+      "Una X",
+      "Un signo más",
+      "Un círculo"
+     ]
+    },
+    {
+     "q": "What is in the middle of the flag?",
+     "q_es": "¿Qué hay en el centro de la bandera?",
+     "o": [
+      "The city's coat of arms",
+      "A flower",
+      "A plane"
+     ],
+     "o_es": [
+      "El escudo de la ciudad",
+      "Una flor",
+      "Un avión"
+     ]
+    },
+    {
+     "q": "Which city has this flag?",
+     "q_es": "¿Qué ciudad tiene esta bandera?",
+     "o": [
+      "Vitoria-Gasteiz",
+      "Madrid",
+      "Auckland"
+     ],
+     "o_es": [
+      "Vitoria-Gasteiz",
+      "Madrid",
+      "Auckland"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f-basque",
+   "group": "flags",
+   "theme": "trip",
+   "photo": "flag-basque",
+   "flag": "basque",
+   "title": "The Basque flag (ikurriña)",
+   "title_es": "La bandera vasca (ikurriña)",
+   "bullets": [
+    "It is red with a green cross and a white cross.",
+    "It is called the ikurriña.",
+    "It is the flag of the País Vasco, the Basque Country, the comunidad where Vitoria is."
+   ],
+   "bullets_es": [
+    "Es roja con una cruz verde y una cruz blanca.",
+    "Se llama ikurriña.",
+    "Es la bandera del País Vasco, la comunidad donde está Vitoria."
+   ],
+   "fact": "Look for this flag when we are there!",
+   "fact_es": "¡Busca esta bandera cuando estemos allí!",
+   "quiz": [
+    {
+     "q": "What is the Basque flag called?",
+     "q_es": "¿Cómo se llama la bandera vasca?",
+     "o": [
+      "Ikurriña",
+      "Koru",
+      "Bauhinia"
+     ],
+     "o_es": [
+      "Ikurriña",
+      "Koru",
+      "Bauhinia"
+     ]
+    },
+    {
+     "q": "Which colours does it have?",
+     "q_es": "¿Qué colores tiene?",
+     "o": [
+      "Red, green and white",
+      "Blue and yellow",
+      "Black and orange"
+     ],
+     "o_es": [
+      "Rojo, verde y blanco",
+      "Azul y amarillo",
+      "Negro y naranja"
+     ]
+    },
+    {
+     "q": "Vitoria is in which comunidad?",
+     "q_es": "¿En qué comunidad está Vitoria?",
+     "o": [
+      "País Vasco",
+      "Madrid",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "País Vasco",
+      "Madrid",
+      "Hong Kong"
+     ]
+    }
+   ]
+  },
+  {
    "id": "dud",
    "group": "airport",
    "theme": "nz",
@@ -42,7 +511,52 @@
     "Nuestro primer avión es un Airbus A320 de Air New Zealand. Vuela a Auckland en 1 hora y 50 minutos."
    ],
    "fact": "A small airport is quick to walk through, so we can be at the gate in no time.",
-   "fact_es": "Un aeropuerto pequeño se recorre rápido, así que llegamos enseguida a la puerta de embarque."
+   "fact_es": "Un aeropuerto pequeño se recorre rápido, así que llegamos enseguida a la puerta de embarque.",
+   "quiz": [
+    {
+     "q": "What are the three letters of Dunedin Airport?",
+     "q_es": "¿Cuáles son las tres letras del aeropuerto de Dunedin?",
+     "o": [
+      "DUD",
+      "ABC",
+      "NZL"
+     ],
+     "o_es": [
+      "DUD",
+      "ABC",
+      "NZL"
+     ]
+    },
+    {
+     "q": "Which airline flies us from Dunedin to Auckland?",
+     "q_es": "¿Qué aerolínea nos lleva de Dunedin a Auckland?",
+     "o": [
+      "Air New Zealand",
+      "Cathay Pacific",
+      "Renfe"
+     ],
+     "o_es": [
+      "Air New Zealand",
+      "Cathay Pacific",
+      "Renfe"
+     ]
+    },
+    {
+     "q": "How long is the flight from Dunedin to Auckland?",
+     "q_es": "¿Cuánto dura el vuelo de Dunedin a Auckland?",
+     "o": [
+      "1 hour 50 minutes",
+      "11 hours",
+      "20 minutes"
+     ],
+     "o_es": [
+      "1 hora y 50 minutos",
+      "11 horas",
+      "20 minutos"
+     ]
+    }
+   ],
+   "flag": "nz"
   },
   {
    "id": "akl",
@@ -64,7 +578,52 @@
     "A la mañana siguiente vamos a la terminal Internacional para nuestro vuelo largo a Hong Kong."
    ],
    "fact": "Domestic means inside your own country. International means between countries.",
-   "fact_es": "Doméstico significa dentro de tu propio país. Internacional significa entre países."
+   "fact_es": "Doméstico significa dentro de tu propio país. Internacional significa entre países.",
+   "quiz": [
+    {
+     "q": "Which Auckland terminal is for flights inside New Zealand?",
+     "q_es": "¿Qué terminal de Auckland es para vuelos dentro de Nueva Zelanda?",
+     "o": [
+      "Domestic",
+      "International",
+      "Underwater"
+     ],
+     "o_es": [
+      "Doméstica",
+      "Internacional",
+      "Submarina"
+     ]
+    },
+    {
+     "q": "Where do we sleep after landing in Auckland?",
+     "q_es": "¿Dónde dormimos al aterrizar en Auckland?",
+     "o": [
+      "In Auckland",
+      "In Hong Kong",
+      "On the moon"
+     ],
+     "o_es": [
+      "En Auckland",
+      "En Hong Kong",
+      "En la luna"
+     ]
+    },
+    {
+     "q": "AKL is the code for which airport?",
+     "q_es": "AKL es el código de ¿qué aeropuerto?",
+     "o": [
+      "Auckland",
+      "Dunedin",
+      "Madrid"
+     ],
+     "o_es": [
+      "Auckland",
+      "Dunedin",
+      "Madrid"
+     ]
+    }
+   ],
+   "flag": "nz"
   },
   {
    "id": "hkg",
@@ -86,7 +645,52 @@
     "Aquí aterrizan aviones de todo el mundo, y muchos llevan también mercancías."
    ],
    "fact": "People made new land from the sea to build it. Imagine building an island!",
-   "fact_es": "La gente creó tierra nueva en el mar para construirlo. ¡Imagina construir una isla!"
+   "fact_es": "La gente creó tierra nueva en el mar para construirlo. ¡Imagina construir una isla!",
+   "quiz": [
+    {
+     "q": "Hong Kong's airport is built on…",
+     "q_es": "El aeropuerto de Hong Kong está construido sobre…",
+     "o": [
+      "An island people made bigger",
+      "The top of a mountain",
+      "A giant boat"
+     ],
+     "o_es": [
+      "Una isla que la gente agrandó",
+      "La cima de una montaña",
+      "Un barco gigante"
+     ]
+    },
+    {
+     "q": "What is Hong Kong airport's code?",
+     "q_es": "¿Cuál es el código del aeropuerto de Hong Kong?",
+     "o": [
+      "HKG",
+      "HGK",
+      "HNK"
+     ],
+     "o_es": [
+      "HKG",
+      "HGK",
+      "HNK"
+     ]
+    },
+    {
+     "q": "Which island is next to the airport, where the Big Buddha sits?",
+     "q_es": "¿Qué isla está junto al aeropuerto, donde está el Gran Buda?",
+     "o": [
+      "Lantau",
+      "Tasmania",
+      "Mallorca"
+     ],
+     "o_es": [
+      "Lantau",
+      "Tasmania",
+      "Mallorca"
+     ]
+    }
+   ],
+   "flag": "hk"
   },
   {
    "id": "mad",
@@ -108,7 +712,52 @@
     "Desde aquí tomamos el tren Alvia a Vitoria."
    ],
    "fact": "The ceiling looks like waves, and the colours change from one end to the other.",
-   "fact_es": "El techo parece olas, y los colores cambian de un extremo al otro."
+   "fact_es": "El techo parece olas, y los colores cambian de un extremo al otro.",
+   "quiz": [
+    {
+     "q": "What covers the ceiling of Madrid's Terminal 4?",
+     "q_es": "¿Qué cubre el techo de la Terminal 4 de Madrid?",
+     "o": [
+      "Bamboo",
+      "Chocolate",
+      "Ice"
+     ],
+     "o_es": [
+      "Bambú",
+      "Chocolate",
+      "Hielo"
+     ]
+    },
+    {
+     "q": "What takes us from the Satellite to the main building?",
+     "q_es": "¿Qué nos lleva del Satélite al edificio principal?",
+     "o": [
+      "A little train",
+      "A camel",
+      "A boat"
+     ],
+     "o_es": [
+      "Un trenecito",
+      "Un camello",
+      "Un barco"
+     ]
+    },
+    {
+     "q": "What is Madrid airport's code?",
+     "q_es": "¿Cuál es el código del aeropuerto de Madrid?",
+     "o": [
+      "MAD",
+      "SPA",
+      "HKG"
+     ],
+     "o_es": [
+      "MAD",
+      "SPA",
+      "HKG"
+     ]
+    }
+   ],
+   "flag": "madrid"
   },
   {
    "id": "airnz",
@@ -130,7 +779,52 @@
     "Ese vuelo se llama NZ 81. Dura 11 horas y 35 minutos."
    ],
    "fact": "On the way home we fly NZ 80 from Hong Kong, and then NZ 675 from Auckland to Dunedin.",
-   "fact_es": "A la vuelta volamos en el NZ 80 desde Hong Kong, y luego en el NZ 675 de Auckland a Dunedin."
+   "fact_es": "A la vuelta volamos en el NZ 80 desde Hong Kong, y luego en el NZ 675 de Auckland a Dunedin.",
+   "quiz": [
+    {
+     "q": "What is Air New Zealand's logo called?",
+     "q_es": "¿Cómo se llama el logotipo de Air New Zealand?",
+     "o": [
+      "A koru",
+      "A pretzel",
+      "A sombrero"
+     ],
+     "o_es": [
+      "Un koru",
+      "Un pretzel",
+      "Un sombrero"
+     ]
+    },
+    {
+     "q": "Which plane do we fly to Hong Kong?",
+     "q_es": "¿En qué avión volamos a Hong Kong?",
+     "o": [
+      "Boeing 787-9 Dreamliner",
+      "A hot air balloon",
+      "A tractor"
+     ],
+     "o_es": [
+      "Boeing 787-9 Dreamliner",
+      "Un globo",
+      "Un tractor"
+     ]
+    },
+    {
+     "q": "Flight NZ 81 takes about…",
+     "q_es": "El vuelo NZ 81 dura unas…",
+     "o": [
+      "11 and a half hours",
+      "2 hours",
+      "40 hours"
+     ],
+     "o_es": [
+      "11 horas y media",
+      "2 horas",
+      "40 horas"
+     ]
+    }
+   ],
+   "flag": "nz"
   },
   {
    "id": "cathay",
@@ -152,7 +846,52 @@
     "Sale justo después de medianoche y vuela 14 horas y 30 minutos. ¡Cenamos y desayunamos a bordo!"
    ],
    "fact": "This is our longest flight. We will sleep, watch films and stretch our legs.",
-   "fact_es": "Es nuestro vuelo más largo. Dormiremos, veremos películas y estiraremos las piernas."
+   "fact_es": "Es nuestro vuelo más largo. Dormiremos, veremos películas y estiraremos las piernas.",
+   "quiz": [
+    {
+     "q": "Cathay Pacific is the airline of…",
+     "q_es": "Cathay Pacific es la aerolínea de…",
+     "o": [
+      "Hong Kong",
+      "Spain",
+      "New Zealand"
+     ],
+     "o_es": [
+      "Hong Kong",
+      "España",
+      "Nueva Zelanda"
+     ]
+    },
+    {
+     "q": "Which plane do we fly to Madrid?",
+     "q_es": "¿En qué avión volamos a Madrid?",
+     "o": [
+      "Airbus A350-900",
+      "A kite",
+      "A bus"
+     ],
+     "o_es": [
+      "Airbus A350-900",
+      "Una cometa",
+      "Un autobús"
+     ]
+    },
+    {
+     "q": "When does our Madrid flight leave?",
+     "q_es": "¿Cuándo sale nuestro vuelo a Madrid?",
+     "o": [
+      "Just after midnight",
+      "At lunchtime",
+      "At 6 pm"
+     ],
+     "o_es": [
+      "Justo después de medianoche",
+      "A la hora de comer",
+      "A las 6 de la tarde"
+     ]
+    }
+   ],
+   "flag": "hk"
   },
   {
    "id": "alvia",
@@ -174,7 +913,52 @@
     "En español, tren es «tren» y estación es «estación»."
    ],
    "fact": "Keep your ticket safe. You need it to get on the train!",
-   "fact_es": "Guarda bien tu billete. ¡Lo necesitas para subir al tren!"
+   "fact_es": "Guarda bien tu billete. ¡Lo necesitas para subir al tren!",
+   "quiz": [
+    {
+     "q": "Alvia trains are run by…",
+     "q_es": "Los trenes Alvia los lleva…",
+     "o": [
+      "Renfe",
+      "Cathay Pacific",
+      "Air New Zealand"
+     ],
+     "o_es": [
+      "Renfe",
+      "Cathay Pacific",
+      "Air New Zealand"
+     ]
+    },
+    {
+     "q": "Where does our train go?",
+     "q_es": "¿Adónde va nuestro tren?",
+     "o": [
+      "Madrid to Vitoria",
+      "Auckland to Dunedin",
+      "Hong Kong to Tai O"
+     ],
+     "o_es": [
+      "De Madrid a Vitoria",
+      "De Auckland a Dunedin",
+      "De Hong Kong a Tai O"
+     ]
+    },
+    {
+     "q": "How do you say train in Spanish?",
+     "q_es": "¿Cómo se dice train en español?",
+     "o": [
+      "Tren",
+      "Avión",
+      "Barco"
+     ],
+     "o_es": [
+      "Tren",
+      "Avión",
+      "Barco"
+     ]
+    }
+   ],
+   "flag": "es"
   },
   {
    "id": "hk-history",
@@ -196,7 +980,50 @@
     "El tranvía del Peak se abrió en 1888. Los tranvías de las calles empezaron en 1904. El Gran Buda se terminó en 1993."
    ],
    "fact": "A city can have old things and new things at the same time. Look for both!",
-   "fact_es": "Una ciudad puede tener cosas antiguas y nuevas a la vez. ¡Busca las dos!"
+   "fact_es": "Una ciudad puede tener cosas antiguas y nuevas a la vez. ¡Busca las dos!",
+   "quiz": [
+    {
+     "q": "What does the name Hong Kong often mean?",
+     "q_es": "¿Qué se dice que significa Hong Kong?",
+     "o": [
+      "Fragrant Harbour",
+      "Big Buddha",
+      "Red Taxi"
+     ],
+     "o_es": [
+      "Puerto Fragante",
+      "Gran Buda",
+      "Taxi Rojo"
+     ]
+    },
+    {
+     "q": "Long ago many people in Hong Kong were…",
+     "q_es": "Hace mucho muchas personas de Hong Kong eran…",
+     "o": [
+      "Fishers",
+      "Pilots",
+      "Astronauts"
+     ],
+     "o_es": [
+      "Pescadores",
+      "Pilotos",
+      "Astronautas"
+     ]
+    },
+    {
+     "q": "Which came first?",
+     "q_es": "¿Qué fue primero?",
+     "o": [
+      "The Peak Tram (1888)",
+      "The Big Buddha (1993)"
+     ],
+     "o_es": [
+      "El tranvía del Peak (1888)",
+      "El Gran Buda (1993)"
+     ]
+    }
+   ],
+   "flag": "hk"
   },
   {
    "id": "madrid-history",
@@ -216,7 +1043,52 @@
     "Hay una estatua del oso y el madroño en la Puerta del Sol."
    ],
    "fact": "Look for the bear when you are in Madrid!",
-   "fact_es": "¡Busca al oso cuando estés en Madrid!"
+   "fact_es": "¡Busca al oso cuando estés en Madrid!",
+   "quiz": [
+    {
+     "q": "Madrid became the capital of Spain in…",
+     "q_es": "Madrid fue capital de España desde…",
+     "o": [
+      "1561",
+      "1999",
+      "2020"
+     ],
+     "o_es": [
+      "1561",
+      "1999",
+      "2020"
+     ]
+    },
+    {
+     "q": "Which animal is on Madrid's symbol?",
+     "q_es": "¿Qué animal está en el símbolo de Madrid?",
+     "o": [
+      "A bear",
+      "A lion",
+      "A panda"
+     ],
+     "o_es": [
+      "Un oso",
+      "Un león",
+      "Un panda"
+     ]
+    },
+    {
+     "q": "What is a capital?",
+     "q_es": "¿Qué es una capital?",
+     "o": [
+      "The most important city of a country",
+      "A big hat",
+      "A kind of train"
+     ],
+     "o_es": [
+      "La ciudad más importante de un país",
+      "Un sombrero grande",
+      "Un tipo de tren"
+     ]
+    }
+   ],
+   "flag": "madrid"
   },
   {
    "id": "vitoria-history",
@@ -238,7 +1110,52 @@
     "¡De eso hace más de 800 años!"
    ],
    "fact": "Walk along the old streets and try to find the medieval wall.",
-   "fact_es": "Pasea por las calles antiguas e intenta encontrar la muralla medieval."
+   "fact_es": "Pasea por las calles antiguas e intenta encontrar la muralla medieval.",
+   "quiz": [
+    {
+     "q": "Vitoria's old town was founded in…",
+     "q_es": "El casco antiguo de Vitoria se fundó en…",
+     "o": [
+      "1181",
+      "1881",
+      "1981"
+     ],
+     "o_es": [
+      "1181",
+      "1881",
+      "1981"
+     ]
+    },
+    {
+     "q": "What shape is the old town?",
+     "q_es": "¿Qué forma tiene el casco antiguo?",
+     "o": [
+      "An almond",
+      "A star",
+      "A banana"
+     ],
+     "o_es": [
+      "Una almendra",
+      "Una estrella",
+      "Un plátano"
+     ]
+    },
+    {
+     "q": "Who founded the new town?",
+     "q_es": "¿Quién fundó la villa nueva?",
+     "o": [
+      "King Sancho VI of Navarre",
+      "Captain Cook",
+      "Marco Polo"
+     ],
+     "o_es": [
+      "El rey Sancho VI de Navarra",
+      "El capitán Cook",
+      "Marco Polo"
+     ]
+    }
+   ],
+   "flag": "vitoria"
   }
  ]
 }

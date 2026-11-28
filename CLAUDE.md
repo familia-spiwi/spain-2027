@@ -91,3 +91,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Diego wants every game to be a real video game (formats from his Discovery Lab brief: no fail state, ~2 min play, real photos, avatar, juice, no flashing, no sound without a mute). Shared Canvas-2D engine: `site/arcade.js` (`createArcade`, particles, shake, pause, `photoCard`, avatar + `pickAvatar`, keyboard + on-screen buttons). Games call `gameWin(el)` / `gameMiss()` from kit.js to feed the score bar.
 - Rebuilt so far: Sort = sorting conveyor, Spain dolls = obby platformer, Spanish words = Letter Runner maze, Market = Market Rush (time-management), I spy = Photo Safari (open-world hunt), Airport = Airport Dash (lane runner).
 - Still old-style (rebuild one at a time, each a DIFFERENT format): memory, jigsaw, time-machine, quizzes (boss battle idea), learn cards (creature-collector idea). Journey is already a driving game.
+
+## Names, photos, bus-or-train, more games (added 2026-11-29)
+- First visit asks the name (`askName()` in kit.js, language from the detected default); `personalize()` swaps the word Leo for the current player's name on explorer pages (not under /plan/, not in [data-who] or .plan-card). Avoid gendered pronouns in explorer text.
+- Weather cards show a rotating photo per place (`PICS` in site/weather.js; new aerial photos `wx-*` in photos.json, place "wx").
+- Madrid to Vitoria is left open: Alsa bus direct from Madrid Barajas, or maybe the Alvia train (maybe next day).
+- Rebuilt as video games: sort, spain, words, market, spy, airport, memory (Memory Hall), jigsaw (Piece Builder). Still old-style: time-machine, quizzes, learn cards.

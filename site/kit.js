@@ -144,7 +144,7 @@ export function openPlayers() {
     list.push({ id, name }); localStorage.setItem(PL_KEY, JSON.stringify(list)); pickPlayer(id); });
   if (!d.open) d.showModal();
 }
-if (!chosen()) setTimeout(openPlayers, 500);
+if (!chosen()) setTimeout(askName, 400);
 
 /* ---------- celebration: a small, calm pop of emoji when something is answered right ----------
    One observer watches for the "is-right" / "is-done" class being added anywhere, so every game and quiz gets it.
@@ -229,3 +229,42 @@ export function openReset() {
 }
 
 export { win as gameWin, miss as gameMiss };
+
+/* ---------- first visit: ask the name, and use it everywhere the young explorer is mentioned ---------- */
+export function askName() {
+  if (document.getElementById("name-dlg")) return;
+  const d = document.createElement("dialog"); d.id = "name-dlg"; d.className = "lightbox qdlg";
+  const known = players();
+  d.innerHTML = `<form method="dialog" class="dlg__body"><h2>${T("Welcome! What is your name?", "¡Bienvenido! ¿Cómo te llamas?")}</h2>
+    <p class="muted">${T("The website will use your name for your explorer card and your missions. You can change it later.", "La web usará tu nombre en tu carné de explorador y en tus misiones. Puedes cambiarlo después.")}</p>
+    <p><label class="sr-only" for="nm">${T("Your name", "Tu nombre")}</label><input id="nm" class="reset-input" style="width:100%" maxlength="20" autocomplete="off" placeholder="${T("Type your name", "Escribe tu nombre")}"></p>
+    <p><button class="btn btn--lg" type="button" id="nm-go">${T("Let's go!", "¡Vamos!")}</button></p>
+    <p class="muted">${T("Already playing here? Tap your name:", "¿Ya juegas aquí? Toca tu nombre:")}</p>
+    <div class="player-list">${known.map(p => `<button class="opt" type="button" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</div></form>`;
+  document.body.appendChild(d); d.showModal(); d.addEventListener("cancel", e => e.preventDefault());
+  const finish = id => { localStorage.setItem(CUR_KEY, id); localStorage.setItem("spain27-player-chosen", "1"); location.reload(); };
+  d.querySelector("#nm-go").addEventListener("click", () => {
+    const name = d.querySelector("#nm").value.trim().slice(0, 20); if (!name) { d.querySelector("#nm").focus(); return; }
+    const list = players(), hit = list.find(p => p.name.toLowerCase() === name.toLowerCase());
+    if (hit) return finish(hit.id);
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || "p" + Date.now().toString(36);
+    list.push({ id: list.some(p => p.id === id) ? id + Date.now().toString(36).slice(-3) : id, name });
+    localStorage.setItem(PL_KEY, JSON.stringify(list)); finish(list[list.length - 1].id);
+  });
+  d.querySelector("#nm").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); d.querySelector("#nm-go").click(); } });
+  d.querySelectorAll(".player-list .opt").forEach(b => b.addEventListener("click", () => finish(b.dataset.id)));
+}
+/* replace the word Leo with the current player's name in the explorer-facing text (not in the grown-up trip plan, where Leo is a real traveller) */
+function personalize() {
+  const name = (() => { try { return playerName(); } catch { return "Leo"; } })();
+  if (!name || name === "Leo" || /\/plan\//.test(location.pathname)) return;
+  const skip = "script,style,textarea,input,[data-who],.plan-card,.timer";
+  const run = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+    ns.forEach(n => { if (/\bLeo\b/.test(n.nodeValue) && !(n.parentElement && n.parentElement.closest(skip))) n.nodeValue = n.nodeValue.replace(/\bLeo\b/g, name); });
+  };
+  const go = () => { run(document.body); document.title = document.title.replace(/\bLeo\b/g, name); };
+  go(); let t = 0;
+  new MutationObserver(() => { clearTimeout(t); t = setTimeout(go, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", personalize); else personalize(); } catch {}

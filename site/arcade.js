@@ -2,7 +2,7 @@
    - game state lives in the game; this file only gives: a responsive canvas, a fixed-step loop that pauses when the tab is hidden,
      particles and floating text, a gentle screen shake (off with Reduce motion), cached images, an avatar and an avatar picker.
    - Safety: nothing flashes; effects fade slowly; reduced motion removes shake and slows everything. No sound. */
-import { pk, T, esc } from "./kit.js?v=7";
+import { pk, T, esc } from "./kit.js?v=8";
 
 export const reduced = () => document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IMGS = new Map();
@@ -85,3 +85,15 @@ export function pickAvatar(host, done) {
   host.querySelectorAll(".avatar-btn").forEach((b, i) => { const c = b.querySelector("canvas").getContext("2d"); drawAvatar(c, 55, 72, 90, LOOKS[i], 0); b.onclick = () => { localStorage.setItem(pk("spain27-avatar"), i); done(LOOKS[i]); }; });
 }
 export const controlsHTML = (extra = "") => `<div class="arcade__bar"><button class="btn btn--ghost" id="apause" type="button">${T("Pause", "Pausa")}</button>${extra}</div>`;
+
+/* ---------- shared 4-way pad (on-screen buttons + keys) ---------- */
+export const padHTML = () => `<div class="pad"><span></span><button class="btn" id="bu" type="button" aria-label="${T("Up", "Arriba")}">^</button><span></span><button class="btn" id="bl" type="button" aria-label="${T("Left", "Izquierda")}">&lt;</button><button class="btn" id="bd" type="button" aria-label="${T("Down", "Abajo")}">v</button><button class="btn" id="br" type="button" aria-label="${T("Right", "Derecha")}">&gt;</button></div>`;
+export function bindPad() {
+  const hold = { u: 0, d: 0, l: 0, r: 0 };
+  [["bu", "u"], ["bd", "d"], ["bl", "l"], ["br", "r"]].forEach(([id, k]) => { const b = document.getElementById(id); if (!b) return; b.addEventListener("pointerdown", e => { e.preventDefault(); hold[k] = 1; }); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => hold[k] = 0)); });
+  return hold;
+}
+export function dirOf(A, hold) {
+  const k = A.keys;
+  return [((k.has("ArrowRight") || k.has("d") || hold.r) ? 1 : 0) - ((k.has("ArrowLeft") || k.has("a") || hold.l) ? 1 : 0), ((k.has("ArrowDown") || k.has("s") || hold.d) ? 1 : 0) - ((k.has("ArrowUp") || k.has("w") || hold.u) ? 1 : 0)];
+}

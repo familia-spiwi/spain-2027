@@ -606,14 +606,14 @@
   }
  ],
  "train": {
-  "title": "Madrid to Vitoria-Gasteiz: Alvia train (next day) or Alsa bus from Barajas",
+  "title": "Madrid to Vitoria-Gasteiz: Alsa bus from Barajas, or maybe the Alvia train",
   "map": "https://www.google.com/maps/search/?api=1&query=Madrid%20Chamartin%20Clara%20Campoamor%20train%20station",
   "url": "https://www.alsa.com",
   "dates": [
    [
     "Diego and Leo",
-    "Fri 11 June 2027 (bus) or Sat 12 June 2027 (train)",
-    "They land in Madrid at 09:15. Plan A: Alvia train the NEXT day, Sat 12 June, from Madrid Chamartin, with one night in Madrid. Plan B: Alsa bus from Madrid Barajas T4 on 11 June. Aimee, Sergio, Nene and Tita drive to Vitoria by car"
+    "Fri 11 June 2027 (bus) or maybe Sat 12 June 2027 (train)",
+    "They land in Madrid at 09:15. Alsa is the company with buses direct from Madrid Barajas to Vitoria. The Alvia train from Chamartin is the other option and may need to be the next day. Still to decide. Aimee, Sergio, Nene and Tita drive to Vitoria by car"
    ],
    [
     "Everyone, back (to decide)",
@@ -622,7 +622,7 @@
    ]
   ],
   "facts": [
-   "The Alvia train will need to be the following day (12 June), so we would need one hotel night in Madrid. Otherwise we take the Alsa bus from Madrid Barajas airport to Vitoria. It is a bus, not a train.",
+   "Still open: it may be the Alsa bus or maybe the Alvia train. Alsa is the company with buses direct from Madrid Barajas airport to Vitoria. The train may need to be the following day, which would mean one hotel night in Madrid.",
    "Alsa bus: from about EUR 19 one way, about 15 departures a day (from 00:30 to 21:45), leaving from Barajas T4 or Avenida de America. The trip takes about 4 to 6 hours. Check alsa.com for the exact times and child fares.",
    "Direct Alvia trains take roughly 3 h 20 to 3 h 45 (aggregator listings, not Renfe).",
    "Alvia tickets start from about EUR 25 (about NZ$50) for the cheapest non-refundable fare; there are four fare types (Basico, Elige Estandar, Elige Confort, Premium).",

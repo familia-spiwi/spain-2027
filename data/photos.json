@@ -1019,6 +1019,102 @@
    "author": "Wikimedia Commons contributors (flag image supplied by the family)",
    "license": "Flag image",
    "source": "https://commons.wikimedia.org/wiki/Category:Flags"
+  },
+  {
+   "id": "wx-dud1",
+   "file": "photos/wx-dud1.jpg",
+   "place": "wx",
+   "name": "Dunedin Airport from the sky",
+   "name_es": "El aeropuerto de Dunedin desde el cielo",
+   "caption": "Dunedin Airport from the sky.",
+   "caption_es": "El aeropuerto de Dunedin desde el cielo.",
+   "author": "Andrewrutherford",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dunedin_Airport_From_the_air.JPG"
+  },
+  {
+   "id": "wx-akl1",
+   "file": "photos/wx-akl1.jpg",
+   "place": "wx",
+   "name": "Auckland Airport from the sky",
+   "name_es": "El aeropuerto de Auckland desde el cielo",
+   "caption": "Auckland Airport from the sky.",
+   "caption_es": "El aeropuerto de Auckland desde el cielo.",
+   "author": "Land Information New Zealand",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auckland_Int_Airport_aerial_photo.jpg"
+  },
+  {
+   "id": "wx-akl2",
+   "file": "photos/wx-akl2.jpg",
+   "place": "wx",
+   "name": "Auckland Airport from the sky",
+   "name_es": "El aeropuerto de Auckland desde el cielo",
+   "caption": "Auckland Airport from the sky.",
+   "caption_es": "El aeropuerto de Auckland desde el cielo.",
+   "author": "Paora",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Auckland_Airport_PA01.jpg"
+  },
+  {
+   "id": "wx-hkg2",
+   "file": "photos/wx-hkg2.jpg",
+   "place": "wx",
+   "name": "Hong Kong from above",
+   "name_es": "Hong Kong desde arriba",
+   "caption": "Hong Kong from above.",
+   "caption_es": "Hong Kong desde arriba.",
+   "author": "Wing1990hk",
+   "license": "CC BY 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_artifical_island_for_the_Hong_Kong_Boundary_Crossing_Facilities,_Hong_Kong-Zhuhai-Macau_Bridge_(Hong_Kong)_201308.jpg"
+  },
+  {
+   "id": "wx-mad2",
+   "file": "photos/wx-mad2.jpg",
+   "place": "wx",
+   "name": "Madrid from above",
+   "name_es": "Madrid desde arriba",
+   "caption": "Madrid from above.",
+   "caption_es": "Madrid desde arriba.",
+   "author": "G Da",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Calle_Gran_Via_-_Madrid_-_panoramio.jpg"
+  },
+  {
+   "id": "wx-dud2",
+   "file": "photos/wx-dud2.jpg",
+   "place": "wx",
+   "name": "Dunedin Airport from the sky",
+   "name_es": "El aeropuerto de Dunedin desde el cielo",
+   "caption": "Dunedin Airport from the sky.",
+   "caption_es": "El aeropuerto de Dunedin desde el cielo.",
+   "author": "Original uploader was Tristanb at en.wikipedia",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dunedin_Panorama.jpg"
+  },
+  {
+   "id": "wx-dud3",
+   "file": "photos/wx-dud3.jpg",
+   "place": "wx",
+   "name": "Dunedin Airport from the sky",
+   "name_es": "El aeropuerto de Dunedin desde el cielo",
+   "caption": "Dunedin Airport from the sky.",
+   "caption_es": "El aeropuerto de Dunedin desde el cielo.",
+   "author": "Cessna 207 at English Wikipedia",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Mainland_Air_Socata_TB-10_Tobago_ZK-JIG_over_Dunedin_city,_NZ.jpg"
+  },
+  {
+   "id": "wx-vit2",
+   "file": "photos/wx-vit2.jpg",
+   "place": "wx",
+   "name": "Vitoria-Gasteiz from above",
+   "name_es": "Vitoria-Gasteiz desde arriba",
+   "caption": "Vitoria-Gasteiz from above.",
+   "caption_es": "Vitoria-Gasteiz desde arriba.",
+   "author": "Basotxerri",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vitoria_-_Panor%C3%A1mica_01.jpg"
   }
  ]
 }

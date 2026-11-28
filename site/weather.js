@@ -1,6 +1,6 @@
 /* Weather, local time, season and day/night for the five places on the trip.
    Data: Open-Meteo (free, no key). The only thing sent is the coordinates of the five places: nothing about the visitor. */
-import { T, esc } from "./kit.js?v=7";
+import { T, esc, photos, photoSrc, txt } from "./kit.js?v=8";
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton } from "../engine/accessibility.js?v=1";
 
@@ -12,6 +12,7 @@ const PLACES = [
   { id: "mad", theme: "madrid", name: "Madrid", name_es: "Madrid", lat: 40.4168, lon: -3.7038 },
   { id: "vit", theme: "vitoria", name: "Vitoria-Gasteiz", name_es: "Vitoria-Gasteiz", lat: 42.8467, lon: -2.6716 },
 ];
+const PICS = { dud: ["wx-dud1", "wx-dud2", "wx-dud3"], akl: ["wx-akl1", "wx-akl2"], hkg: ["wx-hkg2", "hk-harbour", "hk-neon"], mad: ["wx-mad2", "mad-plaza", "mad-palace"], vit: ["wx-vit2", "vi-virgen", "vi-newcathedral"] };
 const CODES = [
   [[0], "Clear sky", "Cielo despejado"], [[1, 2], "Partly cloudy", "Parcialmente nublado"], [[3], "Cloudy", "Nublado"],
   [[45, 48], "Fog", "Niebla"], [[51, 53, 55, 56, 57], "Drizzle", "Llovizna"], [[61, 63, 65, 66, 67], "Rain", "Lluvia"],
@@ -53,6 +54,9 @@ export async function renderWeather(root) {
   try { data = await load(); } catch {
     grid.innerHTML = `<p class="muted">${T("The weather could not be loaded (are you offline?). Try again later.", "No se pudo cargar el tiempo (¿sin conexión?). Inténtalo más tarde.")}</p>`; return;
   }
+  const PH = await photos().catch(() => []);
+  const pic = id => { const l = (PICS[id] || []).map(i => PH.find(p => p.id === i)).filter(Boolean); return l.length ? l[Math.floor(Math.random() * l.length)] : null; };
+  const chosen = {}; PLACES.forEach(p => chosen[p.id] = pic(p.id));
   const cards = PLACES.map((p, i) => ({ p, w: data[i] })).filter(x => x.w && x.w.current);
   const draw = () => {
     grid.innerHTML = cards.map(({ p, w }) => {
@@ -61,7 +65,7 @@ export async function renderWeather(root) {
       const next = [1, 2, 3].map(k => `<li><strong>${esc(dayName(w.daily.time[k]))}</strong> ${esc(desc(w.daily.weather_code[k]))}, ${Math.round(w.daily.temperature_2m_min[k])}° to ${Math.round(w.daily.temperature_2m_max[k])}°</li>`).join("");
       const time = clock(tz, { hour: "2-digit", minute: "2-digit" }), date = clock(tz, { weekday: "long", day: "numeric", month: "long" });
       return `<article class="card wx-card" data-theme="${p.theme}" data-dn="${isDay ? "day" : "night"}">
-        <div class="wx-card__top"><div><h3>${esc(ES ? p.name_es : p.name)}</h3><p class="wx-time">${esc(time)}</p><p class="muted wx-date">${esc(date)}</p></div><div class="wx-icon">${isDay ? sun : moon}</div></div>
+        ${chosen[p.id] ? `<img class="wx-photo" src="${photoSrc(chosen[p.id])}" alt="${esc(txt(chosen[p.id], "name"))}" loading="lazy">` : ""}<div class="wx-card__top"><div><h3>${esc(ES ? p.name_es : p.name)}</h3><p class="wx-time">${esc(time)}</p><p class="muted wx-date">${esc(date)}</p></div><div class="wx-icon">${isDay ? sun : moon}</div></div>
         <p class="wx-dn"><strong>${isDay ? T("It is day time", "Es de día") : T("It is night time", "Es de noche")}</strong></p>
         <p class="wx-temp"><strong>${Math.round(w.current.temperature_2m)}°C</strong> ${esc(desc(w.current.weather_code))}</p>
         <p class="wx-season">${T("Season", "Estación")}: <strong>${esc(seasonName(s))}</strong>${p.hk ? ` <span class="muted">${T("(Hong Kong has mild seasons)", "(Hong Kong tiene estaciones suaves)")}</span>` : ""}</p>

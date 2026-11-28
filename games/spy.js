@@ -1,7 +1,7 @@
 /* Game: PHOTO SAFARI (video-game version of I spy). Format: open world with a quest (hidden-object hunt).
    Read the riddle, explore the park with your character, walk up to the matching photo sign and take its picture.
    A wrong picture only greys the sign out and gives a hint. No lives, no sound, no flashing. */
-import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=7";
+import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=8";
 import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
 import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook } from "../site/arcade.js?v=1";
 

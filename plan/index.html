@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="earth" data-tint="paper" data-text-size="m">
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=2">
+<link rel="stylesheet" href="../site/site.css?v=4">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=1"></script>
 </head>
@@ -40,7 +40,7 @@
       <p class="muted">${e(pl(h, "city") || "")}</p>${h.notes ? `<p>${e(pl(h, "notes"))}</p>` : ""}
       ${h.link ? `<p><a class="btn btn--ghost" href="${e(h.link)}" target="_blank" rel="noopener">${es ? "Ver el hotel" : "View hotel"}</a></p>` : ""}</article>`).join("")
     : `<div class="empty">${es ? "Todavía no hay hoteles. Dile a Claude: «añade este hotel» y pega el enlace." : "No hotels yet. Tell Claude “add this hotel” and paste the link."}</div>`;
-  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card"><span class="chip">${e(a.place)}</span>
+  document.getElementById("acts").innerHTML = trip.activities.map(a => `<article class="card plan-card" data-theme="${({"Hong Kong":"hk","Madrid":"madrid","Vitoria":"vitoria"})[a.place] || "trip"}"><span class="chip">${e(a.place)}</span>
       <h3 style="margin-top:var(--sp-3)">${e(pl(a, "title"))}</h3>
       <span class="chip chip--signal">${a.status === "idea" ? (es ? "idea" : "idea") : e(a.status)}</span></article>`).join("");
 </script>

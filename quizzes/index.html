@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="biology" data-tint="paper" data-text-size="m">
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Quizzes – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=2">
+<link rel="stylesheet" href="../site/site.css?v=4">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=1"></script>
 </head>
@@ -26,7 +26,7 @@
   const { quizzes } = await fetch("../data/quizzes.json").then(r => r.json());
   const best = JSON.parse(localStorage.getItem("spain27-quiz-best") || "{}");
   const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("list").innerHTML = quizzes.map(q => `<a class="tile" href="./play.html?q=${q.id}">
+  document.getElementById("list").innerHTML = quizzes.map(q => `<a class="tile" data-theme="${q.theme}" href="./play.html?q=${q.id}">
       <span class="tile__emoji" aria-hidden="true">${q.emoji}</span><span class="tile__title">${e(pl(q, "title"))}</span>
       <span class="tile__meta">${e(pl(q, "intro"))}</span>
       <span class="tile__meta">${best[q.id] != null ? "⭐".repeat(best[q.id]) + "☆".repeat(3 - best[q.id]) : (es ? "Aún sin jugar" : "Not played yet")}</span></a>`).join("");

@@ -44,7 +44,7 @@ section.block > h2 { font-size: var(--step-3); margin-bottom: var(--sp-4); }
 .tile { text-decoration: none; color: inherit; }
 .tile__emoji { font-size: 2.2rem; line-height: 1; }
 .chip { display: inline-block; font-family: var(--font-data); font-size: var(--step--1); padding: .15em .65em; border-radius: 99px; background: var(--accent-wash); color: var(--accent); font-weight: 600; }
-.chip--signal { background: var(--signal-wash); color: var(--signal); }
+.chip--signal { background: var(--signal-wash); color: var(--signal-ink, var(--signal)); }
 
 /* plan page */
 .plan-list { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
@@ -88,5 +88,66 @@ section.block > h2 { font-size: var(--step-3); margin-bottom: var(--sp-4); }
 .cluster-gap { margin-top: var(--sp-5); }
 
 /* header follows the chosen tint (the shared rebrand layer hard-codes white) */
-.site-head { background: color-mix(in srgb, var(--paper) 92%, transparent); }
+.site-head { background: color-mix(in srgb, var(--paper) 92%, transparent); border-bottom: 0; }
+.site-head::after { content: ""; display: block; height: 5px; background: var(--stripe); }
 .wordmark__text { color: var(--ink); }
+
+/* ==========================================================================
+   FLAG THEMES - one per place. Only accent/signal/stripe colours are set here
+   (never paper/surface/ink), so every reader tint keeps working.
+   trip = our home colours (NZ blue, Spain yellow, red) | nz | hk | spain | madrid | vitoria
+   ========================================================================== */
+[data-tint="paper"] { --paper: #FFFFFF; --surface: #FFFFFF; --surface-2: #F1F3F5; }
+
+:root, [data-theme="trip"] {
+  --accent: #1F3F8F; --accent-hi: #2F57B8; --accent-wash: #1F3F8F14;
+  --signal: #F1BF00; --signal-wash: #F1BF0033; --signal-ink: #7A5A00;
+  --mustard: #F1BF00; --coral: #CC142B; --teal: #1F3F8F;
+  --stripe: linear-gradient(90deg, #00247D 0 33%, #F1BF00 33% 66%, #CC142B 66%);
+}
+[data-theme="nz"] {            /* New Zealand: blue, red, white */
+  --accent: #00247D; --accent-hi: #1D45A8; --accent-wash: #00247D14;
+  --signal: #CC142B; --signal-wash: #CC142B1A; --signal-ink: #B01024;
+  --mustard: #00247D; --coral: #CC142B; --teal: #00247D;
+  --stripe: linear-gradient(90deg, #00247D 0 45%, #FFFFFF 45% 50%, #CC142B 50%);
+}
+[data-theme="hk"] {            /* Hong Kong: red and white */
+  --accent: #C8230F; --accent-hi: #DE2910; --accent-wash: #DE291014;
+  --signal: #DE2910; --signal-wash: #DE29101A; --signal-ink: #B01F0C;
+  --mustard: #DE2910; --coral: #8E1A0A; --teal: #DE2910;
+  --stripe: #DE2910;
+}
+[data-theme="spain"] {         /* Spain: red and yellow */
+  --accent: #AA151B; --accent-hi: #C4222A; --accent-wash: #AA151B14;
+  --signal: #F1BF00; --signal-wash: #F1BF0033; --signal-ink: #7A5A00;
+  --mustard: #AA151B; --coral: #F1BF00; --teal: #AA151B;
+  --stripe: linear-gradient(90deg, #AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75%);
+}
+[data-theme="madrid"] {        /* Comunidad de Madrid: crimson with seven white stars */
+  --accent: #C60B1E; --accent-hi: #DE1F31; --accent-wash: #C60B1E14;
+  --signal: #C60B1E; --signal-wash: #C60B1E1A; --signal-ink: #A8091A;
+  --mustard: #C60B1E; --coral: #8E0716; --teal: #C60B1E;
+  --stripe: radial-gradient(circle at 50% 50%, #FFFFFF 1.6px, transparent 2.2px) 0 0 / calc(100% / 7) 100% repeat-x, #C60B1E;
+}
+[data-theme="vitoria"] {       /* Vitoria-Gasteiz: white with the red cross of St Andrew */
+  --accent: #B5121B; --accent-hi: #D01C26; --accent-wash: #B5121B14;
+  --signal: #B5121B; --signal-wash: #B5121B1A; --signal-ink: #99101A;
+  --mustard: #B5121B; --coral: #7C0D14; --teal: #B5121B;
+  --stripe: repeating-linear-gradient(135deg, #B5121B 0 7px, #FFFFFF 7px 14px);
+}
+
+/* dark tint: lighter versions so the colours stay readable */
+:is([data-tint="dark"][data-theme="trip"], [data-tint="dark"] [data-theme="trip"]) { --accent: #86A4FF; --accent-hi: #A5BAFF; --accent-wash: #86A4FF22; --signal: #F1BF00; --signal-ink: #F1BF00; --mustard: #F1BF00; --coral: #FF6B7A; --teal: #86A4FF; }
+:is([data-tint="dark"][data-theme="nz"], [data-tint="dark"] [data-theme="nz"]) { --accent: #86A4FF; --accent-hi: #A5BAFF; --accent-wash: #86A4FF22; --signal: #FF6B7A; --signal-ink: #FF8C98; --mustard: #86A4FF; --coral: #FF6B7A; --teal: #86A4FF; }
+:is([data-tint="dark"][data-theme="hk"], [data-tint="dark"] [data-theme="hk"]) { --accent: #FF6F5A; --accent-hi: #FF8D7C; --accent-wash: #FF6F5A22; --signal: #FF6F5A; --signal-ink: #FF8D7C; --mustard: #FF6F5A; --coral: #FF9A8A; --teal: #FF6F5A; }
+:is([data-tint="dark"][data-theme="spain"], [data-tint="dark"] [data-theme="spain"]) { --accent: #FF7B80; --accent-hi: #FF9A9E; --accent-wash: #FF7B8022; --signal: #F1BF00; --signal-ink: #F1BF00; --mustard: #FF7B80; --coral: #F1BF00; --teal: #FF7B80; }
+:is([data-tint="dark"][data-theme="madrid"], [data-tint="dark"] [data-theme="madrid"]) { --accent: #FF6F7D; --accent-hi: #FF8E99; --accent-wash: #FF6F7D22; --signal: #FF6F7D; --signal-ink: #FF8E99; --mustard: #FF6F7D; --coral: #FF9AA3; --teal: #FF6F7D; }
+:is([data-tint="dark"][data-theme="vitoria"], [data-tint="dark"] [data-theme="vitoria"]) { --accent: #FF7B84; --accent-hi: #FF9AA1; --accent-wash: #FF7B8422; --signal: #FF7B84; --signal-ink: #FF9AA1; --mustard: #FF7B84; --coral: #FF9AA1; --teal: #FF7B84; }
+
+/* place accents on cards and route stops */
+.route li, .plan-card { border-top: 4px solid var(--accent); }
+.route__place { color: var(--accent); }
+
+/* pure white page: no pastel atmosphere or drifting clouds on the Paper tint */
+html[data-tint="paper"]::before, html[data-tint="paper"]::after,
+html[data-tint="paper"] body::before, html[data-tint="paper"] body::after { display: none; }

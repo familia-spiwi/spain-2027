@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="spanish" data-tint="paper" data-text-size="m">
+<html lang="en" data-theme="nz" data-tint="paper" data-text-size="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=2">
+<link rel="stylesheet" href="../site/site.css?v=4">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=1"></script>
 </head>
@@ -27,13 +27,13 @@
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const LEGS = [
-    { from: "Dunedin", to: "Auckland", vehicle: "✈️", sky: ["#BFE3F2", "#EAF6FB"], star: "⭐", bad: "☁️", seconds: 25,
+    { from: "Dunedin", to: "Auckland", vehicle: "✈️", theme: "nz", sky: ["#BFE3F2", "#EAF6FB"], star: "⭐", bad: "☁️", seconds: 25,
       fact: T("Welcome to Auckland! It is called the City of Sails because of all the boats in its harbours.", "¡Bienvenidos a Auckland! La llaman la Ciudad de las Velas por todos los barcos de sus bahías.") },
-    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
+    { from: "Auckland", to: "Hong Kong", vehicle: "✈️", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "⭐", bad: "☁️", seconds: 30,
       fact: T("Welcome to Hong Kong! Look out of the window: tall skyscrapers, green mountains and the sea.", "¡Bienvenidos a Hong Kong! Mira por la ventana: rascacielos, montañas verdes y el mar.") },
-    { from: "Hong Kong", to: "Madrid", vehicle: "✈️", sky: ["#26335F", "#4A5C93"], star: "🌟", bad: "☁️", seconds: 30,
+    { from: "Hong Kong", to: "Madrid", vehicle: "✈️", theme: "spain", sky: ["#26335F", "#4A5C93"], star: "🌟", bad: "☁️", seconds: 30,
       fact: T("¡Hola, Madrid! You have crossed Asia and flown over Europe to reach the capital of Spain.", "¡Hola, Madrid! Has cruzado Asia y volado sobre Europa hasta llegar a la capital de España.") },
-    { from: "Madrid", to: "Vitoria", vehicle: "🚆", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
+    { from: "Madrid", to: "Vitoria", vehicle: "🚆", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "🍎", bad: "🐑", seconds: 30,
       fact: T("¡Kaixo, Vitoria! You made it on the Alvia train. Vitoria is full of green parks. Let the adventure begin!", "¡Kaixo, Vitoria! Lo has conseguido en el tren Alvia. Vitoria está llena de parques verdes. ¡Que empiece la aventura!") },
   ];
   const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
@@ -50,6 +50,7 @@
   function intro() {
     state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs();
     const l = LEGS[leg];
+    document.documentElement.dataset.theme = l.theme;
     hudLeg.textContent = `${l.vehicle} ${l.from} → ${l.to}`; hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
     draw();
     panel.innerHTML = `<p class="lede">${l.vehicle} ${T("Ready for the next part of the journey?", "¿Listo para la siguiente parte del viaje?")} <strong>${l.from} → ${l.to}</strong></p>

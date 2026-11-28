@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="earth" data-tint="paper" data-text-size="m">
+<html lang="en" data-theme="trip" data-tint="paper" data-text-size="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=2">
+<link rel="stylesheet" href="./site/site.css?v=4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="./site/shell.js?v=1"></script>
@@ -36,10 +36,10 @@
     <section class="block">
       <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
       <ol class="route">
-        <li><span class="route__how" data-lang="en">Plane</span><span class="route__how" data-lang="es" hidden>Avión</span><div class="route__place">Dunedin → Auckland</div></li>
-        <li><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
-        <li><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
-        <li><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
+        <li data-theme="nz"><span class="route__how" data-lang="en">Plane</span><span class="route__how" data-lang="es" hidden>Avión</span><div class="route__place">Dunedin → Auckland</div></li>
+        <li data-theme="hk"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
+        <li data-theme="madrid"><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
+        <li data-theme="vitoria"><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
       </ol>
     </section>
 
@@ -51,13 +51,13 @@
           <span class="tile__meta" data-lang="en">Two groups going, everyone coming home together: flights, hotels and things to do.</span>
           <span class="tile__meta" data-lang="es" hidden>Dos grupos de ida, todos juntos de vuelta: vuelos, hoteles y actividades.</span>
         </a>
-        <a class="tile" href="./games/" data-theme="spanish">
+        <a class="tile" href="./games/">
           <span class="tile__emoji" aria-hidden="true">✈️</span>
           <span class="tile__title" data-lang="en">Journey game</span><span class="tile__title" data-lang="es" hidden>Juego del viaje</span>
           <span class="tile__meta" data-lang="en">Fly the plane, ride the train and collect stars on the way to Vitoria.</span>
           <span class="tile__meta" data-lang="es" hidden>Pilota el avión, viaja en tren y recoge estrellas camino de Vitoria.</span>
         </a>
-        <a class="tile" href="./quizzes/" data-theme="biology">
+        <a class="tile" href="./quizzes/">
           <span class="tile__emoji" aria-hidden="true">⭐</span>
           <span class="tile__title" data-lang="en">Quizzes</span><span class="tile__title" data-lang="es" hidden>Preguntas</span>
           <span class="tile__meta" data-lang="en">Hong Kong, our airlines, Madrid, the Alvia train and Vitoria – made for a 7-year-old explorer.</span>

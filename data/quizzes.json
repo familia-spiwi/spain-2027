@@ -1,76 +1,682 @@
 {
-  "quizzes": [
+ "quizzes": [
+  {
+   "id": "hk-where",
+   "emoji": "🌏",
+   "title": "Where is Hong Kong?",
+   "title_es": "¿Dónde está Hong Kong?",
+   "intro": "Find Hong Kong on the map of the world.",
+   "intro_es": "Encuentra Hong Kong en el mapa del mundo.",
+   "questions": [
     {
-      "id": "hk-where", "emoji": "🌏", "title": "Where is Hong Kong?", "title_es": "¿Dónde está Hong Kong?",
-      "intro": "Find Hong Kong on the map of the world.", "intro_es": "Encuentra Hong Kong en el mapa del mundo.",
-      "questions": [
-        { "q": "Which continent is Hong Kong in?", "q_es": "¿En qué continente está Hong Kong?", "o": ["Asia", "Europe", "Africa"], "o_es": ["Asia", "Europa", "África"], "a": 0, "why": "Hong Kong is in Asia.", "why_es": "Hong Kong está en Asia." },
-        { "q": "Hong Kong is on the coast of a very big country. Which one?", "q_es": "Hong Kong está en la costa de un país muy grande. ¿Cuál?", "o": ["China", "Spain", "New Zealand"], "o_es": ["China", "España", "Nueva Zelanda"], "a": 0, "why": "Hong Kong is on the south coast of China.", "why_es": "Hong Kong está en la costa sur de China." },
-        { "q": "Flying from New Zealand to Hong Kong, which way do we go?", "q_es": "Si volamos de Nueva Zelanda a Hong Kong, ¿hacia dónde vamos?", "o": ["North", "South", "Straight down"], "o_es": ["Hacia el norte", "Hacia el sur", "Hacia abajo"], "a": 0, "why": "Hong Kong is a long way north of New Zealand.", "why_es": "Hong Kong está muy al norte de Nueva Zelanda." },
-        { "q": "Hong Kong has hundreds of very tall buildings. What are they called?", "q_es": "Hong Kong tiene cientos de edificios altísimos. ¿Cómo se llaman?", "o": ["Skyscrapers", "Sandcastles", "Haystacks"], "o_es": ["Rascacielos", "Castillos de arena", "Pajares"], "a": 0, "why": "Skyscrapers! They almost scrape the sky.", "why_es": "¡Rascacielos! Casi tocan el cielo." },
-        { "q": "Which famous boat crosses the harbour in Hong Kong?", "q_es": "¿Qué barco famoso cruza la bahía de Hong Kong?", "o": ["The Star Ferry", "A pirate ship", "A submarine"], "o_es": ["El Star Ferry", "Un barco pirata", "Un submarino"], "a": 0, "why": "The Star Ferry has carried people across the harbour for a very long time.", "why_es": "El Star Ferry lleva a la gente de una orilla a otra desde hace muchísimo tiempo." },
-        { "q": "Which two languages will we hear in Hong Kong?", "q_es": "¿Qué dos idiomas oiremos en Hong Kong?", "o": ["Cantonese and English", "Spanish and Italian", "German and Māori"], "o_es": ["Cantonés e inglés", "Español e italiano", "Alemán y maorí"], "a": 0, "why": "People speak Cantonese and English there.", "why_es": "Allí se habla cantonés e inglés." }
-      ]
+     "q": "Which continent is Hong Kong in?",
+     "q_es": "¿En qué continente está Hong Kong?",
+     "o": [
+      "Asia",
+      "Europe",
+      "Africa"
+     ],
+     "o_es": [
+      "Asia",
+      "Europa",
+      "África"
+     ],
+     "a": 0,
+     "why": "Hong Kong is in Asia.",
+     "why_es": "Hong Kong está en Asia."
     },
     {
-      "id": "hk-explore", "emoji": "🚋", "title": "Hong Kong explorers", "title_es": "Exploradores de Hong Kong",
-      "intro": "Trams, buddhas and dim sum!", "intro_es": "¡Tranvías, budas y dim sum!",
-      "questions": [
-        { "q": "Which vehicle rolls along rails through the streets and has two floors?", "q_es": "¿Qué vehículo va sobre raíles por las calles y tiene dos pisos?", "o": ["A double-decker tram", "A spaceship", "A tractor"], "o_es": ["Un tranvía de dos pisos", "Una nave espacial", "Un tractor"], "a": 0, "why": "People call the trams “ding ding” because of their bell.", "why_es": "A los tranvías les llaman «ding ding» por su campana." },
-        { "q": "What does the Peak Tram climb up?", "q_es": "¿Qué sube el tranvía del Peak?", "o": ["Victoria Peak", "Mount Everest", "Uluru"], "o_es": ["Victoria Peak", "El Everest", "Uluru"], "a": 0, "why": "From the top you can see the whole city and the sea.", "why_es": "Desde arriba se ve toda la ciudad y el mar." },
-        { "q": "The Big Buddha sits on Lantau Island. What is it made of?", "q_es": "El Gran Buda está en la isla de Lantau. ¿De qué está hecho?", "o": ["Bronze (metal)", "Chocolate", "Ice"], "o_es": ["Bronce (metal)", "Chocolate", "Hielo"], "a": 0, "why": "It is a giant bronze statue.", "why_es": "Es una estatua gigante de bronce." },
-        { "q": "Dim sum is lots of small tasty bites. How is much of it cooked?", "q_es": "El dim sum son muchos bocaditos ricos. ¿Cómo se cocinan muchos?", "o": ["Steamed in bamboo baskets", "Frozen in ice", "Baked in a volcano"], "o_es": ["Al vapor, en cestas de bambú", "Congelados en hielo", "Al horno en un volcán"], "a": 0, "why": "The little baskets are stacked up and steamed.", "why_es": "Las cestitas se apilan y se cocinan al vapor." },
-        { "q": "What money do people use in Hong Kong?", "q_es": "¿Qué dinero se usa en Hong Kong?", "o": ["Hong Kong dollars", "Euros", "Kiwi dollars"], "o_es": ["Dólares de Hong Kong", "Euros", "Dólares neozelandeses"], "a": 0, "why": "They use Hong Kong dollars.", "why_es": "Usan dólares de Hong Kong." },
-        { "q": "Every night the buildings by the harbour light up in a show. What is it called?", "q_es": "Cada noche los edificios junto a la bahía se iluminan en un espectáculo. ¿Cómo se llama?", "o": ["Symphony of Lights", "Rainbow Rain", "Moon Parade"], "o_es": ["Sinfonía de Luces", "Lluvia arcoíris", "Desfile de la Luna"], "a": 0, "why": "The Symphony of Lights is a light show over the harbour.", "why_es": "La Sinfonía de Luces es un espectáculo de luces sobre la bahía." }
-      ]
+     "q": "Hong Kong is on the coast of a very big country. Which one?",
+     "q_es": "Hong Kong está en la costa de un país muy grande. ¿Cuál?",
+     "o": [
+      "China",
+      "Spain",
+      "New Zealand"
+     ],
+     "o_es": [
+      "China",
+      "España",
+      "Nueva Zelanda"
+     ],
+     "a": 0,
+     "why": "Hong Kong is on the south coast of China.",
+     "why_es": "Hong Kong está en la costa sur de China."
     },
     {
-      "id": "airlines", "emoji": "✈️", "title": "Our airlines", "title_es": "Nuestras aerolíneas",
-      "intro": "Air New Zealand and Cathay Pacific.", "intro_es": "Air New Zealand y Cathay Pacific.",
-      "questions": [
-        { "q": "Which country is Air New Zealand from?", "q_es": "¿De qué país es Air New Zealand?", "o": ["New Zealand", "Spain", "Japan"], "o_es": ["Nueva Zelanda", "España", "Japón"], "a": 0, "why": "It is New Zealand's own airline.", "why_es": "Es la aerolínea de Nueva Zelanda." },
-        { "q": "Air New Zealand's logo is a curly shape from a young fern. What is it called?", "q_es": "El logo de Air New Zealand es una forma enroscada, como un helecho joven. ¿Cómo se llama?", "o": ["A koru", "A sombrero", "A pretzel"], "o_es": ["Un koru", "Un sombrero", "Un pretzel"], "a": 0, "why": "The koru is a Māori symbol of new life.", "why_es": "El koru es un símbolo maorí de nueva vida." },
-        { "q": "Cathay Pacific is based in which city?", "q_es": "¿En qué ciudad tiene su base Cathay Pacific?", "o": ["Hong Kong", "Madrid", "Dunedin"], "o_es": ["Hong Kong", "Madrid", "Dunedin"], "a": 0, "why": "Hong Kong is Cathay Pacific's home.", "why_es": "Hong Kong es el hogar de Cathay Pacific." },
-        { "q": "Which colours are Cathay Pacific planes?", "q_es": "¿De qué colores son los aviones de Cathay Pacific?", "o": ["Green and white", "Pink and orange", "Purple and yellow"], "o_es": ["Verde y blanco", "Rosa y naranja", "Morado y amarillo"], "a": 0, "why": "Look for the green wing-shaped brush on the tail.", "why_es": "Busca el pincel verde en forma de ala en la cola." },
-        { "q": "Where do the pilots sit?", "q_es": "¿Dónde se sientan los pilotos?", "o": ["In the cockpit", "In the kitchen", "In the garage"], "o_es": ["En la cabina", "En la cocina", "En el garaje"], "a": 0, "why": "The cockpit is at the very front of the plane.", "why_es": "La cabina está en la parte delantera del avión." },
-        { "q": "What helps most on a very long flight?", "q_es": "¿Qué ayuda más en un vuelo muy largo?", "o": ["Drinking water and stretching our legs", "Staying still all day", "Eating only sweets"], "o_es": ["Beber agua y estirar las piernas", "Quedarse quieto todo el día", "Comer solo caramelos"], "a": 0, "why": "Water and a little walk keep us feeling good.", "why_es": "El agua y un pequeño paseo nos hacen sentir bien." }
-      ]
+     "q": "Flying from New Zealand to Hong Kong, which way do we go?",
+     "q_es": "Si volamos de Nueva Zelanda a Hong Kong, ¿hacia dónde vamos?",
+     "o": [
+      "North",
+      "South",
+      "Straight down"
+     ],
+     "o_es": [
+      "Hacia el norte",
+      "Hacia el sur",
+      "Hacia abajo"
+     ],
+     "a": 0,
+     "why": "Hong Kong is a long way north of New Zealand.",
+     "why_es": "Hong Kong está muy al norte de Nueva Zelanda."
     },
     {
-      "id": "madrid", "emoji": "🇪🇸", "title": "¡Hola, Madrid!", "title_es": "¡Hola, Madrid!",
-      "intro": "Our first stop in Spain.", "intro_es": "Nuestra primera parada en España.",
-      "questions": [
-        { "q": "Madrid is the capital of which country?", "q_es": "Madrid es la capital de ¿qué país?", "o": ["Spain", "Italy", "China"], "o_es": ["España", "Italia", "China"], "a": 0, "why": "Madrid is the capital of Spain.", "why_es": "Madrid es la capital de España." },
-        { "q": "How do you say “hello” in Spanish?", "q_es": "¿Cómo se dice «hello» en español?", "o": ["Hola", "Bonjour", "Ciao"], "o_es": ["Hola", "Bonjour", "Ciao"], "a": 0, "why": "“Hola” – the H is silent!", "why_es": "«Hola»: ¡la h no se pronuncia!" },
-        { "q": "“Gracias” means…", "q_es": "«Gracias» significa…", "o": ["Thank you", "Goodbye", "Sorry"], "o_es": ["Thank you", "Adiós", "Perdón"], "a": 0, "why": "Gracias = thank you.", "why_es": "Gracias = thank you, en inglés." },
-        { "q": "A famous snack in Madrid is…", "q_es": "Un dulce típico de Madrid son…", "o": ["Churros with hot chocolate", "Sushi", "Fish pie"], "o_es": ["Churros con chocolate", "Sushi", "Pastel de pescado"], "a": 0, "why": "You dip the churros in thick hot chocolate.", "why_es": "Se mojan los churros en chocolate caliente espeso." },
-        { "q": "In Retiro Park you can go in a little boat on a…", "q_es": "En el parque del Retiro puedes montar en una barquita en un…", "o": ["Lake", "Volcano", "Desert"], "o_es": ["Estanque", "Volcán", "Desierto"], "a": 0, "why": "The Retiro has a big pond where you can row.", "why_es": "El Retiro tiene un gran estanque donde se puede remar." },
-        { "q": "What is “please” in Spanish?", "q_es": "¿Cómo se dice «please» en español?", "o": ["Por favor", "Adiós", "Hasta luego"], "o_es": ["Por favor", "Adiós", "Hasta luego"], "a": 0, "why": "Always say “por favor” and “gracias”!", "why_es": "¡Siempre «por favor» y «gracias»!" }
-      ]
+     "q": "Hong Kong has hundreds of very tall buildings. What are they called?",
+     "q_es": "Hong Kong tiene cientos de edificios altísimos. ¿Cómo se llaman?",
+     "o": [
+      "Skyscrapers",
+      "Sandcastles",
+      "Haystacks"
+     ],
+     "o_es": [
+      "Rascacielos",
+      "Castillos de arena",
+      "Pajares"
+     ],
+     "a": 0,
+     "why": "Skyscrapers! They almost scrape the sky.",
+     "why_es": "¡Rascacielos! Casi tocan el cielo."
     },
     {
-      "id": "alvia", "emoji": "🚆", "title": "The Alvia train", "title_es": "El tren Alvia",
-      "intro": "Madrid to Vitoria by train.", "intro_es": "De Madrid a Vitoria en tren.",
-      "questions": [
-        { "q": "The Alvia is a…", "q_es": "El Alvia es un…", "o": ["Fast train", "Boat", "Hot air balloon"], "o_es": ["Tren rápido", "Barco", "Globo aerostático"], "a": 0, "why": "Alvia trains are fast trains run by Renfe.", "why_es": "Los Alvia son trenes rápidos de Renfe." },
-        { "q": "Where does our train go from and to?", "q_es": "¿De dónde a dónde va nuestro tren?", "o": ["Madrid to Vitoria", "Auckland to Hong Kong", "Dunedin to Queenstown"], "o_es": ["De Madrid a Vitoria", "De Auckland a Hong Kong", "De Dunedin a Queenstown"], "a": 0, "why": "We travel north from Madrid to Vitoria.", "why_es": "Viajamos hacia el norte, de Madrid a Vitoria." },
-        { "q": "About how long is the train ride?", "q_es": "¿Cuánto dura más o menos el viaje en tren?", "o": ["About four hours", "Ten minutes", "Three days"], "o_es": ["Unas cuatro horas", "Diez minutos", "Tres días"], "a": 0, "why": "A few hours: time for snacks, a book and the window view.", "why_es": "Unas horas: tiempo para merendar, leer y mirar por la ventana." },
-        { "q": "What do you need to get on the train?", "q_es": "¿Qué necesitas para subir al tren?", "o": ["A ticket", "A banana", "A hat"], "o_es": ["Un billete", "Un plátano", "Un sombrero"], "a": 0, "why": "Keep the ticket handy until the end of the trip.", "why_es": "Guarda el billete a mano hasta el final del viaje." },
-        { "q": "Which is a good rule on a train?", "q_es": "¿Cuál es una buena norma en el tren?", "o": ["Stay in your seat while it moves", "Run up and down the aisle", "Open the door"], "o_es": ["Quedarse sentado mientras se mueve", "Correr por el pasillo", "Abrir la puerta"], "a": 0, "why": "Sitting safely keeps everyone safe.", "why_es": "Ir sentado nos mantiene seguros a todos." },
-        { "q": "What is “train” in Spanish?", "q_es": "¿Cómo se dice «train» en español?", "o": ["Tren", "Avión", "Barco"], "o_es": ["Tren", "Avión", "Barco"], "a": 0, "why": "Tren – almost the same word!", "why_es": "Tren: ¡casi la misma palabra que en inglés!" }
-      ]
+     "q": "Which famous boat crosses the harbour in Hong Kong?",
+     "q_es": "¿Qué barco famoso cruza la bahía de Hong Kong?",
+     "o": [
+      "The Star Ferry",
+      "A pirate ship",
+      "A submarine"
+     ],
+     "o_es": [
+      "El Star Ferry",
+      "Un barco pirata",
+      "Un submarino"
+     ],
+     "a": 0,
+     "why": "The Star Ferry has carried people across the harbour for a very long time.",
+     "why_es": "El Star Ferry lleva a la gente de una orilla a otra desde hace muchísimo tiempo."
     },
     {
-      "id": "vitoria", "emoji": "🌳", "title": "Vitoria for kids", "title_es": "Vitoria para peques",
-      "intro": "Our final destination.", "intro_es": "Nuestro destino final.",
-      "questions": [
-        { "q": "Vitoria-Gasteiz is the capital of…", "q_es": "Vitoria-Gasteiz es la capital de…", "o": ["The Basque Country", "Antarctica", "Hong Kong"], "o_es": ["El País Vasco", "La Antártida", "Hong Kong"], "a": 0, "why": "It is the capital of the Basque Country, in the north of Spain.", "why_es": "Es la capital del País Vasco, en el norte de España." },
-        { "q": "Vitoria is famous for lots of…", "q_es": "Vitoria es famosa por tener muchos…", "o": ["Green parks", "Deserts", "Volcanoes"], "o_es": ["Parques verdes", "Desiertos", "Volcanes"], "a": 0, "why": "It was named Green Capital of Europe in 2012.", "why_es": "En 2012 fue Capital Verde Europea." },
-        { "q": "In the Basque language, “Kaixo” means…", "q_es": "En euskera, «kaixo» significa…", "o": ["Hello", "Banana", "Train"], "o_es": ["Hola", "Plátano", "Tren"], "a": 0, "why": "Kaixo = hello in Basque.", "why_es": "Kaixo = hola en euskera." },
-        { "q": "At the August fiesta, Celedón comes down from a church tower holding a…", "q_es": "En las fiestas de agosto, Celedón baja de una torre de iglesia con un…", "o": ["Umbrella", "Fishing rod", "Guitar"], "o_es": ["Paraguas", "Caña de pescar", "Guitarra"], "a": 0, "why": "Celedón floats down with an umbrella to open the fiestas.", "why_es": "Celedón baja con su paraguas para abrir las fiestas." },
-        { "q": "Vitoria's old town is shaped like an almond. “Almond” in Spanish is…", "q_es": "El casco antiguo de Vitoria tiene forma de almendra. «Almond» en español es…", "o": ["Almendra", "Naranja", "Plátano"], "o_es": ["Almendra", "Naranja", "Plátano"], "a": 0, "why": "People call it “la Almendra medieval”.", "why_es": "Lo llaman «la Almendra medieval»." },
-        { "q": "The Salburua wetlands are home to lots of…", "q_es": "En los humedales de Salburua viven muchos…", "o": ["Birds and frogs", "Sharks", "Camels"], "o_es": ["Pájaros y ranas", "Tiburones", "Camellos"], "a": 0, "why": "Bring your eyes and ears: birds and frogs live there.", "why_es": "Abre bien ojos y oídos: allí viven pájaros y ranas." }
-      ]
+     "q": "Which two languages will we hear in Hong Kong?",
+     "q_es": "¿Qué dos idiomas oiremos en Hong Kong?",
+     "o": [
+      "Cantonese and English",
+      "Spanish and Italian",
+      "German and Māori"
+     ],
+     "o_es": [
+      "Cantonés e inglés",
+      "Español e italiano",
+      "Alemán y maorí"
+     ],
+     "a": 0,
+     "why": "People speak Cantonese and English there.",
+     "why_es": "Allí se habla cantonés e inglés."
     }
-  ]
+   ],
+   "theme": "hk"
+  },
+  {
+   "id": "hk-explore",
+   "emoji": "🚋",
+   "title": "Hong Kong explorers",
+   "title_es": "Exploradores de Hong Kong",
+   "intro": "Trams, buddhas and dim sum!",
+   "intro_es": "¡Tranvías, budas y dim sum!",
+   "questions": [
+    {
+     "q": "Which vehicle rolls along rails through the streets and has two floors?",
+     "q_es": "¿Qué vehículo va sobre raíles por las calles y tiene dos pisos?",
+     "o": [
+      "A double-decker tram",
+      "A spaceship",
+      "A tractor"
+     ],
+     "o_es": [
+      "Un tranvía de dos pisos",
+      "Una nave espacial",
+      "Un tractor"
+     ],
+     "a": 0,
+     "why": "People call the trams “ding ding” because of their bell.",
+     "why_es": "A los tranvías les llaman «ding ding» por su campana."
+    },
+    {
+     "q": "What does the Peak Tram climb up?",
+     "q_es": "¿Qué sube el tranvía del Peak?",
+     "o": [
+      "Victoria Peak",
+      "Mount Everest",
+      "Uluru"
+     ],
+     "o_es": [
+      "Victoria Peak",
+      "El Everest",
+      "Uluru"
+     ],
+     "a": 0,
+     "why": "From the top you can see the whole city and the sea.",
+     "why_es": "Desde arriba se ve toda la ciudad y el mar."
+    },
+    {
+     "q": "The Big Buddha sits on Lantau Island. What is it made of?",
+     "q_es": "El Gran Buda está en la isla de Lantau. ¿De qué está hecho?",
+     "o": [
+      "Bronze (metal)",
+      "Chocolate",
+      "Ice"
+     ],
+     "o_es": [
+      "Bronce (metal)",
+      "Chocolate",
+      "Hielo"
+     ],
+     "a": 0,
+     "why": "It is a giant bronze statue.",
+     "why_es": "Es una estatua gigante de bronce."
+    },
+    {
+     "q": "Dim sum is lots of small tasty bites. How is much of it cooked?",
+     "q_es": "El dim sum son muchos bocaditos ricos. ¿Cómo se cocinan muchos?",
+     "o": [
+      "Steamed in bamboo baskets",
+      "Frozen in ice",
+      "Baked in a volcano"
+     ],
+     "o_es": [
+      "Al vapor, en cestas de bambú",
+      "Congelados en hielo",
+      "Al horno en un volcán"
+     ],
+     "a": 0,
+     "why": "The little baskets are stacked up and steamed.",
+     "why_es": "Las cestitas se apilan y se cocinan al vapor."
+    },
+    {
+     "q": "What money do people use in Hong Kong?",
+     "q_es": "¿Qué dinero se usa en Hong Kong?",
+     "o": [
+      "Hong Kong dollars",
+      "Euros",
+      "Kiwi dollars"
+     ],
+     "o_es": [
+      "Dólares de Hong Kong",
+      "Euros",
+      "Dólares neozelandeses"
+     ],
+     "a": 0,
+     "why": "They use Hong Kong dollars.",
+     "why_es": "Usan dólares de Hong Kong."
+    },
+    {
+     "q": "Every night the buildings by the harbour light up in a show. What is it called?",
+     "q_es": "Cada noche los edificios junto a la bahía se iluminan en un espectáculo. ¿Cómo se llama?",
+     "o": [
+      "Symphony of Lights",
+      "Rainbow Rain",
+      "Moon Parade"
+     ],
+     "o_es": [
+      "Sinfonía de Luces",
+      "Lluvia arcoíris",
+      "Desfile de la Luna"
+     ],
+     "a": 0,
+     "why": "The Symphony of Lights is a light show over the harbour.",
+     "why_es": "La Sinfonía de Luces es un espectáculo de luces sobre la bahía."
+    }
+   ],
+   "theme": "hk"
+  },
+  {
+   "id": "airlines",
+   "emoji": "✈️",
+   "title": "Our airlines",
+   "title_es": "Nuestras aerolíneas",
+   "intro": "Air New Zealand and Cathay Pacific.",
+   "intro_es": "Air New Zealand y Cathay Pacific.",
+   "questions": [
+    {
+     "q": "Which country is Air New Zealand from?",
+     "q_es": "¿De qué país es Air New Zealand?",
+     "o": [
+      "New Zealand",
+      "Spain",
+      "Japan"
+     ],
+     "o_es": [
+      "Nueva Zelanda",
+      "España",
+      "Japón"
+     ],
+     "a": 0,
+     "why": "It is New Zealand's own airline.",
+     "why_es": "Es la aerolínea de Nueva Zelanda."
+    },
+    {
+     "q": "Air New Zealand's logo is a curly shape from a young fern. What is it called?",
+     "q_es": "El logo de Air New Zealand es una forma enroscada, como un helecho joven. ¿Cómo se llama?",
+     "o": [
+      "A koru",
+      "A sombrero",
+      "A pretzel"
+     ],
+     "o_es": [
+      "Un koru",
+      "Un sombrero",
+      "Un pretzel"
+     ],
+     "a": 0,
+     "why": "The koru is a Māori symbol of new life.",
+     "why_es": "El koru es un símbolo maorí de nueva vida."
+    },
+    {
+     "q": "Cathay Pacific is based in which city?",
+     "q_es": "¿En qué ciudad tiene su base Cathay Pacific?",
+     "o": [
+      "Hong Kong",
+      "Madrid",
+      "Dunedin"
+     ],
+     "o_es": [
+      "Hong Kong",
+      "Madrid",
+      "Dunedin"
+     ],
+     "a": 0,
+     "why": "Hong Kong is Cathay Pacific's home.",
+     "why_es": "Hong Kong es el hogar de Cathay Pacific."
+    },
+    {
+     "q": "Which colours are Cathay Pacific planes?",
+     "q_es": "¿De qué colores son los aviones de Cathay Pacific?",
+     "o": [
+      "Green and white",
+      "Pink and orange",
+      "Purple and yellow"
+     ],
+     "o_es": [
+      "Verde y blanco",
+      "Rosa y naranja",
+      "Morado y amarillo"
+     ],
+     "a": 0,
+     "why": "Look for the green wing-shaped brush on the tail.",
+     "why_es": "Busca el pincel verde en forma de ala en la cola."
+    },
+    {
+     "q": "Where do the pilots sit?",
+     "q_es": "¿Dónde se sientan los pilotos?",
+     "o": [
+      "In the cockpit",
+      "In the kitchen",
+      "In the garage"
+     ],
+     "o_es": [
+      "En la cabina",
+      "En la cocina",
+      "En el garaje"
+     ],
+     "a": 0,
+     "why": "The cockpit is at the very front of the plane.",
+     "why_es": "La cabina está en la parte delantera del avión."
+    },
+    {
+     "q": "What helps most on a very long flight?",
+     "q_es": "¿Qué ayuda más en un vuelo muy largo?",
+     "o": [
+      "Drinking water and stretching our legs",
+      "Staying still all day",
+      "Eating only sweets"
+     ],
+     "o_es": [
+      "Beber agua y estirar las piernas",
+      "Quedarse quieto todo el día",
+      "Comer solo caramelos"
+     ],
+     "a": 0,
+     "why": "Water and a little walk keep us feeling good.",
+     "why_es": "El agua y un pequeño paseo nos hacen sentir bien."
+    }
+   ],
+   "theme": "nz"
+  },
+  {
+   "id": "madrid",
+   "emoji": "🏙️",
+   "title": "¡Hola, Madrid!",
+   "title_es": "¡Hola, Madrid!",
+   "intro": "Our first stop in Spain.",
+   "intro_es": "Nuestra primera parada en España.",
+   "questions": [
+    {
+     "q": "Madrid is the capital of which country?",
+     "q_es": "Madrid es la capital de ¿qué país?",
+     "o": [
+      "Spain",
+      "Italy",
+      "China"
+     ],
+     "o_es": [
+      "España",
+      "Italia",
+      "China"
+     ],
+     "a": 0,
+     "why": "Madrid is the capital of Spain.",
+     "why_es": "Madrid es la capital de España."
+    },
+    {
+     "q": "How do you say “hello” in Spanish?",
+     "q_es": "¿Cómo se dice «hello» en español?",
+     "o": [
+      "Hola",
+      "Bonjour",
+      "Ciao"
+     ],
+     "o_es": [
+      "Hola",
+      "Bonjour",
+      "Ciao"
+     ],
+     "a": 0,
+     "why": "“Hola” – the H is silent!",
+     "why_es": "«Hola»: ¡la h no se pronuncia!"
+    },
+    {
+     "q": "“Gracias” means…",
+     "q_es": "«Gracias» significa…",
+     "o": [
+      "Thank you",
+      "Goodbye",
+      "Sorry"
+     ],
+     "o_es": [
+      "Thank you",
+      "Adiós",
+      "Perdón"
+     ],
+     "a": 0,
+     "why": "Gracias = thank you.",
+     "why_es": "Gracias = thank you, en inglés."
+    },
+    {
+     "q": "A famous snack in Madrid is…",
+     "q_es": "Un dulce típico de Madrid son…",
+     "o": [
+      "Churros with hot chocolate",
+      "Sushi",
+      "Fish pie"
+     ],
+     "o_es": [
+      "Churros con chocolate",
+      "Sushi",
+      "Pastel de pescado"
+     ],
+     "a": 0,
+     "why": "You dip the churros in thick hot chocolate.",
+     "why_es": "Se mojan los churros en chocolate caliente espeso."
+    },
+    {
+     "q": "In Retiro Park you can go in a little boat on a…",
+     "q_es": "En el parque del Retiro puedes montar en una barquita en un…",
+     "o": [
+      "Lake",
+      "Volcano",
+      "Desert"
+     ],
+     "o_es": [
+      "Estanque",
+      "Volcán",
+      "Desierto"
+     ],
+     "a": 0,
+     "why": "The Retiro has a big pond where you can row.",
+     "why_es": "El Retiro tiene un gran estanque donde se puede remar."
+    },
+    {
+     "q": "What is “please” in Spanish?",
+     "q_es": "¿Cómo se dice «please» en español?",
+     "o": [
+      "Por favor",
+      "Adiós",
+      "Hasta luego"
+     ],
+     "o_es": [
+      "Por favor",
+      "Adiós",
+      "Hasta luego"
+     ],
+     "a": 0,
+     "why": "Always say “por favor” and “gracias”!",
+     "why_es": "¡Siempre «por favor» y «gracias»!"
+    }
+   ],
+   "theme": "madrid"
+  },
+  {
+   "id": "alvia",
+   "emoji": "🚆",
+   "title": "The Alvia train",
+   "title_es": "El tren Alvia",
+   "intro": "Madrid to Vitoria by train.",
+   "intro_es": "De Madrid a Vitoria en tren.",
+   "questions": [
+    {
+     "q": "The Alvia is a…",
+     "q_es": "El Alvia es un…",
+     "o": [
+      "Fast train",
+      "Boat",
+      "Hot air balloon"
+     ],
+     "o_es": [
+      "Tren rápido",
+      "Barco",
+      "Globo aerostático"
+     ],
+     "a": 0,
+     "why": "Alvia trains are fast trains run by Renfe.",
+     "why_es": "Los Alvia son trenes rápidos de Renfe."
+    },
+    {
+     "q": "Where does our train go from and to?",
+     "q_es": "¿De dónde a dónde va nuestro tren?",
+     "o": [
+      "Madrid to Vitoria",
+      "Auckland to Hong Kong",
+      "Dunedin to Queenstown"
+     ],
+     "o_es": [
+      "De Madrid a Vitoria",
+      "De Auckland a Hong Kong",
+      "De Dunedin a Queenstown"
+     ],
+     "a": 0,
+     "why": "We travel north from Madrid to Vitoria.",
+     "why_es": "Viajamos hacia el norte, de Madrid a Vitoria."
+    },
+    {
+     "q": "About how long is the train ride?",
+     "q_es": "¿Cuánto dura más o menos el viaje en tren?",
+     "o": [
+      "About four hours",
+      "Ten minutes",
+      "Three days"
+     ],
+     "o_es": [
+      "Unas cuatro horas",
+      "Diez minutos",
+      "Tres días"
+     ],
+     "a": 0,
+     "why": "A few hours: time for snacks, a book and the window view.",
+     "why_es": "Unas horas: tiempo para merendar, leer y mirar por la ventana."
+    },
+    {
+     "q": "What do you need to get on the train?",
+     "q_es": "¿Qué necesitas para subir al tren?",
+     "o": [
+      "A ticket",
+      "A banana",
+      "A hat"
+     ],
+     "o_es": [
+      "Un billete",
+      "Un plátano",
+      "Un sombrero"
+     ],
+     "a": 0,
+     "why": "Keep the ticket handy until the end of the trip.",
+     "why_es": "Guarda el billete a mano hasta el final del viaje."
+    },
+    {
+     "q": "Which is a good rule on a train?",
+     "q_es": "¿Cuál es una buena norma en el tren?",
+     "o": [
+      "Stay in your seat while it moves",
+      "Run up and down the aisle",
+      "Open the door"
+     ],
+     "o_es": [
+      "Quedarse sentado mientras se mueve",
+      "Correr por el pasillo",
+      "Abrir la puerta"
+     ],
+     "a": 0,
+     "why": "Sitting safely keeps everyone safe.",
+     "why_es": "Ir sentado nos mantiene seguros a todos."
+    },
+    {
+     "q": "What is “train” in Spanish?",
+     "q_es": "¿Cómo se dice «train» en español?",
+     "o": [
+      "Tren",
+      "Avión",
+      "Barco"
+     ],
+     "o_es": [
+      "Tren",
+      "Avión",
+      "Barco"
+     ],
+     "a": 0,
+     "why": "Tren – almost the same word!",
+     "why_es": "Tren: ¡casi la misma palabra que en inglés!"
+    }
+   ],
+   "theme": "spain"
+  },
+  {
+   "id": "vitoria",
+   "emoji": "🌳",
+   "title": "Vitoria for kids",
+   "title_es": "Vitoria para peques",
+   "intro": "Our final destination.",
+   "intro_es": "Nuestro destino final.",
+   "questions": [
+    {
+     "q": "Vitoria-Gasteiz is the capital of…",
+     "q_es": "Vitoria-Gasteiz es la capital de…",
+     "o": [
+      "The Basque Country",
+      "Antarctica",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "El País Vasco",
+      "La Antártida",
+      "Hong Kong"
+     ],
+     "a": 0,
+     "why": "It is the capital of the Basque Country, in the north of Spain.",
+     "why_es": "Es la capital del País Vasco, en el norte de España."
+    },
+    {
+     "q": "Vitoria is famous for lots of…",
+     "q_es": "Vitoria es famosa por tener muchos…",
+     "o": [
+      "Green parks",
+      "Deserts",
+      "Volcanoes"
+     ],
+     "o_es": [
+      "Parques verdes",
+      "Desiertos",
+      "Volcanes"
+     ],
+     "a": 0,
+     "why": "It was named Green Capital of Europe in 2012.",
+     "why_es": "En 2012 fue Capital Verde Europea."
+    },
+    {
+     "q": "In the Basque language, “Kaixo” means…",
+     "q_es": "En euskera, «kaixo» significa…",
+     "o": [
+      "Hello",
+      "Banana",
+      "Train"
+     ],
+     "o_es": [
+      "Hola",
+      "Plátano",
+      "Tren"
+     ],
+     "a": 0,
+     "why": "Kaixo = hello in Basque.",
+     "why_es": "Kaixo = hola en euskera."
+    },
+    {
+     "q": "At the August fiesta, Celedón comes down from a church tower holding a…",
+     "q_es": "En las fiestas de agosto, Celedón baja de una torre de iglesia con un…",
+     "o": [
+      "Umbrella",
+      "Fishing rod",
+      "Guitar"
+     ],
+     "o_es": [
+      "Paraguas",
+      "Caña de pescar",
+      "Guitarra"
+     ],
+     "a": 0,
+     "why": "Celedón floats down with an umbrella to open the fiestas.",
+     "why_es": "Celedón baja con su paraguas para abrir las fiestas."
+    },
+    {
+     "q": "Vitoria's old town is shaped like an almond. “Almond” in Spanish is…",
+     "q_es": "El casco antiguo de Vitoria tiene forma de almendra. «Almond» en español es…",
+     "o": [
+      "Almendra",
+      "Naranja",
+      "Plátano"
+     ],
+     "o_es": [
+      "Almendra",
+      "Naranja",
+      "Plátano"
+     ],
+     "a": 0,
+     "why": "People call it “la Almendra medieval”.",
+     "why_es": "Lo llaman «la Almendra medieval»."
+    },
+    {
+     "q": "The Salburua wetlands are home to lots of…",
+     "q_es": "En los humedales de Salburua viven muchos…",
+     "o": [
+      "Birds and frogs",
+      "Sharks",
+      "Camels"
+     ],
+     "o_es": [
+      "Pájaros y ranas",
+      "Tiburones",
+      "Camellos"
+     ],
+     "a": 0,
+     "why": "Bring your eyes and ears: birds and frogs live there.",
+     "why_es": "Abre bien ojos y oídos: allí viven pájaros y ranas."
+    }
+   ],
+   "theme": "vitoria"
+  }
+ ]
 }

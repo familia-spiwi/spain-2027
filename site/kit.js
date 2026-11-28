@@ -109,6 +109,11 @@ if (chosen()) touchStreak();
 
 /* ---------- who is playing? ---------- */
 const xpOf = id => { try { return JSON.parse(localStorage.getItem(pk("spain27-progress", id)) || "{}").xp || 0; } catch { return 0; } };
+function removePlayerData(id) {
+  const bases = ["spain27-progress", "spain27-stamps", "spain27-quiz-best", "spain27-game-best", "spain27-asked"];
+  bases.forEach(b => localStorage.removeItem(pk(b, id)));
+  Object.keys(localStorage).filter(x => x.startsWith("spain27-cd-") && (id === "leo" ? !x.includes(":") : x.endsWith(":" + id))).forEach(x => localStorage.removeItem(x));
+}
 export function openPlayers() {
   let d = document.getElementById("player-dlg");
   if (!d) { d = document.createElement("dialog"); d.id = "player-dlg"; d.className = "lightbox qdlg"; document.body.appendChild(d);
@@ -116,11 +121,22 @@ export function openPlayers() {
     d.addEventListener("close", () => { if (!chosen()) { localStorage.setItem("spain27-player-chosen", "1"); location.reload(); } }); }
   const cur = playerId();
   d.innerHTML = `<h2>${T("Who is playing?", "¿Quién juega?")}</h2><p class="muted">${T("Each player keeps their own XP, level, badges, cards and streak on this device.", "Cada jugador guarda sus propios XP, nivel, insignias, tarjetas y racha en este dispositivo.")}</p>
-    <div class="player-list">${players().map(p => `<button class="opt ${p.id === cur ? "is-right" : ""}" type="button" data-id="${esc(p.id)}">${esc(p.name)} <small>${xpOf(p.id)} XP</small></button>`).join("")}</div>
+    <div class="player-list">${players().map(p => `<div class="player-row"><button class="opt ${p.id === cur ? "is-right" : ""}" type="button" data-id="${esc(p.id)}">${esc(p.name)} <small>${xpOf(p.id)} XP</small></button><button class="btn btn--ghost player-edit" type="button" data-rename="${esc(p.id)}">${T("Rename", "Cambiar nombre")}</button><button class="btn btn--ghost player-edit" type="button" data-remove="${esc(p.id)}">${T("Remove", "Quitar")}</button></div>`).join("")}</div>
     <form class="player-add"><label>${T("Add a player", "Añadir un jugador")}<input name="n" maxlength="20" required autocomplete="off"></label><button class="btn" type="submit">${T("Add", "Añadir")}</button></form>
     <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`;
   const pickPlayer = id => { localStorage.setItem(CUR_KEY, id); localStorage.setItem("spain27-player-chosen", "1"); location.reload(); };
-  d.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => pickPlayer(b.dataset.id)));
+  d.querySelectorAll(".player-row .opt").forEach(b => b.addEventListener("click", () => pickPlayer(b.dataset.id)));
+  d.querySelectorAll("[data-rename]").forEach(b => b.addEventListener("click", () => {
+    const list = players(), p = list.find(x => x.id === b.dataset.rename); if (!p) return;
+    const name = (prompt(T("New name for this player:", "Nuevo nombre para este jugador:"), p.name) || "").trim().slice(0, 20); if (!name) return;
+    p.name = name; localStorage.setItem(PL_KEY, JSON.stringify(list)); renderPill(); openPlayers(); }));
+  d.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", () => {
+    const list = players(), p = list.find(x => x.id === b.dataset.remove); if (!p) return;
+    if (list.length <= 1) { alert(T("There must be at least one player.", "Tiene que haber al menos un jugador.")); return; }
+    if (!confirm(T(`Remove ${p.name} and all their progress on this device? This cannot be undone.`, `¿Quitar a ${p.name} y todo su progreso en este dispositivo? No se puede deshacer.`))) return;
+    removePlayerData(p.id);
+    const rest = list.filter(x => x.id !== p.id); localStorage.setItem(PL_KEY, JSON.stringify(rest));
+    if (playerId() === p.id) { localStorage.setItem(CUR_KEY, rest[0].id); location.reload(); } else openPlayers(); }));
   d.querySelector("form").addEventListener("submit", ev => { ev.preventDefault(); const name = ev.target.n.value.trim(); if (!name) return;
     const list = players(); let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "player"; while (list.some(p => p.id === id)) id += "x";
     list.push({ id, name }); localStorage.setItem(PL_KEY, JSON.stringify(list)); pickPlayer(id); });

@@ -462,3 +462,7 @@ html[data-theme="nz"] .wordmark::after, html[data-theme="hk"] .wordmark::after, 
 .player-list { display: grid; gap: var(--sp-2); margin-block: var(--sp-3); } .player-list .opt small { color: var(--ink-3); margin-left: .5rem; }
 .player-add { display: flex; gap: var(--sp-2); align-items: end; flex-wrap: wrap; margin-bottom: var(--sp-3); } .player-add label { display: grid; gap: .2rem; font-weight: 600; flex: 1 1 10rem; } .player-add input { font: inherit; padding: .6rem .8rem; border: 2px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); min-height: 44px; }
 @media (max-width: 900px) { .player-btn { order: 2; } }
+
+.player-row { display: flex; gap: var(--sp-2); align-items: stretch; } .player-row .opt { flex: 1; margin: 0 !important; width: auto !important; }
+.player-edit { padding: .4rem .8rem; min-height: 44px; font-size: var(--step--1); }
+@media (max-width: 480px) { .player-row { flex-wrap: wrap; } .player-row .opt { flex: 1 1 100%; } }

@@ -2,7 +2,7 @@
    Used by places/hong-kong and places/vitoria (<body data-place="hk|vitoria">). */
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { mark, award, progress, T } from "./kit.js?v=3";
+import { mark, award, progress, T } from "./kit.js?v=4";
 
 const ROOT = new URL("../", import.meta.url).href;
 const es = getLang() === "es";
@@ -20,7 +20,7 @@ grid.innerHTML = mine.map(p => `<figure class="card photo-card">
     <button class="photo-card__btn" type="button" data-id="${p.id}" aria-label="${e(txt(p, "name"))} – ${es ? "ampliar" : "enlarge"}">
       <img src="${ROOT}${p.file}" alt="${e(txt(p, "name"))}" loading="lazy" width="1200" height="800"></button>
     <figcaption><strong>${e(txt(p, "name"))}</strong><br><span class="speak-row"><span>${e(txt(p, "caption"))}</span><span data-spk="${p.id}"></span></span>
-      <small class="muted">Photo: ${e(short(p))}</small></figcaption></figure>`).join("");
+      <small class="muted">${T("Photo:", "Foto:")} ${e(short(p))}</small></figcaption></figure>`).join("");
 mine.forEach(p => grid.querySelector(`[data-spk="${p.id}"]`).append(speakerButton(() => txt(p, "name") + ". " + txt(p, "caption"))));
 
 const cnt = document.createElement("p"); cnt.className = "meter-line"; grid.before(cnt);
@@ -32,7 +32,7 @@ grid.addEventListener("click", ev => {
   const b = ev.target.closest(".photo-card__btn"); if (!b) return;
   const p = mine.find(x => x.id === b.dataset.id);
   dlg.querySelector("img").src = ROOT + p.file; dlg.querySelector("img").alt = txt(p, "name");
-  dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>Photo: ${e(short(p))}</small>`;
+  dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>${T("Photo:", "Foto:")} ${e(short(p))}</small>`;
   dlg.showModal(); mark("found", p.id, 1); upd();
 });
 dlg.addEventListener("click", ev => { if (ev.target === dlg || ev.target.closest("[data-close]")) dlg.close(); });

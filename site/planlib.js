@@ -1,5 +1,5 @@
 /* Helpers shared by the grown-ups' planning pages: AI badges, thumbnails, NZ$ ranges, sub-menu, "done" ticks with XP. */
-import { ROOT, esc, mark } from "./kit.js?v=3";
+import { ROOT, esc, mark, es } from "./kit.js?v=4";
 
 export const AINAME = { chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude", perplexity: "Perplexity", copilot: "Copilot" };
 export const chips = ai => (ai || []).map(a => `<span class="ai-chip ai-${a}">${AINAME[a]}</span>`).join("");
@@ -26,3 +26,36 @@ export function wireTicks(root = document, xp = 4) {
   });
 }
 export const englishNote = `<p class="muted english-note">These planning pages are in English only for now.</p>`;
+
+/* ---------- Spanish for the planning pages ----------
+   The page scripts write English. When the site is in Spanish, translateDom() swaps each piece of text
+   for its Spanish version from data/es.json (anything without a translation, such as place names, stays as it is). */
+let MAP = {};
+export async function loadEs() { if (es) MAP = await fetch(ROOT + "data/es.json").then(r => r.json()).catch(() => ({})); }
+export const tr = s => (es && MAP[s]) || s;
+const RULES = [
+  [/^(\d) of 5 assistants:?$/, (m) => `${m[1]} de 5 asistentes${/:$/.test(m[0]) ? ":" : ""}`],
+  [/^(\d) of 4 assistants$/, m => `${m[1]} de 4 asistentes`], [/^(\d) of 5:$/, m => `${m[1]} de 5:`],
+  [/^\/100 overall$/, () => "/100 en total"], [/^\(criteria (\d+)\/100, agreement (\d+)\/100\)$/, m => `(criterios ${m[1]}/100, coincidencia ${m[2]}/100)`],
+  [/^(\d(?:\.\d)?)-star, (.+)$/, m => `${m[1].replace(".", ",")} estrellas, ${m[2]}`],
+  [/^NZ\$([\d,]+) to ([\d,]+) a night$/, m => `NZ$${m[1]} a ${m[2]} por noche`], [/^NZ\$([\d,]+) to ([\d,]+)$/, m => `NZ$${m[1]} a ${m[2]}`],
+  [/^For four: (about )?(NZ\$.+)$/, m => `Para cuatro: ${m[1] ? "unos " : ""}${m[2].replace(" to ", " a ")}`.replace("NZ$", "NZ$")],
+  [/^(Hot|Wet) day: (good|OK|poor|avoid)$/, m => `${m[1] === "Hot" ? "Día de calor" : "Día de lluvia"}: ${{ good: "bien", OK: "regular", poor: "mal", avoid: "evitar" }[m[2]]}`],
+  [/^(.+) \((\d+)\)$/, m => MAP[m[1]] ? `${MAP[m[1]]} (${m[2]})` : null],
+  [/^(.+), (Fri 11 June 2027|Mon 12 July 2027):$/, m => (MAP[m[1]] && MAP[m[2]]) ? `${MAP[m[1]]}, ${MAP[m[2]]}:` : null],
+];
+export function translateDom(rootEl = document.body) {
+  if (!es) return;
+  rootEl.querySelectorAll("*").forEach(el => { if (el.children.length && el.children.length < 6 && !/^(script|style)$/i.test(el.tagName)) { const k = el.innerHTML.trim(); if (k.length > 40 && MAP[k]) el.innerHTML = MAP[k]; } });
+  const w = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => {
+    const raw = n.nodeValue, t = raw.trim(); if (!t || /^(script|style)$/i.test(n.parentElement?.tagName || "")) return;
+    let out = MAP[t];
+    if (!out) for (const [re, f] of RULES) { const m = t.match(re); if (m) { out = f(m); if (out) break; } }
+    if (!out && t.includes(" · near ")) { const [a, b] = t.split(" · near "); out = `${MAP[a] || a} · cerca de ${MAP[b] || b}`; }
+    if (!out && t.startsWith(": ") && MAP[t.slice(2)]) out = ": " + MAP[t.slice(2)];
+    if (out) n.nodeValue = raw.replace(t, out);
+  });
+  rootEl.querySelectorAll("[aria-label]").forEach(e => { const v = MAP[e.getAttribute("aria-label")]; if (v) e.setAttribute("aria-label", v); });
+}

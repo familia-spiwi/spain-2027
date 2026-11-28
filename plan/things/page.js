@@ -1,8 +1,8 @@
-import { ROOT, esc } from "../../site/kit.js?v=3";
-import { chips, img, btn, subnav, tick, wireTicks, englishNote } from "../../site/planlib.js?v=1";
+import { ROOT, esc } from "../../site/kit.js?v=4";
+import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
 
 document.getElementById("subnav").innerHTML = subnav("things");
-document.getElementById("english").innerHTML = englishNote;
+await loadEs();
 const { things } = await fetch(ROOT + "data/hk-things.json").then(r => r.json());
 const root = document.getElementById("root");
 const WORD = { good: "good", ok: "OK", poor: "poor", avoid: "avoid" };
@@ -34,6 +34,9 @@ root.querySelector("#weather").addEventListener("click", ev => {
   const b = ev.target.closest("[data-f]"); if (!b) return; const f = b.dataset.f;
   root.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("btn--ghost", x !== b));
   root.querySelectorAll(".thing").forEach(c => { const v = f === "all" ? "good" : c.dataset[f]; c.hidden = !(v === "good" || v === "ok"); });
-  document.getElementById("wxhelp").textContent = help[f];
+  document.getElementById("wxhelp").textContent = tr(help[f]);
 });
 wireTicks(root, 4);
+
+translateDom(document.body);
+document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';

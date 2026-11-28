@@ -1,8 +1,8 @@
-import { ROOT, esc } from "../../site/kit.js?v=3";
-import { chips, img, nz, btn, subnav, tick, wireTicks, englishNote, AINAME } from "../../site/planlib.js?v=1";
+import { ROOT, esc } from "../../site/kit.js?v=4";
+import { chips, img, nz, btn, subnav, tick, wireTicks, AINAME , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
 
 document.getElementById("subnav").innerHTML = subnav("booking");
-document.getElementById("english").innerHTML = englishNote;
+await loadEs();
 const B = await fetch(ROOT + "data/booking.json").then(r => r.json());
 const root = document.getElementById("root");
 
@@ -23,13 +23,13 @@ const pending = `<section class="block" id="pending"><h2>Pending to book</h2>
    <article class="card plan-card"><h3>Auckland airport hotels</h3><p>Night of 24 May (Aimee and Sergio) and 7 June (Diego and Leo). Land 17:05 at the domestic terminal, fly 10:10 from the international terminal.</p>${tick("book-akl", "Booked")}<p><a href="#auckland">See the options</a></p></article>
    <article class="card plan-card"><h3>Hong Kong hotels</h3><p>25-27 May (2 nights), 8-10 June (2 nights) and 13-17 July (4 nights). The same hotel all three times.</p>${tick("book-hk", "Booked")}<p><a href="#hotels">See the ranking</a></p></article>
    <article class="card plan-card"><h3>Travel insurance</h3><p>Two groups, different start dates, children aged 2 and 7.</p>${tick("book-ins", "Bought")}<p><a href="#insurance">See the checklist</a></p></article>
-   <article class="card plan-card"><h3>Train Madrid to Vitoria</h3><p>28 May and 11 June out, 12 July back (Alvia from Madrid Chamartin).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
+   <article class="card plan-card"><h3>Train Madrid to Vitoria</h3><p>Diego and Leo on 11 June; everyone back on 12 July (Alvia from Madrid Chamartin).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
   </div></section>`;
 
 const critTable = `<section class="block" id="method"><h2>How the hotels are ranked</h2>
   <p>I turned your original brief into nine criteria. Each hotel gets a 0 to 10 mark on each one (my judgement from what the assistants said), weighted as below. The final rank is <strong>60% criteria fit and 40% agreement between the AI assistants</strong>: a hotel recommended by more assistants rises to the top.</p>
   <div class="table-wrap"><table class="plain"><thead><tr><th>Criterion from your brief</th><th>Weight</th></tr></thead><tbody>${B.criteria.map(c => `<tr><td>${esc(c.name)}</td><td>${c.w}</td></tr>`).join("")}</tbody></table></div>
-  <p class="muted">${esc(B.fx.note)} ${esc(B.caps.note)}</p></section>`;
+  <p class="muted">${esc(B.fx.note)}</p><p class="muted">${esc(B.caps.note)}</p></section>`;
 
 const cardsArr = ranked.map((h, i) => `<article class="card hotel-card ${i === 0 ? "is-top" : ""}" id="h-${h.id}">
   <div class="hotel-card__media">${img(h.photo, h.fallback, "hotel-img")}<span class="rank">#${i + 1}</span></div>
@@ -75,4 +75,7 @@ const ins = `<section class="block" id="insurance"><h2>${esc(I.title)}</h2><arti
 
 root.innerHTML = pending + critTable + hotels + akl + train + ins;
 wireTicks(root, 6);
-document.getElementById("copy").onclick = async () => { try { await navigator.clipboard.writeText(B.email); document.getElementById("copied").textContent = "Copied."; } catch { document.getElementById("copied").textContent = "Select the text and copy it."; } };
+document.getElementById("copy").onclick = async () => { try { await navigator.clipboard.writeText(B.email); document.getElementById("copied").textContent = tr("Copied."); } catch { document.getElementById("copied").textContent = tr("Select the text and copy it."); } };
+
+translateDom(document.body);
+document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';

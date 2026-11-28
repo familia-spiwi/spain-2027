@@ -1,8 +1,8 @@
-import { ROOT, esc } from "../../site/kit.js?v=3";
-import { chips, img, btn, subnav, tick, wireTicks, englishNote } from "../../site/planlib.js?v=1";
+import { ROOT, esc } from "../../site/kit.js?v=4";
+import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
 
 document.getElementById("subnav").innerHTML = subnav("food");
-document.getElementById("english").innerHTML = englishNote;
+await loadEs();
 const D = await fetch(ROOT + "data/hk-food.json").then(r => r.json());
 const root = document.getElementById("root");
 const list = D.food.slice().sort((a, b) => b.ai.length - a.ai.length || b.fit - a.fit);
@@ -25,3 +25,6 @@ root.addEventListener("click", ev => {
   root.querySelectorAll(".food-card").forEach(c => { c.hidden = !!n && !(c.dataset.near === n || c.dataset.near === "Any hotel"); });
 });
 wireTicks(root, 3);
+
+translateDom(document.body);
+document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=7">
+<link rel="stylesheet" href="../site/site.css?v=9">
 <script>try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=3"></script>
 </head>
@@ -19,6 +19,13 @@
   <ol class="legs" id="legs" style="margin-top:var(--sp-4)"></ol>
   <div class="game__hud"><span id="hudLeg"></span><span id="hudStars">⭐ 0</span><span id="hudTime"></span></div>
   <canvas id="cv" width="800" height="420" role="img" aria-label="Game"></canvas>
+  <div class="game__controls" id="controls">
+    <button class="btn btn--ghost btn--lg" id="up" type="button" aria-label="Up">▲</button>
+    <button class="btn btn--ghost btn--lg" id="pause" type="button"></button>
+    <button class="btn btn--ghost btn--lg" id="down" type="button" aria-label="Down">▼</button>
+  </div>
+  <p class="muted safe-note" data-lang="en">Calm and safe: nothing flashes or flickers. Pause any time.</p>
+  <p class="muted safe-note" data-lang="es" hidden>Tranquilo y seguro: nada parpadea ni destella. Pausa cuando quieras.</p>
   <div class="game__panel card" id="panel"></div>
 </section></div></main>
 <script type="module">
@@ -45,13 +52,27 @@
   const hudLeg = document.getElementById("hudLeg"), hudStars = document.getElementById("hudStars"), hudTime = document.getElementById("hudTime");
   let leg = 0, total = 0, state = "idle", items = [], y = H / 2, targetY = H / 2, t0 = 0, got = 0, last = 0, spawn = 0, raf = 0;
   const keys = {};
-  const reduce = () => document.documentElement.dataset.reducedMotion === "true";
+  const calm = () => { const m = document.documentElement.dataset.reducedMotion; return m === "on" || (m !== "off" && matchMedia("(prefers-reduced-motion: reduce)").matches); };
+  let pausedAt = 0;
+  const pauseBtn = document.getElementById("pause");
+  const setPauseLabel = () => { pauseBtn.textContent = state === "paused" ? T("▶ Play", "▶ Seguir") : T("⏸ Pause", "⏸ Pausa"); };
+  function togglePause() {
+    if (state === "play") { state = "paused"; pausedAt = performance.now(); cancelAnimationFrame(raf); panel.innerHTML = `<p class="lede">${T("Paused. Take a breath!", "En pausa. ¡Respira hondo!")}</p>`; }
+    else if (state === "paused") { const now = performance.now(); t0 += now - pausedAt; last = now; state = "play"; panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`; raf = requestAnimationFrame(loop); }
+    setPauseLabel();
+  }
+  pauseBtn.onclick = togglePause;
+  document.addEventListener("visibilitychange", () => { if (document.hidden && state === "play") togglePause(); });
+  const hold = (id, key) => { const b = document.getElementById(id); const on = e => { e.preventDefault(); keys[key] = true; }; const off = () => { keys[key] = false; };
+    b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
+    b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") keys[key] = true; }); b.addEventListener("keyup", () => { keys[key] = false; }); };
+  hold("up", "ArrowUp"); hold("down", "ArrowDown");
 
   function renderLegs() {
     legsEl.innerHTML = LEGS.map((l, k) => `<li class="${k < leg ? "is-done" : k === leg ? "is-now" : ""}">${l.from} → ${l.to}</li>`).join("");
   }
   function intro() {
-    state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs();
+    state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs(); setPauseLabel();
     const l = LEGS[leg];
     document.documentElement.dataset.theme = l.theme;
     hudLeg.textContent = `${l.vehicle} ${l.from} → ${l.to}`; hudStars.textContent = "⭐ " + total; hudTime.textContent = "";
@@ -62,7 +83,7 @@
     document.getElementById("go").onclick = start;
   }
   function start() {
-    items = []; got = 0; y = targetY = H / 2; t0 = performance.now(); last = t0; spawn = 0; state = "play";
+    items = []; got = 0; y = targetY = H / 2; t0 = performance.now(); last = t0; spawn = 0; state = "play"; setPauseLabel();
     panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`;
     cv.focus(); raf = requestAnimationFrame(loop);
   }
@@ -79,7 +100,7 @@
       spawn = 0.55 + Math.random() * 0.35;
       items.push({ x: W + 30, y: 40 + Math.random() * (H - 80), bad: Math.random() < 0.42, hit: false });
     }
-    const speed = 230;
+    const speed = calm() ? 140 : 210;
     items.forEach(it => {
       it.x -= speed * dt;
       if (!it.hit && Math.abs(it.x - 120) < 36 && Math.abs(it.y - y) < 38) {

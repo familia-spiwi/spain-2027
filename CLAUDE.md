@@ -41,3 +41,7 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Audience: grown-ups use `plan/`; the young explorer (age 6, turning 7) uses `learn/`, `places/`, `games/`, `quizzes/`. Kid text: short sentences, read-aloud on everything, no losing in games.
 - `data/learn.json` = learn cards (airports DUD/AKL/HKG/MAD, Air New Zealand, Cathay Pacific, Alvia, history of Hong Kong/Madrid/Vitoria). Games: `games/journey.html` (uses trip.json), `games/airport.html` (order the airport steps, passport stamps in localStorage), `games/time-machine.html` (which came first). Quizzes include `airports`, `history`, `spot-hk`, `spot-vitoria`, `spot-madrid`.
 - Not built yet: hyper-realistic 3D landmark scenes (Discovery Lab uses three.js via `engine/vendor/three.min.js` and `make3D` in `engine/revision-kit.js`), PDF booklet, bigger practice exam.
+
+## Safety and layout rules (added 2026-11-29)
+- Epilepsy-safe: nothing flashes, flickers or strobes; no thin high-contrast stripe patterns; decorative background animation is switched off in `site/site.css`; wrong answers only change colour. The journey game has Pause (also auto-pauses when the tab is hidden), on-screen up/down buttons, and runs slower when "Reduce motion" is on or the device asks for it. Any new game must follow the same rules and have a pause control.
+- Layouts must work on phone (375 px), tablet (768 px) and desktop; below 900 px the menu moves to its own row under the logo. Test all three after changes.

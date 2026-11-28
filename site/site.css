@@ -133,7 +133,7 @@ section.block > h2 { font-size: var(--step-3); margin-bottom: var(--sp-4); }
   --accent: #B5121B; --accent-hi: #D01C26; --accent-wash: #B5121B14;
   --signal: #B5121B; --signal-wash: #B5121B1A; --signal-ink: #99101A;
   --mustard: #B5121B; --coral: #7C0D14; --teal: #B5121B;
-  --stripe: repeating-linear-gradient(135deg, #B5121B 0 7px, #FFFFFF 7px 14px);
+  --stripe: #B5121B;
 }
 
 /* dark tint: lighter versions so the colours stay readable */
@@ -214,3 +214,24 @@ html[data-tint="paper"] body::before, html[data-tint="paper"] body::after { disp
 .timeline { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
 .timeline li { max-width: none; border-left: 6px solid var(--accent); padding: var(--sp-2) var(--sp-4); background: var(--surface); border-radius: var(--radius); }
 .timeline strong { color: var(--accent); margin-right: var(--sp-2); }
+
+/* EPILEPSY-SAFE: nothing on this site flashes, flickers or strobes. Decorative background animation is switched off
+   everywhere (the shared engine only had slow fades, but calm is safer), and no thin high-contrast stripe patterns are used. */
+html::before, html::after, body::before, body::after { display: none !important; animation: none !important; }
+*, *::before, *::after { animation-iteration-count: 1 !important; }
+.tile__thumb { animation: none !important; }
+.step.is-wrong { animation-duration: 0s; }   /* wrong answers just change colour: no shaking */
+
+/* on-screen game controls (phones and tablets) */
+.game__controls { display: flex; gap: var(--sp-3); justify-content: center; margin-top: var(--sp-3); }
+.game__controls .btn { min-width: 4.5rem; touch-action: none; user-select: none; }
+.safe-note { text-align: center; margin-top: var(--sp-2); }
+
+/* tablets and phones: logo + flags on the first row, menu on the second; no stray arrows */
+@media (max-width: 900px) {
+  .site-nav { order: 3; width: 100%; margin-left: 0; justify-content: flex-start; }
+  .site-head__inner .lang-switch { margin-left: auto; }
+  .route li::after { display: none; }
+  .route { gap: var(--sp-3); }
+}
+@media (max-width: 480px) { .site-nav__link { padding: .5em .6em; font-size: .92rem; } }

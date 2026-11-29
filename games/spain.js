@@ -45,7 +45,7 @@ async function obby() {
   function play2() {
     stage.innerHTML = `<div class="arcade" id="host"></div>${controlsHTML(`<button class="btn" id="spk" type="button">${T("Read the question", "Leer la pregunta")}</button>`)}
       <div class="pad"><button class="btn" id="bl" type="button" aria-label="${T("Left", "Izquierda")}">&lt;</button><button class="btn btn--lg" id="bj" type="button">${T("Jump", "Saltar")}</button><button class="btn" id="br" type="button" aria-label="${T("Right", "Derecha")}">&gt;</button></div>
-      <p class="quiz__fb" id="fb" aria-live="polite">${T("Walk with the arrow keys or the buttons. Jump with Space.", "Anda con las flechas o los botones. Salta con la barra espaciadora.")}</p>`;
+      <p class="quiz__fb" id="fb" aria-live="polite">${T("Walk with the arrow keys or the buttons. Jump with Space, and press it again in the air for a double jump!", "Anda con las flechas o los botones. Salta con la barra espaciadora y púlsala otra vez en el aire para un doble salto.")}</p>`;
     const fb = document.getElementById("fb"), look = getLook();
     const hold = { l: 0, r: 0, j: 0 }; let qi = 0, mistakes = 0, pads, lock = 0, finished = false; let A_keys_clear = () => {};
     const me = { x: 70, y: 380, vx: 0, vy: 0, on: false, face: 1 };
@@ -57,10 +57,13 @@ async function obby() {
     const A = createArcade(document.getElementById("host"), {
       update(dt) {
         if (finished) return;
-        const k = A.keys, sp = reduced() ? 190 : 250;
+        const k = A.keys, sp = reduced() ? 220 : 300;
         const dir = ((k.has("ArrowRight") || hold.r) ? 1 : 0) - ((k.has("ArrowLeft") || hold.l) ? 1 : 0);
         me.vx = dir * sp; if (dir) me.face = dir;
-        if ((k.has(" ") || k.has("ArrowUp") || hold.j) && me.on) { me.vy = -640; me.on = false; }
+        const jp = k.has(" ") || k.has("ArrowUp") || hold.j;
+        if (me.on) me.jumps = 2;
+        if (jp && !me.jwas && (me.on || me.jumps > 0)) { me.vy = -720; me.jumps = me.on ? 1 : me.jumps - 1; me.on = false; }
+        me.jwas = jp;
         me.vy += 1500 * dt; const py = me.y; me.x = Math.max(30, Math.min(930, me.x + me.vx * dt)); me.y += me.vy * dt; me.on = false;
         const solids = [{ x: 0, y: 420, w: 230 }, ...pads.filter(p => p.state !== "gone").map(p => ({ x: p.x, y: p.y + p.fall, w: p.w, p }))];
         for (const s of solids) {

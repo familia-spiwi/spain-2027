@@ -2,7 +2,7 @@
    Used by places/hong-kong and places/vitoria (<body data-place="hk|vitoria">). */
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { mark, award, progress, T } from "./kit.js?v=11";
+import { mark, award, progress, T, celebrate } from "./kit.js?v=11";
 
 const ROOT = new URL("../", import.meta.url).href;
 const es = getLang() === "es";
@@ -18,19 +18,21 @@ const short = p => `${p.author}, ${p.license}`;
 const grid = document.getElementById("gallery");
 grid.innerHTML = mine.map(p => `<figure class="card photo-card">
     <button class="photo-card__btn" type="button" data-id="${p.id}" aria-label="${e(txt(p, "name"))} – ${es ? "ampliar" : "enlarge"}">
-      <img src="${ROOT}${p.file}" alt="${e(txt(p, "name"))}" loading="lazy" width="1200" height="800"></button>
+      <img src="${ROOT}${p.file}" alt="${e(txt(p, "name"))}" loading="lazy" width="1200" height="800"><span class="photo-cover" aria-hidden="true"><b>?</b><small>${T("Tap to discover", "Toca para descubrir")}</small></span></button>
     <figcaption><strong>${e(txt(p, "name"))}</strong><br><span class="speak-row"><span>${e(txt(p, "caption"))}</span><span data-spk="${p.id}"></span></span>
       <small class="muted">${T("Photo:", "Foto:")} ${e(short(p))}</small></figcaption></figure>`).join("");
 mine.forEach(p => grid.querySelector(`[data-spk="${p.id}"]`).append(speakerButton(() => txt(p, "name") + ". " + txt(p, "caption"))));
 
 const cnt = document.createElement("p"); cnt.className = "meter-line"; grid.before(cnt);
 const upd = () => { const f = progress().found, n = mine.filter(p => f[p.id]).length; cnt.innerHTML = `<strong>${T("Photos discovered", "Fotos descubiertas")}: ${n} / ${mine.length}</strong><span class="meter"><i style="width:${Math.round(n / mine.length * 100)}%"></i></span>`;
-  grid.querySelectorAll(".photo-card").forEach(c => c.classList.toggle("is-found", !!f[c.querySelector("[data-id]").dataset.id])); };
+  grid.querySelectorAll(".photo-card").forEach(c => { const found = !!f[c.querySelector("[data-id]").dataset.id]; c.classList.toggle("is-found", found); c.classList.toggle("is-covered", !found); c.classList.remove("is-uncovering"); }); };
 upd();
 const dlg = document.getElementById("lightbox");
 grid.addEventListener("click", ev => {
   const b = ev.target.closest(".photo-card__btn"); if (!b) return;
   const p = mine.find(x => x.id === b.dataset.id);
+  const fig = b.closest(".photo-card");
+  if (fig.classList.contains("is-covered")) { fig.classList.add("is-uncovering"); mark("found", p.id, 1); setTimeout(() => { upd(); celebrate(b); }, 900); return; }
   dlg.querySelector("img").src = ROOT + p.file; dlg.querySelector("img").alt = txt(p, "name");
   dlg.querySelector("p").innerHTML = `<strong>${e(txt(p, "name"))}</strong> – ${e(txt(p, "caption"))}<br><small>${T("Photo:", "Foto:")} ${e(short(p))}</small>`;
   dlg.showModal(); mark("found", p.id, 1); upd();

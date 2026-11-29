@@ -186,7 +186,7 @@ export function celebrate(anchor) {
 const G = { score: 0, combo: 0, best: 0, power: 0, lvl: 1, bar: null };
 const POWER = 5;
 function hud() {
-  if (G.bar || !/\/(games|quizzes)\/[^/]+\.html$|\/quizzes\/(play\.html)?$|\/learn\/$/.test(location.pathname)) return;
+  if (G.bar || !/\/(games|quizzes)\/(?!index)[^/]+\.html$|\/quizzes\/(play\.html)?$|\/learn\/$/.test(location.pathname)) return;
   const main = document.querySelector("main"); if (!main) return;
   const b = document.createElement("div"); b.className = "hud"; b.setAttribute("role", "status"); b.setAttribute("aria-live", "off");
   b.innerHTML = `<span class="hud__cell"><small>${T("SCORE", "PUNTOS")}</small><b data-h="score">0</b></span>

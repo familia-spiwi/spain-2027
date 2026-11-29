@@ -133,3 +133,11 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - AI names are now logos from Wikimedia Commons (`logos/`, credited in photos.json, place "logo"); the logos are trademarks of their owners.
 - Spain game intro shows a map of Spain (`photos/map-spain.jpg`) with small flags instead of big flags. Portraits and buildings (King Felipe VI, King Charles III, the Beehive, Legislative Council, Congress) appear in facts and a few quiz questions. No prime minister or chief executive photos on purpose, because those office-holders change.
 - Pages use a wider shell (92rem).
+
+## Batch: puzzle, roulette, mystery cards, money (added 2026-11-29)
+- Photo puzzle: 6 to 24 pieces, no guide picture (a "Peek" button shows it for 1.6 s and costs stars), board changes every round (wood, brick, cork, slate, felt, tiles).
+- Platform game: double jump (press jump again in the air), faster walking, so pads can always be reached.
+- Games index is a 3D roulette (`site/carousel.js`); the grid stays with Reduce motion or small screens.
+- Place photo cards start as mystery cards (tap to flip open, +1 XP). Home "Did you know?" is now a mystery card: unveil the picture and secret, then a quick question (+1 XP each).
+- Countdown wording: "Take-off countdown!". Money: `renderCurrencies()` in site/money.js unveils notes, coins and history per currency; photos where free ones exist (HK 5-dollar coin 1997, old HK note detail, old NZ sixpence, euro notes); official pages linked for the rest.
+- Alsa bus now appears with the Alvia train (home route, learn card "The Alsa bus", booking card). All images drift a few pixels on hover (CSS `translate`).

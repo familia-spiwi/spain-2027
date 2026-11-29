@@ -8,7 +8,7 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=35">
+<link rel="stylesheet" href="./site/site.css?v=38">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="./site/shell.js?v=10"></script>
@@ -57,13 +57,15 @@
 
     <section class="block" id="money"></section>
 
+    <section class="block" id="currencies"></section>
+
     <section class="block">
       <h2><span data-lang="en">The journey</span><span data-lang="es" hidden>El recorrido</span></h2>
       <ol class="route">
         <li data-theme="nz"><img class="route__img" src="./photos/dud.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Dunedin → Auckland</div></li>
         <li data-theme="hk"><img class="route__img" src="./photos/nz787.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Air New Zealand</span><span class="route__how" data-lang="es" hidden>Avión · Air New Zealand</span><div class="route__place">Auckland → Hong Kong</div></li>
         <li data-theme="madrid"><img class="route__img" src="./photos/cx350.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Plane · Cathay Pacific</span><span class="route__how" data-lang="es" hidden>Avión · Cathay Pacific</span><div class="route__place">Hong Kong → Madrid</div></li>
-        <li data-theme="vitoria"><img class="route__img" src="./photos/mad-alvia.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Alvia train</span><span class="route__how" data-lang="es" hidden>Tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
+        <li data-theme="vitoria"><img class="route__img" src="./photos/mad-alsa.jpg" alt="" loading="lazy"><span class="route__how" data-lang="en">Alsa bus or Alvia train</span><span class="route__how" data-lang="es" hidden>Autobús Alsa o tren Alvia</span><div class="route__place">Madrid → Vitoria</div></li>
       </ol>
     </section>
 
@@ -78,8 +80,8 @@
         <a class="tile" href="./learn/">
           <img class="place-cover" src="./photos/hkg.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Learn</span><span class="tile__title" data-lang="es" hidden>Aprende</span>
-          <span class="tile__meta" data-lang="en">The airports, the airlines, the Alvia train and the history of the places we will visit.</span>
-          <span class="tile__meta" data-lang="es" hidden>Los aeropuertos, las aerolíneas, el tren Alvia y la historia de los lugares que visitaremos.</span>
+          <span class="tile__meta" data-lang="en">The airports, the airlines, the Alsa bus, the Alvia train and the history of the places we will visit.</span>
+          <span class="tile__meta" data-lang="es" hidden>Los aeropuertos, las aerolíneas, el autobús Alsa, el tren Alvia y la historia de los lugares que visitaremos.</span>
         </a>
         <a class="tile" href="./places/">
           <img class="place-cover" src="./photos/hk-skyline.jpg" alt="" loading="lazy">
@@ -96,8 +98,8 @@
         <a class="tile" href="./quizzes/">
           <img class="place-cover" src="./photos/vi-sanmiguel.jpg" alt="" loading="lazy">
           <span class="tile__title" data-lang="en">Quizzes</span><span class="tile__title" data-lang="es" hidden>Preguntas</span>
-          <span class="tile__meta" data-lang="en">Hong Kong, our airlines, Madrid, the Alvia train and Vitoria – made for a 7-year-old explorer.</span>
-          <span class="tile__meta" data-lang="es" hidden>Hong Kong, nuestras aerolíneas, Madrid, el tren Alvia y Vitoria: pensadas para un explorador de 7 años.</span>
+          <span class="tile__meta" data-lang="en">Hong Kong, our airlines, Madrid, the Alsa bus or Alvia train and Vitoria – made for a 7-year-old explorer.</span>
+          <span class="tile__meta" data-lang="es" hidden>Hong Kong, nuestras aerolíneas, Madrid, el autobús Alsa o el tren Alvia y Vitoria: pensadas para un explorador de 7 años.</span>
         </a>
       </div>
     </section>
@@ -109,12 +111,12 @@
   { const eo = new IntersectionObserver(es => { if (es[0].isIntersecting) { eo.disconnect(); import("./site/earth.js?v=1").then(m => m.renderEarth(document.getElementById("earth"))); } }, { rootMargin: "300px" }); eo.observe(document.getElementById("earth")); }
   import("./site/slides.js?v=1").then(m => m.startSlides(document.getElementById("slides")));
   renderWeather(document.getElementById("weather"));
-  import("./site/facts.js?v=1").then(m => m.renderFacts(document.getElementById("fact")));
-  import("./site/money.js?v=1").then(m => m.renderMoney(document.getElementById("money")));
+  import("./site/facts.js?v=2").then(m => m.renderFacts(document.getElementById("fact")));
+  import("./site/money.js?v=2").then(m => { m.renderMoney(document.getElementById("money")); m.renderCurrencies(document.getElementById("currencies")); });
   const trip = await fetch("./data/trip.json").then(r => r.json());
   const es = getLang() === "es";
   const timers = document.getElementById("timers");
-  timers.innerHTML = trip.departures.map((d, i) => `<div class="timer card" data-who="${i === 0 ? "green" : "rainbow"}" data-at="${d.at}"><p class="timer__who">${es ? "Salen de Dunedin" : "Leave Dunedin"}: <strong>${es ? d.who_es : d.who}</strong></p><p class="timer__digits" id="t${i}" role="timer" aria-live="off"></p></div>`).join("");
+  timers.innerHTML = trip.departures.map((d, i) => `<div class="timer card" data-who="${i === 0 ? "green" : "rainbow"}" data-at="${d.at}"><p class="timer__who">${es ? "¡Cuenta atrás para el despegue!" : "Take-off countdown!"} <strong>${es ? d.who_es : d.who}</strong> ${es ? "salen de Dunedin" : "leave Dunedin"}</p><p class="timer__digits" id="t${i}" role="timer" aria-live="off"></p></div>`).join("");
   const pad = n => String(n).padStart(2, "0");
   const tick = () => trip.departures.forEach((d, i) => { const ms = new Date(d.at) - Date.now(), el = document.getElementById("t" + i); if (!el) return;
     if (ms <= 0) { el.textContent = es ? "¡Despegando!" : "Taking off!"; return; }
@@ -140,7 +142,7 @@
     { flag: "nz", xp: 0, n: "Dunedin", ne: "Dunedin", s: "Chapter 1: Captain Leo checks the explorer bag at Dunedin Airport. Play a game to earn your first XP!", se: "Capítulo 1: El capitán Leo revisa la mochila de explorador en el aeropuerto de Dunedin. ¡Juega para ganar tus primeros XP!" },
     { flag: "nz", xp: 30, n: "Auckland", ne: "Auckland", s: "Chapter 2: The plane lands in Auckland. Two terminals, one night's sleep and a very big flight ahead!", se: "Capítulo 2: El avión aterriza en Auckland. Dos terminales, una noche de sueño y un vuelo larguísimo por delante." },
     { flag: "hk", xp: 80, n: "Hong Kong", ne: "Hong Kong", s: "Chapter 3: Hong Kong! Tall towers, trams, ferries and dim sum. Find the Big Buddha and ride the Star Ferry.", se: "Capítulo 3: ¡Hong Kong! Torres altísimas, tranvías, ferris y dim sum. Encuentra al Gran Buda y viaja en el Star Ferry." },
-    { flag: "madrid", xp: 150, n: "Madrid", ne: "Madrid", s: "Chapter 4: ¡Hola, Madrid! The bear and the strawberry tree are waiting. Then a fast train north.", se: "Capítulo 4: ¡Hola, Madrid! El oso y el madroño te esperan. Después, un tren rápido hacia el norte." },
+    { flag: "madrid", xp: 150, n: "Madrid", ne: "Madrid", s: "Chapter 4: ¡Hola, Madrid! The bear and the strawberry tree are waiting. Then a bus or a fast train north.", se: "Capítulo 4: ¡Hola, Madrid! El oso y el madroño te esperan. Después, un autobús o un tren rápido hacia el norte." },
     { flag: "vitoria", xp: 250, n: "Vitoria", ne: "Vitoria", s: "Chapter 5: ¡Kaixo, Vitoria! An old town shaped like an almond, green parks and a red X on the flag.", se: "Capítulo 5: ¡Kaixo, Vitoria! Un casco antiguo con forma de almendra, parques verdes y una X roja en la bandera." },
     { flag: "es", xp: 400, n: "Super Explorer", ne: "Superexplorador", s: "Final chapter: Super Explorer! You know the whole journey. Now let's go for real!", se: "Capítulo final: ¡Superexplorador! Conoces todo el viaje. ¡Ahora vamos de verdad!" }];
   const cur = STOPS.reduce((a, s, i) => prog.xp >= s.xp ? i : a, 0);

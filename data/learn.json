@@ -902,13 +902,13 @@
    "title_es": "El tren Alvia",
    "bullets": [
     "Alvia trains are fast trains. They are run by Renfe, Spain's railway company.",
-    "Our train goes from Madrid to Vitoria-Gasteiz, in the north of Spain.",
+    "One way from Madrid to Vitoria-Gasteiz is the Alvia train. The other is the Alsa bus from Madrid Barajas airport. We have not decided yet.",
     "The trip takes a few hours. We can look out of the window, read and have a snack.",
     "In Spanish, train is “tren” and station is “estación”."
    ],
    "bullets_es": [
     "Los Alvia son trenes rápidos. Los lleva Renfe, la compañía de ferrocarril de España.",
-    "Nuestro tren va de Madrid a Vitoria-Gasteiz, en el norte de España.",
+    "Una forma de ir de Madrid a Vitoria-Gasteiz es el tren Alvia. La otra es el autobús Alsa desde el aeropuerto de Madrid Barajas. Aún no lo hemos decidido.",
     "El viaje dura unas horas. Podemos mirar por la ventana, leer y merendar.",
     "En español, tren es «tren» y estación es «estación»."
    ],
@@ -1156,6 +1156,73 @@
     }
    ],
    "flag": "vitoria"
+  },
+  {
+   "id": "alsa",
+   "group": "train",
+   "theme": "spain",
+   "photo": "mad-alsa",
+   "title": "The Alsa bus",
+   "title_es": "El autobús Alsa",
+   "bullets": [
+    "Alsa is a company with big, comfy buses all over Spain.",
+    "Alsa buses go from Madrid Barajas airport straight to Vitoria-Gasteiz, so we would not need to change.",
+    "The trip is longer than the train, about four to six hours. We can look out of the window, read and have a snack.",
+    "In Spanish, bus is “autobús” and bus station is “estación de autobuses”."
+   ],
+   "bullets_es": [
+    "Alsa es una empresa con autobuses grandes y cómodos por toda España.",
+    "Los autobuses de Alsa van del aeropuerto de Madrid Barajas directos a Vitoria-Gasteiz, así que no habría que cambiar.",
+    "El viaje es más largo que en tren, de unas cuatro a seis horas. Podemos mirar por la ventana, leer y merendar.",
+    "En español, bus es «autobús» y estación de buses es «estación de autobuses»."
+   ],
+   "fact": "Alsa buses can leave from the airport, so you do not need to go into the city first.",
+   "fact_es": "Los autobuses de Alsa pueden salir del aeropuerto, así que no hace falta ir antes al centro.",
+   "quiz": [
+    {
+     "q": "Which company runs buses from Madrid Barajas to Vitoria?",
+     "q_es": "¿Qué empresa tiene autobuses de Madrid Barajas a Vitoria?",
+     "o": [
+      "Alsa",
+      "Renfe",
+      "Cathay Pacific"
+     ],
+     "o_es": [
+      "Alsa",
+      "Renfe",
+      "Cathay Pacific"
+     ]
+    },
+    {
+     "q": "How do you say bus in Spanish?",
+     "q_es": "¿Cómo se dice bus en español?",
+     "o": [
+      "Autobús",
+      "Avión",
+      "Tren"
+     ],
+     "o_es": [
+      "Autobús",
+      "Avión",
+      "Tren"
+     ]
+    },
+    {
+     "q": "Where does the Alsa bus leave from?",
+     "q_es": "¿De dónde sale el autobús Alsa?",
+     "o": [
+      "Madrid Barajas airport",
+      "Dunedin Airport",
+      "The Peak Tram"
+     ],
+     "o_es": [
+      "Aeropuerto de Madrid Barajas",
+      "Aeropuerto de Dunedin",
+      "El tranvía del Peak"
+     ]
+    }
+   ],
+   "flag": "es"
   }
  ]
 }

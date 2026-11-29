@@ -1307,6 +1307,66 @@
    "author": "Palácio do Planalto",
    "license": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Felipe_VI_en_2023_(cropped).jpg"
+  },
+  {
+   "id": "mad-alsa",
+   "file": "photos/mad-alsa.jpg",
+   "place": "extra",
+   "name": "An Alsa bus",
+   "name_es": "Un autobús de Alsa",
+   "caption": "An Alsa bus.",
+   "caption_es": "Un autobús de Alsa.",
+   "author": "KingValid04",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:L%C3%ADnea_224A_(Interurbanos_Madrid)_-_Alsa_3393.jpg"
+  },
+  {
+   "id": "cur-nzd-coins",
+   "file": "photos/cur-nzd-coins.jpg",
+   "place": "extra",
+   "name": "An old New Zealand coin (sixpence, 1965)",
+   "name_es": "Una moneda antigua de Nueva Zelanda (seis peniques, 1965)",
+   "caption": "New Zealand used pounds, shillings and pence until 1967.",
+   "caption_es": "Nueva Zelanda usó libras, chelines y peniques hasta 1967.",
+   "author": "Heath Warwick",
+   "license": "CC BY 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Coin-6-pence-new-zealand-1965-537613-large.jpg"
+  },
+  {
+   "id": "cur-hkd-notes",
+   "file": "photos/cur-hkd-notes.jpg",
+   "place": "extra",
+   "name": "Dragon art from an old Hong Kong note (1890s)",
+   "name_es": "Dibujo de dragones de un billete antiguo de Hong Kong (década de 1890)",
+   "caption": "A detail from a 10 dollar note of the 1890s.",
+   "caption_es": "Un detalle de un billete de 10 dólares de la década de 1890.",
+   "author": "Daderot",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dragon_art_detail,_from-_10_dollar_note,_National_Bank_of_China_Limited,_1890s_-_Hong_Kong_Museum_of_History_-_DSC01008_(cropped).JPG"
+  },
+  {
+   "id": "cur-hkd-coins",
+   "file": "photos/cur-hkd-coins.jpg",
+   "place": "extra",
+   "name": "A Hong Kong five-dollar coin (1997)",
+   "name_es": "Una moneda de cinco dólares de Hong Kong (1997)",
+   "caption": "Hong Kong coins show the bauhinia flower.",
+   "caption_es": "Las monedas de Hong Kong llevan la flor bauhinia.",
+   "author": "Billjones94",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Reverse_of_the_Hong_Kong_Five-Dollar_coin_1997.jpg"
+  },
+  {
+   "id": "cur-eur-notes",
+   "file": "photos/cur-eur-notes.jpg",
+   "place": "extra",
+   "name": "Euro notes",
+   "name_es": "Billetes de euro",
+   "caption": "Euro notes show windows, gates and bridges.",
+   "caption_es": "Los billetes de euro muestran ventanas, puertas y puentes.",
+   "author": "Friedrich Haag",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:One_stands_out_002_2025_01_01.jpg"
   }
  ]
 }

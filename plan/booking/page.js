@@ -23,7 +23,7 @@ const pending = `<section class="block" id="pending"><h2>Pending to book</h2>
    <article class="card plan-card"><h3>Auckland airport hotels</h3><p>Night of 24 May (Aimee and Sergio) and 7 June (Diego and Leo). Land 17:05 at the domestic terminal, fly 10:10 from the international terminal.</p>${tick("book-akl", "Booked")}<p><a href="#auckland">See the options</a></p></article>
    <article class="card plan-card"><h3>Hong Kong hotels</h3><p>25-27 May (2 nights), 8-10 June (2 nights) and 13-17 July (4 nights). The same hotel all three times.</p>${tick("book-hk", "Booked")}<p><a href="#hotels">See the ranking</a></p></article>
    <article class="card plan-card"><h3>Travel insurance</h3><p>Two groups, different start dates, children aged 2 and 7.</p>${tick("book-ins", "Bought")}<p><a href="#insurance">See the checklist</a></p></article>
-   <article class="card plan-card"><h3>Train Madrid to Vitoria</h3><p>Diego and Leo on 11 June; everyone back on 12 July (Alvia from Madrid Chamartin).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
+   <article class="card plan-card"><h3>Train Madrid to Vitoria</h3><p>Diego and Leo on 11 June; everyone back on 12 July (Alsa bus from Barajas or Alvia train from Chamartin).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
   </div></section>`;
 
 const critTable = `<section class="block" id="method"><h2>How the hotels are ranked</h2>
@@ -66,7 +66,7 @@ const akl = `<section class="block" id="auckland"><h2>Auckland airport hotels</h
   <p class="muted">Check before booking: free shuttle to both terminals, an early shuttle (we want to be at the airport about 07:15), a room for one adult and a child, and whether you can leave bags.</p></section>`;
 
 const T = B.train;
-const train = `<section class="block" id="train"><h2>Train: Madrid to Vitoria-Gasteiz</h2><article class="card plan-card">${img("mad-alvia", "mad-alvia", "plan-card__img")}<h3>${esc(T.title)}</h3>
+const train = `<section class="block" id="train"><h2>Train: Madrid to Vitoria-Gasteiz</h2><article class="card plan-card">${img("mad-alsa", "mad-alvia", "plan-card__img")}${img("mad-alvia", "mad-alvia", "plan-card__img")}<h3>${esc(T.title)}</h3>
   <ul>${T.dates.map(d => `<li><strong>${esc(d[0])}, ${esc(d[1])}:</strong> ${esc(d[2])}</li>`).join("")}</ul><ul>${T.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul><p><strong>${esc(T.estimate)}</strong></p>
   <p class="cluster">${btn(T.url, "Renfe", false)} ${btn(T.map, "Chamartin station on the map")}</p></article></section>`;
 const I = B.insurance;

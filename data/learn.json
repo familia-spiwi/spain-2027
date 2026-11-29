@@ -2,8 +2,8 @@
  "groups": [
   {
    "id": "spain",
-   "title": "How Spain is organised",
-   "title_es": "Cómo se organiza España"
+   "title": "How our places are organised",
+   "title_es": "Cómo se organizan nuestros lugares"
   },
   {
    "id": "flags",
@@ -100,6 +100,140 @@
      ]
     }
    ]
+  },
+  {
+   "id": "nz-org",
+   "group": "spain",
+   "theme": "nz",
+   "photo": "p-beehive",
+   "title": "How New Zealand is organised",
+   "title_es": "Cómo se organiza Nueva Zelanda",
+   "bullets": [
+    "New Zealand is one country with two big islands: the North Island and the South Island.",
+    "It is split into 16 regions. Auckland is a region and a city. Otago is a region, and Dunedin is its biggest city.",
+    "Local councils look after things near home, like roads, rubbish and libraries.",
+    "The big decisions are made by Parliament in Wellington, the capital."
+   ],
+   "bullets_es": [
+    "Nueva Zelanda es un país con dos islas grandes: la Isla Norte y la Isla Sur.",
+    "Se divide en 16 regiones. Auckland es una región y una ciudad. Otago es una región y Dunedin es su ciudad más grande.",
+    "Los ayuntamientos se ocupan de lo cercano, como las carreteras, la basura y las bibliotecas.",
+    "Las grandes decisiones las toma el Parlamento en Wellington, la capital."
+   ],
+   "fact": "Think of Russian dolls again: country, island, region, city.",
+   "fact_es": "Piensa otra vez en las muñecas rusas: país, isla, región, ciudad.",
+   "quiz": [
+    {
+     "q": "How many regions does New Zealand have?",
+     "q_es": "¿Cuántas regiones tiene Nueva Zelanda?",
+     "o": [
+      "16",
+      "3",
+      "40"
+     ],
+     "o_es": [
+      "16",
+      "3",
+      "40"
+     ]
+    },
+    {
+     "q": "Dunedin is in which region?",
+     "q_es": "¿En qué región está Dunedin?",
+     "o": [
+      "Otago",
+      "Auckland",
+      "Wellington"
+     ],
+     "o_es": [
+      "Otago",
+      "Auckland",
+      "Wellington"
+     ]
+    },
+    {
+     "q": "Where is New Zealand's Parliament?",
+     "q_es": "¿Dónde está el Parlamento de Nueva Zelanda?",
+     "o": [
+      "Wellington",
+      "Dunedin",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "Wellington",
+      "Dunedin",
+      "Hong Kong"
+     ]
+    }
+   ],
+   "flag": "nz"
+  },
+  {
+   "id": "hk-org",
+   "group": "spain",
+   "theme": "hk",
+   "photo": "p-legco",
+   "title": "How Hong Kong is organised",
+   "title_es": "Cómo se organiza Hong Kong",
+   "bullets": [
+    "Hong Kong is a special region of China, with its own rules and its own money.",
+    "It has three main parts: Hong Kong Island, Kowloon and the New Territories, plus many islands like Lantau.",
+    "It is split into 18 districts, like Central and Western, Kwun Tong and Sha Tin.",
+    "A leader called the Chief Executive runs the government, and the Legislative Council helps to make the laws."
+   ],
+   "bullets_es": [
+    "Hong Kong es una región especial de China, con sus propias normas y su propio dinero.",
+    "Tiene tres partes principales: la isla de Hong Kong, Kowloon y los Nuevos Territorios, además de muchas islas como Lantau.",
+    "Se divide en 18 distritos, como Central y Western, Kwun Tong y Sha Tin.",
+    "Un líder llamado jefe del Ejecutivo dirige el gobierno y el Consejo Legislativo ayuda a hacer las leyes."
+   ],
+   "fact": "The airport is on Lantau, an island that is part of Hong Kong.",
+   "fact_es": "El aeropuerto está en Lantau, una isla que forma parte de Hong Kong.",
+   "quiz": [
+    {
+     "q": "How many districts does Hong Kong have?",
+     "q_es": "¿Cuántos distritos tiene Hong Kong?",
+     "o": [
+      "18",
+      "5",
+      "100"
+     ],
+     "o_es": [
+      "18",
+      "5",
+      "100"
+     ]
+    },
+    {
+     "q": "Which is one of the three main parts of Hong Kong?",
+     "q_es": "¿Cuál es una de las tres partes principales de Hong Kong?",
+     "o": [
+      "Kowloon",
+      "Otago",
+      "Álava"
+     ],
+     "o_es": [
+      "Kowloon",
+      "Otago",
+      "Álava"
+     ]
+    },
+    {
+     "q": "Who runs Hong Kong's government?",
+     "q_es": "¿Quién dirige el gobierno de Hong Kong?",
+     "o": [
+      "The Chief Executive",
+      "The king",
+      "A football coach"
+     ],
+     "o_es": [
+      "El jefe del Ejecutivo",
+      "El rey",
+      "Un entrenador de fútbol"
+     ]
+    }
+   ],
+   "flag": "hk"
   },
   {
    "id": "f-nz",

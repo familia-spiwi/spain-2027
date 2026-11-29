@@ -4103,6 +4103,136 @@
      "why_es": "Aeropuerto, parada, carretera al norte, Vitoria."
     }
    ]
+  },
+  {
+   "id": "nz-layers",
+   "title": "Layers of New Zealand",
+   "title_es": "Las capas de Nueva Zelanda",
+   "intro": "Country, island, region, city.",
+   "intro_es": "País, isla, región, ciudad.",
+   "theme": "nz",
+   "thumb": "photos/p-beehive.jpg",
+   "lvl": 2,
+   "subject": "geography",
+   "learn": [
+    "nz-org"
+   ],
+   "questions": [
+    {
+     "t": "order",
+     "q": "Put the layers of New Zealand from biggest to smallest.",
+     "q_es": "Ordena las capas de Nueva Zelanda de mayor a menor.",
+     "o": [
+      "New Zealand",
+      "South Island",
+      "Otago",
+      "Dunedin"
+     ],
+     "o_es": [
+      "Nueva Zelanda",
+      "Isla Sur",
+      "Otago",
+      "Dunedin"
+     ],
+     "why": "Country, island, region, city.",
+     "why_es": "País, isla, región, ciudad."
+    },
+    {
+     "t": "type",
+     "q": "How many regions does New Zealand have? (a number)",
+     "q_es": "¿Cuántas regiones tiene Nueva Zelanda? (un número)",
+     "ans": [
+      "16",
+      "sixteen",
+      "dieciseis"
+     ],
+     "num": true,
+     "why": "There are 16 regions.",
+     "why_es": "Hay 16 regiones."
+    },
+    {
+     "q": "Auckland is...",
+     "q_es": "Auckland es...",
+     "o": [
+      "A region and a city",
+      "A country",
+      "A river"
+     ],
+     "o_es": [
+      "Una región y una ciudad",
+      "Un país",
+      "Un río"
+     ],
+     "a": 0,
+     "why": "Auckland is both.",
+     "why_es": "Auckland es las dos cosas."
+    }
+   ]
+  },
+  {
+   "id": "hk-layers",
+   "title": "Layers of Hong Kong",
+   "title_es": "Las capas de Hong Kong",
+   "intro": "Island, Kowloon, New Territories and 18 districts.",
+   "intro_es": "Isla, Kowloon, Nuevos Territorios y 18 distritos.",
+   "theme": "hk",
+   "thumb": "photos/p-legco.jpg",
+   "lvl": 2,
+   "subject": "geography",
+   "learn": [
+    "hk-org"
+   ],
+   "questions": [
+    {
+     "t": "order",
+     "q": "Put these from biggest to smallest.",
+     "q_es": "Ordénalos de mayor a menor.",
+     "o": [
+      "Hong Kong (special region)",
+      "New Territories",
+      "Sha Tin district",
+      "A neighbourhood in Sha Tin"
+     ],
+     "o_es": [
+      "Hong Kong (región especial)",
+      "Nuevos Territorios",
+      "Distrito de Sha Tin",
+      "Un barrio de Sha Tin"
+     ],
+     "why": "Region, area, district, neighbourhood.",
+     "why_es": "Región, zona, distrito, barrio."
+    },
+    {
+     "t": "type",
+     "q": "How many districts does Hong Kong have? (a number)",
+     "q_es": "¿Cuántos distritos tiene Hong Kong? (un número)",
+     "ans": [
+      "18",
+      "eighteen",
+      "dieciocho"
+     ],
+     "num": true,
+     "why": "There are 18 districts.",
+     "why_es": "Hay 18 distritos."
+    },
+    {
+     "q": "The airport is on which island?",
+     "q_es": "¿En qué isla está el aeropuerto?",
+     "o": [
+      "Lantau",
+      "Tasmania",
+      "Mallorca"
+     ],
+     "o_es": [
+      "Lantau",
+      "Tasmania",
+      "Mallorca"
+     ],
+     "a": 0,
+     "why": "Chek Lap Kok, next to Lantau.",
+     "why_es": "Chek Lap Kok, junto a Lantau."
+    }
+   ]
   }
  ]
 }

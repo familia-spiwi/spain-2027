@@ -46,8 +46,14 @@ async function run() {
       const k = A.keys, sp = reduced() ? 150 : 200;
       let dx = ((k.has("ArrowRight") || k.has("d") || hold.r) ? 1 : 0) - ((k.has("ArrowLeft") || k.has("a") || hold.l) ? 1 : 0), dy = ((k.has("ArrowDown") || k.has("s") || hold.d) ? 1 : 0) - ((k.has("ArrowUp") || k.has("w") || hold.u) ? 1 : 0);
       me.moving = !!(dx || dy); if (dx) me.face = dx;
-      const R = 18, free = (x, y) => !wall(Math.floor((x - R) / TS), Math.floor((y - R) / TS)) && !wall(Math.floor((x + R) / TS), Math.floor((y - R) / TS)) && !wall(Math.floor((x - R) / TS), Math.floor((y + R) / TS)) && !wall(Math.floor((x + R) / TS), Math.floor((y + R) / TS));
+      const R = 13, free = (x, y) => !wall(Math.floor((x - R) / TS), Math.floor((y - R) / TS)) && !wall(Math.floor((x + R) / TS), Math.floor((y - R) / TS)) && !wall(Math.floor((x - R) / TS), Math.floor((y + R) / TS)) && !wall(Math.floor((x + R) / TS), Math.floor((y + R) / TS));
+      /* steering help: when you walk along a corridor, you are gently pulled to its middle so corners never snag */
+      if (dx && !dy) { const ty = (Math.floor(me.y / TS) + 0.5) * TS, d = ty - me.y; if (Math.abs(d) > 0.5 && Math.abs(d) < 30) { const st = Math.sign(d) * Math.min(Math.abs(d), sp * dt * 1.2); if (free(me.x, me.y + st)) me.y += st; } }
+      if (dy && !dx) { const tx = (Math.floor(me.x / TS) + 0.5) * TS, d = tx - me.x; if (Math.abs(d) > 0.5 && Math.abs(d) < 30) { const st = Math.sign(d) * Math.min(Math.abs(d), sp * dt * 1.2); if (free(me.x + st, me.y)) me.x += st; } }
       if (dx && free(me.x + dx * sp * dt, me.y)) me.x += dx * sp * dt; if (dy && free(me.x, me.y + dy * sp * dt)) me.y += dy * sp * dt;
+      /* if still blocked on one axis, slide toward the nearest opening */
+      if (dx && !free(me.x + dx * sp * dt, me.y)) { const ty = (Math.floor(me.y / TS) + 0.5) * TS; if (Math.abs(ty - me.y) > 1 && free(me.x, me.y + Math.sign(ty - me.y) * sp * dt)) me.y += Math.sign(ty - me.y) * sp * dt; }
+      if (dy && !free(me.x, me.y + dy * sp * dt)) { const tx = (Math.floor(me.x / TS) + 0.5) * TS; if (Math.abs(tx - me.x) > 1 && free(me.x + Math.sign(tx - me.x) * sp * dt, me.y)) me.x += Math.sign(tx - me.x) * sp * dt; }
       for (const t of tokens) {
         if (t.got) continue; const tx = (t.col + 0.5) * TS, ty = (t.row + 0.5) * TS;
         if (Math.hypot(me.x - tx, me.y - ty) < 34) {

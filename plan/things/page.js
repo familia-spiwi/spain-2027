@@ -32,6 +32,7 @@ root.innerHTML = `
 
 const help = { all: "", hot: "Showing the things that work well in the heat. Go early and carry water.", rain: "Showing the things that still work in wet weather." };
 root.querySelector("#weather").addEventListener("click", ev => {
+  { const bt = ev.target.closest("[data-f]"); if (bt) root.querySelector("#weather").dataset.on = bt.dataset.f === "all" ? "" : "1"; }
   const b = ev.target.closest("[data-f]"); if (!b) return; const f = b.dataset.f;
   root.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("btn--ghost", x !== b));
   root.querySelectorAll(".thing").forEach(c => { const v = f === "all" ? "good" : c.dataset[f]; c.hidden = !(v === "good" || v === "ok"); });

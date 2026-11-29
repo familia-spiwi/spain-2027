@@ -741,3 +741,4 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 
 /* things page: the things to do come first, so the weather picture stays slim */
 #weather .wx-banner img { max-height: 6.5rem; } #weather.block { padding-block: var(--sp-3); } #weather h2 { font-size: var(--step-1); }
+#weather:not([data-on="1"]) .wx-banner { display: none; }

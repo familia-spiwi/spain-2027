@@ -3,7 +3,7 @@
    Customers never leave angry: if one waits too long they step to the back of the queue. Game prices, no sound, no flashing. */
 import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=12";
 import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, LOOKS } from "../site/arcade.js?v=2";
+import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, LOOKS } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();
 const stage = document.getElementById("stage");

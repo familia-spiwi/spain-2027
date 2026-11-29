@@ -59,3 +59,10 @@ export function translateDom(rootEl = document.body) {
   });
   rootEl.querySelectorAll("[aria-label]").forEach(e => { const v = MAP[e.getAttribute("aria-label")]; if (v) e.setAttribute("aria-label", v); });
 }
+
+/* small lazy map previews (Google Maps embed by place name): only loaded when scrolled into view */
+export const mapPrev = url => { try { const q = new URL(url).searchParams.get("query"); return q ? `<div class="mapprev" data-q="${esc(q)}"><span class="mapprev__ph">Map</span></div>` : ""; } catch { return ""; } };
+export function mountMaps(root = document) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const q = e.target.dataset.q; e.target.innerHTML = `<iframe title="Map: ${q}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed"></iframe>`; }), { rootMargin: "200px" });
+  root.querySelectorAll(".mapprev:not([data-m])").forEach(el => { el.dataset.m = "1"; io.observe(el); });
+}

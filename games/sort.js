@@ -2,7 +2,7 @@
    Format: sorting conveyor. Nothing is lost when you miss: the photo bounces back onto the belt. Calm speeds, no flashing, no sound. */
 import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars, ROOT, gameWin, gameMiss } from "../site/kit.js?v=12";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML } from "../site/arcade.js?v=2";
+import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();
 const stage = document.getElementById("stage");

@@ -1,5 +1,5 @@
 import { ROOT, esc } from "../../site/kit.js?v=12";
-import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
+import { chips, img, btn, subnav, tick, wireTicks, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
 
 document.getElementById("subnav").innerHTML = subnav("food");
 await loadEs();
@@ -8,7 +8,7 @@ const root = document.getElementById("root");
 const list = D.food.slice().sort((a, b) => b.ai.length - a.ai.length || b.fit - a.fit);
 const cost = c => c[0] === c[1] ? `about NZ$${c[0]}` : `NZ$${c[0]} to ${c[1]}`;
 const card = (f, i) => `<article class="card plan-card food-card" data-near="${esc(f.near || "")}">
-  <div class="food-imgs"><img class="food-img" src="${ROOT}photos/${f.photo}.jpg" alt="" loading="lazy" onerror="this.remove()">${img(f.dish, f.dish, "food-img food-img--dish")}</div>
+  <div class="food-imgs"><img class="food-img" src="${ROOT}photos/${f.photo}.jpg" alt="" loading="lazy" onerror="this.remove()">${img(f.dish, f.dish, "food-img food-img--dish")}</div>${mapPrev(f.map)}
   <p class="rank-line"><span class="rank">#${i + 1}</span> <strong>${f.ai.length} of 4 assistants</strong> ${chips(f.ai)}</p>
   <h3>${esc(f.name)}</h3><p class="muted">${esc(f.area)}${f.near ? ` · near ${esc(f.near)}` : ""}</p>
   <p><strong>For four: ${cost(f.cost)}</strong></p><p>${esc(f.what)}</p>
@@ -26,5 +26,6 @@ root.addEventListener("click", ev => {
 });
 wireTicks(root, 3);
 
+mountMaps(document);
 translateDom(document.body);
 document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

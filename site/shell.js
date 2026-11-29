@@ -9,6 +9,7 @@ const NAV = [
   ["learn", "learn/", "Learn", "Aprende"],
   ["places", "places/", "Places", "Lugares"],
   ["games", "games/", "Games", "Juegos"],
+  ["lab", "lab/", "Lab", "Laboratorio"],
   ["quizzes", "quizzes/", "Quizzes", "Preguntas"],
 ];
 

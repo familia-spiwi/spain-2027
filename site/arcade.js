@@ -59,32 +59,79 @@ export function photoCard(ctx, img, x, y, w, h, border = "#fff") {
   ctx.restore();
 }
 
-/* ---------- avatar: a cosmetic character the player chooses (kept per player) ---------- */
+/* ---------- avatar: a character the player designs (kept per player): girl or boy, age, skin, hair, beard, glasses, height, clothes, hat ---------- */
+const DEF = { gender: "boy", age: "child", skin: "#f1c27d", hair: "#3b2a1a", style: "short", beard: "none", glasses: false, height: 1, shirt: "#e53935", hat: "none" };
 export const LOOKS = [
-  { shirt: "#e53935", hat: "cap", skin: "#f1c27d" }, { shirt: "#1e88e5", hat: "none", skin: "#c68642" }, { shirt: "#43a047", hat: "crown", skin: "#8d5524" },
-  { shirt: "#8e24aa", hat: "wizard", skin: "#f1c27d" }, { shirt: "#fb8c00", hat: "helmet", skin: "#e0ac69" }, { shirt: "#00acc1", hat: "cap", skin: "#ffdbac" }];
-export const getLook = () => LOOKS[+(localStorage.getItem(pk("spain27-avatar")) || 0) % LOOKS.length];
+  { ...DEF, gender: "girl", style: "ponytail", hair: "#7a3e12", shirt: "#8e24aa" }, { ...DEF, skin: "#c68642", hair: "#111111", shirt: "#1e88e5", style: "curly" }, { ...DEF, age: "adult", gender: "girl", skin: "#8d5524", hair: "#111111", style: "long", shirt: "#43a047" },
+  { ...DEF, age: "adult", beard: "full", hair: "#5a3a1a", shirt: "#fb8c00" }, { ...DEF, age: "teen", skin: "#e0ac69", hair: "#c9a227", shirt: "#00acc1", glasses: true }, { ...DEF, age: "adult", style: "bald", beard: "short", shirt: "#e53935", skin: "#ffdbac" }];
+const normLook = l => ({ ...DEF, ...(l || {}) });
+export function getLook() {
+  try { const j = localStorage.getItem(pk("spain27-avatar2")); if (j) return normLook(JSON.parse(j)); } catch { /* ignore */ }
+  const old = localStorage.getItem(pk("spain27-avatar")); return old !== null ? normLook(LOOKS[+old % LOOKS.length]) : normLook();
+}
+export const hasLook = () => localStorage.getItem(pk("spain27-avatar2")) !== null || localStorage.getItem(pk("spain27-avatar")) !== null;
+const AGE = { child: { h: 0.27, t: 0.9, l: 0.8 }, teen: { h: 0.23, t: 1.0, l: 1.0 }, adult: { h: 0.2, t: 1.1, l: 1.15 } };
 export function drawAvatar(ctx, x, y, s, look = getLook(), t = 0, face = 1) {
-  const bob = Math.sin(t * 10) * s * 0.04, leg = Math.sin(t * 10) * s * 0.12;
-  ctx.save(); ctx.translate(x, y + bob); ctx.scale(face, 1);
-  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, s * 0.5, s * 0.32, s * 0.08, 0, 0, 7); ctx.fill();
-  ctx.fillStyle = "#37474f"; ctx.fillRect(-s * 0.2, s * 0.22, s * 0.14, s * 0.28 + leg); ctx.fillRect(s * 0.06, s * 0.22, s * 0.14, s * 0.28 - leg);
-  ctx.fillStyle = look.shirt; rr(ctx, -s * 0.26, -s * 0.06, s * 0.52, s * 0.34, s * 0.08); ctx.fill();
-  ctx.fillStyle = look.skin; ctx.beginPath(); ctx.arc(0, -s * 0.22, s * 0.22, 0, 7); ctx.fill();
-  ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(s * 0.08, -s * 0.24, s * 0.03, 0, 7); ctx.arc(-s * 0.06, -s * 0.24, s * 0.03, 0, 7); ctx.fill();
-  ctx.strokeStyle = "#222"; ctx.lineWidth = s * 0.02; ctx.beginPath(); ctx.arc(0, -s * 0.18, s * 0.07, 0.2, Math.PI - 0.2); ctx.stroke();
-  const h = look.hat;
-  if (h === "cap") { ctx.fillStyle = look.shirt; ctx.beginPath(); ctx.arc(0, -s * 0.28, s * 0.23, Math.PI, 0); ctx.fill(); ctx.fillRect(0, -s * 0.3, s * 0.32, s * 0.05); }
-  if (h === "crown") { ctx.fillStyle = "#fbc02d"; ctx.beginPath(); ctx.moveTo(-s * 0.2, -s * 0.38); ctx.lineTo(-s * 0.2, -s * 0.56); ctx.lineTo(-s * 0.1, -s * 0.46); ctx.lineTo(0, -s * 0.58); ctx.lineTo(s * 0.1, -s * 0.46); ctx.lineTo(s * 0.2, -s * 0.56); ctx.lineTo(s * 0.2, -s * 0.38); ctx.fill(); }
-  if (h === "wizard") { ctx.fillStyle = "#4a148c"; ctx.beginPath(); ctx.moveTo(-s * 0.26, -s * 0.38); ctx.lineTo(0, -s * 0.78); ctx.lineTo(s * 0.26, -s * 0.38); ctx.fill(); }
-  if (h === "helmet") { ctx.fillStyle = "#ffb300"; ctx.beginPath(); ctx.arc(0, -s * 0.27, s * 0.25, Math.PI, 0); ctx.fill(); ctx.fillRect(-s * 0.27, -s * 0.28, s * 0.54, s * 0.05); }
+  look = normLook(look); const S = s * look.height, a = AGE[look.age] || AGE.child, bob = Math.sin(t * 10) * S * 0.03, sw = Math.sin(t * 10) * S * 0.1;
+  const legL = 0.26 * S * a.l, torso = 0.32 * S * a.t, hr = a.h * S * 1.15, feet = 0.5 * S, hipY = feet - legL, shY = hipY - torso, headY = shY - hr * 0.9;
+  ctx.save(); ctx.translate(x, y + s * 0.5 - S * 0.5 + bob); ctx.scale(face, 1);
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, feet, S * 0.3, S * 0.07, 0, 0, 7); ctx.fill();
+  const girl = look.gender === "girl", legC = girl ? look.skin : "#37474f", lw = S * 0.12;
+  ctx.fillStyle = legC; ctx.fillRect(-S * 0.16, hipY, lw, legL + sw * 0.4); ctx.fillRect(S * 0.04, hipY, lw, legL - sw * 0.4);
+  ctx.fillStyle = "#263238"; ctx.fillRect(-S * 0.18, feet - S * 0.04 + sw * 0.4, lw + S * 0.04, S * 0.04); ctx.fillRect(S * 0.02, feet - S * 0.04 - sw * 0.4, lw + S * 0.04, S * 0.04);
+  ctx.fillStyle = look.skin; ctx.fillRect(-S * 0.36 + sw * 0.3, shY + S * 0.02, S * 0.09, torso * 0.8); ctx.fillRect(S * 0.27 - sw * 0.3, shY + S * 0.02, S * 0.09, torso * 0.8);
+  ctx.fillStyle = look.shirt; rr(ctx, -S * 0.27, shY, S * 0.54, torso, S * 0.08); ctx.fill();
+  if (girl) { ctx.fillStyle = look.shirt; ctx.beginPath(); ctx.moveTo(-S * 0.27, hipY - S * 0.06); ctx.lineTo(S * 0.27, hipY - S * 0.06); ctx.lineTo(S * 0.34, hipY + legL * 0.4); ctx.lineTo(-S * 0.34, hipY + legL * 0.4); ctx.fill(); ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.fillRect(-S * 0.3, hipY + legL * 0.25, S * 0.6, legL * 0.1); }
+  else { ctx.fillStyle = "#37474f"; ctx.fillRect(-S * 0.27, hipY - S * 0.05, S * 0.54, S * 0.07); }
+  ctx.fillStyle = look.skin; ctx.fillRect(-S * 0.05, shY - S * 0.04, S * 0.1, S * 0.06);
+  const st = look.style;
+  if (st === "long") { ctx.fillStyle = look.hair; rr(ctx, -hr * 1.05, headY - hr * 0.2, hr * 2.1, hr * 1.75, hr * 0.5); ctx.fill(); }
+  if (st === "ponytail") { ctx.fillStyle = look.hair; ctx.beginPath(); ctx.ellipse(-hr * 1.15, headY + hr * 0.4, hr * 0.35, hr * 0.85, 0.4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = look.skin; ctx.beginPath(); ctx.arc(0, headY, hr, 0, 7); ctx.fill();
+  if (look.beard !== "none") { ctx.fillStyle = look.beard === "full" ? look.hair : "rgba(60,40,20,.35)"; ctx.beginPath(); ctx.arc(0, headY + hr * 0.1, hr * 0.98, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineTo(0, headY + hr * 0.35); ctx.fill(); if (look.beard === "full") { ctx.fillStyle = look.skin; ctx.beginPath(); ctx.ellipse(hr * 0.1, headY + hr * 0.5, hr * 0.28, hr * 0.12, 0, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = look.hair;
+  if (st === "short" || st === "long" || st === "ponytail") { ctx.beginPath(); ctx.arc(0, headY - hr * 0.1, hr * 1.04, Math.PI * 1.02, Math.PI * 1.98); ctx.lineTo(hr, headY - hr * 0.2); ctx.fill(); ctx.fillRect(-hr * 1.04, headY - hr * 0.45, hr * 0.4, hr * 0.7); }
+  if (st === "curly") { for (let i = 0; i < 9; i++) { const an = Math.PI * (1.0 + i / 8); ctx.beginPath(); ctx.arc(Math.cos(an) * hr * 0.95, headY + Math.sin(an) * hr * 0.9, hr * 0.38, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(hr * 0.35, headY - hr * 0.05, hr * 0.1, 0, 7); ctx.arc(-hr * 0.25, headY - hr * 0.05, hr * 0.1, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#222"; ctx.lineWidth = Math.max(1.5, S * 0.02); ctx.beginPath(); ctx.arc(hr * 0.05, headY + hr * 0.25, hr * 0.3, 0.2, Math.PI - 0.2); ctx.stroke();
+  if (look.glasses) { ctx.strokeStyle = "#111"; ctx.lineWidth = Math.max(1.5, S * 0.02); ctx.beginPath(); ctx.arc(hr * 0.35, headY - hr * 0.05, hr * 0.22, 0, 7); ctx.arc(-hr * 0.25, headY - hr * 0.05, hr * 0.22, 0, 7); ctx.moveTo(hr * 0.13, headY - hr * 0.05); ctx.lineTo(-hr * 0.03, headY - hr * 0.05); ctx.stroke(); }
+  const h = look.hat, topY = headY - hr;
+  if (h === "cap") { ctx.fillStyle = look.shirt; ctx.beginPath(); ctx.arc(0, headY - hr * 0.1, hr * 1.06, Math.PI, 0); ctx.fill(); ctx.fillRect(0, headY - hr * 0.2, hr * 1.5, hr * 0.2); }
+  if (h === "crown") { ctx.fillStyle = "#fbc02d"; ctx.beginPath(); ctx.moveTo(-hr * 0.8, topY + hr * 0.2); ctx.lineTo(-hr * 0.8, topY - hr * 0.5); ctx.lineTo(-hr * 0.4, topY - hr * 0.1); ctx.lineTo(0, topY - hr * 0.6); ctx.lineTo(hr * 0.4, topY - hr * 0.1); ctx.lineTo(hr * 0.8, topY - hr * 0.5); ctx.lineTo(hr * 0.8, topY + hr * 0.2); ctx.fill(); }
+  if (h === "wizard") { ctx.fillStyle = "#4a148c"; ctx.beginPath(); ctx.moveTo(-hr * 1.1, topY + hr * 0.3); ctx.lineTo(0, topY - hr * 1.7); ctx.lineTo(hr * 1.1, topY + hr * 0.3); ctx.fill(); }
+  if (h === "helmet") { ctx.fillStyle = "#ffb300"; ctx.beginPath(); ctx.arc(0, headY - hr * 0.1, hr * 1.08, Math.PI, 0); ctx.fill(); ctx.fillRect(-hr * 1.1, headY - hr * 0.15, hr * 2.2, hr * 0.18); }
   ctx.restore();
 }
-/* Choose your character: six looks. Calls done(look) when one is picked (or immediately if already chosen before). */
+/* the editor: live preview plus choices. Used inside a dialog or in place. */
+const SKINS = ["#ffdbac", "#f1c27d", "#e0ac69", "#c68642", "#8d5524", "#5c3a21"], HAIRS = ["#111111", "#3b2a1a", "#7a3e12", "#c9a227", "#d9d9d9", "#c0392b", "#6a1b9a"], SHIRTS = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#00acc1", "#37474f"];
+export function mountEditor(host, onSave) {
+  let L = getLook(); host.innerHTML = `<div class="avedit"><canvas class="avedit__cv" width="200" height="260"></canvas><div class="avedit__form">
+    <div class="avedit__row"><span>${T("I am a", "Soy")}</span><div class="seg" data-k="gender"><button type="button" data-v="girl">${T("Girl", "Chica")}</button><button type="button" data-v="boy">${T("Boy", "Chico")}</button></div></div>
+    <div class="avedit__row"><span>${T("Age", "Edad")}</span><div class="seg" data-k="age"><button type="button" data-v="child">${T("Child", "Niño/a")}</button><button type="button" data-v="teen">${T("Teen", "Adolescente")}</button><button type="button" data-v="adult">${T("Adult", "Adulto/a")}</button></div></div>
+    <div class="avedit__row"><span>${T("Skin", "Piel")}</span><div class="sw" data-k="skin">${SKINS.map(c => `<button type="button" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div></div>
+    <div class="avedit__row"><span>${T("Hair colour", "Color de pelo")}</span><div class="sw" data-k="hair">${HAIRS.map(c => `<button type="button" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div></div>
+    <div class="avedit__row"><span>${T("Hair style", "Peinado")}</span><div class="seg" data-k="style"><button type="button" data-v="short">${T("Short", "Corto")}</button><button type="button" data-v="long">${T("Long", "Largo")}</button><button type="button" data-v="ponytail">${T("Ponytail", "Coleta")}</button><button type="button" data-v="curly">${T("Curly", "Rizado")}</button><button type="button" data-v="bald">${T("None", "Sin pelo")}</button></div></div>
+    <div class="avedit__row"><span>${T("Beard", "Barba")}</span><div class="seg" data-k="beard"><button type="button" data-v="none">${T("None", "Ninguna")}</button><button type="button" data-v="short">${T("Stubble", "Barba corta")}</button><button type="button" data-v="full">${T("Full", "Barba larga")}</button></div></div>
+    <div class="avedit__row"><span>${T("Glasses", "Gafas")}</span><div class="seg" data-k="glasses"><button type="button" data-v="false">${T("No", "No")}</button><button type="button" data-v="true">${T("Yes", "Sí")}</button></div></div>
+    <div class="avedit__row"><span>${T("Height", "Altura")}</span><input type="range" min="0.8" max="1.2" step="0.05" value="${L.height}" data-k="height" aria-label="${T("Height", "Altura")}"></div>
+    <div class="avedit__row"><span>${T("Clothes", "Ropa")}</span><div class="sw" data-k="shirt">${SHIRTS.map(c => `<button type="button" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div></div>
+    <div class="avedit__row"><span>${T("Hat", "Gorro")}</span><div class="seg" data-k="hat"><button type="button" data-v="none">${T("None", "Ninguno")}</button><button type="button" data-v="cap">${T("Cap", "Gorra")}</button><button type="button" data-v="crown">${T("Crown", "Corona")}</button><button type="button" data-v="wizard">${T("Wizard", "Mago")}</button><button type="button" data-v="helmet">${T("Helmet", "Casco")}</button></div></div>
+    <p><button class="btn btn--lg" type="button" id="avsave">${T("Save my character", "Guardar mi personaje")}</button></p></div></div>`;
+  const cv = host.querySelector(".avedit__cv"), c = cv.getContext("2d");
+  const draw = () => { c.clearRect(0, 0, 200, 260); c.fillStyle = "#e8f1ff"; c.fillRect(0, 0, 200, 260); drawAvatar(c, 100, 140, 190, L, 0, 1); host.querySelectorAll("[data-k]").forEach(g => { const k = g.dataset.k; g.querySelectorAll("button").forEach(b => b.classList.toggle("on", String(L[k]) === b.dataset.v)); }); };
+  host.addEventListener("click", e => { const b = e.target.closest("[data-k] button"); if (!b) return; const k = b.closest("[data-k]").dataset.k; L[k] = k === "glasses" ? b.dataset.v === "true" : b.dataset.v; if (k === "gender" && L.gender === "girl" && L.style === "short") L.style = "long"; draw(); });
+  host.querySelector('input[data-k="height"]').addEventListener("input", e => { L.height = +e.target.value; draw(); });
+  host.querySelector("#avsave").addEventListener("click", () => { localStorage.setItem(pk("spain27-avatar2"), JSON.stringify(L)); onSave(L); });
+  draw();
+}
+export function openAvatarEditor() {
+  let d = document.getElementById("avatar-dlg"); if (d) d.remove(); d = document.createElement("dialog"); d.id = "avatar-dlg"; d.className = "lightbox qdlg avdlg"; document.body.appendChild(d);
+  const close = document.createElement("button"); close.className = "btn btn--ghost"; close.type = "button"; close.textContent = T("Close", "Cerrar"); close.onclick = () => d.close();
+  const body = document.createElement("div"); d.append(body, close); mountEditor(body, () => { d.close(); location.reload(); }); d.showModal(); d.addEventListener("close", () => d.remove());
+}
 export function pickAvatar(host, done) {
-  if (localStorage.getItem(pk("spain27-avatar")) !== null) return done(getLook());
-  host.innerHTML = `<h2>${T("Choose your character", "Elige tu personaje")}</h2><div class="avatar-row">${LOOKS.map((l, i) => `<button class="avatar-btn" type="button" data-i="${i}" aria-label="${T("Character", "Personaje")} ${i + 1}"><canvas width="110" height="130"></canvas></button>`).join("")}</div>`;
-  host.querySelectorAll(".avatar-btn").forEach((b, i) => { const c = b.querySelector("canvas").getContext("2d"); drawAvatar(c, 55, 72, 90, LOOKS[i], 0); b.onclick = () => { localStorage.setItem(pk("spain27-avatar"), i); done(LOOKS[i]); }; });
+  if (hasLook()) { done(getLook()); const b = document.createElement("button"); b.className = "btn btn--ghost"; b.type = "button"; b.textContent = T("Change my character", "Cambiar mi personaje"); b.onclick = openAvatarEditor; host.append(b); return; }
+  host.innerHTML = `<h2>${T("Design your character", "Diseña tu personaje")}</h2><div id="aved"></div>`; mountEditor(host.querySelector("#aved"), l => done(l));
 }
 export const controlsHTML = (extra = "") => `<div class="arcade__bar"><button class="btn btn--ghost" id="apause" type="button">${T("Pause", "Pausa")}</button>${extra}</div>`;
 

@@ -1,5 +1,5 @@
 import { T, esc } from "../../site/kit.js?v=12";
-import { subnav } from "../../site/planlib.js?v=3";
+import { subnav } from "../../site/planlib.js?v=4";
 document.getElementById("subnav").innerHTML = subnav("safety");
 const tel = n => `<a href="tel:${n.replace(/\s/g, "")}"><strong>${esc(n)}</strong></a>`;
 const row = (a, b) => `<li>${a}: ${b}</li>`;

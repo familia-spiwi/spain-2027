@@ -3,7 +3,7 @@
    you go back to the start ledge (no points lost). No sound, no flashing. */
 import { T, esc, shuffle, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=12";
 import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { createArcade, loadImg, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook } from "../site/arcade.js?v=2";
+import { createArcade, loadImg, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();
 const stage = document.getElementById("stage");

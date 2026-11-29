@@ -1,5 +1,5 @@
 import { ROOT, esc, T } from "../../site/kit.js?v=12";
-import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
+import { chips, img, btn, subnav, tick, wireTicks, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
 
 document.getElementById("subnav").innerHTML = subnav("things");
 await loadEs();
@@ -8,7 +8,7 @@ const root = document.getElementById("root");
 const WORD = { good: "good", ok: "OK", poor: "poor", avoid: "avoid" };
 const wx = (hot, rain) => `<span class="wx wx-${hot}" title="In hot weather">Hot day: ${WORD[hot]}</span><span class="wx wx-${rain}" title="In wet weather">Wet day: ${WORD[rain]}</span>`;
 const card = t => `<article class="card plan-card thing" data-hot="${t.hot}" data-rain="${t.rain}" data-theme="hk">
-  ${img(t.photo, t.fallback, "plan-card__img")}
+  ${img(t.photo, t.fallback, "plan-card__img")}${mapPrev(t.map)}
   <p><span class="chip ${t.type === "free" ? "" : "chip--signal"}">${t.type === "free" ? "FREE" : "PAID"}</span> <span class="muted">${esc(t.area)}</span>${t.wed ? ` <span class="chip chip--signal">Free on Wednesdays</span>` : ""}</p>
   <h3>${esc(t.name)}</h3><p>${esc(t.why)}</p>
   <p class="thing__cost"><strong>${esc(t.cost)}</strong><br><small class="muted">${esc(t.costNote)}</small></p>
@@ -41,5 +41,6 @@ root.querySelector("#weather").addEventListener("click", ev => {
 });
 wireTicks(root, 4);
 
+mountMaps(document);
 translateDom(document.body);
 document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

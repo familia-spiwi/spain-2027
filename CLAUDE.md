@@ -149,3 +149,11 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Plan page: trip missions moved to the bottom with a jump button at the top; the flights block is "Flights, buses, taxis and trains" with a separate `ground` list per group in trip.json (taxi from Sawyers Bay, airport hotel shuttle, Hong Kong airport transfers, Madrid pick-up). Never put ground legs in `legs` (page code reads legs by position).
 - Pop-up quizzes (learn cards) are centred, animated, with a 60 s speed timer: +3 XP in the first 20 s, +2 until 40 s, then +1. Confetti is now a real canvas burst (`celebrate()` in kit.js).
 - Learn cards show one bullet and an "unveil" button (curious wording, five variants); the rest, the fact and "Answer to collect" appear after unveiling.
+
+## Feedback batch 3 (added 2026-11-29)
+- Earth globe: only a drag to the right turns it (west to east, the real direction).
+- Character editor in `site/arcade.js` (`mountEditor`, `openAvatarEditor`, `getLook`): girl or boy, age (child, teen, adult), skin, hair colour and style, beard, glasses, height, clothes, hat; saved per player in `spain27-avatar2`. A "Change my character" button shows in each game's start screen.
+- Photo safari: wider photo pool (any real place photo), 4 scenery themes (park, beach, night, autumn) and collectable coins.
+- Hotels and places: lazy Google Maps embeds (`mapPrev`, `mountMaps` in planlib.js) under the photo of hotels, Auckland hotels, things to do and food. Hotels have a "What matters most to you?" panel: presets and sliders re-rank by the nine criteria (default stays "Best overall").
+- `lab/` science lab: five dashboards with sliders (daylight by latitude and day, Moon phases, flight time and clocks, monthly temperatures, energy). Temperatures are simple seasonal curves, rounded and approximate.
+- No free-licence photos of current NZ and HK notes and coins exist on Commons (central banks keep the copyright): the money cards show text plus links to the official pages. If the family photographs real notes and coins, add them as photos.

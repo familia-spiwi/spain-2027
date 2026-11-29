@@ -2,7 +2,7 @@
    Cards lie on the floor of a hall. Walk onto a card and press Flip (or Space). Find each photo and its name. Mismatched cards just turn back. No lives, no sound, no flashing. */
 import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=12";
 import { speakerButton, speak, ttsEnabled, stopSpeaking } from "../engine/accessibility.js?v=1";
-import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, padHTML, bindPad, dirOf } from "../site/arcade.js?v=2";
+import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, padHTML, bindPad, dirOf } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();
 const byId = id => P.find(p => p.id === id);

@@ -341,3 +341,11 @@ async function lockCheck() {
   o.querySelector("#lk-grown").addEventListener("click", () => { const a = 12 + Math.floor(Math.random() * 6), b = 6 + Math.floor(Math.random() * 4); const v = prompt(T(`Grown-up check: what is ${a} × ${b}?`, `Comprobación para mayores: ¿cuánto es ${a} × ${b}?`)); if (v !== null && +v === a * b) o.remove(); });
 }
 try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", lockCheck); else lockCheck(); } catch {}
+
+/* "back to the quiz" bar: shown after the quiz sent you to learn something first */
+function backBar() {
+  let b; try { b = JSON.parse(sessionStorage.getItem("spain27-back") || "null"); } catch { b = null; } if (!b || location.pathname === b.url.split("?")[0]) return;
+  const bar = document.createElement("div"); bar.className = "backbar"; bar.innerHTML = `<span>${T("Done learning? Your quiz is waiting:", "¿Has terminado de aprender? Tu cuestionario te espera:")} <strong>${esc(b.title)}</strong></span> <a class="btn" href="${esc(b.url)}">${T("Take the quiz", "Hacer el cuestionario")}</a> <button class="btn btn--ghost" type="button" aria-label="${T("Close", "Cerrar")}">×</button>`;
+  document.body.appendChild(bar); bar.querySelector("button").onclick = () => { sessionStorage.removeItem("spain27-back"); bar.remove(); }; bar.querySelector("a").onclick = () => sessionStorage.removeItem("spain27-back");
+}
+try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", backBar); else backBar(); } catch {}

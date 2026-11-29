@@ -157,3 +157,10 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Hotels and places: lazy Google Maps embeds (`mapPrev`, `mountMaps` in planlib.js) under the photo of hotels, Auckland hotels, things to do and food. Hotels have a "What matters most to you?" panel: presets and sliders re-rank by the nine criteria (default stays "Best overall").
 - `lab/` science lab: five dashboards with sliders (daylight by latitude and day, Moon phases, flight time and clocks, monthly temperatures, energy). Temperatures are simple seasonal curves, rounded and approximate.
 - No free-licence photos of current NZ and HK notes and coins exist on Commons (central banks keep the copyright): the money cards show text plus links to the official pages. If the family photographs real notes and coins, add them as photos.
+
+## Simplicity pass (added 2026-11-29)
+- Home is simple: hero and timers, "Our trip at a glance" slider (`site/tripline.js`: where Aimee and Sergio, and Diego and Leo, are on each day from 24 May to 18 July), three big doors (Learn, Play, Plan) and small pills that open the other sections (quest map, explorer card, weather, clocks, Earth, mystery cards, money, route). Sections are hidden until their pill is pressed.
+- Plan page: each group's route is one vertical chain with a mode label (plane, taxi, shuttle, bus, train) and arrows. Ground legs live in `groups[].ground` with a `before` index (never in `legs`).
+- Quizzes need learning first: each quiz lists the learn cards it needs (`learn`) or a page (`learnPage`: customs or lab). Unveiling a card (or visiting the page) is remembered per player in `spain27-seen`. Otherwise a pop-up sends the player to learn, and a "Take the quiz" bar brings them back. Adults can skip.
+- Flight simulator: the real sun (date, plane position, time) decides day, sunrise, sunset and night; lowering the throttle in the air makes the plane sink; smoother take-off climb. NaN speed bug fixed.
+- `site/widgets.js`: world clock slider (home and lab) and "what to pack" month slider on each place page. Lab moon panel also shows the Moon as seen from Dunedin, Hong Kong and Madrid (rotated).

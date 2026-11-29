@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Journey game – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=43">
+<link rel="stylesheet" href="../site/site.css?v=45">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=11"></script>
 </head>
@@ -21,12 +21,13 @@
   <p class="muted safe-note" data-lang="es" hidden>Tranquilo y seguro: nada parpadea ni destella. Sin accidentes: todos los aterrizajes son seguros. Pausa cuando quieras.</p>
 </section></div></main>
 <script type="module">
-  import { T, esc, photos, photoSrc, award, gameWin, gameMiss } from "../site/kit.js?v=12";
+  import { T, esc, photos, photoSrc, award, gameWin, gameMiss } from "../site/kit.js?v=13";
   import { createArcade, loadImg, rr, reduced, controlsHTML } from "../site/arcade.js?v=3";
   import { speak, stopSpeaking } from "../engine/accessibility.js?v=1";
 
   /* FLIGHT SIMULATOR (format: flight / exploration). Three real flights of our trip. Push the throttle, rotate, fly, catch stars and clouds, watch day turn to night
      at the real local time, then descend over the city and land. No lives and no crashes: a bumpy landing is still a landing. Nothing flashes. */
+  const es = document.documentElement.lang === "es" || localStorage.getItem("dl-lang") === "es";
   const P = await photos(), stage = document.getElementById("stage");
   const LEGS = [
     { from: "Dunedin", to: "Auckland", flight: "NZ 660", craft: "Airbus A320", airline: "Air New Zealand", ph: "nz787", mi: 760, dur: 45, alt: 22000, dep: 15.25, durH: 1.83, tz: [12, 12], g: ["wx-dud1", "wx-akl1"], v: 400,
@@ -36,7 +37,23 @@
     { from: "Hong Kong", to: "Madrid", flight: "CX 315", craft: "Airbus A350-900", airline: "Cathay Pacific", ph: "cx350", mi: 6650, dur: 105, alt: 38000, dep: 0.75, durH: 14.5, tz: [8, 2], g: ["wx-hkg2", "wx-mad2"], v: 490,
       fact: "Madrid's Terminal 4 has a bamboo ceiling.", fact_es: "La Terminal 4 de Madrid tiene un techo de bambú." },
   ];
-  const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+  /* the real sun: where the plane is on the globe, on the real date and time, decides day, sunrise, sunset and night */
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const D2R = Math.PI / 180, COORD = { Dunedin: [-45.93, 170.2], Auckland: [-37.0, 174.78], "Hong Kong": [22.31, 113.92], Madrid: [40.47, -3.57] };
+  const START = [Date.UTC(2027, 5, 7, 3, 15), Date.UTC(2027, 5, 7, 22, 10), Date.UTC(2027, 5, 10, 16, 45)];
+  function sunAt(li, p) {
+    const L = LEGS[li], [a1d, o1d] = COORD[L.from], [a2d, o2d] = COORD[L.to], a1 = a1d * D2R, o1 = o1d * D2R, a2 = a2d * D2R, o2 = o2d * D2R;
+    const d = 2 * Math.asin(Math.sqrt(Math.sin((a2 - a1) / 2) ** 2 + Math.cos(a1) * Math.cos(a2) * Math.sin((o2 - o1) / 2) ** 2)), A = Math.sin((1 - p) * d) / Math.sin(d), B = Math.sin(p * d) / Math.sin(d);
+    const x = A * Math.cos(a1) * Math.cos(o1) + B * Math.cos(a2) * Math.cos(o2), y = A * Math.cos(a1) * Math.sin(o1) + B * Math.cos(a2) * Math.sin(o2), z = A * Math.sin(a1) + B * Math.sin(a2);
+    const lat = Math.atan2(z, Math.hypot(x, y)), lon = Math.atan2(y, x), t = new Date(START[li] + p * L.durH * 3600000);
+    const N = Math.floor((t - Date.UTC(t.getUTCFullYear(), 0, 0)) / 86400000), decl = 23.44 * D2R * Math.sin(2 * Math.PI * (284 + N) / 365), utc = t.getUTCHours() + t.getUTCMinutes() / 60;
+    const H = ((utc + lon / D2R / 15 - 12) * 15) * D2R, se = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(H), e = Math.asin(clamp(se, -1, 1)) / D2R;
+    const sinAz = -Math.cos(decl) * Math.sin(H) / Math.max(1e-6, Math.cos(e * D2R)), cosAz = (Math.sin(decl) - se * Math.sin(lat)) / Math.max(1e-6, Math.cos(e * D2R) * Math.cos(lat)), az = Math.atan2(sinAz, cosAz) / D2R;
+    const hdg = Math.atan2(Math.sin(o2 - o1) * Math.cos(a2), Math.cos(a1) * Math.sin(a2) - Math.sin(a1) * Math.cos(a2) * Math.cos(o2 - o1)) / D2R;
+    return { e, az, hdg, morning: Math.sin(H) < 0, date: t, lat: lat / D2R, lon: lon / D2R };
+  }
+  const lerp = (a, b, t) => a + (b - a) * t;
   const mix = (c1, c2, t) => c1.map((v, i) => Math.round(lerp(v, c2[i], t)));
   const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
   const fmtH = h => { h = ((h % 24) + 24) % 24; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
@@ -64,6 +81,7 @@
     const A = createArcade(document.getElementById("host"), {
       update(dt) {
         const k = A.keys; S.t += dt; S.msgT -= dt;
+        const vs = S.palt === undefined ? 0 : (S.alt - S.palt) / Math.max(dt, 0.001); S.palt = S.alt; const ptgt = S.phase === "climb" ? 55 : S.phase === "descent" ? -28 : S.phase === "cruise" ? clamp(vs / 90, -32, 32) : 0; S.pv = (S.pv || 0) + (ptgt - (S.pv || 0)) * Math.min(1, dt * 0.9);
         const tin = (k.has("w") || k.has("W") || hold.tp ? 1 : 0) - (k.has("s") || k.has("S") || hold.tm ? 1 : 0); S.thr = clamp(S.thr + tin * 0.5 * dt, 0, 1);
         const dx = ((k.has("ArrowRight") || hold.r) ? 1 : 0) - ((k.has("ArrowLeft") || hold.l) ? 1 : 0), dy = ((k.has("ArrowDown") || hold.d) ? 1 : 0) - ((k.has("ArrowUp") || hold.u) ? 1 : 0);
         S.px = clamp(S.px + dx * 0.9 * dt, -1, 1); S.py = clamp(S.py + dy * 0.7 * dt, -0.8, 0.8);
@@ -71,10 +89,11 @@
           S.spd += (S.thr * 175 - S.spd) * Math.min(1, dt * 0.45); S.off += S.spd * dt * 0.0016;
           if (S.spd > 140 && !S.rotated) { S.rotated = true; say(T("Rotate! Pull up now!", "¡Rotación! ¡Tira hacia ti ahora!")); }
         } else if (S.phase === "climb") {
-          S.alt += 3200 * dt; S.spd += (S.v * 0.8 - S.spd) * dt * 0.4; S.off += S.spd * dt * 0.0016; S.px *= 0.995;
+          S.cr = Math.min(2600, (S.cr || 200) + 700 * dt); S.alt += S.cr * dt; S.spd += (L.v * 0.8 - S.spd) * dt * 0.4; S.off += S.spd * dt * 0.0016; S.px *= 0.995;
           if (S.alt >= L.alt) { S.alt = L.alt; S.phase = "cruise"; say(T("Cruising altitude! Catch the stars and clouds.", "¡Altitud de crucero! Atrapa estrellas y nubes.")); }
         } else if (S.phase === "cruise" || S.phase === "descent") {
-          S.spd += (Math.max(L.v * (0.55 + 0.45 * S.thr), 0) - S.spd) * dt * 0.5; S.prog = Math.min(1, S.prog + dt / L.dur);
+          S.spd += (Math.max(L.v * (0.45 + 0.55 * S.thr), 0) - S.spd) * dt * 0.5; S.prog = Math.min(1, S.prog + dt / L.dur);
+          if (S.phase === "cruise") { const tgt = L.alt * (0.3 + 0.7 * clamp((S.thr - 0.25) / 0.45, 0, 1)); S.alt += (tgt - S.alt) * Math.min(1, dt * 0.4); if (S.thr < 0.3 && S.t - (S.lowMsg || 0) > 6) { S.lowMsg = S.t; say(T("Throttle low: the plane is losing speed and sinking. Push it up to climb again!", "Acelerador bajo: el avión pierde velocidad y baja. ¡Súbelo para volver a subir!")); } }
           if (S.phase === "cruise" && S.prog > 0.9) { S.phase = "descent"; S.smooth = true; say(T("Starting the descent: look, the city is below! Lower the throttle.", "Empieza el descenso: ¡mira, la ciudad está abajo! Baja el acelerador.")); }
           if (S.phase === "descent") { S.alt = Math.max(0, S.alt - (L.alt / (L.dur * 0.1)) * dt * 0.98); S.off += S.spd * dt * 0.0012; if (S.alt <= 400) { S.phase = "landing"; } }
           S.spawn -= dt; if (S.phase === "cruise" && S.spawn <= 0) { S.spawn = 0.55; S.items.push({ t: Math.random() < 0.5 ? "star" : "cloud", x: (Math.random() * 2 - 1) * 0.9, y: (Math.random() * 1.2 - 0.6) * 0.8, z: 1 }); }
@@ -85,12 +104,12 @@
         }
       },
       draw(c) {
-        const h = ((L.dep + S.prog * L.durH + S.prog * (L.tz[1] - L.tz[0])) % 24 + 24) % 24, sunE = Math.cos((h - 13) / 24 * 2 * Math.PI), tday = clamp((sunE + 0.1) / 0.5, 0, 1), warm = clamp(1 - Math.abs(sunE + 0.05) / 0.22, 0, 1);
-        const pitch = S.phase === "climb" ? 70 : S.phase === "descent" ? -30 : S.py * 40, hz = 245 + pitch;
+        const sun = sunAt(li, S.prog); S.sun = sun; const h = ((L.dep + S.prog * L.durH + S.prog * (L.tz[1] - L.tz[0])) % 24 + 24) % 24, tday = clamp((sun.e + 8) / 16, 0, 1), warm = clamp(1 - Math.abs(sun.e - 1) / 9, 0, 1);
+        const pitch = (S.pv || 0) + S.py * 30, hz = 245 + pitch;
         const top = mix([5, 11, 31], [63, 155, 232], tday), bot = mix(mix([27, 42, 74], [207, 233, 251], tday), [255, 154, 77], warm * 0.6);
         const g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot)); c.fillStyle = g; c.fillRect(0, 0, 960, hz);
         if (tday < 0.55) { c.fillStyle = "rgba(255,255,255," + (0.8 * (1 - tday)).toFixed(2) + ")"; for (let i = 0; i < 90; i++) c.fillRect((i * 173) % 960, (i * 59) % Math.max(1, hz - 20), i % 5 ? 1.5 : 2.5, i % 5 ? 1.5 : 2.5); }
-        if (tday > 0.2) { c.fillStyle = "#ffe27a"; c.beginPath(); c.arc(760 - S.px * 40, hz - 120 - tday * 40, 34, 0, 7); c.fill(); } else { c.fillStyle = "#f2efe0"; c.beginPath(); c.arc(220 - S.px * 40, 90, 22, 0, 7); c.fill(); }
+        const rel = ((sun.az - sun.hdg + 540) % 360) - 180; if (sun.e > -5 && Math.abs(rel) < 95) { const sx = 480 + rel * 6.2 - S.px * 40, sy = hz - 14 - clamp(sun.e, -5, 70) / 70 * (hz - 110); c.fillStyle = sun.e < 8 ? "#ff9a3c" : "#ffe27a"; c.beginPath(); c.arc(sx, sy, sun.e < 8 ? 40 : 32, 0, 7); c.fill(); } if (sun.e < -8) { c.fillStyle = "#f2efe0"; c.beginPath(); c.arc(220 - S.px * 40, 100, 22, 0, 7); c.fill(); }
         /* ground */
         const low = S.phase === "takeoff" || S.phase === "landing" || S.phase === "descent" || (S.phase === "climb" && S.alt < 6000);
         if (low) {
@@ -114,7 +133,7 @@
         const yk = S.px * 30; c.strokeStyle = "#0a0b0e"; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.moveTo(310 + yk, 540); c.lineTo(310 + yk, 505); c.lineTo(360 + yk, 505); c.stroke(); c.beginPath(); c.moveTo(650 + yk, 540); c.lineTo(650 + yk, 505); c.lineTo(600 + yk, 505); c.stroke();
         /* HUD */
         c.fillStyle = "rgba(0,0,0,.55)"; rr(c, 120, 48, 720, 40, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 17px system-ui, sans-serif"; c.textAlign = "left";
-        const left = Math.round((1 - S.prog) * L.mi), eta = (1 - S.prog) * L.durH; c.fillText(`${L.from} → ${L.to}`, 134, 74); c.textAlign = "center"; c.fillText(`${T("Miles to go", "Millas que faltan")}: ${left.toLocaleString()}`, 470, 74); c.textAlign = "right"; c.fillText(`${T("Local time", "Hora local")} ${fmtH(h)} · ${tday > 0.5 ? T("day", "día") : T("night", "noche")} · ${T("Stars", "Estrellas")} ${S.stars}`, 826, 74);
+        const left = Math.round((1 - S.prog) * L.mi), eta = (1 - S.prog) * L.durH; c.fillText(`${L.from} → ${L.to}`, 134, 74); c.textAlign = "center"; c.fillText(`${T("Miles to go", "Millas que faltan")}: ${left.toLocaleString()}`, 470, 74); c.textAlign = "right"; c.fillText(`${(S.sun.date.getUTCDate())} ${(es ? ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"] : ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"])[S.sun.date.getUTCMonth()]} · ${S.sun.e > 6 ? T("day", "día") : S.sun.e > -6 ? (S.sun.morning ? T("sunrise", "amanecer") : T("sunset", "atardecer")) : T("night", "noche")} · ${T("Stars", "Estrellas")} ${S.stars}`, 826, 74);
         if (S.msgT > 0) { c.fillStyle = "rgba(20,33,61,.82)"; rr(c, 180, 100, 600, 40, 10); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = "700 16px system-ui, sans-serif"; c.fillText(S.msg.slice(0, 80), 480, 126); }
         if (S.phase === "takeoff") { c.fillStyle = S.spd > 140 ? "#43a047" : "#fdd835"; c.font = "800 22px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(S.spd > 140 ? T("PULL UP!", "¡TIRA HACIA TI!") : T("Throttle up: speed " + Math.round(S.spd) + " / 140", "Acelera: velocidad " + Math.round(S.spd) + " / 140"), 480, 200); }
       },

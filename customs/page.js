@@ -1,4 +1,4 @@
-import { T, esc, mark, ROOT } from "../site/kit.js?v=12";
+import { pk, T, esc, mark, ROOT } from "../site/kit.js?v=13";
 import { speakerButton } from "../engine/accessibility.js?v=1";
 const sec = (h, items) => `<section class="block"><h2>${h}</h2><div class="plan-list">${items.map(([t, b]) => `<article class="card plan-card"><h3>${t}</h3><p>${b}</p></article>`).join("")}</div></section>`;
 const S = [
@@ -56,3 +56,5 @@ function draw() {
   dd.querySelector("#dy").onclick = e => answer(true, e.currentTarget); dd.querySelector("#dn").onclick = e => answer(false, e.currentTarget);
 }
 draw();
+
+try { const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn["customs"] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); } catch {}

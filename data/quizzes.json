@@ -120,7 +120,15 @@
     }
    ],
    "lvl": 1,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "f-nz",
+    "f-hk",
+    "f-es",
+    "f-madrid",
+    "f-vitoria",
+    "f-basque"
+   ]
   },
   {
    "id": "spain-org",
@@ -237,7 +245,10 @@
     }
    ],
    "lvl": 3,
-   "subject": "politics"
+   "subject": "politics",
+   "learn": [
+    "spain-org"
+   ]
   },
   {
    "id": "airports",
@@ -373,7 +384,13 @@
    ],
    "thumb": "photos/hkg.jpg",
    "lvl": 2,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "dud",
+    "akl",
+    "hkg",
+    "mad"
+   ]
   },
   {
    "id": "history",
@@ -506,7 +523,12 @@
    ],
    "thumb": "photos/hk-peaktram.jpg",
    "lvl": 3,
-   "subject": "history"
+   "subject": "history",
+   "learn": [
+    "hk-history",
+    "madrid-history",
+    "vitoria-history"
+   ]
   },
   {
    "id": "spot-hk",
@@ -1078,7 +1100,10 @@
     }
    ],
    "lvl": 1,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "hk-history"
+   ]
   },
   {
    "id": "hk-food",
@@ -1236,7 +1261,10 @@
     }
    ],
    "lvl": 1,
-   "subject": "culture"
+   "subject": "culture",
+   "learn": [
+    "hk-history"
+   ]
   },
   {
    "id": "hk-where",
@@ -1351,7 +1379,10 @@
    "theme": "hk",
    "thumb": "photos/hk-harbour.jpg",
    "lvl": 2,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "hk-history"
+   ]
   },
   {
    "id": "hk-explore",
@@ -1466,7 +1497,10 @@
    "theme": "hk",
    "thumb": "photos/hk-ngong.jpg",
    "lvl": 2,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "hk-history"
+   ]
   },
   {
    "id": "airlines",
@@ -1581,7 +1615,11 @@
    "theme": "nz",
    "thumb": "photos/nz787.jpg",
    "lvl": 2,
-   "subject": "culture"
+   "subject": "culture",
+   "learn": [
+    "airnz",
+    "cathay"
+   ]
   },
   {
    "id": "madrid",
@@ -1696,7 +1734,10 @@
    "theme": "madrid",
    "thumb": "photos/mad-plaza.jpg",
    "lvl": 2,
-   "subject": "history"
+   "subject": "history",
+   "learn": [
+    "madrid-history"
+   ]
   },
   {
    "id": "alvia",
@@ -1829,7 +1870,11 @@
    "theme": "spain",
    "thumb": "photos/mad-alsa.jpg",
    "lvl": 2,
-   "subject": "science"
+   "subject": "science",
+   "learn": [
+    "alvia",
+    "alsa"
+   ]
   },
   {
    "id": "vitoria",
@@ -1944,7 +1989,10 @@
    "theme": "vitoria",
    "thumb": "photos/vi-virgen.jpg",
    "lvl": 2,
-   "subject": "history"
+   "subject": "history",
+   "learn": [
+    "vitoria-history"
+   ]
   },
   {
    "id": "spot-vitoria",
@@ -2120,7 +2168,10 @@
     }
    ],
    "lvl": 1,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "vitoria-history"
+   ]
   },
   {
    "id": "spot-madrid",
@@ -2260,7 +2311,10 @@
     }
    ],
    "lvl": 1,
-   "subject": "geography"
+   "subject": "geography",
+   "learn": [
+    "madrid-history"
+   ]
   },
   {
    "id": "hk-manners",
@@ -2384,7 +2438,13 @@
     }
    ],
    "lvl": 3,
-   "subject": "culture"
+   "subject": "culture",
+   "learnPage": [
+    "customs",
+    "customs/",
+    "Hong Kong customs",
+    "Costumbres de Hong Kong"
+   ]
   },
   {
    "id": "numbers-trip",
@@ -2586,7 +2646,13 @@
     }
    ],
    "lvl": 2,
-   "subject": "science"
+   "subject": "science",
+   "learnPage": [
+    "lab",
+    "lab/",
+    "Science lab",
+    "Laboratorio de ciencias"
+   ]
   },
   {
    "id": "nz-how",
@@ -2688,6 +2754,9 @@
      "why": "It was signed in 1840 between Māori chiefs and the British Crown.",
      "why_es": "Se firmó en 1840 entre jefes maoríes y la Corona británica."
     }
+   ],
+   "learn": [
+    "f-nz"
    ]
   },
   {
@@ -2784,6 +2853,9 @@
      "why": "Like New Zealand, Hong Kong drives on the left.",
      "why_es": "Como Nueva Zelanda, Hong Kong conduce por la izquierda."
     }
+   ],
+   "learn": [
+    "hk-history"
    ]
   },
   {
@@ -2888,6 +2960,9 @@
      "why": "Spain joined what is now the EU in 1986.",
      "why_es": "España entró en lo que hoy es la UE en 1986."
     }
+   ],
+   "learn": [
+    "spain-org"
    ]
   },
   {
@@ -2965,6 +3040,10 @@
      "why": "It won the title in 2012 for its parks and green ring.",
      "why_es": "Ganó el título en 2012 por sus parques y su anillo verde."
     }
+   ],
+   "learn": [
+    "f-basque",
+    "vitoria-history"
    ]
   },
   {
@@ -3091,6 +3170,12 @@
      "why": "Dunedin, Auckland, Hong Kong, Madrid, and then on to Vitoria.",
      "why_es": "Dunedin, Auckland, Hong Kong, Madrid y luego a Vitoria."
     }
+   ],
+   "learn": [
+    "dud",
+    "akl",
+    "hkg",
+    "mad"
    ]
   },
   {
@@ -3192,6 +3277,9 @@
      "why": "It is in the middle of the southern winter, June or July.",
      "why_es": "Es en pleno invierno del sur, en junio o julio."
     }
+   ],
+   "learn": [
+    "hk-history"
    ]
   },
   {
@@ -3301,6 +3389,12 @@
      "why": "July is winter in Dunedin and a hot summer in Hong Kong.",
      "why_es": "Julio es invierno en Dunedin y un verano caluroso en Hong Kong."
     }
+   ],
+   "learnPage": [
+    "lab",
+    "lab/",
+    "Science lab",
+    "Laboratorio de ciencias"
    ]
   },
   {

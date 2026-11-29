@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Auckland – Spain 2027</title>
 <link rel="stylesheet" href="../../engine/style.css?v=1">
-<link rel="stylesheet" href="../../site/site.css?v=43">
+<link rel="stylesheet" href="../../site/site.css?v=45">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../../site/shell.js?v=11"></script>
 </head>
@@ -19,6 +19,7 @@
     <p class="lede" data-lang="es" hidden>Nuestra primera escala: el aeropuerto junto al puerto, la Sky Tower y el puente del puerto. Toca una carta para abrirla.</p>
   </section>
   <section class="block"><div id="gallery" class="photo-grid"></div></section>
+  <section class="block lab" id="pack"></section>
   <section class="block"><h2><span data-lang="en">Photo challenge</span><span data-lang="es" hidden>Reto de fotos</span></h2><div class="card" id="challenge"></div></section>
   <section class="block"><h2><span data-lang="en">Practise with a quiz</span><span data-lang="es" hidden>Practica con un cuestionario</span></h2>
     <p class="cluster"><a class="btn btn--lg" href="../../quizzes/play.html?q=airport-facts"><span data-lang="en">Airport detective</span><span data-lang="es" hidden>Detective de aeropuertos</span></a> <a class="btn btn--ghost btn--lg" href="../../quizzes/play.html?q=airports"><span data-lang="en">Airport explorers</span><span data-lang="es" hidden>Exploradores de aeropuertos</span></a> </p></section>
@@ -26,5 +27,6 @@
 </div></main>
 <dialog id="lightbox" class="lightbox"><img alt=""><p></p><button class="btn" type="button" data-close><span data-lang="en">Close</span><span data-lang="es" hidden>Cerrar</span></button></dialog>
 <script type="module" src="../../site/gallery.js?v=1"></script>
+<script type="module">import("../../site/widgets.js?v=1").then(m => m.renderPack(document.getElementById("pack"), "akl"));</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { ROOT, esc, T } from "../../site/kit.js?v=12";
+import { ROOT, esc, T } from "../../site/kit.js?v=13";
 import { chips, img, btn, subnav, tick, wireTicks, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
 
 document.getElementById("subnav").innerHTML = subnav("things");

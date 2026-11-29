@@ -1,6 +1,6 @@
 /* BRAIN BOOST: every few right moves in a game, the game pauses for one quick question from a school subject
    (maths, science, languages, computing, geography). Skippable, no penalty, a little bonus when right. Subjects rotate. */
-import { T, esc, es, shuffle, mark, gameBonus } from "./kit.js?v=12";
+import { T, esc, es, shuffle, mark, gameBonus } from "./kit.js?v=13";
 
 const B = [
  { s: "maths", q: "What is 9 + 6?", qe: "¿Cuánto es 9 + 6?", ans: ["15"], hook: "9 + 6 = 15", hooke: "9 + 6 = 15" },

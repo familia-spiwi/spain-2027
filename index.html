@@ -8,7 +8,7 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=43">
+<link rel="stylesheet" href="./site/site.css?v=45">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="./site/shell.js?v=11"></script>
@@ -35,6 +35,10 @@
   </section>
 
   <div class="shell">
+    <section class="block" id="tripline"></section>
+
+    <section class="block" id="launcher"></section>
+
     <section class="block quest" id="quest">
       <h2><span data-lang="en">Leo's quest: Dunedin to Vitoria</span><span data-lang="es" hidden>La misión de Leo: de Dunedin a Vitoria</span></h2>
       <p class="muted"><span data-lang="en">Earn XP in games, quizzes and cards to travel along the map. Each stop opens a new chapter.</span><span data-lang="es" hidden>Gana XP con juegos, cuestionarios y tarjetas para avanzar por el mapa. Cada parada abre un capítulo nuevo.</span></p>
@@ -50,6 +54,8 @@
     </section>
 
     <section class="block" id="weather"></section>
+
+    <section class="block" id="clocks"></section>
 
     <section class="block" id="earth"></section>
 
@@ -124,7 +130,7 @@
     el.innerHTML = `<span><b>${dd}</b>${es ? "días" : "days"}</span><span><b>${pad(hh)}</b>${es ? "horas" : "hours"}</span><span><b>${pad(mm)}</b>${es ? "min" : "minutes"}</span><span><b>${pad(ss)}</b>${es ? "seg" : "seconds"}</span>`; });
   tick(); setInterval(tick, 1000);
 
-  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=12";
+  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=13";
   const P = await photos(), prog = progress(), L = levelInfo(prog.xp);
   document.getElementById("explorerCard").innerHTML = `<div class="explorer__lvl"><span class="explorer__num">${L.index + 1}</span><div><strong>${esc(L.name)}</strong><br><span class="muted">${prog.xp} XP${L.max ? "" : " · " + T(`${L.toNext} XP to the next level`, `${L.toNext} XP para el siguiente nivel`)}</span></div></div>
     <span class="meter meter--big"><i style="width:${L.pct}%"></i></span>
@@ -151,6 +157,18 @@
   const streak = (prog.streak && prog.streak.count) || 0;
   if (streak) document.getElementById("explorerCard").insertAdjacentHTML("beforeend", `<p><strong>${T(`Streak: ${streak} day${streak > 1 ? "s" : ""} in a row`, `Racha: ${streak} día${streak > 1 ? "s" : ""} seguido${streak > 1 ? "s" : ""}`)}</strong> <span class="muted">${T("Come back tomorrow for bonus XP!", "¡Vuelve mañana para ganar XP extra!")}</span></p>`);
   document.querySelector("#explorer h2").textContent = T("Explorer card: ", "Carné de explorador: ") + playerName();
+
+  import { renderTripline } from "./site/tripline.js?v=1";
+  renderTripline(document.getElementById("tripline"));
+  import("./site/widgets.js?v=1").then(m => m.renderClock(document.getElementById("clocks")));
+  /* a simple start: three big doors, and everything else waits behind small buttons */
+  { const route = document.querySelector(".route"); if (route) route.closest("section").id = "journey"; const tiles = document.querySelector(".grid-tiles"); if (tiles) tiles.closest("section").hidden = true;
+    const SECS = [["quest", "Quest map", "Mapa de la misión"], ["explorer", "My explorer card", "Mi carné de explorador"], ["weather", "Weather at our places", "El tiempo en nuestros sitios"], ["clocks", "Clocks around the world", "Relojes del mundo"], ["earth", "Explore the Earth", "Explora la Tierra"], ["fact", "Mystery cards", "Cartas misteriosas"], ["money", "Money converter", "Conversor de dinero"], ["currencies", "Know your money", "Conoce tu dinero"], ["journey", "The journey", "El recorrido"]];
+    const L = document.getElementById("launcher"); const ES = getLang() === "es";
+    L.innerHTML = `<div class="launch"><a class="launch__big launch__big--learn" href="./learn/"><b>${ES ? "Aprende" : "Learn"}</b><span>${ES ? "Tarjetas y datos curiosos" : "Cards and curious facts"}</span></a><a class="launch__big launch__big--play" href="./games/"><b>${ES ? "Juega" : "Play"}</b><span>${ES ? "Videojuegos del viaje" : "Video games of the trip"}</span></a><a class="launch__big launch__big--plan" href="./plan/"><b>${ES ? "Planifica" : "Plan the trip"}</b><span>${ES ? "Vuelos, hoteles y qué hacer" : "Flights, hotels and things to do"}</span></a></div>
+      <h2 class="launch__h">${ES ? "Y hay más por descubrir" : "And there is more to discover"}</h2><div class="launch__pills">${SECS.map(([id, en, es]) => `<button class="pill" type="button" data-s="${id}" aria-expanded="false">${ES ? es : en}</button>`).join("")}<a class="pill pill--link" href="./lab/">${ES ? "Laboratorio de ciencias" : "Science lab"}</a><a class="pill pill--link" href="./places/">${ES ? "Lugares" : "Places"}</a><a class="pill pill--link" href="./quizzes/">${ES ? "Cuestionarios" : "Quizzes"}</a></div>`;
+    SECS.forEach(([id]) => { const s = document.getElementById(id); if (s) s.hidden = true; });
+    L.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; const s = document.getElementById(b.dataset.s); if (!s) return; const open = s.hidden; s.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.classList.toggle("on", open); if (open) setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }); }
 </script>
 </body>
 </html>

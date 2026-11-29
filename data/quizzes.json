@@ -2648,10 +2648,10 @@
    "lvl": 2,
    "subject": "science",
    "learnPage": [
-    "lab",
-    "lab/",
-    "Science lab",
-    "Laboratorio de ciencias"
+    "sims",
+    "places/dunedin/",
+    "Dunedin: science simulations",
+    "Dunedin: simulaciones de ciencias"
    ]
   },
   {
@@ -3391,10 +3391,10 @@
     }
    ],
    "learnPage": [
-    "lab",
-    "lab/",
-    "Science lab",
-    "Laboratorio de ciencias"
+    "sims",
+    "places/dunedin/",
+    "Dunedin: science simulations",
+    "Dunedin: simulaciones de ciencias"
    ]
   },
   {

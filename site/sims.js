@@ -6,12 +6,12 @@ const reduced = () => document.documentElement.dataset.reducedMotion === "on" ||
 const MON = es ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dayStr = d => { const x = new Date(2027, 0, 1 + d); return x.getDate() + " " + MON[x.getMonth()]; };
 /* generic builder: title, intro, controls, and a draw(ctx, values, t) that may return a text for the readout */
-function sim(el, { id, title, intro, controls, draw, anim, w = 640, h = 340, note }) {
+function sim(el, { id, title, intro, controls, draw, anim, w = 640, h = 340, note, onAct }) {
   el.classList.add("lab"); el.innerHTML = `<h2>${title}</h2><p class="muted">${intro}</p><div class="lab__grid sim"><div class="sim__ctl">${controls.map(c => c.type === "buttons" ? `<p class="cluster">${c.items.map(([k, l]) => `<button class="btn btn--ghost" type="button" data-set="${k}">${l}</button>`).join("")}</p>` : `<label class="lslider"><span>${c.label}: <b data-v="${c.id}"></b></span><input type="range" id="${id}-${c.id}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.val}"></label>`).join("")}<div class="sim__out" aria-live="polite"></div>${note ? `<p class="muted">${note}</p>` : ""}</div><div><canvas width="${w}" height="${h}" role="img" aria-label="${esc(title)}"></canvas></div></div>`;
   const cv = el.querySelector("canvas"), ctx = cv.getContext("2d"), out = el.querySelector(".sim__out"), V = {};
   const read = () => { controls.forEach(c => { if (c.type === "buttons") return; const r = el.querySelector(`#${id}-${c.id}`); V[c.id] = +r.value; el.querySelector(`[data-v="${c.id}"]`).textContent = c.fmt ? c.fmt(V[c.id]) : V[c.id]; }); };
   let t = 0; const paint = () => { read(); const o = draw(ctx, V, t); if (o !== undefined) out.innerHTML = o; };
-  el.addEventListener("input", paint); el.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { const [k, v] = b.dataset.set.split(":"); el.querySelector(`#${id}-${k}`).value = v; paint(); mark("found", "sim-" + id, 1); }));
+  el.addEventListener("input", paint); el.querySelectorAll("[data-set]").forEach(b => b.addEventListener("click", () => { b.dataset.set.split(",").forEach(pair => { const [k, v] = pair.split(":"); if (v === undefined) { if (onAct) onAct(k); } else el.querySelector(`#${id}-${k}`).value = v; }); paint(); mark("found", "sim-" + id, 1); }));
   paint();
   if (anim && !reduced()) { let on = false; new IntersectionObserver(es2 => { on = es2[0].isIntersecting; }).observe(el); let last = performance.now(); const loop = ts => { const dt = Math.min(0.05, (ts - last) / 1000); last = ts; if (on && !document.hidden) { t += dt; paint(); } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
   return { paint };
@@ -37,19 +37,34 @@ function moonOrbit(el) {
       return `<p><strong>${nm}</strong></p>` + bar(T("Lit part we can see", "Parte iluminada que vemos"), ill * 100, 100, "%", "#fdd835");
     }, h: 340 });
 }
-/* 2. how planes fly */
+/* 2. how planes fly: take off, climb, cruise, descend and land */
 function flySim(el) {
-  const pts = Array.from({ length: 90 }, (_, i) => ({ x: Math.random() * 640, y: 20 + (i / 90) * 300 + Math.random() * 6, o: Math.random() }));
-  sim(el, { id: "fl", anim: true, title: T("How does a plane fly?", "¿Cómo vuela un avión?"), intro: T("Air flows over the wing. Change the speed and the tilt of the wing (angle) and watch lift, weight and drag. Lift must be bigger than weight to climb!", "El aire pasa sobre el ala. Cambia la velocidad y la inclinación del ala (ángulo) y mira la sustentación, el peso y el rozamiento. ¡La sustentación debe superar al peso para subir!"),
-    controls: [{ id: "spd", label: T("Speed", "Velocidad"), min: 100, max: 800, step: 10, val: 400, fmt: v => v + " km/h" }, { id: "ang", label: T("Wing angle", "Ángulo del ala"), min: -5, max: 22, step: 1, val: 5, fmt: v => v + "°" }],
+  const st = { spd: 0, alt: 0, vs: 0, x: 0, last: null, msg: "", td: 0, ph: "runway" };
+  const reset = () => { Object.assign(st, { spd: 0, alt: 0, vs: 0, x: 0, last: null, msg: "", td: 0, ph: "runway" }); };
+  const clouds = Array.from({ length: 7 }, (_, i) => ({ x: i * 110, y: 40 + (i * 53) % 150, s: 0.7 + (i % 3) * 0.3 }));
+  sim(el, { id: "fl", anim: true, onAct: k => { if (k === "reset") reset(); }, title: T("How does a plane fly? Take off, climb, cruise, descend and land", "¿Cómo vuela un avión? Despegar, subir, volar, bajar y aterrizar"),
+    intro: T("You are the pilot. Push the throttle for engine power and tilt the nose (pitch). A plane needs speed AND the right nose angle before the wings lift it. Try the five buttons, or fly it yourself!", "Eres el piloto. Sube el acelerador para dar potencia y inclina el morro (cabeceo). Un avión necesita velocidad Y el ángulo correcto del morro antes de que las alas lo levanten. ¡Prueba los cinco botones o pilótalo tú!"),
+    controls: [{ id: "thr", label: T("Throttle (engine power)", "Acelerador (potencia)"), min: 0, max: 100, step: 1, val: 0, fmt: v => v + "%" }, { id: "pit", label: T("Nose angle (pitch)", "Ángulo del morro (cabeceo)"), min: -10, max: 20, step: 1, val: 0, fmt: v => v + "°" },
+      { type: "buttons", items: [["reset", T("Back to the runway", "Volver a la pista")], ["thr:100,pit:0", T("1 Take-off run", "1 Carrera de despegue")], ["thr:100,pit:9", T("2 Climb", "2 Subir")], ["thr:70,pit:2", T("3 Cruise", "3 Crucero")], ["thr:25,pit:-3", T("4 Descend", "4 Bajar")], ["thr:15,pit:3", T("5 Land", "5 Aterrizar")]] }],
     draw(c, v, t) {
-      const g = c.createLinearGradient(0, 0, 0, 340); g.addColorStop(0, "#7cc4ff"); g.addColorStop(1, "#dff2ff"); c.fillStyle = g; c.fillRect(0, 0, 640, 340);
-      const ang = v.ang * RAD, sp = v.spd / 400; c.fillStyle = "rgba(255,255,255,.9)";
-      pts.forEach(p => { p.x = (p.x + sp * 160 * 0.016) % 640; const dx = p.x - 320, dy = p.y - 170, near = Math.exp(-(dx * dx) / 9000) * Math.exp(-(dy * dy) / 2500); const yy = p.y + (dy < 0 ? -1 : 1) * near * (12 + v.ang * 1.5) * (dy < 0 ? 1 : 0.6); c.fillRect(p.x, yy, 14 * sp + 6, 2); });
-      c.save(); c.translate(320, 170); c.rotate(-ang); c.fillStyle = "#37474f"; c.beginPath(); c.moveTo(-120, 4); c.quadraticCurveTo(-60, -26, 40, -10); c.quadraticCurveTo(100, -2, 130, 4); c.quadraticCurveTo(0, 14, -120, 4); c.fill(); c.restore();
-      const CL = v.ang <= 14 ? 0.12 * (v.ang + 2) : Math.max(0.2, 0.12 * 16 - (v.ang - 14) * 0.25), lift = CL * (v.spd / 100) ** 2 * 6, drag = (0.02 + 0.004 * v.ang * v.ang / 4) * (v.spd / 100) ** 2 * 3, weight = 100;
-      arrow(c, 320, 170, 320, 170 - clamp(lift, 0, 150), "#2e7d32", T("Lift", "Sustentación")); arrow(c, 320, 170, 320, 170 + weight * 0.8, "#c62828", T("Weight", "Peso")); arrow(c, 320, 170, 320 - clamp(drag, 0, 140), 170, "#6a1b9a", T("Drag", "Rozamiento"));
-      return bar(T("Lift", "Sustentación"), lift, 200, "", "#43a047") + bar(T("Weight", "Peso"), weight, 200, "", "#e53935") + bar(T("Drag", "Rozamiento"), drag, 200, "", "#8e24aa") + `<p><strong>${lift > weight ? T("The plane climbs.", "El avión sube.") : lift > weight * 0.9 ? T("It flies level.", "Vuela nivelado.") : T("Not enough lift: it sinks.", "Poca sustentación: baja.")}</strong>${v.ang > 14 ? " " + T("Too tilted: the air stops flowing smoothly (a stall)!", "Demasiado inclinada: el aire deja de fluir bien (¡entrada en pérdida!)") : ""}</p>`;
+      const dt = st.last === null ? 0 : Math.min(0.05, t - st.last); st.last = t;
+      const thr = v.thr / 100, pit = v.pit, target = 35 + thr * 480 - Math.max(0, pit) * 4 - (st.alt <= 0 ? 0 : 0);
+      st.spd += (target - st.spd) * dt * 0.3; if (st.alt <= 0 && thr < 0.08) st.spd = Math.max(0, st.spd - 50 * dt);
+      const CL = pit > 16 ? Math.max(0.3, 1.5 - (pit - 16) * 0.25) : clamp(0.5 + 0.07 * pit, 0, 1.6), lift = (st.spd / 150) ** 2 * CL * Math.exp(-st.alt / 30000) * 0.95;
+      if (st.alt <= 0) { if (lift >= 1 && pit >= 4 && st.spd > 120) { st.vs = 500; st.alt = 1; st.ph = "air"; st.msg = T("Lift-off! The wings are lifting the plane.", "¡Despegue! Las alas levantan el avión."); } else { st.vs = 0; st.alt = 0; if (st.ph === "air") { st.ph = "runway"; } } }
+      else { st.vs += (clamp((lift - 1) * 2500, -3500, 3500) - st.vs) * dt * 0.6; st.alt += st.vs / 60 * dt; if (st.alt >= 43000) { st.alt = 43000; st.vs = Math.min(st.vs, 0); }
+        if (st.alt <= 0) { st.td = st.vs; st.alt = 0; const smooth = st.vs > -700 && st.spd < 190; st.msg = smooth ? T("Smooth landing! You touched down gently.", "¡Aterrizaje suave! Tocaste la pista con suavidad.") : T("Bumpy landing: too fast or too steep. Slow down and ease the nose up before touching down.", "Aterrizaje duro: muy rápido o muy picado. Frena y sube un poco el morro antes de tocar."); st.vs = 0; st.ph = "runway"; } }
+      const lo = Math.min(1, st.alt / 40000), H = 340, scale = st.alt < 3000 ? 1 - st.alt / 3000 * 0.7 : 0.3, gy = Math.min(H - 20, 270 + st.alt * 0.045 * (st.alt < 3000 ? 1 : 0) + (st.alt >= 3000 ? 135 : 0));
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgb(${Math.round(20 + 90 * (1 - lo))},${Math.round(60 + 120 * (1 - lo))},${Math.round(130 + 100 * (1 - lo))})`); g.addColorStop(1, "#dff2ff"); c.fillStyle = g; c.fillRect(0, 0, 640, H);
+      const sp = st.spd * 0.9; st.x += sp * dt; c.fillStyle = "rgba(255,255,255,.9)"; clouds.forEach(cl => { const cx = ((cl.x - st.x * 0.2 * (0.5 + cl.s)) % 760 + 760) % 760 - 60, cy = cl.y + (st.alt * 0.004 % 60) * 0; c.beginPath(); c.arc(cx, cy, 22 * cl.s, 0, 7); c.arc(cx + 24 * cl.s, cy + 6, 18 * cl.s, 0, 7); c.arc(cx - 22 * cl.s, cy + 8, 16 * cl.s, 0, 7); c.fill(); });
+      if (gy < H) { c.fillStyle = "#6aa55b"; c.fillRect(0, gy, 640, H - gy); c.fillStyle = "#555"; c.fillRect(0, gy, 640, 10); if (st.alt < 2500) { c.fillStyle = "#fff"; for (let i = -1; i < 12; i++) { const px = ((i * 70 - st.x) % 840 + 840) % 840 - 100; c.fillRect(px, gy + 3, 36, 4); } } }
+      const py = st.alt <= 0 ? 255 : clamp(255 - st.alt * 0.02, 120, 255), pr = -pit * RAD * 0.9; c.save(); c.translate(300, st.alt < 2500 ? py : 200 - (st.vs / 6000) * 20); c.rotate(pr);
+      c.fillStyle = "#fff"; c.strokeStyle = "#37474f"; c.lineWidth = 3; c.beginPath(); c.moveTo(-90, 0); c.quadraticCurveTo(-90, -22, -50, -24); c.lineTo(60, -24); c.quadraticCurveTo(100, -22, 110, 2); c.quadraticCurveTo(80, 18, 20, 18); c.lineTo(-60, 18); c.quadraticCurveTo(-90, 16, -90, 0); c.fill(); c.stroke();
+      c.fillStyle = "#1e88e5"; c.beginPath(); c.moveTo(-70, -22); c.lineTo(-96, -60); c.lineTo(-80, -60); c.lineTo(-40, -22); c.fill(); c.fillStyle = "#37474f"; c.beginPath(); c.moveTo(-10, 6); c.lineTo(-48, 40); c.lineTo(-24, 40); c.lineTo(30, 6); c.fill(); c.fillStyle = "#90caf9"; for (let i = 0; i < 6; i++) c.fillRect(-30 + i * 14, -14, 8, 7);
+      if (st.alt < 40 && st.spd < 220) { c.fillStyle = "#222"; c.beginPath(); c.arc(-40, 26, 7, 0, 7); c.arc(60, 22, 7, 0, 7); c.fill(); } c.restore();
+      const phase = st.alt <= 0 ? (st.spd < 5 ? T("On the runway", "En la pista") : T("Rolling on the runway", "Rodando por la pista")) : st.vs > 800 ? T("Climbing", "Subiendo") : st.vs < -800 ? T("Descending", "Bajando") : T("Level flight", "Vuelo nivelado");
+      const kts = st.spd, ft = st.alt;
+      return bar(T("Speed", "Velocidad"), kts, 520, "kt", "#1e88e5") + bar(T("Height", "Altura"), ft / 1000, 43, T("thousand ft", "mil pies"), "#43a047") + bar(T("Lift vs weight", "Sustentación frente a peso"), lift * 100, 200, "%", lift >= 1 ? "#2e7d32" : "#e53935") + `<p><strong>${phase}</strong> · ${T("vertical speed", "velocidad vertical")} ${Math.round(st.vs)} ft/min</p><p>${esc(st.msg || (st.alt <= 0 ? T("Take-off speed is about 140 knots. Then tilt the nose up a little!", "La velocidad de despegue es de unos 140 nudos. ¡Luego inclina un poco el morro!") : ""))}</p>`;
     } });
 }
 /* 3. day and night on the whole world */
@@ -117,6 +132,7 @@ function sunAngle(el) {
       const spread = 1 / Math.sin(el2); return bar(T("Sun height in the sky", "Altura del Sol"), el2 / RAD, 90, "°", "#ff8a00") + bar(T("Spread of the same sunshine", "Reparto de la misma luz"), spread, 10, "×", "#e53935") + `<p class="muted">${T("A lower Sun spreads the same energy over more ground, so each patch gets less heat.", "Un Sol más bajo reparte la misma energía en más suelo, así que cada trozo recibe menos calor.")}</p>`;
     } });
 }
-const SIMS = { moon: moonOrbit, fly: flySim, daynight: dayNight, boat, tram, climate, sun: sunAngle };
-export function mountSims(root = document) { root.querySelectorAll("[data-sim]").forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; const f = SIMS[el.dataset.sim]; if (!f) return; const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f(el); } }, { rootMargin: "300px" }); io.observe(el); }); }
+const panelSim = key => async el => { const m = await import("./labpanels.js?v=1"); m.mountPanels(el, [key]); };
+const SIMS = { moon: moonOrbit, fly: flySim, daynight: dayNight, boat, tram, climate, sun: sunAngle, daylight: panelSim("daylight"), moonphases: panelSim("moon"), flightlab: panelSim("flight"), energy: panelSim("sound") };
+export function mountSims(root = document) { root.querySelectorAll("[data-sim]").forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; const f = SIMS[el.dataset.sim]; if (!f) return; try { const kk = "spain27-seen", pkv = () => localStorage.getItem("spain27-player") || "leo", key = pkv() === "leo" ? kk : kk + ":" + pkv(); const sn = JSON.parse(localStorage.getItem(key) || "{}"); sn.sims = 1; localStorage.setItem(key, JSON.stringify(sn)); } catch {} const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f(el); } }, { rootMargin: "300px" }); io.observe(el); }); }
 export { SIMS };

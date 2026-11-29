@@ -170,3 +170,4 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Quiz levels: a level opens only when every quiz of the previous level has at least one star; locked tiles are black and white with a lock; grown-ups can unlock a level with a multiplication.
 - Madrid to Vitoria is described as "probably the Alsa bus, unless new afternoon Alvia trains are published". New quiz "The Alsa bus"; the Alvia quiz shows a train photo.
 - Hotels: ranking table with up and down arrows, and a "rank as each AI did" picker (rank taken from the "#n" in that AI's text; if none, "recommended, no rank given").
+- Customs page is now easy to find: a fourth big door on home ("Customs"), a large orange banner card at the top of the Learn page and of the Hong Kong place page. On the Learn page the groups are ordered: A trip through time first, flags last; the train group is "Bus and train".

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Learn – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=48">
+<link rel="stylesheet" href="../site/site.css?v=49">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=11"></script>
 </head>
@@ -22,6 +22,7 @@
       <a class="btn btn--ghost" href="../customs/"><span data-lang="en">Hong Kong customs</span><span data-lang="es" hidden>Costumbres de Hong Kong</span></a>
       <a class="btn btn--ghost" href="../games/time-machine.html"><span data-lang="en">Time machine game</span><span data-lang="es" hidden>Juego: máquina del tiempo</span></a></p>
   </section>
+  <a class="culture-card" href="../customs/"><img src="../photos/hk-tram.jpg" alt=""><span class="culture-card__t"><b><span data-lang="en">Hong Kong customs and manners</span><span data-lang="es" hidden>Costumbres y modales en Hong Kong</span></b><span data-lang="en">How to greet people, what is rude, how to enter places and restaurants, how to pay and tip. Play "Polite or not?"</span><span data-lang="es" hidden>Cómo saludar, qué es de mala educación, cómo entrar en los sitios, cómo pagar y dar propina. Juega a «¿Educado o no?»</span><i><span data-lang="en">Open the page</span><span data-lang="es" hidden>Abrir la página</span></i></span></a>
   <div id="album" class="album"></div>
   <div id="topics"></div>
   <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
@@ -39,7 +40,7 @@
   const UNV = [["Unveil more: there is a surprise inside!", "Descubre más: ¡hay una sorpresa dentro!"], ["What is the secret? Click to find out", "¿Cuál es el secreto? Pulsa para saberlo"], ["Want to know more? Unveil it!", "¿Quieres saber más? ¡Descúbrelo!"], ["Open the card: a surprising fact is hiding", "Abre la carta: se esconde un dato sorprendente"], ["Unveil the rest of the story", "Descubre el resto de la historia"]];
   root.addEventListener("click", ev => { const u = ev.target.closest(".unveil"); if (!u) return; const c = u.closest(".learn-card"); c.querySelector(".learn-more").hidden = false; u.hidden = true; const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn[c.id] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); });
   const speakers = [];
-  root.innerHTML = L.groups.map(g => `<section class="block"><h2>${e(t(g, "title"))}</h2><div class="learn-grid">` +
+  const ORDER = ["history", "spain", "airport", "airline", "train", "flags"]; root.innerHTML = [...L.groups].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(g => `<section class="block"><h2>${e(t(g, "title"))}</h2><div class="learn-grid">` +
     L.topics.filter(x => x.group === g.id).map(x => {
       const ph = P.find(p => p.id === x.photo);
       const bl = t(x, "bullets");

@@ -71,6 +71,6 @@ await import(`../engine/i18n.js${V}`);
 await import(`../engine/accessibility.js?v=2`);
 await import(`./kit.js?v=13`);
 import(`./motion.js?v=4`).catch(() => {});
-import(`./readaloud.js?v=1`).catch(() => {});
+import(`./readaloud.js?v=2`).catch(() => {});
 import(`./decorate.js?v=2`).catch(() => {});
 document.dispatchEvent(new Event("shell-ready"));

@@ -714,3 +714,8 @@ main input[type="range"]:active { cursor: grabbing; } main input[type="range"]:f
 .lab .sim__hint, .lab p.sim__hint { color: #8a4b00; background: #fff3d6; }
 .lab > .muted, .lab > p:not(.sim__hint) { color: var(--ink-3) !important; } .lab > h2 { color: var(--ink); }
 .roulette { overflow-x: clip; } main { overflow-x: clip; }
+
+/* small read-aloud button; softer warm box borders */
+.ra-fab__main { min-height: 44px; width: 44px; padding: 0 !important; justify-content: center; } .ra-fab__main span { display: none !important; } .ra-fab__set { width: 32px; height: 32px; font-size: .8rem; opacity: .85; }
+.card, .plan-card, .tile, .callout, .tl__card, .route li, .badge, .quest-stop, .readiness { border-color: #e6d3b3 !important; }
+.card:hover, .tile:hover, .plan-card:hover { border-color: #fca311 !important; }

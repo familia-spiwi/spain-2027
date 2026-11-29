@@ -28,7 +28,13 @@ const fab = document.createElement("div"); fab.className = "ra-fab";
 fab.innerHTML = `<button type="button" class="ra-fab__main" id="ra-main">${SVG}<span>${L("Read aloud", "Leer en voz alta")}</span></button><button type="button" class="ra-fab__set" id="ra-set" aria-label="${L("Read aloud settings", "Ajustes de lectura en voz alta")}" title="${L("Read aloud settings", "Ajustes de lectura en voz alta")}">⚙</button>`;
 document.body.appendChild(fab);
 let reading = false;
-function updateFab() { fab.querySelector("#ra-main span").textContent = reading ? L("Stop reading", "Parar lectura") : ttsEnabled() ? L("Read this section", "Leer esta sección") : L("Read aloud", "Leer en voz alta"); fab.classList.toggle("on", ttsEnabled()); }
+function updateFab() { fab.querySelector("#ra-main span").textContent = "";
+  fab.querySelector("#ra-main").title = reading ? L("Stop reading", "Parar lectura") : ttsEnabled() ? L("Read this section", "Leer esta sección") : L("Read aloud", "Leer en voz alta"); fab.classList.toggle("on", ttsEnabled()); }
+function currentBlock() {
+  const sel = String(getSelection()||"").trim(); if (sel) return sel;
+  const e = document.elementFromPoint(innerWidth / 2, innerHeight * 0.45); const b = e && e.closest("p, li, blockquote, .card, .plan-card, .tile, .callout, h2, h3");
+  return b ? clean(b) : "";
+}
 function currentSection() {
   const cands = [...document.querySelectorAll("main section.block, main article.card, main .card, main section")].filter(s => !s.hidden && !s.closest("[hidden]") && s.getClientRects().length);
   const mid = innerHeight * 0.45; let best = null, bd = 1e9;
@@ -38,7 +44,7 @@ function currentSection() {
 fab.querySelector("#ra-main").addEventListener("click", () => {
   if (reading) { stopSpeaking(); reading = false; updateFab(); return; }
   if (!ttsEnabled()) { setup(); return; }
-  const el = currentSection(), txt = clean(el).slice(0, 1400); if (!txt) return; speak(txt); reading = true; updateFab(); setTimeout(() => { reading = false; updateFab(); }, Math.min(60000, txt.length * 90));
+  const txt = currentBlock().slice(0, 700); if (!txt) return; speak(txt); reading = true; updateFab(); setTimeout(() => { reading = false; updateFab(); }, Math.min(60000, txt.length * 90));
 });
 fab.querySelector("#ra-set").addEventListener("click", () => setup());
 updateFab();

@@ -171,7 +171,7 @@
       <h2 class="launch__h">${ES ? "Y hay más por descubrir" : "And there is more to discover"}</h2><div class="launch__pills">${SECS.map(([id, en, es]) => `<button class="pill" type="button" data-s="${id}" aria-expanded="false">${ES ? es : en}</button>`).join("")}<a class="pill pill--link" href="./customs/">${ES ? "Costumbres de Hong Kong" : "Hong Kong customs"}</a><a class="pill pill--link" href="./places/">${ES ? "Lugares" : "Places"}</a><a class="pill pill--link" href="./quizzes/">${ES ? "Cuestionarios" : "Quizzes"}</a></div>`;
     SECS.forEach(([id]) => { const s = document.getElementById(id); if (s) s.hidden = true; });
     L.addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; const s = document.getElementById(b.dataset.s); if (!s) return; const open = s.hidden; s.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.classList.toggle("on", open); if (open) setTimeout(() => s.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }); }
-  import("./site/sims.js?v=4").then(m => m.mountSims());
+  import("./site/sims.js?v=5").then(m => m.mountSims());
 </script>
 </body>
 </html>

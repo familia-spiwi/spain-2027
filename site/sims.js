@@ -133,6 +133,36 @@ function sunAngle(el) {
     } });
 }
 const panelSim = key => async el => { const m = await import("./labpanels.js?v=1"); m.mountPanels(el, [key]); };
-const SIMS = { moon: moonOrbit, fly: flySim, daynight: dayNight, boat, tram, climate, sun: sunAngle, daylight: panelSim("daylight"), moonphases: panelSim("moon"), flightlab: panelSim("flight"), energy: panelSim("sound") };
+/* wing: air particles flow past a wing; angle of attack and speed change lift, drag and stall */
+function wingSim(el) {
+  const N = 90, P = Array.from({ length: N }, (_, i) => ({ x: (i * 97) % 640, y: 40 + (i * 53) % 260, r: i % 5 }));
+  let lastT = null;
+  sim(el, { id: "wg", anim: true, title: T("Wing lab: how air lifts a plane", "Laboratorio del ala: cómo el aire levanta un avión"),
+    intro: T("Little dots are bits of air flowing past a wing. Tilt the wing (angle of attack) and change the speed. A bigger angle bends the air down, so the wing is pushed up. Tilt it too far and the air breaks away: that is a stall.", "Los puntitos son trocitos de aire que pasan junto al ala. Inclina el ala (ángulo de ataque) y cambia la velocidad. Un ángulo mayor desvía el aire hacia abajo y empuja el ala hacia arriba. Si la inclinas demasiado, el aire se separa: eso es una pérdida."),
+    controls: [{ id: "aoa", label: T("Wing angle (angle of attack)", "Ángulo del ala (ángulo de ataque)"), min: -5, max: 25, step: 1, val: 5, fmt: v => v + "°" }, { id: "spd", label: T("Air speed", "Velocidad del aire"), min: 50, max: 500, step: 10, val: 250, fmt: v => v + " kt" },
+      { type: "buttons", items: [["aoa:0,spd:250", T("Flat wing", "Ala plana")], ["aoa:8,spd:250", T("Good angle", "Buen ángulo")], ["aoa:22,spd:250", T("Too steep: stall", "Muy inclinada: pérdida")], ["aoa:12,spd:80", T("Slow and tilted (landing)", "Lento e inclinado (aterrizaje)")]] }],
+    draw(c, v, t) {
+      const dt = lastT === null ? 0 : Math.min(0.05, t - lastT); lastT = t;
+      const a = v.aoa, stall = a > 15, CL = stall ? Math.max(0.5, 1.5 - (a - 15) * 0.1) : clamp(0.25 + 0.11 * a, -0.3, 1.6), lift = (v.spd / 250) ** 2 * CL, CD = 0.04 + (a * a) / 900 + (stall ? 0.4 : 0), drag = (v.spd / 250) ** 2 * CD;
+      c.fillStyle = "#cfe8f7"; c.fillRect(0, 0, 640, 340);
+      const cx = 320, cy = 170, rot = -a * RAD, sp = v.spd * 0.9 + 40;
+      const toWing = (x, y) => { const dx = x - cx, dy = y - cy; return [dx * Math.cos(-rot) - dy * Math.sin(-rot), dx * Math.sin(-rot) + dy * Math.cos(-rot)]; };
+      c.fillStyle = "rgba(25,118,210,.85)";
+      P.forEach(p => {
+        p.x += sp * dt; if (p.x > 650) { p.x = -10; p.y = 30 + Math.random() * 280; }
+        let y = p.y; const [wx, wy] = toWing(p.x, p.y), near = Math.abs(wx) < 150 ? 1 - Math.abs(wx) / 150 : 0;
+        if (near > 0 && Math.abs(wy) < 90) { const side = wy < 0 ? -1 : 1, push = near * (60 - Math.abs(wy) * 0.4) * Math.max(0, 1 - Math.abs(wy) / 90); y = p.y + (stall && side < 0 && wx > -20 ? -push * 1.4 + Math.sin(p.x * 0.09 + p.r) * 12 : (a > 0 ? 1 : -1) * Math.abs(a) / 25 * push * 0.5 + side * push * 0.5); }
+        c.beginPath(); c.arc(p.x, y, 2.6, 0, 7); c.fill();
+      });
+      c.save(); c.translate(cx, cy); c.rotate(rot); c.fillStyle = "#fff"; c.strokeStyle = "#37474f"; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(-130, 0); c.bezierCurveTo(-120, -26, -40, -30, 60, -8); c.lineTo(130, 2); c.lineTo(60, 8); c.bezierCurveTo(-40, 14, -110, 12, -130, 0); c.fill(); c.stroke(); c.restore();
+      arrow(c, cx, cy - 30, cx, cy - 30 - clamp(lift * 60, 0, 130) * (CL < 0 ? -1 : 1), "#2e7d32", T("Lift", "Sustentación"));
+      arrow(c, cx + 150, cy + 6, cx + 150 + clamp(drag * 160, 8, 90), cy + 6, "#c62828", T("Drag", "Resistencia"));
+      if (stall) { c.fillStyle = "#c62828"; c.font = "800 16px system-ui"; c.fillText(T("Stall! The air breaks away from the top.", "¡Pérdida! El aire se separa por arriba."), 150, 30); }
+      return bar(T("Lift", "Sustentación"), lift * 100, 250, "%", stall ? "#e53935" : "#2e7d32") + bar(T("Drag", "Resistencia"), drag * 100, 250, "%", "#fb8c00") + `<p><strong>${stall ? T("Stalled: lift drops.", "En pérdida: baja la sustentación.") : a < 3 ? T("Small angle: little lift.", "Ángulo pequeño: poca sustentación.") : T("The wing bends the air down, so the air pushes the wing up.", "El ala desvía el aire hacia abajo, y el aire empuja el ala hacia arriba.")}</strong></p>`;
+    } });
+}
+
+const SIMS = { moon: moonOrbit, fly: flySim, wing: wingSim, daynight: dayNight, boat, tram, climate, sun: sunAngle, daylight: panelSim("daylight"), moonphases: panelSim("moon"), flightlab: panelSim("flight"), energy: panelSim("sound") };
 export function mountSims(root = document) { root.querySelectorAll("[data-sim]").forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; const f = SIMS[el.dataset.sim]; if (!f) return; try { const kk = "spain27-seen", pkv = () => localStorage.getItem("spain27-player") || "leo", key = pkv() === "leo" ? kk : kk + ":" + pkv(); const sn = JSON.parse(localStorage.getItem(key) || "{}"); sn.sims = 1; localStorage.setItem(key, JSON.stringify(sn)); } catch {} const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f(el); } }, { rootMargin: "300px" }); io.observe(el); }); }
 export { SIMS };

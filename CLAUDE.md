@@ -184,3 +184,7 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - `site/mannersgame.js`: Manners Café on the Culture page (and as a tile on the Games page): eight scenes, polite choices make the person smile, rude ones get a funny telling-off, a mood bar, a final rating.
 - Photo captions fixed: only photos that really show an airport say so (`wx-dud2` is a city panorama, `wx-dud3` a small plane over Dunedin city, `wx-mad2` is Gran Vía).
 - Audit script idea: check photos.json files and credits, quiz and learn ids, page references; then load every page at 768 px and look for broken images, sideways overflow, boxes with no picture or emoji, and simulations that did not draw.
+
+## Wing lab, small read-aloud (added 2026-11-29)
+- `wingSim` in sims.js (`data-sim="wing"`): air particles stream past a wing; sliders for angle of attack (-5 to 25) and air speed; lift/drag bars; stall above 15 degrees. Placed beside the plane sim on Games, Learn, Plan, Auckland and Madrid.
+- Read-aloud button is a small round icon; it reads selected text, else the paragraph/box at screen centre. Box borders are warm tan (override at end of site.css).

@@ -79,6 +79,52 @@
      "note": "On 11 June they drive to Vitoria while Diego and Leo go by Alsa bus or maybe by Alvia train.",
      "note_es": "El 11 de junio van en coche a Vitoria mientras Diego y Leo van en autobús Alsa o quizá en tren Alvia."
     }
+   ],
+   "ground": [
+    {
+     "kind": "car",
+     "from": "Sawyers Bay (home)",
+     "to": "Dunedin Airport",
+     "airline": "Taxi from home (to book)",
+     "airline_es": "Taxi desde casa (por reservar)",
+     "note": "About 30 minutes. Leave plenty of time before the 15:15 flight.",
+     "note_es": "Unos 30 minutos. Sal con tiempo antes del vuelo de las 15:15.",
+     "date": "2027-05-24"
+    },
+    {
+     "kind": "car",
+     "from": "Auckland Airport",
+     "to": "Airport hotel",
+     "airline": "Hotel shuttle or a short taxi",
+     "airline_es": "Lanzadera del hotel o un taxi corto",
+     "note": "Ask the hotel if the shuttle is free.",
+     "note_es": null
+    },
+    {
+     "kind": "car",
+     "from": "Hong Kong Airport",
+     "to": "Hotel",
+     "airline": "Airport Express train, bus or taxi",
+     "airline_es": "Tren Airport Express, autobús o taxi",
+     "note": "To decide: the train is quick, a taxi is easier with luggage.",
+     "note_es": null
+    },
+    {
+     "kind": "car",
+     "from": "Hotel",
+     "to": "Hong Kong Airport",
+     "airline": "Airport shuttle or taxi (to book)",
+     "airline_es": "Lanzadera del aeropuerto o taxi (por reservar)",
+     "note": "Plan the airport transfer in good time (we think about 21:00 for the 00:45 flight).",
+     "note_es": "Planifica el traslado al aeropuerto con tiempo (pensamos en las 21:00 para el vuelo de las 00:45)."
+    },
+    {
+     "kind": "car",
+     "from": "Madrid Barajas",
+     "to": "Universidad Autónoma area",
+     "airline": "Taxi or a lift from Nene and Tita (to confirm)",
+     "airline_es": "Taxi o recogida de Nene y Tita (por confirmar)"
+    }
    ]
   },
   {
@@ -145,6 +191,45 @@
      "note": "Not decided yet. Alsa runs buses direct from Madrid Barajas airport to Vitoria. The other option is the Alvia train from Chamartín, which may need to be the next day. Nothing booked.",
      "note_es": "Aún sin decidir. Alsa tiene autobuses directos desde el aeropuerto de Madrid Barajas a Vitoria. La otra opción es el tren Alvia desde Chamartín, que quizá tenga que ser al día siguiente. Nada reservado.",
      "airline_es": "Autobús Alsa desde Barajas (o quizá el tren Alvia)"
+    }
+   ],
+   "ground": [
+    {
+     "kind": "car",
+     "from": "Sawyers Bay (home)",
+     "to": "Dunedin Airport",
+     "airline": "Taxi from home (to book)",
+     "airline_es": "Taxi desde casa (por reservar)",
+     "note": "About 30 minutes. Leave plenty of time before the 15:15 flight.",
+     "note_es": "Unos 30 minutos. Sal con tiempo antes del vuelo de las 15:15.",
+     "date": "2027-06-07"
+    },
+    {
+     "kind": "car",
+     "from": "Auckland Airport",
+     "to": "Airport hotel",
+     "airline": "Hotel shuttle or a short taxi",
+     "airline_es": "Lanzadera del hotel o un taxi corto",
+     "note": "Ask the hotel if the shuttle is free.",
+     "note_es": null
+    },
+    {
+     "kind": "car",
+     "from": "Hong Kong Airport",
+     "to": "Hotel",
+     "airline": "Airport Express train, bus or taxi",
+     "airline_es": "Tren Airport Express, autobús o taxi",
+     "note": "To decide: the train is quick, a taxi is easier with luggage.",
+     "note_es": null
+    },
+    {
+     "kind": "car",
+     "from": "Hotel",
+     "to": "Hong Kong Airport",
+     "airline": "Airport shuttle or taxi (to book)",
+     "airline_es": "Lanzadera del aeropuerto o taxi (por reservar)",
+     "note": "Plan the airport transfer in good time (we think about 21:00 for the 00:45 flight).",
+     "note_es": "Planifica el traslado al aeropuerto con tiempo (pensamos en las 21:00 para el vuelo de las 00:45)."
     }
    ]
   }

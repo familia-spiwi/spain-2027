@@ -173,13 +173,15 @@ let celLast = 0;
 export function celebrate(anchor) {
   const now = Date.now(); if (now - celLast < 500) return; celLast = now;
   const r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
-  const box = document.createElement("div"); box.className = "celebrate"; box.setAttribute("aria-hidden", "true");
-  box.style.left = Math.min(Math.max(r.left + r.width / 2, 40), innerWidth - 40) + "px";
-  box.style.top = Math.min(Math.max(r.top + r.height / 2, 40), innerHeight - 40) + "px";
-  {
-    const s = document.createElement("span"); s.textContent = CEL[now % CEL.length]; s.style.setProperty("--dx", "0px"); box.appendChild(s);
-  }
-  document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
+  const ox = r.left + r.width / 2, oy = r.top + r.height / 2, small = document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cv = document.getElementById("confetti"); if (!cv) { cv = document.createElement("canvas"); cv.id = "confetti"; cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95"; document.body.appendChild(cv); cv._p = []; }
+  cv.width = innerWidth; cv.height = innerHeight; const ctx = cv.getContext("2d"), COL = ["#e53935", "#fb8c00", "#fdd835", "#43a047", "#1e88e5", "#8e24aa", "#ffffff", "#00acc1"];
+  const n = small ? 18 : 90; for (let i = 0; i < n; i++) { const a = (-90 + (Math.random() - 0.5) * 140) * Math.PI / 180, sp = small ? 0 : 300 + Math.random() * 520; cv._p.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, w: 6 + Math.random() * 6, h: 9 + Math.random() * 9, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12, c: COL[i % COL.length], life: 2.2 + Math.random() * 0.8, age: 0 }); }
+  if (cv._run) return; cv._run = true; let last = performance.now();
+  const step = ts => { const dt = Math.min((ts - last) / 1000, 0.05); last = ts; ctx.clearRect(0, 0, cv.width, cv.height);
+    cv._p = cv._p.filter(q => { q.age += dt; if (q.age > q.life) return false; q.vy += 900 * dt; q.vx *= 0.985; q.vy *= 0.985; q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt; ctx.save(); ctx.globalAlpha = Math.min(1, (q.life - q.age) * 1.5); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.scale(1, Math.abs(Math.cos(q.rot * 1.7)) * 0.8 + 0.2); ctx.fillStyle = q.c; ctx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); ctx.restore(); return true; });
+    if (cv._p.length) requestAnimationFrame(step); else { cv._run = false; cv.remove(); } };
+  requestAnimationFrame(step);
 }
 /* ---------- game bar: score, combo multiplier, power meter and levels, like a video game ----------
    Added to every game and quiz page. Wrong answers only reset the combo: you never lose points or lives. */

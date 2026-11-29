@@ -142,3 +142,10 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Countdown wording: "Take-off countdown!". Money: `renderCurrencies()` in site/money.js unveils notes, coins and history per currency; photos where free ones exist (HK 5-dollar coin 1997, old HK note detail, old NZ sixpence, euro notes); official pages linked for the rest.
 - Alsa bus now appears with the Alvia train (home route, learn card "The Alsa bus", booking card). All images drift a few pixels on hover (CSS `translate`).
 - Journey game is now a cockpit flight simulator (`games/journey.html`): three flights (Dunedin to Auckland, Auckland to Hong Kong, Hong Kong to Madrid), throttle, rotate and pull up, cruise with stars and clouds, sky colour from the real local time at the plane (day, dusk, night), miles-to-go countdown, descent and landing over the destination's aerial photo. No crashes. Only the take-off view was seen on screen; cruise, descent and landing were NOT played (the test browser runs games too slowly).
+
+## Feedback batch (added 2026-11-29)
+- Quiz tiles use recognisable place photos (not Spanish flags) and a place theme, so each tile has the right mini flag. Games tile for the Spain game uses the map.
+- New place pages `places/dunedin` and `places/auckland` (photos with place "dunedin" / "auckland": airport from the sky, Baldwin Street, station, castle, penguin, Sky Tower, Harbour Bridge, terminal). Both are listed on `places/`.
+- Plan page: trip missions moved to the bottom with a jump button at the top; the flights block is "Flights, buses, taxis and trains" with a separate `ground` list per group in trip.json (taxi from Sawyers Bay, airport hotel shuttle, Hong Kong airport transfers, Madrid pick-up). Never put ground legs in `legs` (page code reads legs by position).
+- Pop-up quizzes (learn cards) are centred, animated, with a 60 s speed timer: +3 XP in the first 20 s, +2 until 40 s, then +1. Confetti is now a real canvas burst (`celebrate()` in kit.js).
+- Learn cards show one bullet and an "unveil" button (curious wording, five variants); the rest, the fact and "Answer to collect" appear after unveiling.

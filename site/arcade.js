@@ -2,7 +2,7 @@
    - game state lives in the game; this file only gives: a responsive canvas, a fixed-step loop that pauses when the tab is hidden,
      particles and floating text, a gentle screen shake (off with Reduce motion), cached images, an avatar and an avatar picker.
    - Safety: nothing flashes; effects fade slowly; reduced motion removes shake and slows everything. No sound. */
-import { pk, T, esc } from "./kit.js?v=11";
+import { pk, T, esc } from "./kit.js?v=12";
 
 export const reduced = () => document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IMGS = new Map();

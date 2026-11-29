@@ -303,7 +303,7 @@
   {
    "id": "dud",
    "file": "photos/dud.jpg",
-   "place": "air",
+   "place": "dunedin",
    "name": "Dunedin Airport",
    "name_es": "Aeropuerto de Dunedin",
    "caption": "An Air New Zealand plane at Dunedin Airport.",
@@ -315,7 +315,7 @@
   {
    "id": "akl",
    "file": "photos/akl.jpg",
-   "place": "air",
+   "place": "auckland",
    "name": "Auckland Airport, Domestic terminal",
    "name_es": "Aeropuerto de Auckland, terminal Doméstica",
    "caption": "The Domestic terminal is where our first flight lands.",
@@ -1023,7 +1023,7 @@
   {
    "id": "wx-dud1",
    "file": "photos/wx-dud1.jpg",
-   "place": "wx",
+   "place": "dunedin",
    "name": "Dunedin Airport from the sky",
    "name_es": "El aeropuerto de Dunedin desde el cielo",
    "caption": "Dunedin Airport from the sky.",
@@ -1035,7 +1035,7 @@
   {
    "id": "wx-akl1",
    "file": "photos/wx-akl1.jpg",
-   "place": "wx",
+   "place": "auckland",
    "name": "Auckland Airport from the sky",
    "name_es": "El aeropuerto de Auckland desde el cielo",
    "caption": "Auckland Airport from the sky.",
@@ -1047,7 +1047,7 @@
   {
    "id": "wx-akl2",
    "file": "photos/wx-akl2.jpg",
-   "place": "wx",
+   "place": "auckland",
    "name": "Auckland Airport from the sky",
    "name_es": "El aeropuerto de Auckland desde el cielo",
    "caption": "Auckland Airport from the sky.",
@@ -1083,7 +1083,7 @@
   {
    "id": "wx-dud2",
    "file": "photos/wx-dud2.jpg",
-   "place": "wx",
+   "place": "dunedin",
    "name": "Dunedin Airport from the sky",
    "name_es": "El aeropuerto de Dunedin desde el cielo",
    "caption": "Dunedin Airport from the sky.",
@@ -1095,7 +1095,7 @@
   {
    "id": "wx-dud3",
    "file": "photos/wx-dud3.jpg",
-   "place": "wx",
+   "place": "dunedin",
    "name": "Dunedin Airport from the sky",
    "name_es": "El aeropuerto de Dunedin desde el cielo",
    "caption": "Dunedin Airport from the sky.",
@@ -1367,6 +1367,90 @@
    "author": "Friedrich Haag",
    "license": "CC BY-SA 4.0",
    "source": "https://commons.wikimedia.org/wiki/File:One_stands_out_002_2025_01_01.jpg"
+  },
+  {
+   "id": "akl-sky",
+   "file": "photos/akl-sky.jpg",
+   "place": "auckland",
+   "name": "Sky Tower, Auckland",
+   "name_es": "Sky Tower, Auckland",
+   "caption": "Sky Tower, Auckland.",
+   "caption_es": "Sky Tower, Auckland.",
+   "author": "Christian Mehlführer, User:Chmehl",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:AucklandPano_MC.jpg"
+  },
+  {
+   "id": "akl-bridge",
+   "file": "photos/akl-bridge.jpg",
+   "place": "auckland",
+   "name": "Auckland Harbour Bridge",
+   "name_es": "Puente del puerto de Auckland",
+   "caption": "Auckland Harbour Bridge.",
+   "caption_es": "Puente del puerto de Auckland.",
+   "author": "Ingolfson at English Wikipedia\n\n(Original text: Uploader.)",
+   "license": "Public domain",
+   "source": "https://commons.wikimedia.org/wiki/File:Auckland_Harbour_Bridge_Watchman.jpg"
+  },
+  {
+   "id": "akl-terminal",
+   "file": "photos/akl-terminal.jpg",
+   "place": "auckland",
+   "name": "Auckland Airport terminal",
+   "name_es": "Terminal del aeropuerto de Auckland",
+   "caption": "Auckland Airport terminal.",
+   "caption_es": "Terminal del aeropuerto de Auckland.",
+   "author": "No machine-readable author provided. Wangi assumed (based on copyright claims).",
+   "license": "CC BY 2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Auckland_airport_international_terminal.jpg"
+  },
+  {
+   "id": "dud-baldwin",
+   "file": "photos/dud-baldwin.jpg",
+   "place": "dunedin",
+   "name": "Baldwin Street, Dunedin",
+   "name_es": "Baldwin Street, Dunedin",
+   "caption": "Baldwin Street, Dunedin.",
+   "caption_es": "Baldwin Street, Dunedin.",
+   "author": "Mike Dickison",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Baldwin_St_Dunedin_MRD.jpg"
+  },
+  {
+   "id": "dud-station",
+   "file": "photos/dud-station.jpg",
+   "place": "dunedin",
+   "name": "Dunedin Railway Station",
+   "name_es": "Estación de tren de Dunedin",
+   "caption": "Dunedin Railway Station.",
+   "caption_es": "Estación de tren de Dunedin.",
+   "author": "W. Bulach",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:00_1513_Dunedin_(New_Zealand)_-_Railway_Station.jpg"
+  },
+  {
+   "id": "dud-larnach",
+   "file": "photos/dud-larnach.jpg",
+   "place": "dunedin",
+   "name": "Larnach Castle, Dunedin",
+   "name_es": "Castillo de Larnach, Dunedin",
+   "caption": "Larnach Castle, Dunedin.",
+   "caption_es": "Castillo de Larnach, Dunedin.",
+   "author": "Diego Delso",
+   "license": "CC BY-SA 3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Larnach_Castle,_Dunedin,_New_Zealand.jpg"
+  },
+  {
+   "id": "dud-penguin",
+   "file": "photos/dud-penguin.jpg",
+   "place": "dunedin",
+   "name": "A yellow-eyed penguin near Dunedin",
+   "name_es": "Un pingüino de ojos amarillos cerca de Dunedin",
+   "caption": "A yellow-eyed penguin near Dunedin.",
+   "caption_es": "Un pingüino de ojos amarillos cerca de Dunedin.",
+   "author": "Andy Witchger",
+   "license": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Yellow-eyed_penguin_-_otago_peninsula_-_dunedin_-_new_zealand_-_endangered_species_(45162019734).jpg"
   }
  ]
 }

@@ -1,4 +1,4 @@
-import { T, esc, ROOT } from "../../site/kit.js?v=11";
+import { T, esc, ROOT } from "../../site/kit.js?v=12";
 import { subnav } from "../../site/planlib.js?v=3";
 import { renderMoney } from "../../site/money.js?v=2";
 document.getElementById("subnav").innerHTML = subnav("ontrip");

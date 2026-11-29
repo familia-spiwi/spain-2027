@@ -6,8 +6,8 @@
    "title_es": "Cuestionario de banderas",
    "intro": "Which place has this flag?",
    "intro_es": "¿Qué lugar tiene esta bandera?",
-   "theme": "trip",
-   "thumb": "flags/es.png",
+   "theme": "nz",
+   "thumb": "flags/nz.png",
    "draw": 6,
    "questions": [
     {
@@ -129,7 +129,7 @@
    "intro": "Country, comunidad, province, city.",
    "intro_es": "País, comunidad, provincia, ciudad.",
    "theme": "spain",
-   "thumb": "flags/es.png",
+   "thumb": "photos/map-spain.jpg",
    "questions": [
     {
      "q": "Spain is split into big regions called…",
@@ -243,7 +243,7 @@
    "id": "airports",
    "title": "Airport explorers",
    "title_es": "Exploradores de aeropuertos",
-   "theme": "nz",
+   "theme": "hk",
    "intro": "Dunedin, Auckland, Hong Kong and Madrid airports.",
    "intro_es": "Los aeropuertos de Dunedin, Auckland, Hong Kong y Madrid.",
    "questions": [
@@ -379,7 +379,7 @@
    "id": "history",
    "title": "Time machine quiz",
    "title_es": "Cuestionario máquina del tiempo",
-   "theme": "trip",
+   "theme": "hk",
    "intro": "Hong Kong, Madrid and Vitoria long ago.",
    "intro_es": "Hong Kong, Madrid y Vitoria hace mucho tiempo.",
    "questions": [
@@ -504,7 +504,7 @@
      "img": "photos/mad-bear.jpg"
     }
    ],
-   "thumb": "photos/hk-taio.jpg",
+   "thumb": "photos/hk-peaktram.jpg",
    "lvl": 3,
    "subject": "history"
   },
@@ -516,7 +516,7 @@
    "intro_es": "Mira la foto y elige el nombre correcto.",
    "theme": "hk",
    "draw": 8,
-   "thumb": "photos/hk-peak.jpg",
+   "thumb": "photos/hk-skyline.jpg",
    "questions": [
     {
      "img": "photos/hk-harbour.jpg",
@@ -1087,7 +1087,7 @@
    "intro": "Dim sum, egg tarts and milk tea!",
    "intro_es": "¡Dim sum, tartas de huevo y té con leche!",
    "theme": "hk",
-   "thumb": "photos/hk-eggtart.jpg",
+   "thumb": "photos/hk-dimsum.jpg",
    "draw": 6,
    "questions": [
     {
@@ -1349,7 +1349,7 @@
     }
    ],
    "theme": "hk",
-   "thumb": "photos/hk-skyline.jpg",
+   "thumb": "photos/hk-harbour.jpg",
    "lvl": 2,
    "subject": "geography"
   },
@@ -1464,7 +1464,7 @@
     }
    ],
    "theme": "hk",
-   "thumb": "photos/hk-tram.jpg",
+   "thumb": "photos/hk-ngong.jpg",
    "lvl": 2,
    "subject": "geography"
   },
@@ -1827,7 +1827,7 @@
     }
    ],
    "theme": "spain",
-   "thumb": "photos/mad-alvia.jpg",
+   "thumb": "photos/mad-alsa.jpg",
    "lvl": 2,
    "subject": "science"
   },
@@ -1954,7 +1954,7 @@
    "intro_es": "Mira la foto y elige el nombre correcto.",
    "theme": "vitoria",
    "draw": 8,
-   "thumb": "photos/vi-wall.jpg",
+   "thumb": "photos/vi-anillo.jpg",
    "questions": [
     {
      "img": "photos/vi-virgen.jpg",
@@ -2130,7 +2130,7 @@
    "intro_es": "Mira la foto y elige el nombre correcto.",
    "theme": "madrid",
    "draw": 8,
-   "thumb": "photos/mad-palace.jpg",
+   "thumb": "photos/mad-bear.jpg",
    "questions": [
     {
      "img": "photos/mad.jpg",
@@ -2268,8 +2268,8 @@
    "title_es": "Buenos modales en Hong Kong",
    "intro": "Things a visitor from New Zealand or Spain might not know.",
    "intro_es": "Cosas que un visitante de Nueva Zelanda o España quizá no sepa.",
-   "theme": "trip",
-   "thumb": "flags/hk.png",
+   "theme": "hk",
+   "thumb": "photos/hk-tram.jpg",
    "questions": [
     {
      "t": "order",
@@ -2392,8 +2392,8 @@
    "title_es": "Matemáticas del viaje",
    "intro": "Use numbers like a real traveller.",
    "intro_es": "Usa los números como un viajero de verdad.",
-   "theme": "trip",
-   "thumb": "flags/es.png",
+   "theme": "hk",
+   "thumb": "photos/hk-eggtart.jpg",
    "questions": [
     {
      "t": "type",
@@ -2491,8 +2491,8 @@
    "title_es": "Ciencia: sol, estaciones y cielo",
    "intro": "Why it is day here and night there.",
    "intro_es": "Por qué aquí es de día y allí de noche.",
-   "theme": "trip",
-   "thumb": "flags/nz.png",
+   "theme": "nz",
+   "thumb": "photos/wx-akl1.jpg",
    "questions": [
     {
      "t": "order",
@@ -2594,8 +2594,8 @@
    "title_es": "Cómo se gobierna Nueva Zelanda",
    "intro": "Capital, parliament, language and a famous promise.",
    "intro_es": "Capital, parlamento, idioma y una promesa famosa.",
-   "theme": "trip",
-   "thumb": "flags/nz.png",
+   "theme": "nz",
+   "thumb": "photos/p-beehive.jpg",
    "lvl": 2,
    "subject": "politics",
    "questions": [
@@ -2696,8 +2696,8 @@
    "title_es": "Cómo se gobierna Hong Kong",
    "intro": "From a British colony to a special region of China.",
    "intro_es": "De colonia británica a región especial de China.",
-   "theme": "trip",
-   "thumb": "flags/hk.png",
+   "theme": "hk",
+   "thumb": "photos/p-legco.jpg",
    "lvl": 3,
    "subject": "politics",
    "questions": [
@@ -2792,8 +2792,8 @@
    "title_es": "Cómo se gobierna España",
    "intro": "King, parliament, regions and the euro.",
    "intro_es": "Rey, parlamento, regiones y el euro.",
-   "theme": "trip",
-   "thumb": "flags/es.png",
+   "theme": "spain",
+   "thumb": "photos/p-cortes.jpg",
    "lvl": 3,
    "subject": "politics",
    "questions": [
@@ -2896,8 +2896,8 @@
    "title_es": "El País Vasco",
    "intro": "Vitoria's region, its language and its three provinces.",
    "intro_es": "La región de Vitoria, su lengua y sus tres provincias.",
-   "theme": "trip",
-   "thumb": "flags/basque.png",
+   "theme": "vitoria",
+   "thumb": "photos/vi-salburua.jpg",
    "lvl": 2,
    "subject": "geography",
    "questions": [
@@ -2973,8 +2973,8 @@
    "title_es": "Detective de aeropuertos",
    "intro": "Strange and true facts about our airports.",
    "intro_es": "Datos raros y ciertos de nuestros aeropuertos.",
-   "theme": "trip",
-   "thumb": "photos/hkg.jpg",
+   "theme": "nz",
+   "thumb": "photos/wx-dud1.jpg",
    "lvl": 2,
    "subject": "history",
    "questions": [
@@ -3099,7 +3099,7 @@
    "title_es": "Grandes celebraciones",
    "intro": "Festivals in the places we visit.",
    "intro_es": "Fiestas de los lugares que visitamos.",
-   "theme": "trip",
+   "theme": "hk",
    "thumb": "photos/hk-lantern.jpg",
    "lvl": 2,
    "subject": "culture",
@@ -3200,7 +3200,7 @@
    "title_es": "El clima de los lugares",
    "intro": "Hot, wet, dry, green: what weather to expect.",
    "intro_es": "Calor, lluvia, sequedad, verde: qué tiempo esperar.",
-   "theme": "trip",
+   "theme": "vitoria",
    "thumb": "photos/wx-vit2.jpg",
    "lvl": 2,
    "subject": "science",
@@ -3309,7 +3309,7 @@
    "title_es": "Competencia digital",
    "intro": "Be smart and safe online while we travel.",
    "intro_es": "Usa internet con cabeza y seguridad mientras viajamos.",
-   "theme": "trip",
+   "theme": "hk",
    "thumb": "photos/hk-mtr.jpg",
    "lvl": 2,
    "subject": "computing",
@@ -3429,8 +3429,8 @@
    "title_es": "Inglés y español",
    "intro": "Words for the journey in both languages.",
    "intro_es": "Palabras del viaje en los dos idiomas.",
-   "theme": "trip",
-   "thumb": "flags/es.png",
+   "theme": "spain",
+   "thumb": "photos/sp-churros.jpg",
    "lvl": 1,
    "subject": "languages",
    "questions": [
@@ -3524,7 +3524,7 @@
    "title_es": "Matemáticas del viaje",
    "intro": "Add, subtract, multiply and tell the time.",
    "intro_es": "Suma, resta, multiplica y di la hora.",
-   "theme": "trip",
+   "theme": "hk",
    "thumb": "photos/hk-plane.jpg",
    "lvl": 2,
    "subject": "maths",
@@ -3634,8 +3634,8 @@
    "title_es": "Tres formas de gobernar un lugar",
    "intro": "Compare New Zealand, Spain and Hong Kong.",
    "intro_es": "Compara Nueva Zelanda, España y Hong Kong.",
-   "theme": "trip",
-   "thumb": "flags/es.png",
+   "theme": "spain",
+   "thumb": "photos/p-felipe.jpg",
    "lvl": 3,
    "subject": "politics",
    "questions": [
@@ -3745,8 +3745,8 @@
    "title_es": "Años que cambiaron lugares",
    "intro": "Write the year or put the events in order.",
    "intro_es": "Escribe el año o ordena los sucesos.",
-   "theme": "trip",
-   "thumb": "photos/hk-peaktram.jpg",
+   "theme": "hk",
+   "thumb": "photos/hk-tram.jpg",
    "lvl": 3,
    "subject": "history",
    "questions": [
@@ -3827,8 +3827,8 @@
    "title_es": "Reto de geografía",
    "intro": "Maps, regions and capitals.",
    "intro_es": "Mapas, regiones y capitales.",
-   "theme": "trip",
-   "thumb": "photos/wx-akl1.jpg",
+   "theme": "nz",
+   "thumb": "photos/akl-sky.jpg",
    "lvl": 3,
    "subject": "geography",
    "questions": [

@@ -616,3 +616,16 @@ html[data-reduced-motion="on"] .photo-cover { transition: none; }
 .mystery__q { margin-block: var(--sp-3); }
 
 .cur-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--sp-4); } .cur-panel { margin-top: var(--sp-2); } .cur-panel img { width: 100%; max-height: 13rem; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 10px 18px -10px rgb(20 33 61 / .5); }
+
+/* centred pop-up quizzes with a speed timer */
+dialog.qdlg[open], dialog.lightbox[open] { position: fixed; inset: 0; margin: auto; max-height: 92vh; overflow: auto; animation: popin .35s cubic-bezier(.2, 1.2, .3, 1) both; }
+dialog.qdlg { width: min(36rem, 94vw); border: 4px solid #fca311; border-radius: 22px; padding: var(--sp-5); box-shadow: 0 40px 80px -20px rgb(0 0 0 / .6); }
+dialog::backdrop { background: rgb(20 33 61 / .62); backdrop-filter: blur(3px); }
+@keyframes popin { from { opacity: 0; transform: scale(.82) translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none !important; } } html[data-reduced-motion="on"] dialog[open] { animation: none !important; }
+.qtimer { height: .7rem; background: #e3e7ee; border-radius: 99px; overflow: hidden; margin-bottom: .4rem; } .qtimer i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #43a047, #fdd835, #fb8c00); transition: width .25s linear; } .qxp { font-weight: 700; margin: 0 0 var(--sp-2); }
+.learn-more { margin-top: var(--sp-2); } .mission-jump { margin-block: var(--sp-3); }
+/* wide plan blocks */
+#groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr)); }
+#groups .plan-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--sp-3); align-content: start; } #groups .plan-card > h3, #groups .plan-card > p { grid-column: 1 / -1; }
+.ground-h { grid-column: 1 / -1; margin: var(--sp-3) 0 0; }

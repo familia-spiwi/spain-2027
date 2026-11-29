@@ -1,7 +1,7 @@
 /* Explore the Earth: a turnable globe with the real 23.4 degree tilt. Slide through the year to see why Dunedin, Hong Kong, Madrid and Vitoria
    have different seasons, day lengths and sun heights. Pure Canvas 2D (each pixel of the sphere is looked up in a NASA picture of Earth).
    Nothing flashes; spinning is off by default and is slow. */
-import { T, esc, es, ROOT, photos, photoSrc } from "./kit.js?v=13";
+import { T, esc, es, ROOT, photos, photoSrc } from "./kit.js?v=14";
 
 const PLACES = [
   { n: "Dunedin", ne: "Dunedin", lat: -45.87, lon: 170.5, c: "#ff8a00" }, { n: "Hong Kong", ne: "Hong Kong", lat: 22.32, lon: 114.17, c: "#ff3b30" },

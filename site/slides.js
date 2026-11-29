@@ -1,6 +1,6 @@
 /* Home hero slideshow: about 32 photos (Hong Kong icons, our airlines) in a different random order every visit.
    Slow cross-fade every 7 seconds, one gentle zoom per photo. Nothing flashes. Static with Reduce motion. */
-import { photos, photoSrc, txt, esc, shuffle } from "./kit.js?v=13";
+import { photos, photoSrc, txt, esc, shuffle } from "./kit.js?v=14";
 const IDS = ["hk-harbour", "hk-skyline", "nz787", "hk-peak", "hk-buddha", "cx350", "hk-ferry", "hk-ferry2", "hk-tram", "hk-peaktram", "hk-lights", "hk-ngong", "hk-temple", "hk-taio", "hk-plane",
   "hk-junk", "hk-neon", "hk-disney", "hk-oceanpark", "hk-lantern", "hk-bruce", "hk-market", "wx-hkg2", "hk-mtr", "t-kowloonpark", "t-nanlian", "t-walled", "hk-taxi", "hkg", "t-hkpark", "hk-dimsum", "t-goldfish"];
 const reduced = () => document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;

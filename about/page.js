@@ -1,4 +1,4 @@
-import { T, esc, openReset, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=13";
+import { T, esc, openReset, openTransfer, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=14";
 
 const p = progress(), L = levelInfo(p.xp);
 const done = Object.entries(p.done);
@@ -35,4 +35,6 @@ document.getElementById("aboutRoot").innerHTML = `
 <li>${T("Updated plans: train tickets, activities and where everyone stays.", "Planes actualizados: billetes de tren, actividades y dónde se queda cada uno.")}</li></ul>
 <p><a href="../credits/">${T("Photo and flag credits", "Créditos de fotos y banderas")}</a></p></section>`;
 document.getElementById("aboutRoot").insertAdjacentHTML("beforeend", `<section class="block"><h2>${T("Start again", "Empezar de nuevo")}</h2><p>${T("Clear the games, XP, badges and cards for the current player.", "Borra los juegos, el XP, las insignias y las tarjetas del jugador actual.")}</p><p><button class="btn btn--ghost" type="button" id="resetBtn">${T("Reset progress", "Reiniciar progreso")}</button></p></section>`);
+document.getElementById("aboutRoot").insertAdjacentHTML("beforeend", `<section class="block"><h2>💾 ${T("Move progress to another device", "Pasar el progreso a otro dispositivo")}</h2><p>${T("Playing on a tablet and then on the computer? Download your progress as a file, send it to yourself, and load it on the other device.", "¿Juegas en la tablet y luego en el ordenador? Descarga tu progreso como archivo, envíatelo y cárgalo en el otro dispositivo.")}</p><p><button class="btn" type="button" id="xferBtn">${T("Download or load progress", "Descargar o cargar progreso")}</button></p></section>`);
+document.getElementById("xferBtn").addEventListener("click", openTransfer);
 document.getElementById("resetBtn").addEventListener("click", openReset);

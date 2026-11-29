@@ -1,5 +1,5 @@
 /* Small interactive widgets used on several pages: world clock slider and "what to pack" slider. */
-import { T, es, esc } from "./kit.js?v=13";
+import { T, es, esc } from "./kit.js?v=14";
 const PL = { dud: ["Dunedin", 12, -45.9, 11, 4.3, 0], akl: ["Auckland", 12, -36.9, 15.5, 4.5, 0], hk: ["Hong Kong", 8, 22.3, 23.5, 7.5, 1], mad: ["Madrid", 2, 40.4, 15.5, 9.7, 1], vit: ["Vitoria-Gasteiz", 2, 42.8, 12, 6.5, 1] };
 const MON = es ? ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const SUN = `<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="#f5a700"/><g stroke="#f5a700" stroke-width="3" stroke-linecap="round"><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2"/></g></svg>`;

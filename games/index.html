@@ -72,7 +72,7 @@
   <section class="block" data-sim="boat"></section>
   </div></main>
 <script type="module">
-  import { progress, stars } from "../site/kit.js?v=13";
+  import { progress, stars } from "../site/kit.js?v=14";
   const p = progress();
   document.querySelectorAll(".tile__stars").forEach(el => { const s = p.done[el.dataset.game] || 0; el.innerHTML = s ? stars(s) : ""; });
 </script>

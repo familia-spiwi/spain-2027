@@ -143,7 +143,8 @@ export function openPlayers() {
   d.innerHTML = `<h2>${T("Who is playing?", "¿Quién juega?")}</h2><p class="muted">${T("Each player keeps their own XP, level, badges, cards and streak on this device.", "Cada jugador guarda sus propios XP, nivel, insignias, tarjetas y racha en este dispositivo.")}</p>
     <div class="player-list">${players().map(p => `<div class="player-row"><button class="opt ${p.id === cur ? "is-right" : ""}" type="button" data-id="${esc(p.id)}">${esc(p.name)} <small>${xpOf(p.id)} XP</small></button><button class="btn btn--ghost player-edit" type="button" data-rename="${esc(p.id)}">${T("Rename", "Cambiar nombre")}</button><button class="btn btn--ghost player-edit" type="button" data-remove="${esc(p.id)}">${T("Remove", "Quitar")}</button></div>`).join("")}</div>
     <form class="player-add"><label>${T("Add a player", "Añadir un jugador")}<input name="n" maxlength="20" required autocomplete="off"></label><button class="btn" type="submit">${T("Add", "Añadir")}</button></form>
-    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button> <button class="btn btn--ghost" type="button" data-reset>${T("Reset my progress", "Reiniciar mi progreso")}</button></p>`;
+    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button> <button class="btn btn--ghost" type="button" data-reset>${T("Reset my progress", "Reiniciar mi progreso")}</button> <button class="btn btn--ghost" type="button" data-transfer>${T("Move to another device", "Pasar a otro dispositivo")}</button></p>`;
+  d.querySelector("[data-transfer]").addEventListener("click", () => { d.close(); openTransfer(); });
   d.querySelector("[data-reset]").addEventListener("click", () => { d.close(); openReset(); });
   const pickPlayer = id => { localStorage.setItem(CUR_KEY, id); localStorage.setItem("spain27-player-chosen", "1"); location.reload(); };
   d.querySelectorAll(".player-row .opt").forEach(b => b.addEventListener("click", () => pickPlayer(b.dataset.id)));
@@ -232,6 +233,37 @@ try {
 } catch {}
 
 /* ---------- reset progress: warning, then a multiplication to prove a grown-up means it ---------- */
+/* Move progress between devices: download a small file, then load it on the other device. Only this site's keys; no personal data beyond player names. */
+const mine = k => /^(spain27|dl)-/.test(k) || k.startsWith("spain27");
+export function openTransfer() {
+  let d = document.getElementById("transfer-dlg");
+  if (!d) { d = document.createElement("dialog"); d.id = "transfer-dlg"; d.className = "lightbox"; document.body.appendChild(d); d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest("[data-close]")) d.close(); }); }
+  d.innerHTML = `<h2>${T("Move progress to another device", "Pasar el progreso a otro dispositivo")}</h2>
+    <p>${T("1. On the device with the progress, press Download. A small file goes to the Downloads folder. 2. Send it to yourself (email, a messaging app, a USB stick). 3. On the other device, press Choose file and pick it.", "1. En el dispositivo con el progreso, pulsa Descargar. Un archivo pequeño va a la carpeta de Descargas. 2. Envíatelo (correo, mensajería, memoria USB). 3. En el otro dispositivo, pulsa Elegir archivo y selecciónalo.")}</p>
+    <p><button class="btn" type="button" data-dl>${T("Download my progress", "Descargar mi progreso")}</button></p>
+    <hr class="rule"><p class="muted">${T("Loading a file replaces the progress on THIS device (all players, XP, badges, cards, language).", "Cargar un archivo reemplaza el progreso de ESTE dispositivo (todos los jugadores, XP, insignias, tarjetas, idioma).")}</p>
+    <p><label class="btn btn--ghost" style="cursor:pointer">${T("Choose file", "Elegir archivo")}<input type="file" accept=".json,application/json" data-file hidden></label></p><p data-msg role="status"></p>
+    <p><button class="btn btn--ghost" type="button" data-close>${T("Close", "Cerrar")}</button></p>`;
+  const msg = d.querySelector("[data-msg]");
+  d.querySelector("[data-dl]").addEventListener("click", () => {
+    const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }
+    const blob = new Blob([JSON.stringify({ app: "spain-2027", version: 1, saved: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "spain-2027-progress-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    msg.textContent = T("Done! Look in your Downloads folder.", "¡Listo! Mira en tu carpeta de Descargas.");
+  });
+  d.querySelector("[data-file]").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text()); if (j.app !== "spain-2027" || !j.data) throw 0;
+      if (!confirm(T("Replace the progress on this device with the file?", "¿Reemplazar el progreso de este dispositivo con el archivo?"))) return;
+      const del = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) del.push(k); } del.forEach(k => localStorage.removeItem(k));
+      Object.entries(j.data).forEach(([k, v]) => { if (mine(k) && typeof v === "string") localStorage.setItem(k, v); });
+      msg.textContent = T("Progress loaded! Reloading...", "¡Progreso cargado! Recargando..."); setTimeout(() => location.reload(), 800);
+    } catch { msg.textContent = T("That file is not a Spain 2027 progress file.", "Ese archivo no es un archivo de progreso de Spain 2027."); }
+  });
+  d.showModal();
+}
+
 export function openReset() {
   const who = playerName(), a = 6 + Math.floor(Math.random() * 7), b = 3 + Math.floor(Math.random() * 7);
   let d = document.getElementById("reset-dlg"); if (d) d.remove();

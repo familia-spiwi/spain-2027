@@ -168,5 +168,29 @@ function wingSim(el) {
 }
 
 const SIMS = { moon: moonOrbit, fly: flySim, wing: wingSim, daynight: dayNight, boat, tram, climate, sun: sunAngle, daylight: panelSim("daylight"), moonphases: panelSim("moon"), flightlab: panelSim("flight"), energy: panelSim("sound") };
-export function mountSims(root = document) { root.querySelectorAll("[data-sim]").forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; const f = SIMS[el.dataset.sim]; if (!f) return; if (!el.id) el.id = "sim-" + el.dataset.sim; if (location.hash === "#" + el.id) { f(el); el.classList.add("is-target"); setTimeout(() => el.scrollIntoView({ block: "center" }), 600); return; } try { const kk = "spain27-seen", pkv = () => localStorage.getItem("spain27-player") || "leo", key = pkv() === "leo" ? kk : kk + ":" + pkv(); const sn = JSON.parse(localStorage.getItem(key) || "{}"); sn.sims = 1; localStorage.setItem(key, JSON.stringify(sn)); } catch {} const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f(el); } }, { rootMargin: "300px" }); io.observe(el); }); }
-export { SIMS };
+
+/* Put simulations between the sections of a page (not all at the bottom). A placeholder with data-after="#id" goes right after the section holding that element; the rest are spread evenly between the content sections. */
+let placed = false, runs = 0;
+function interleave() {
+  const main = document.querySelector("main .shell") || document.querySelector("main"); if (!main) return;
+  const holder = main.querySelector("#topics") && main.querySelector("#topics > section") ? null : null;
+  const rows = [main, main.querySelector("#topics"), main.querySelector("#root")].filter(Boolean);
+  const topOf = el => { for (let e = el; e && e !== document.body; e = e.parentElement) if (rows.includes(e.parentElement)) return e; return null; };
+  const sims = [...main.querySelectorAll("[data-sim]")].filter(s => rows.includes(s.parentElement) && s.tagName === "SECTION" && !s.dataset.placed);
+  if (!sims.length) return;
+  const isContent = el => el.tagName === "SECTION" && !el.hasAttribute("data-sim") && !el.hidden && !el.classList.contains("growing") && !el.classList.contains("trip-hero") && !el.classList.contains("growing");
+  let anchors = [...main.children, ...(main.querySelector("#topics") ? [...main.querySelector("#topics").children] : []), ...(main.querySelector("#root") ? [...main.querySelector("#root").children] : [])].filter(isContent).filter(el => el.querySelector("h2, h3, .photo-grid, .grid-tiles, #list"));
+  const even = [], pinned = [];
+  sims.forEach(s => { const t = s.dataset.after && main.querySelector(s.dataset.after); const a = t && topOf(t); (a ? pinned : even).push([s, a]); });
+  pinned.forEach(([s, a]) => { a.after(s); s.dataset.placed = "1"; });
+  const pool = anchors.filter(a => !pinned.some(([s]) => s === a));
+  const cand = pool.length > 6 ? pool.slice(1, -1) : pool.slice(0, -1);
+  if (cand.length >= 1 && even.length) even.forEach(([s], j) => { const k = Math.min(cand.length - 1, Math.floor((j + 0.5) * cand.length / even.length)); const a = cand[k]; let ref = a; while (ref.nextElementSibling && ref.nextElementSibling.hasAttribute("data-placed")) ref = ref.nextElementSibling; ref.after(s); s.dataset.placed = "1"; });
+}
+function scheduleInterleave() {
+  if (placed || runs++ > 6) return; placed = true; let n = 0, last = -1, stable = 0;
+  const tick = () => { const c = document.querySelectorAll("main section").length + document.querySelectorAll("main .card").length; if (c === last) stable++; else { stable = 0; last = c; } if (stable >= 2 || ++n > 12) { try { interleave(); } catch (e) { console.warn(e); } placed = false; if (document.querySelector("main [data-sim]:not([data-placed])")) setTimeout(scheduleInterleave, 1200); return; } setTimeout(tick, 400); };
+  setTimeout(tick, 400);
+}
+export function mountSims(root = document) { scheduleInterleave(); root.querySelectorAll("[data-sim]").forEach(el => { if (el.dataset.mounted) return; el.dataset.mounted = "1"; const f = SIMS[el.dataset.sim]; if (!f) return; if (!el.id) el.id = "sim-" + el.dataset.sim; if (location.hash === "#" + el.id) { f(el); el.classList.add("is-target"); setTimeout(() => el.scrollIntoView({ block: "center" }), 600); return; } try { const kk = "spain27-seen", pkv = () => localStorage.getItem("spain27-player") || "leo", key = pkv() === "leo" ? kk : kk + ":" + pkv(); const sn = JSON.parse(localStorage.getItem(key) || "{}"); sn.sims = 1; localStorage.setItem(key, JSON.stringify(sn)); } catch {} const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { io.disconnect(); f(el); } }, { rootMargin: "300px" }); io.observe(el); }); }
+export { SIMS, interleave };

@@ -80,4 +80,5 @@ await import(`./kit.js?v=15`);
 import(`./motion.js?v=4`).catch(() => {});
 import(`./readaloud.js?v=2`).catch(() => {});
 import(`./decorate.js?v=2`).catch(() => {});
+import(`./links.js?v=1`).catch(() => {});
 document.dispatchEvent(new Event("shell-ready"));

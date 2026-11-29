@@ -61,7 +61,7 @@ draw();
 try { const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn["customs"] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); } catch {}
 
 root.insertAdjacentHTML("beforeend", `<section class="block" data-sim="moonphases"></section><section class="block" data-sim="daynight"></section>`);
-import("../site/sims.js?v=7").then(m => m.mountSims(root));
+import("../site/sims.js?v=11").then(m => m.mountSims(root));
 
 import("../site/mannersgame.js?v=1").then(m => m.renderManners(document.getElementById("manners")));
 

@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quizzes – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=67">
+<link rel="stylesheet" href="../site/site.css?v=68">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=20"></script>
+<script type="module" src="../site/shell.js?v=21"></script>
 </head>
 <body data-nav="quizzes">
 <main id="main"><div class="shell">
@@ -41,6 +41,6 @@
       <span class="tile__meta">${best[q.id] != null ? `<span class="star-on">${"★".repeat(best[q.id])}</span><span class="star-off">${"☆".repeat(3 - best[q.id])}</span>` : (es ? "Aún sin jugar" : "Not played yet")}</span></a>`).join("");
   document.getElementById("list").addEventListener("click", ev => { const t = ev.target.closest(".tile--locked"); if (!t) return; const n = +t.dataset.lvl; const a = 12 + Math.floor(Math.random() * 6), b2 = 6 + Math.floor(Math.random() * 4); const v = prompt(T(`Grown-up unlock for level ${n}: what is ${a} × ${b2}?`, `Desbloqueo para mayores del nivel ${n}: ¿cuánto es ${a} × ${b2}?`)); if (v !== null && +v === a * b2) { unl[n] = 1; localStorage.setItem(unlockedKey, JSON.stringify(unl)); location.reload(); } });
 </script>
-<script type="module">import("../site/sims.js?v=7").then(m => m.mountSims());</script>
+<script type="module">import("../site/sims.js?v=11").then(m => m.mountSims());</script>
 </body>
 </html>

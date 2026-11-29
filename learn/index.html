@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Learn – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=67">
+<link rel="stylesheet" href="../site/site.css?v=68">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=20"></script>
+<script type="module" src="../site/shell.js?v=21"></script>
 </head>
 <body data-nav="learn">
 <main id="main"><div class="shell">
@@ -26,8 +26,8 @@
   <div id="album" class="album"></div>
   <div id="topics"></div>
   <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
-<dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog><section class="block" data-sim="wing"></section><section class="block" data-sim="fly"></section>
-  <section class="block" data-sim="moon"></section>
+<dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog><section class="block" data-sim="wing" data-after="#g-airline"></section><section class="block" data-sim="fly" data-after="#g-airport"></section>
+  <section class="block" data-sim="moon" data-after="#g-skills"></section>
   </div></main>
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
@@ -42,7 +42,7 @@
   const UNV = [["Unveil more: there is a surprise inside!", "Descubre más: ¡hay una sorpresa dentro!"], ["What is the secret? Click to find out", "¿Cuál es el secreto? Pulsa para saberlo"], ["Want to know more? Unveil it!", "¿Quieres saber más? ¡Descúbrelo!"], ["Open the card: a surprising fact is hiding", "Abre la carta: se esconde un dato sorprendente"], ["Unveil the rest of the story", "Descubre el resto de la historia"]];
   root.addEventListener("click", ev => { const u = ev.target.closest(".unveil"); if (!u) return; const c = u.closest(".learn-card"); c.querySelector(".learn-more").hidden = false; u.hidden = true; const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn[c.id] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); });
   const speakers = [];
-  const ORDER = ["history", "spain", "airport", "airline", "train", "skills", "flags"]; root.innerHTML = [...L.groups].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(g => `<section class="block"><h2>${e(t(g, "title"))}</h2><div class="learn-grid">` +
+  const ORDER = ["history", "spain", "airport", "airline", "train", "skills", "flags"]; root.innerHTML = [...L.groups].sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)).map(g => `<section class="block" id="g-${g.id}"><h2>${e(t(g, "title"))}</h2><div class="learn-grid">` +
     L.topics.filter(x => x.group === g.id).map(x => {
       const ph = P.find(p => p.id === x.photo);
       const bl = t(x, "bullets");
@@ -103,6 +103,6 @@
   };
   new MutationObserver(drawAlbum).observe(document.getElementById("topics"), { childList: true, subtree: true, attributes: true }); drawAlbum();
 </script>
-<script type="module">import("../site/sims.js?v=7").then(m => m.mountSims());</script>
+<script type="module">import("../site/sims.js?v=11").then(m => m.mountSims());</script>
 </body>
 </html>

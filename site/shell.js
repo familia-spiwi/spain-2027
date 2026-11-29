@@ -45,7 +45,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <a class="skip-link" href="#main" data-lang="es" hidden>Ir al contenido</a>
 <header class="site-head">
   <div class="shell site-head__inner">
-    <a class="wordmark" href="${ROOT}">${MARK}<span class="wordmark__text">Spain&nbsp;2027</span></a>
+    <a class="wordmark" href="${ROOT}">${MARK}<span class="wordmark__text">Spain&nbsp;and&nbsp;HK&nbsp;2027</span></a>
     <nav class="site-nav" aria-label="Main">${links}<button class="site-nav__link site-nav__all" type="button" id="allsec" aria-haspopup="dialog"><span data-lang="en">All sections</span><span data-lang="es" hidden>Todo</span></button></nav>
   </div>
 </header>`);

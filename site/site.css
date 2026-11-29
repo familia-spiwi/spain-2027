@@ -730,3 +730,7 @@ html[data-tint="dark"] .mapprev { border-color: #3a4048; }
 [data-who] .chip { background: #14213d; color: #fff; border-color: #14213d; } [data-who] .chip--signal { color: #ffd166; }
 [data-who] .leg__code { color: #14213d; font-weight: 800; } .costs small, .hotel-card small { color: var(--ink-2); }
 html:not([data-tint="dark"]) { --ink-3: #566069; }
+
+/* button rows must use the full width, not the reading width of a paragraph */
+.cluster, p.cluster, .cluster-gap, .ai-pick, .seg, .subnav { max-width: none; }
+.wordmark__text { white-space: nowrap; }

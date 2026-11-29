@@ -54,4 +54,5 @@ document.body.insertAdjacentHTML("beforeend", `
 await import(`../engine/i18n.js${V}`);
 await import(`../engine/accessibility.js${V}`);
 await import(`./kit.js?v=9`);
+import(`./motion.js?v=3`).catch(() => {});
 document.dispatchEvent(new Event("shell-ready"));

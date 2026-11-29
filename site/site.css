@@ -523,3 +523,14 @@ html[data-reduced-motion="on"] .pts { animation-name: celfade; } html[data-reduc
 .boss { display: flex; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-3); } .boss__hp { width: 14rem; max-width: 60vw; height: .9rem; background: #ddd; border-radius: 99px; overflow: hidden; border: 2px solid #4a148c; } .boss__hp i { display: block; height: 100%; background: #c0392b; transition: width .5s; }
 .album { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-block: var(--sp-3); } .album .meter { flex: 1 1 10rem; }
 .tile--locked { opacity: .6; border-style: dashed; pointer-events: none; }
+
+/* ===== motion polish (site/motion.js): once-only, gentle, off with Reduce motion ===== */
+.motion-on .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
+.motion-on .rv.rv-in { opacity: 1; transform: none; }
+.zw { display: block; overflow: hidden; }
+.kb { transform: scale(1); transition: transform 7s cubic-bezier(.15, .6, .2, 1); will-change: transform; }
+.kb.kb-in { transform: scale(1.05); }
+@keyframes pagein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.motion-on main { animation: pagein .6s ease both; }
+@media (prefers-reduced-motion: reduce) { .motion-on .rv, .kb, .motion-on main { transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important; } }
+html[data-reduced-motion="on"] .rv, html[data-reduced-motion="on"] .kb, html[data-reduced-motion="on"] main { transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important; }

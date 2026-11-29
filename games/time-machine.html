@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Time machine – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=26">
+<link rel="stylesheet" href="../site/site.css?v=27">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -21,7 +21,9 @@
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-  import { award } from "../site/kit.js?v=9";
+  import { award, gameWin, gameMiss } from "../site/kit.js?v=9";
+  import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, padHTML, bindPad, dirOf } from "../site/arcade.js?v=1";
+  import { speak } from "../engine/accessibility.js?v=1";
   const es = getLang() === "es";
   const T = (en, esp) => es ? esp : en;
   const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);
@@ -36,47 +38,75 @@
   ];
   const stage = document.getElementById("stage");
   const ROUNDS = 8;
-  let round = 0, score = 0, pairs = [];
+  let pairs = [];
   function mkPairs() {
     const all = [];
     for (let i = 0; i < EV.length; i++) for (let j = i + 1; j < EV.length; j++) all.push([EV[i], EV[j]]);
     return shuffle(all).slice(0, ROUNDS).map(p => shuffle(p));
   }
-  const card = ev => { const ph = P.find(p => p.id === ev.photo); return `<button class="pick pick--labelled" type="button" data-year="${ev.year}" data-theme="${ev.theme}"><img src="../${ph.file}" alt=""><span class="pick__label">${e(ev.name)}</span></button>`; };
-  function start() { pairs = mkPairs(); round = 0; score = 0; show(); }
-  function show() {
+  /* TIME MACHINE FLIGHT: fly your time pod to the OLDER of two events and land on it. Format: flight / exploration. No lives, no sound, no flashing. */
+  function menu() {
     stopSpeaking();
-    if (round >= pairs.length) return end();
-    const [a, b] = pairs[round];
-    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${round + 1}/${pairs.length} · ${T("Stars", "Estrellas")}: ${score}</p>
-      <p class="quiz__q"><span>${T("Which is OLDER?", "¿Cuál es más ANTIGUO?")}</span><span id="tspk"></span></p>
-      <div class="pick-grid">${card(a)}${card(b)}</div><p class="quiz__fb" id="fb" hidden></p>`;
-    document.getElementById("tspk").append(speakerButton(() => T("Which is older? ", "¿Cuál es más antiguo? ") + a.name + ". " + T("Or", "O") + " " + b.name));
-    let tries = 0;
-    stage.querySelectorAll(".pick").forEach(btn => btn.addEventListener("click", () => {
-      const fb = document.getElementById("fb"); fb.hidden = false;
-      const older = Math.min(a.year, b.year);
-      if (+btn.dataset.year === older) {
-        btn.classList.add("is-right"); if (tries === 0) score++;
-        stage.querySelectorAll(".pick").forEach(x => x.disabled = true);
-        const o = a.year === older ? a : b, n = a.year === older ? b : a;
-        fb.innerHTML = `<strong>${T("Yes!", "¡Sí!")}</strong> ${e(o.name)}: <strong>${o.year}</strong>. ${e(n.name)}: <strong>${n.year}</strong>. ${T("That is", "Son")} ${n.year - o.year} ${T("years apart.", "años de diferencia.")}<span id="tsp"></span><br><button class="btn" id="nx">${T("Next →", "Siguiente →")}</button>`;
-        document.getElementById("tsp").append(speakerButton(() => o.line));
-        const nx = document.getElementById("nx"); nx.focus(); nx.onclick = () => { round++; show(); };
-      } else { tries++; btn.classList.add("is-wrong"); btn.disabled = true; fb.textContent = T("Nearly! The other one is older. Try again.", "¡Casi! El otro es más antiguo. Inténtalo otra vez."); }
-    }));
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${T("Time Machine Flight", "Vuelo en la máquina del tiempo")}</p><h2>${T("Fly to the OLDER event!", "¡Vuela al suceso más ANTIGUO!")}</h2>
+      <p class="lede">${T("Two events float in the time tunnel. Fly your pod to the one that happened FIRST, long ago, and press Land (or Space).", "Dos sucesos flotan en el túnel del tiempo. Vuela con tu cápsula al que pasó PRIMERO, hace mucho, y pulsa Aterrizar (o espacio).")}</p><div id="pick"></div>`;
+    const p2 = document.getElementById("pick");
+    pickAvatar(p2, () => { p2.innerHTML = `<p><button class="btn btn--lg" id="go">${T("Start the machine", "Arrancar la máquina")}</button></p>`; document.getElementById("go").onclick = run; });
   }
-  function end() {
-    award("time", score >= 7 ? 3 : score >= 4 ? 2 : 1);
-    const sorted = EV.slice().sort((x, y) => x.year - y.year);
-    stage.innerHTML = `<h2>${T(`You got ${score} of ${pairs.length} stars on the first try!`, `¡Has ganado ${score} de ${pairs.length} estrellas a la primera!`)}</h2>
-      <p class="stars" aria-hidden="true"><span class="star-on">${"★".repeat(score)}</span></p>
-      <h3>${T("The timeline, oldest to newest", "La línea del tiempo, de la más antigua a la más nueva")}</h3>
-      <ol class="timeline">${sorted.map(ev => `<li data-theme="${ev.theme}"><strong>${ev.year}</strong> ${e(ev.name)}</li>`).join("")}</ol>
-      <p><button class="btn btn--lg" id="again">${T("Play again", "Jugar otra vez")}</button></p>`;
-    document.getElementById("again").onclick = start;
+  async function run() {
+    pairs = mkPairs(); let round = 0, score = 0, tries = 0, locked = false, finished = false; const look = getLook();
+    const imgs = {}; await Promise.all(EV.map(async ev => { imgs[ev.photo] = await loadImg("../" + P.find(p => p.id === ev.photo).file); }));
+    stage.innerHTML = `<div class="arcade" id="host"></div>${controlsHTML(`<button class="btn btn--lg" id="land" type="button">${T("Land", "Aterrizar")}</button><span id="tspk"></span>`)}${padHTML()}
+      <p class="quiz__fb" id="fb" aria-live="polite">${T("Fly with the arrow keys or the buttons.", "Vuela con las flechas o los botones.")}</p>`;
+    const fb = document.getElementById("fb"), hold = bindPad();
+    const stars = Array.from({ length: 70 }, (_, i) => ({ x: (i * 137) % 960, y: (i * 89) % 540, s: 1 + (i % 3), v: 8 + (i % 4) * 6 }));
+    let me = { x: 480, y: 440, face: 1, mv: false }, slots;
+    const setRound = () => { const [a, b] = pairs[round]; slots = [{ ev: a, x: 230, y: 200 }, { ev: b, x: 730, y: 200 }]; me.x = 480; me.y = 440; tries = 0; locked = false;
+      document.getElementById("tspk").replaceChildren(speakerButton(() => T("Which is older? ", "¿Cuál es más antiguo? ") + a.name + ". " + T("Or", "O") + " " + b.name)); };
+    setRound();
+    const near = () => slots.find(s => Math.abs(me.x - s.x) < 120 && Math.abs(me.y - s.y) < 120);
+    const A = createArcade(document.getElementById("host"), {
+      update(dt) {
+        if (finished) return; const [dx, dy] = dirOf(A, hold), sp = reduced() ? 180 : 250, n = Math.hypot(dx, dy) || 1;
+        me.mv = !!(dx || dy); if (dx) me.face = dx; me.x = Math.max(40, Math.min(920, me.x + dx / n * sp * dt)); me.y = Math.max(110, Math.min(510, me.y + dy / n * sp * dt));
+        stars.forEach(s => { s.y += s.v * dt * (reduced() ? 0.4 : 1); if (s.y > 540) s.y = 0; });
+        if ((A.keys.has(" ") || A.keys.has("Enter")) && !A._sp) { A._sp = 1; land(); } if (!A.keys.has(" ") && !A.keys.has("Enter")) A._sp = 0;
+      },
+      draw(c) {
+        const g = c.createLinearGradient(0, 0, 0, 540); g.addColorStop(0, "#0b1030"); g.addColorStop(1, "#2b1a5a"); c.fillStyle = g; c.fillRect(0, 0, 960, 540);
+        c.fillStyle = "#fff"; stars.forEach(s => { c.globalAlpha = 0.5 + 0.1 * s.s; c.fillRect(s.x, s.y, s.s, s.s); }); c.globalAlpha = 1;
+        const nr = near();
+        slots.forEach(s => { const w = 250, h = 170, x = s.x - w / 2, y = s.y - h / 2; photoCard(c, imgs[s.ev.photo], x, y, w, h, nr === s ? "#fdd835" : "#fff");
+          c.fillStyle = "rgba(20,33,61,.88)"; rr(c, x, y + h - 38, w, 38, 8); c.fill(); c.fillStyle = "#fff"; c.font = "700 17px system-ui, sans-serif"; c.textAlign = "center"; const nm = s.ev.name; c.fillText(nm.length > 30 ? nm.slice(0, 29) + "…" : nm, s.x, y + h - 14); });
+        drawAvatar(c, me.x, me.y, 74, look, me.mv ? A.t : 0, me.face);
+        c.strokeStyle = "#7ec8ff"; c.lineWidth = 4; c.beginPath(); c.ellipse(me.x, me.y + 30, 44, 12, 0, 0, 7); c.stroke();
+        c.fillStyle = "#fff"; c.font = "800 26px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(T("Which is OLDER?", "¿Cuál es más ANTIGUO?"), 480, 46);
+        c.textAlign = "left"; c.font = "800 20px system-ui, sans-serif"; c.fillText(`${round + 1}/${pairs.length}  ${T("Stars", "Estrellas")}: ${score}`, 20, 30);
+      },
+      onPause(v) { document.getElementById("apause").textContent = v ? T("Play", "Seguir") : T("Pause", "Pausa"); }
+    });
+    A.cv.setAttribute("aria-label", T("Time machine flight game", "Juego de vuelo en la máquina del tiempo"));
+    function land() {
+      if (locked || A.paused || finished) return; const s = near(); if (!s) { fb.textContent = T("Fly closer to an event, then land.", "Acércate a un suceso y aterriza."); return; }
+      const [a, b] = pairs[round], older = Math.min(a.year, b.year);
+      if (s.ev.year === older) {
+        locked = true; if (tries === 0) score++; A.burst(s.x, s.y, "#fdd835"); gameWin(A.cv); const o = s.ev, n = o === a ? b : a;
+        fb.innerHTML = `<strong>${T("Yes!", "¡Sí!")}</strong> ${e(o.name)}: <strong>${o.year}</strong>. ${e(n.name)}: <strong>${n.year}</strong>. ${T("That is", "Son")} ${n.year - o.year} ${T("years apart.", "años de diferencia.")} ${e(o.line)}`; speak(o.line);
+        setTimeout(() => { round++; if (round >= pairs.length) { finished = true; return end(); } setRound(); }, 2600);
+      } else { tries++; gameMiss(); A.shake(); fb.textContent = T("Nearly! The other one is older. Fly there.", "¡Casi! El otro es más antiguo. Vuela hacia él."); }
+    }
+    document.getElementById("land").onclick = land; document.getElementById("apause").onclick = () => A.pause();
+    function end() {
+      A.stop(); award("time", score >= 7 ? 3 : score >= 4 ? 2 : 1);
+      const sorted = EV.slice().sort((x, y) => x.year - y.year);
+      stage.innerHTML = `<h2>${T(`You got ${score} of ${pairs.length} stars on the first try!`, `¡Has ganado ${score} de ${pairs.length} estrellas a la primera!`)}</h2>
+        <h3>${T("The timeline, oldest to newest", "La línea del tiempo, de la más antigua a la más nueva")}</h3>
+        <ol class="timeline">${sorted.map(ev => `<li data-theme="${ev.theme}"><strong>${ev.year}</strong> ${e(ev.name)}</li>`).join("")}</ol>
+        <p><button class="btn btn--lg" id="again">${T("Play again", "Jugar otra vez")}</button></p>`;
+      document.getElementById("again").onclick = run;
+    }
+    A.start();
   }
-  start();
+  menu();
 </script>
 </body>
 </html>

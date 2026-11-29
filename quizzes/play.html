@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quiz – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=26">
+<link rel="stylesheet" href="../site/site.css?v=27">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -85,6 +85,8 @@
     const opts = (q.t === "type" ? [] : text(q, "o").map((label, idx) => ({ label: String(label), right: idx === q.a })));
     const order = shuffle(opts);
     root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
+      <div class="boss" aria-label="${es ? "Jefe" : "Boss"}"><svg viewBox="0 0 80 60" width="64" height="48" aria-hidden="true"><ellipse cx="40" cy="36" rx="30" ry="20" fill="#7b3fa0"/><circle cx="30" cy="30" r="7" fill="#fff"/><circle cx="50" cy="30" r="7" fill="#fff"/><circle cx="32" cy="31" r="3" fill="#222"/><circle cx="52" cy="31" r="3" fill="#222"/><path d="M28 44q12 8 24 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M20 20l8 6M60 20l-8 6" stroke="#4a148c" stroke-width="4"/></svg>
+        <div><strong>${es ? "El Jefe del Olvido" : "The Forget-It Boss"}</strong><div class="boss__hp"><i style="width:${Math.max(0, 100 - score / qs.length * 100)}%"></i></div></div></div>
       <div class="quiz__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${i}"><i style="width:${i / qs.length * 100}%"></i></div>
       ${q.img ? `<img class="quiz__img" src="${ROOT}${q.img}" alt="" loading="eager">` : (quiz.thumb ? `<img class="quiz__img quiz__img--banner" src="${ROOT}${quiz.thumb}" alt="" loading="eager">` : "")}
       <div class="quiz__q"><span id="qtext">${text(q, "q")}</span><span id="spk"></span></div>
@@ -121,7 +123,7 @@
     best[quiz.id] = Math.max(best[quiz.id] || 0, stars);
     localStorage.setItem(pk("spain27-quiz-best"), JSON.stringify(best));
     award("quiz-" + quiz.id, stars);
-    const msg = es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`;
+    const msg = (es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`) + " " + (score === total ? (es ? "¡Jefe derrotado!" : "Boss defeated!") : (es ? "El jefe huyó herido: ¡inténtalo otra vez!" : "The boss ran away hurt: try again!"));
     root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
       <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${stars} / 3"><span class="star-on">${"★".repeat(stars)}</span><span class="star-off">${"☆".repeat(3 - stars)}</span></p>
       <p class="cluster"><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button>

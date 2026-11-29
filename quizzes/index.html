@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quizzes – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=26">
+<link rel="stylesheet" href="../site/site.css?v=27">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -22,12 +22,14 @@
 </div></main>
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
-  import { pk } from "../site/kit.js?v=9";
+  import { pk, isKid, T } from "../site/kit.js?v=9";
   const es = getLang() === "es";
   const { quizzes } = await fetch("../data/quizzes.json").then(r => r.json());
   const best = JSON.parse(localStorage.getItem(pk("spain27-quiz-best")) || "{}");
   const e = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("list").innerHTML = quizzes.map(q => `<a class="tile" data-theme="${q.theme}" href="./play.html?q=${q.id}">
+  const doneAt = n => quizzes.filter(q => (q.lvl || 2) === n && best[q.id] >= 1).length;
+  const open = n => !isKid() || n === 1 || doneAt(n - 1) >= 2;
+  document.getElementById("list").innerHTML = [...quizzes].sort((a, b) => (a.lvl || 2) - (b.lvl || 2)).map(q => !open(q.lvl || 2) ? `<div class="tile tile--locked" data-theme="${q.theme}"><span class="tile__title">${e(pl(q, "title"))}</span><span class="tile__meta">${T(`Level ${q.lvl}: finish 2 quizzes of level ${q.lvl - 1} to unlock`, `Nivel ${q.lvl}: termina 2 cuestionarios del nivel ${q.lvl - 1} para desbloquear`)}</span></div>` : `<a class="tile" data-theme="${q.theme}" href="./play.html?q=${q.id}"><span class="chip">${T("Level", "Nivel")} ${q.lvl || 2}</span>
       <img class="place-cover" src="../${q.thumb}" alt="" loading="lazy"><span class="tile__title">${e(pl(q, "title"))}</span>
       <span class="tile__meta">${e(pl(q, "intro"))}</span>
       <span class="tile__meta">${best[q.id] != null ? `<span class="star-on">${"★".repeat(best[q.id])}</span><span class="star-off">${"☆".repeat(3 - best[q.id])}</span>` : (es ? "Aún sin jugar" : "Not played yet")}</span></a>`).join("");

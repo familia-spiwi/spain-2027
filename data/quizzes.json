@@ -118,7 +118,8 @@
      "why": "The ikurriña: red with green and white crosses.",
      "why_es": "La ikurriña: roja con cruces verde y blanca."
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "spain-org",
@@ -233,7 +234,8 @@
      "why": "Like Russian dolls: country, comunidad, province, city.",
      "why_es": "Como muñecas rusas: país, comunidad, provincia, ciudad."
     }
-   ]
+   ],
+   "lvl": 3
   },
   {
    "id": "airports",
@@ -367,7 +369,8 @@
      "why_es": "14 horas y 30 minutos. ¡Tiempo para dormir y ver películas!"
     }
    ],
-   "thumb": "photos/hkg.jpg"
+   "thumb": "photos/hkg.jpg",
+   "lvl": 2
   },
   {
    "id": "history",
@@ -498,7 +501,8 @@
      "img": "photos/mad-bear.jpg"
     }
    ],
-   "thumb": "photos/hk-taio.jpg"
+   "thumb": "photos/hk-taio.jpg",
+   "lvl": 3
   },
   {
    "id": "spot-hk",
@@ -1068,7 +1072,8 @@
      "why": "Street markets sell fruit, fish and lots more.",
      "why_es": "Los mercados callejeros venden fruta, pescado y mucho más."
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "hk-food",
@@ -1224,7 +1229,8 @@
      "why": "A popular street snack on a stick.",
      "why_es": "Un aperitivo callejero popular, en palillo."
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "hk-where",
@@ -1337,7 +1343,8 @@
     }
    ],
    "theme": "hk",
-   "thumb": "photos/hk-skyline.jpg"
+   "thumb": "photos/hk-skyline.jpg",
+   "lvl": 2
   },
   {
    "id": "hk-explore",
@@ -1450,7 +1457,8 @@
     }
    ],
    "theme": "hk",
-   "thumb": "photos/hk-tram.jpg"
+   "thumb": "photos/hk-tram.jpg",
+   "lvl": 2
   },
   {
    "id": "airlines",
@@ -1563,7 +1571,8 @@
     }
    ],
    "theme": "nz",
-   "thumb": "photos/nz787.jpg"
+   "thumb": "photos/nz787.jpg",
+   "lvl": 2
   },
   {
    "id": "madrid",
@@ -1676,7 +1685,8 @@
     }
    ],
    "theme": "madrid",
-   "thumb": "photos/mad-plaza.jpg"
+   "thumb": "photos/mad-plaza.jpg",
+   "lvl": 2
   },
   {
    "id": "alvia",
@@ -1807,7 +1817,8 @@
     }
    ],
    "theme": "spain",
-   "thumb": "photos/mad-alvia.jpg"
+   "thumb": "photos/mad-alvia.jpg",
+   "lvl": 2
   },
   {
    "id": "vitoria",
@@ -1920,7 +1931,8 @@
     }
    ],
    "theme": "vitoria",
-   "thumb": "photos/vi-virgen.jpg"
+   "thumb": "photos/vi-virgen.jpg",
+   "lvl": 2
   },
   {
    "id": "spot-vitoria",
@@ -2094,7 +2106,8 @@
      "why": "A leafy park close to the centre, great for a picnic.",
      "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "spot-madrid",
@@ -2232,7 +2245,8 @@
      "why": "Long sweet snacks that you dip in thick hot chocolate.",
      "why_es": "Dulces largos que se mojan en chocolate caliente espeso."
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "hk-manners",
@@ -2354,7 +2368,8 @@
      ],
      "num": true
     }
-   ]
+   ],
+   "lvl": 3
   },
   {
    "id": "numbers-trip",
@@ -2451,7 +2466,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "lvl": 1
   },
   {
    "id": "science-sky",
@@ -2552,7 +2568,8 @@
      ],
      "a": 0
     }
-   ]
+   ],
+   "lvl": 2
   }
  ]
 }

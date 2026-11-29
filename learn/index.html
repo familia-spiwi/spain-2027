@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Learn – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=26">
+<link rel="stylesheet" href="../site/site.css?v=27">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -21,6 +21,7 @@
       <a class="btn btn--ghost" href="../games/airport.html"><span data-lang="en">Airport adventure game</span><span data-lang="es" hidden>Juego: aventura en el aeropuerto</span></a>
       <a class="btn btn--ghost" href="../games/time-machine.html"><span data-lang="en">Time machine game</span><span data-lang="es" hidden>Juego: máquina del tiempo</span></a></p>
   </section>
+  <div id="album" class="album"></div>
   <div id="topics"></div>
   <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
 <dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog></div></main>
@@ -82,6 +83,14 @@
   dlg.addEventListener("close", () => clearInterval(timerId));
   root.addEventListener("click", ev => { const b = ev.target.closest(".collect"); if (b) ask(L.topics.find(x => x.id === b.dataset.id)); });
   refresh();
+
+  /* collector album: how many fact cards you have collected, with a rank */
+  const drawAlbum = () => {
+    const total = document.querySelectorAll(".learn-card").length, got = Object.keys(progress().facts).filter(k => !/^(curious|customs)-/.test(k)).length;
+    const rank = got >= total && total ? T("Master collector", "Maestro coleccionista") : got >= total * 0.6 ? T("Gold collector", "Coleccionista de oro") : got >= total * 0.3 ? T("Silver collector", "Coleccionista de plata") : T("New collector", "Coleccionista nuevo");
+    document.getElementById("album").innerHTML = `<strong>${T("Card album", "Álbum de tarjetas")}: ${got} / ${total}</strong><span class="meter meter--big"><i style="width:${total ? got / total * 100 : 0}%"></i></span><span>${rank}</span>`;
+  };
+  new MutationObserver(drawAlbum).observe(document.getElementById("topics"), { childList: true, subtree: true, attributes: true }); drawAlbum();
 </script>
 </body>
 </html>

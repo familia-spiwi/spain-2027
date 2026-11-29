@@ -116,7 +116,7 @@
     el.innerHTML = `<span><b>${dd}</b>${es ? "días" : "days"}</span><span><b>${pad(hh)}</b>${es ? "horas" : "hours"}</span><span><b>${pad(mm)}</b>${es ? "min" : "minutes"}</span><span><b>${pad(ss)}</b>${es ? "seg" : "seconds"}</span>`; });
   tick(); setInterval(tick, 1000);
 
-  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=10";
+  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=11";
   const P = await photos(), prog = progress(), L = levelInfo(prog.xp);
   document.getElementById("explorerCard").innerHTML = `<div class="explorer__lvl"><span class="explorer__num">${L.index + 1}</span><div><strong>${esc(L.name)}</strong><br><span class="muted">${prog.xp} XP${L.max ? "" : " · " + T(`${L.toNext} XP to the next level`, `${L.toNext} XP para el siguiente nivel`)}</span></div></div>
     <span class="meter meter--big"><i style="width:${L.pct}%"></i></span>

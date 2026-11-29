@@ -1,7 +1,7 @@
 /* Game: LETTER RUNNER (video-game version of the Spanish word builder). Format: collect-in-order maze (Pac-Man style).
    Run through the maze and pick up the letters of the Spanish word in the right order. Friendly robots patrol: if one bumps you,
    you go back to the start ledge (no points lost). No sound, no flashing. */
-import { T, esc, shuffle, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=10";
+import { T, esc, shuffle, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=11";
 import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
 import { createArcade, loadImg, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook } from "../site/arcade.js?v=2";
 

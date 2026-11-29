@@ -53,6 +53,6 @@ document.body.insertAdjacentHTML("beforeend", `
 /* i18n first (wires the flags + shows the right language), then the comfort panel */
 await import(`../engine/i18n.js${V}`);
 await import(`../engine/accessibility.js${V}`);
-await import(`./kit.js?v=10`);
+await import(`./kit.js?v=11`);
 import(`./motion.js?v=4`).catch(() => {});
 document.dispatchEvent(new Event("shell-ready"));

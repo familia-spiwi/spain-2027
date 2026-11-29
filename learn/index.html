@@ -28,7 +28,7 @@
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton } from "../engine/accessibility.js?v=1";
-  import { mark, progress, T, shuffle, log, pk, celebrate, esc as kesc } from "../site/kit.js?v=10";
+  import { mark, progress, T, shuffle, log, pk, celebrate, esc as kesc } from "../site/kit.js?v=11";
   const es = getLang() === "es";
   const L = await fetch("../data/learn.json").then(r => r.json());
   const P = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos);

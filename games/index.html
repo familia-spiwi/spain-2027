@@ -68,7 +68,7 @@
   </div>
 </section></div></main>
 <script type="module">
-  import { progress, stars } from "../site/kit.js?v=10";
+  import { progress, stars } from "../site/kit.js?v=11";
   const p = progress();
   document.querySelectorAll(".tile__stars").forEach(el => { const s = p.done[el.dataset.game] || 0; el.innerHTML = s ? stars(s) : ""; });
 </script>

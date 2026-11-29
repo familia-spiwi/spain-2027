@@ -35,9 +35,9 @@ export const LEVELS = [
   { xp: 400, en: "Super Explorer", es: "Superexplorador" }
 ];
 export const progress = () => { const d = { xp: 0, done: {}, facts: {}, found: {}, missions: {}, streak: { last: "", count: 0 }, stats: { attempts: 0, correct: 0 } }; try { return { ...d, ...JSON.parse(localStorage.getItem(kKey()) || "{}") }; } catch { return d; } };
-/* Two-language challenge (for young players): XP is counted per language. Past LANG_CAP XP the player must also earn LANG_MIN XP in the OTHER language
+/* Two-language challenge (for young players): XP is counted per language. Only once EVERYTHING (all games, quizzes and cards) is finished, the player must also earn LANG_MIN XP in the OTHER language
    before more XP counts; extra XP waits in a bank and is released when both languages have LANG_MIN. */
-export const LANG_CAP = 120, LANG_MIN = 30;
+export const LANG_MIN = 30;
 let langWarned = false;
 const save = p => {
   try {
@@ -46,7 +46,7 @@ const save = p => {
       const gain = p.xp - old, L = es ? "es" : "en", other = es ? "en" : "es";
       p.byLang = p.byLang || { en: 0, es: 0 }; if (gain > 0) p.byLang[L] += gain;
       const locked = p.byLang.en < LANG_MIN || p.byLang.es < LANG_MIN;
-      if (locked && p.xp > LANG_CAP) { const keep = Math.max(old, LANG_CAP); p.bank = (p.bank || 0) + (p.xp - keep); p.xp = keep;
+      if (p.allDone && locked && p.xp > (p.capAt ?? old)) { const keep = Math.max(old, p.capAt ?? old); p.bank = (p.bank || 0) + (p.xp - keep); p.xp = keep;
         if (!langWarned) { langWarned = true; setTimeout(() => toast(T(`Language challenge! To keep levelling up, earn ${Math.max(0, LANG_MIN - p.byLang[other])} more XP in ${other === "es" ? "Spanish" : "English"}. Use the flags at the top.`, `¡Reto de idiomas! Para seguir subiendo, gana ${Math.max(0, LANG_MIN - p.byLang[other])} XP más en ${other === "es" ? "español" : "inglés"}. Usa las banderas de arriba.`)), 300); } }
       else if (!locked && p.bank) { p.xp += p.bank; p.bank = 0; }
     }
@@ -313,3 +313,29 @@ function gateCheck() {
   o.querySelector("#gate-grown").addEventListener("click", () => { const a = 12 + Math.floor(Math.random() * 6), b = 6 + Math.floor(Math.random() * 4); const v = prompt(T(`Grown-up check: what is ${a} × ${b}?`, `Comprobación para mayores: ¿cuánto es ${a} × ${b}?`)); if (v !== null && +v === a * b) { localStorage.setItem(gKey(), JSON.stringify({ day: today(), n: 0, needXp: 0 })); o.remove(); } });
 }
 try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", gateCheck); else gateCheck(); } catch {}
+
+/* ---------- "everything done" check for young players ----------
+   The other-language challenge (and the Spanish word builder, and the English-and-Spanish quiz) only open once the player has finished
+   every game, every quiz and collected every card. Words and the two-languages quiz are not counted, since they are the unlock. */
+const GAME_IDS = ["memory", "jigsaw", "spy", "sort", "market", "spain", "airport", "time", "journey"];
+export async function completion() {
+  const [Q, L] = await Promise.all([fetch(ROOT + "data/quizzes.json").then(r => r.json()), fetch(ROOT + "data/learn.json").then(r => r.json())]);
+  const p = progress(), qs = Q.quizzes.filter(q => q.id !== "two-languages"), cards = L.topics.map(t => t.id);
+  const r = { games: [GAME_IDS.filter(g => p.done[g]).length, GAME_IDS.length], quizzes: [qs.filter(q => p.done["quiz-" + q.id]).length, qs.length], cards: [cards.filter(c => p.facts[c]).length, cards.length] };
+  r.all = r.games[0] === r.games[1] && r.quizzes[0] === r.quizzes[1] && r.cards[0] === r.cards[1];
+  if (r.all && !p.allDone && isKid()) { p.allDone = true; p.capAt = p.xp; try { localStorage.setItem(kKey(), JSON.stringify(p)); } catch {} toast(T("Everything finished! Now switch language with the flags to unlock more XP and the word builder.", "¡Todo terminado! Ahora cambia de idioma con las banderas para desbloquear más XP y el constructor de palabras.")); }
+  return r;
+}
+async function lockCheck() {
+  if (!isKid() || !chosen()) return; setTimeout(() => completion().catch(() => {}), 1500);
+  const locked = /\/games\/words\.html$/.test(location.pathname) || /\/quizzes\/play\.html$/.test(location.pathname) && new URLSearchParams(location.search).get("q") === "two-languages";
+  if (!locked || progress().allDone) return;
+  const c = await completion().catch(() => null); if (!c || c.all) return;
+  const o = document.createElement("div"); o.className = "gate"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  o.innerHTML = `<div class="gate__box"><h2>${T("This opens later!", "¡Esto se abre más adelante!")}</h2><p>${T("The other-language games and quizzes open when you have finished everything in your first language: all the games, all the quizzes and all the cards.", "Los juegos y cuestionarios del otro idioma se abren cuando termines todo en tu primer idioma: todos los juegos, todos los cuestionarios y todas las tarjetas.")}</p>
+    <ul><li>${T("Games", "Juegos")}: ${c.games[0]} / ${c.games[1]}</li><li>${T("Quizzes", "Cuestionarios")}: ${c.quizzes[0]} / ${c.quizzes[1]}</li><li>${T("Cards", "Tarjetas")}: ${c.cards[0]} / ${c.cards[1]}</li></ul>
+    <p><a class="btn btn--lg" href="${ROOT}games/">${T("Games", "Juegos")}</a> <a class="btn btn--lg" href="${ROOT}quizzes/">${T("Quizzes", "Cuestionarios")}</a> <a class="btn btn--lg" href="${ROOT}learn/">${T("Cards", "Tarjetas")}</a> <button class="btn btn--ghost" id="lk-grown" type="button">${T("Grown-up unlock", "Desbloqueo para mayores")}</button></p></div>`;
+  document.body.appendChild(o);
+  o.querySelector("#lk-grown").addEventListener("click", () => { const a = 12 + Math.floor(Math.random() * 6), b = 6 + Math.floor(Math.random() * 4); const v = prompt(T(`Grown-up check: what is ${a} × ${b}?`, `Comprobación para mayores: ¿cuánto es ${a} × ${b}?`)); if (v !== null && +v === a * b) o.remove(); });
+}
+try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", lockCheck); else lockCheck(); } catch {}

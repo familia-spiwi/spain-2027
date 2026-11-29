@@ -1,6 +1,6 @@
 /* Live currency converter: New Zealand dollar, Hong Kong dollar and euro. Rates from open.er-api.com (free, no key).
    Only the request for the rates leaves the device. Rates are indicative, not what a bank or card will charge. */
-import { T, esc } from "./kit.js?v=10";
+import { T, esc } from "./kit.js?v=11";
 
 const CUR = [["NZD", "NZ$", "New Zealand dollar", "Dólar neozelandés"], ["HKD", "HK$", "Hong Kong dollar", "Dólar de Hong Kong"], ["EUR", "€", "Euro", "Euro"]];
 async function rates() {

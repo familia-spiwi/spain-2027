@@ -1,6 +1,6 @@
 /* MANNERS CAFÉ: a funny game for the Culture page. Choose what to do. Polite and the person smiles; rude and they tell you off (gently, and with a joke).
    There is no losing: you just learn. */
-import { T, es, esc, shuffle, award, celebrate, gameWin, gameMiss } from "./kit.js?v=14";
+import { T, es, esc, shuffle, award, celebrate, gameWin, gameMiss } from "./kit.js?v=15";
 import { speak, ttsEnabled } from "../engine/accessibility.js?v=2";
 const S = (who, whoEs, em, q, qes, opts) => ({ who: es ? whoEs : who, em, q: es ? qes : q, opts: opts.map(o => ({ t: es ? o[1] : o[0], good: o[2], r: es ? o[4] : o[3] })) });
 const SCENES = [

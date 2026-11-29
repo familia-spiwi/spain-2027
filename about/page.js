@@ -1,4 +1,4 @@
-import { T, esc, openReset, openTransfer, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=14";
+import { T, esc, openReset, openTransfer, playerName, progress, levelInfo, unlockedBadges, BADGES, stars } from "../site/kit.js?v=15";
 
 const p = progress(), L = levelInfo(p.xp);
 const done = Object.entries(p.done);

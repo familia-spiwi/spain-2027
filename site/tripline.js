@@ -1,5 +1,5 @@
 /* Our trip at a glance: drag the slider along the days of the trip and see where each of us is. */
-import { T, es, esc, ROOT } from "./kit.js?v=14";
+import { T, es, esc, ROOT } from "./kit.js?v=15";
 const D0 = Date.UTC(2027, 4, 24), N = 55, day = d => Math.round((Date.UTC(2027, +d.slice(5, 7) - 1, +d.slice(8)) - D0) / 86400000);
 const PH = {
   as: [["2027-05-24", "Leaving Dunedin: flight to Auckland and a night at the airport hotel", "Salimos de Dunedin: vuelo a Auckland y noche en el hotel del aeropuerto", "nz"], ["2027-05-25", "Flying Auckland to Hong Kong, then exploring Hong Kong", "Volamos de Auckland a Hong Kong y exploramos Hong Kong", "hk"], ["2027-05-27", "Last day in Hong Kong, then the night flight to Madrid", "Último día en Hong Kong y vuelo nocturno a Madrid", "hk"],

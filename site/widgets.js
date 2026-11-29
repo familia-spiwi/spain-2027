@@ -1,5 +1,5 @@
 /* Small interactive widgets used on several pages: world clock slider and "what to pack" slider. */
-import { T, es, esc } from "./kit.js?v=14";
+import { T, es, esc } from "./kit.js?v=15";
 const ZONE = { Dunedin: "Pacific/Auckland", Auckland: "Pacific/Auckland", "Hong Kong": "Asia/Hong_Kong", Madrid: "Europe/Madrid", "Vitoria-Gasteiz": "Europe/Madrid" };
 const offMin = (tz, now) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(now).map(x => [x.type, +x.value])); return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(now / 60000) * 60000) / 60000); };
 const PL = { dud: ["Dunedin", 12, -45.9, 11, 4.3, 0], akl: ["Auckland", 12, -36.9, 15.5, 4.5, 0], hk: ["Hong Kong", 8, 22.3, 23.5, 7.5, 1], mad: ["Madrid", 2, 40.4, 15.5, 9.7, 1], vit: ["Vitoria-Gasteiz", 2, 42.8, 12, 6.5, 1] };

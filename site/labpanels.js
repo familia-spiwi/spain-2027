@@ -1,5 +1,5 @@
 /* Science panels with sliders (daylight, Moon phases, flight time, weather, energy). Embedded on the place pages by sims.js. */
-import { pk, T, es, esc, mark } from "../site/kit.js?v=14";
+import { pk, T, es, esc, mark } from "../site/kit.js?v=15";
 const RAD = Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const PLACES = [["Dunedin", -45.87, "#ff8a00"], ["Auckland", -36.85, "#00acc1"], ["Hong Kong", 22.32, "#e53935"], ["Madrid", 40.42, "#fdd835"], ["Vitoria", 42.85, "#43a047"]];
 const MON = es ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

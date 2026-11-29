@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quiz – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=58">
+<link rel="stylesheet" href="../site/site.css?v=59">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=18"></script>
 </head>
@@ -15,7 +15,7 @@
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
   import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=2";
-  import { award, pk, T, isKid, progress } from "../site/kit.js?v=14";
+  import { award, pk, T, isKid, progress } from "../site/kit.js?v=15";
   const es = getLang() === "es";
   const id = new URLSearchParams(location.search).get("q");
   const { quizzes } = await fetch("../data/quizzes.json").then(r => r.json());
@@ -25,7 +25,7 @@
   document.title = pl(quiz, "title") + " – Spain 2027";
   const all = quiz.questions;
   const ROOT = new URL("../", location.href).href;
-  let i = 0, score = 0, qs = [];
+  let i = 0, score = 0, qs = [], wrong = [];
   const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const text = (o, f) => es ? (o[f + "_es"] ?? o[f]) : o[f];
 
@@ -33,7 +33,7 @@
   /* ---- other question types: order (tap in the right order), type (write the answer), match (pair things), tf (true or false) ---- */
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
   function feedback(right, q, host) {
-    if (right) score++;
+    if (right) score++; else wrong.push(q);
     const fb = document.getElementById("fb"); fb.hidden = false;
     fb.innerHTML = `<strong>${right ? (es ? "¡Correcto!" : "Correct!") : (es ? "¡Casi!" : "Nearly!")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
     document.getElementById("fbspk").append(speakerButton(() => text(q, "why")));
@@ -102,7 +102,7 @@
         box.querySelectorAll(".opt").forEach(x => x.disabled = true);
         b.classList.add(o.right ? "is-right" : "is-wrong");
         if (!o.right) [...box.children].find(x => x.textContent === opts.find(y => y.right).label)?.classList.add("is-right");
-        if (o.right) score++;
+        if (o.right) score++; else wrong.push(q);
         const fb = document.getElementById("fb");
         fb.hidden = false;
         fb.innerHTML = `<strong>${o.right ? (es ? "¡Correcto!" : "Correct!") : (es ? "¡Casi!" : "Nearly!")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
@@ -116,30 +116,49 @@
     });
   }
 
-  function finish() {
-    const total = qs.length;
-    const stars = score === total ? 3 : score >= Math.ceil(total * 0.6) ? 2 : score >= 1 ? 1 : 0;
-    const best = JSON.parse(localStorage.getItem(pk("spain27-quiz-best")) || "{}");
-    best[quiz.id] = Math.max(best[quiz.id] || 0, stars);
-    localStorage.setItem(pk("spain27-quiz-best"), JSON.stringify(best));
-    award("quiz-" + quiz.id, stars);
-    const msg = (es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`) + " " + (score === total ? (es ? "¡Jefe derrotado!" : "Boss defeated!") : (es ? "El jefe huyó herido: ¡inténtalo otra vez!" : "The boss ran away hurt: try again!"));
+  const okKey = () => pk("spain27-quizok");
+  async function finish() {
+    const total = qs.length, need = Math.ceil(total * 0.6), passed = score >= need;
+    const stars = score === total ? 3 : passed ? 2 : score >= 1 ? 1 : 0;
+    let msg, extra = "";
+    if (passed) {
+      const best = JSON.parse(localStorage.getItem(pk("spain27-quiz-best")) || "{}");
+      best[quiz.id] = Math.max(best[quiz.id] || 0, stars);
+      localStorage.setItem(pk("spain27-quiz-best"), JSON.stringify(best));
+      award("quiz-" + quiz.id, stars);
+      msg = (es ? `¡Has acertado ${score} de ${total}!` : `You got ${score} out of ${total}!`) + " " + (score === total ? (es ? "¡Jefe derrotado!" : "Boss defeated!") : (es ? "¡Aprobado! Progreso guardado." : "Passed! Your progress is saved."));
+    } else {
+      /* not passed: nothing is saved, the quiz locks again, and we point to the exact cards or page to study */
+      const o = JSON.parse(localStorage.getItem(okKey()) || "{}"); delete o[quiz.id]; localStorage.setItem(okKey(), JSON.stringify(o));
+      msg = (es ? `Has acertado ${score} de ${total}. Necesitas ${need} para aprobar.` : `You got ${score} out of ${total}. You need ${need} to pass.`);
+      let links = [];
+      if (quiz.learnPage) links = [{ url: ROOT + quiz.learnPage[1], title: es ? quiz.learnPage[3] : quiz.learnPage[2] }];
+      else if ((quiz.learn || []).length) {
+        const L = await fetch(ROOT + "data/learn.json").then(r => r.json()), cards = (quiz.learn || []).map(id => L.topics.find(x => x.id === id)).filter(Boolean);
+        const words = s => new Set(norm(s).split(" ").filter(w => w.length > 3));
+        const score1 = (card, q) => { const cw = words([card.title, card.fact, ...(card.bullets || [])].join(" ")), qw = words([q.q, q.why, ...(Array.isArray(q.o) ? q.o.flat() : [])].join(" ")); let n = 0; qw.forEach(w => { if (cw.has(w)) n++; }); return n; };
+        const pick = new Map(); (wrong.length ? wrong : [{}]).forEach(q => { const best = cards.map(c => [c, score1(c, q)]).sort((a, b) => b[1] - a[1])[0][0]; pick.set(best.id, best); });
+        links = [...pick.values()].map(c => ({ url: ROOT + "learn/#" + c.id, title: es ? (c.title_es || c.title) : c.title }));
+      }
+      if (links.length) { sessionStorage.setItem("spain27-back", JSON.stringify({ url: location.pathname + location.search, title: pl(quiz, "title"), id: quiz.id })); extra = `<div class="callout"><p><strong>${es ? "Estudia justo esto y vuelve a intentarlo:" : "Study exactly this, then try again:"}</strong></p><p class="cluster">${links.map(l => `<a class="btn btn--lg" href="${l.url}">${es ? "Ir a" : "Go to"}: ${l.title}</a>`).join("")}</p><p class="muted">${es ? "Cuando termines, pulsa «Hacer el cuestionario» en la barra de arriba y se abrirá enseguida." : "When you finish, press “Take the quiz” in the bar and it opens straight away."}</p></div>`; }
+    }
     root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
-      <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${stars} / 3"><span class="star-on">${"★".repeat(stars)}</span><span class="star-off">${"☆".repeat(3 - stars)}</span></p>
-      <p class="cluster"><button class="btn btn--lg" id="again">${es ? "Jugar otra vez" : "Play again"}</button>
+      <h1 style="margin-top:var(--sp-3)">${msg}</h1><p class="stars" aria-label="${passed ? stars : 0} / 3"><span class="star-on">${"★".repeat(passed ? stars : 0)}</span><span class="star-off">${"☆".repeat(3 - (passed ? stars : 0))}</span></p>
+      ${passed ? "" : `<p>${es ? "No pasa nada: este intento no se guarda. Aprende lo que falta y vuelve a intentarlo." : "That is okay! This try is not saved. Learn what you missed and try again."}</p>`}${extra}
+      <p class="cluster"><button class="btn ${passed ? "btn--lg" : "btn--ghost btn--lg"}" id="again">${es ? "Jugar otra vez" : "Play again"}</button>
       <a class="btn btn--ghost btn--lg" href="./">${es ? "Más cuestionarios" : "More quizzes"}</a></p>`;
-    document.getElementById("again").onclick = () => { i = 0; score = 0; qs = quiz.draw ? shuffle(all).slice(0, quiz.draw) : all; show(); };
+    document.getElementById("again").onclick = () => { i = 0; score = 0; wrong = []; qs = quiz.draw ? shuffle(all).slice(0, quiz.draw) : all; show(); };
   }
 
   /* learn first: a quiz opens only after the player has looked at its topic (a learn card, or the customs / lab page) */
   function gate(go) {
     const seen = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"), facts = progress().facts, need = quiz.learn || [], pg = quiz.learnPage;
-    const ok = pg ? !!seen[pg[0]] : (!need.length || need.some(id => seen[id] || facts[id]));
+    const unlocked = !!JSON.parse(localStorage.getItem(okKey()) || "{}")[quiz.id], ok = unlocked || (pg ? !!seen[pg[0]] : (!need.length || need.some(id => seen[id] || facts[id])));
     if (ok) return go();
     const url = pg ? ROOT + pg[1] : ROOT + "learn/#" + need[0];
-    sessionStorage.setItem("spain27-back", JSON.stringify({ url: location.pathname + location.search, title: pl(quiz, "title") }));
+    sessionStorage.setItem("spain27-back", JSON.stringify({ url: location.pathname + location.search, title: pl(quiz, "title"), id: quiz.id }));
     const d = document.createElement("dialog"); d.className = "lightbox qdlg"; d.id = "lgate";
-    d.innerHTML = `<div class="dlg__body"><p class="eyebrow eyebrow--dot">${T("Before the quiz", "Antes del cuestionario")}</p><h2>${T("Learn about this first!", "¡Primero aprende sobre esto!")}</h2><p>${T("You will need to know a little about this to answer. Go and unveil the card, then come back and take the quiz.", "Necesitarás saber un poco de esto para contestar. Ve a descubrir la tarjeta y luego vuelve para hacer el cuestionario.")}</p>
+    d.innerHTML = `<div class="dlg__body"><p class="eyebrow eyebrow--dot">${T("Before the quiz", "Antes del cuestionario")}</p><h2>${T("Learn about this first!", "¡Primero aprende sobre esto!")}</h2><p>${T("You will need to know a little about this to answer. Go and unveil the card. Then press “Take the quiz” in the bar at the bottom of the screen: the quiz opens straight away. You need 60% right to pass; if not, nothing is lost and we show you exactly what to study.", "Necesitarás saber un poco de esto para contestar. Ve a descubrir la tarjeta. Luego pulsa «Hacer el cuestionario» en la barra de abajo: se abre enseguida. Necesitas el 60 % para aprobar; si no, no se pierde nada y te mostramos qué estudiar.")}</p>
       <p class="cluster"><a class="btn btn--lg" href="${url}">${pg ? T("Go and explore: " + pg[2], "Ir a explorar: " + pg[3]) : T("Go to the learn card", "Ir a la tarjeta")}</a>${isKid() ? "" : `<button class="btn btn--ghost" id="lskip" type="button">${T("Take the quiz anyway", "Hacer el cuestionario igualmente")}</button>`}</p></div>`;
     document.body.appendChild(d); d.showModal(); d.addEventListener("cancel", e => e.preventDefault());
     const sk = d.querySelector("#lskip"); if (sk) sk.onclick = () => { d.close(); d.remove(); sessionStorage.removeItem("spain27-back"); go(); };

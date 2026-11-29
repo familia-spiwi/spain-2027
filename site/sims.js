@@ -1,6 +1,6 @@
 /* Interactive science simulations (in the spirit of PhET): sliders change a live picture. Each one is placed on the page where it fits.
    Mount with <section data-sim="name"></section> and call mountSims(). Nothing flashes; animation is gentle and off with Reduce motion. */
-import { T, es, esc, photos, photoSrc, mark } from "./kit.js?v=14";
+import { T, es, esc, photos, photoSrc, mark } from "./kit.js?v=15";
 const RAD = Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const reduced = () => document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const MON = es ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

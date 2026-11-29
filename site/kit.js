@@ -377,7 +377,7 @@ try { if (document.readyState === "loading") addEventListener("DOMContentLoaded"
 /* "back to the quiz" bar: shown after the quiz sent you to learn something first */
 function backBar() {
   let b; try { b = JSON.parse(sessionStorage.getItem("spain27-back") || "null"); } catch { b = null; } if (!b || location.pathname === b.url.split("?")[0]) return;
-  const bar = document.createElement("div"); bar.className = "backbar"; bar.innerHTML = `<span>${T("Done learning? Your quiz is waiting:", "¿Has terminado de aprender? Tu cuestionario te espera:")} <strong>${esc(b.title)}</strong></span> <a class="btn" href="${esc(b.url)}">${T("Take the quiz", "Hacer el cuestionario")}</a> <button class="btn btn--ghost" type="button" aria-label="${T("Close", "Cerrar")}">×</button>`;
-  document.body.appendChild(bar); bar.querySelector("button").onclick = () => { sessionStorage.removeItem("spain27-back"); bar.remove(); }; bar.querySelector("a").onclick = () => sessionStorage.removeItem("spain27-back");
+  const bar = document.createElement("div"); bar.className = "backbar"; bar.innerHTML = `<span>${T("Done learning? Press the button and the quiz opens:", "¿Has terminado de aprender? Pulsa el botón y se abre el cuestionario:")} <strong>${esc(b.title)}</strong></span> <a class="btn" href="${esc(b.url)}">${T("Take the quiz", "Hacer el cuestionario")}</a> <button class="btn btn--ghost" type="button" aria-label="${T("Close", "Cerrar")}">×</button>`;
+  document.body.appendChild(bar); bar.querySelector("button").onclick = () => { sessionStorage.removeItem("spain27-back"); bar.remove(); }; bar.querySelector("a").onclick = () => { sessionStorage.removeItem("spain27-back"); if (b.id) { const k = pk("spain27-quizok"), o = JSON.parse(localStorage.getItem(k) || "{}"); o[b.id] = 1; localStorage.setItem(k, JSON.stringify(o)); } };
 }
 try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", backBar); else backBar(); } catch {}

@@ -12,165 +12,131 @@
 </head>
 <body data-nav="games">
 <main id="main"><div class="shell"><section class="block game">
-  <p class="eyebrow eyebrow--dot"><span data-lang="en">Journey game</span><span data-lang="es" hidden>Juego del viaje</span></p>
-  <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Fly to Vitoria!</span><span data-lang="es" hidden>¡Vuela hasta Vitoria!</span></h1>
-  <p class="lede" data-lang="en">Move up and down to catch the stars. Dodge the obstacles! Use the arrow keys, or drag your finger or mouse.</p>
-  <p class="lede" data-lang="es" hidden>Sube y baja para atrapar las estrellas. ¡Esquiva los obstáculos! Usa las flechas del teclado o arrastra con el dedo o el ratón.</p>
-  <ol class="legs" id="legs" style="margin-top:var(--sp-4)"></ol>
-  <div class="game__hud"><span id="hudLeg"></span><span id="hudStars"></span><span id="hudTime"></span></div>
-  <canvas id="cv" width="800" height="420" role="img" aria-label="Game"></canvas>
-  <div class="game__controls" id="controls">
-    <button class="btn btn--ghost btn--lg" id="up" type="button" aria-label="Up">▲</button>
-    <button class="btn btn--ghost btn--lg" id="pause" type="button"></button>
-    <button class="btn btn--ghost btn--lg" id="down" type="button" aria-label="Down">▼</button>
-  </div>
-  <p class="muted safe-note" data-lang="en">Calm and safe: nothing flashes or flickers. Pause any time.</p>
-  <p class="muted safe-note" data-lang="es" hidden>Tranquilo y seguro: nada parpadea ni destella. Pausa cuando quieras.</p>
-  <div class="game__panel card" id="panel"></div>
+  <p class="eyebrow eyebrow--dot"><span data-lang="en">Flight simulator</span><span data-lang="es" hidden>Simulador de vuelo</span></p>
+  <h1 style="margin-top:var(--sp-3)"><span data-lang="en">Fly to Madrid!</span><span data-lang="es" hidden>¡Vuela hasta Madrid!</span></h1>
+  <p class="lede" data-lang="en">Sit in the cockpit. Push the throttle, take off, fly through day and night, catch stars and clouds, and land in Auckland, Hong Kong and Madrid.</p>
+  <p class="lede" data-lang="es" hidden>Siéntate en la cabina. Acelera, despega, vuela de día y de noche, atrapa estrellas y nubes y aterriza en Auckland, Hong Kong y Madrid.</p>
+  <div id="stage" class="card"></div>
+  <p class="muted safe-note" data-lang="en">Calm and safe: nothing flashes or flickers. No crashes: every landing is safe. Pause any time.</p>
+  <p class="muted safe-note" data-lang="es" hidden>Tranquilo y seguro: nada parpadea ni destella. Sin accidentes: todos los aterrizajes son seguros. Pausa cuando quieras.</p>
 </section></div></main>
 <script type="module">
-  import { getLang } from "../engine/i18n.js?v=1";
-  import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
-  import { award, pk } from "../site/kit.js?v=11";
-  const es = getLang() === "es";
-  const T = (en, esp) => es ? esp : en;
-  const LEGS = [
-    { from: "Dunedin", to: "Auckland", vehicle: "plane", photo: "akl", theme: "nz", sky: ["#BFE3F2", "#EAF6FB"], star: "star", bad: "cloud", seconds: 25,
-      fact: T("Welcome to Auckland! We landed at the Domestic terminal. Tomorrow we go to the International terminal for the big flight to Hong Kong. Auckland is called the City of Sails because of all its boats.", "¡Bienvenidos a Auckland! Hemos aterrizado en la terminal Doméstica. Mañana iremos a la terminal Internacional para el gran vuelo a Hong Kong. A Auckland la llaman la Ciudad de las Velas por todos sus barcos.") },
-    { from: "Auckland", to: "Hong Kong", vehicle: "plane", photo: "hkg", theme: "hk", sky: ["#9FD0EA", "#DCEFF8"], star: "star", bad: "cloud", seconds: 30,
-      fact: T("Welcome to Hong Kong! The airport is built on an island that people made bigger. Look out of the window: tall skyscrapers, green mountains and the sea.", "¡Bienvenidos a Hong Kong! El aeropuerto está en una isla que la gente agrandó. Mira por la ventana: rascacielos, montañas verdes y el mar.") },
-    { from: "Hong Kong", to: "Madrid", vehicle: "plane", photo: "mad", theme: "spain", sky: ["#26335F", "#4A5C93"], star: "star", bad: "cloud", seconds: 30,
-      fact: T("¡Hola, Madrid! You flew for 14 hours and 30 minutes with Cathay Pacific. Terminal 4 has a wavy bamboo ceiling. A little train takes us from the Satellite to the main building.", "¡Hola, Madrid! Has volado 14 horas y 30 minutos con Cathay Pacific. La Terminal 4 tiene un techo ondulado de bambú. Un trenecito nos lleva del Satélite al edificio principal.") },
-    { from: "Madrid", to: "Vitoria", vehicle: "train", photo: "vi-virgen", theme: "vitoria", sky: ["#CDE9B8", "#EAF5DD"], star: "apple", bad: "sheep", seconds: 30,
-      fact: T("¡Kaixo, Vitoria! You made it on the Alvia train. Vitoria is full of green parks. Let the adventure begin!", "¡Kaixo, Vitoria! Lo has conseguido en el tren Alvia. Vitoria está llena de parques verdes. ¡Que empiece la aventura!") },
-  ];
-  const PH = await fetch("../data/photos.json").then(r => r.json()).then(d => d.photos).catch(() => []);
-  const TRIP = await fetch("../data/trip.json").then(r => r.json()).catch(() => null);
-  const INFO = TRIP ? TRIP.groups[1].legs.map(l => l.flight ? `${l.airline} · ${l.flight} · ${l.aircraft} · ${l.duration}` : T("Renfe Alvia train", "Tren Alvia de Renfe")) : [];
-  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
-  const W = cv.width, H = cv.height;
-  const legsEl = document.getElementById("legs"), panel = document.getElementById("panel");
-  const hudLeg = document.getElementById("hudLeg"), hudStars = document.getElementById("hudStars"), hudTime = document.getElementById("hudTime");
-  let leg = 0, total = 0, state = "idle", items = [], y = H / 2, targetY = H / 2, t0 = 0, got = 0, last = 0, spawn = 0, raf = 0;
-  const keys = {};
-  const calm = () => { const m = document.documentElement.dataset.reducedMotion; return m === "on" || (m !== "off" && matchMedia("(prefers-reduced-motion: reduce)").matches); };
-  let pausedAt = 0;
-  const pauseBtn = document.getElementById("pause");
-  const setPauseLabel = () => { pauseBtn.textContent = state === "paused" ? T("Play", "Seguir") : T("Pause", "Pausa"); };
-  function togglePause() {
-    if (state === "play") { state = "paused"; pausedAt = performance.now(); cancelAnimationFrame(raf); panel.innerHTML = `<p class="lede">${T("Paused. Take a breath!", "En pausa. ¡Respira hondo!")}</p>`; }
-    else if (state === "paused") { const now = performance.now(); t0 += now - pausedAt; last = now; state = "play"; panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`; raf = requestAnimationFrame(loop); }
-    setPauseLabel();
-  }
-  pauseBtn.onclick = togglePause;
-  document.addEventListener("visibilitychange", () => { if (document.hidden && state === "play") togglePause(); });
-  const hold = (id, key) => { const b = document.getElementById(id); const on = e => { e.preventDefault(); keys[key] = true; }; const off = () => { keys[key] = false; };
-    b.addEventListener("pointerdown", on); b.addEventListener("pointerup", off); b.addEventListener("pointerleave", off); b.addEventListener("pointercancel", off);
-    b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") keys[key] = true; }); b.addEventListener("keyup", () => { keys[key] = false; }); };
-  hold("up", "ArrowUp"); hold("down", "ArrowDown");
+  import { T, esc, photos, photoSrc, award, gameWin, gameMiss } from "../site/kit.js?v=11";
+  import { createArcade, loadImg, rr, reduced, controlsHTML } from "../site/arcade.js?v=2";
+  import { speak, stopSpeaking } from "../engine/accessibility.js?v=1";
 
-  function renderLegs() {
-    legsEl.innerHTML = LEGS.map((l, k) => `<li class="${k < leg ? "is-done" : k === leg ? "is-now" : ""}">${l.from} → ${l.to}</li>`).join("");
+  /* FLIGHT SIMULATOR (format: flight / exploration). Three real flights of our trip. Push the throttle, rotate, fly, catch stars and clouds, watch day turn to night
+     at the real local time, then descend over the city and land. No lives and no crashes: a bumpy landing is still a landing. Nothing flashes. */
+  const P = await photos(), stage = document.getElementById("stage");
+  const LEGS = [
+    { from: "Dunedin", to: "Auckland", flight: "NZ 660", craft: "Airbus A320", airline: "Air New Zealand", ph: "nz787", mi: 760, dur: 45, alt: 22000, dep: 15.25, durH: 1.83, tz: [12, 12], g: ["wx-dud1", "wx-akl1"], v: 400,
+      fact: "Auckland Airport sits next to Manukau Harbour.", fact_es: "El aeropuerto de Auckland está junto al puerto de Manukau." },
+    { from: "Auckland", to: "Hong Kong", flight: "NZ 81", craft: "Boeing 787-9", airline: "Air New Zealand", ph: "nz787", mi: 5470, dur: 95, alt: 38000, dep: 10.17, durH: 11.58, tz: [12, 8], g: ["wx-akl1", "wx-hkg2"], v: 490,
+      fact: "Hong Kong's airport is on an island people made bigger.", fact_es: "El aeropuerto de Hong Kong está en una isla que la gente agrandó." },
+    { from: "Hong Kong", to: "Madrid", flight: "CX 315", craft: "Airbus A350-900", airline: "Cathay Pacific", ph: "cx350", mi: 6650, dur: 105, alt: 38000, dep: 0.75, durH: 14.5, tz: [8, 2], g: ["wx-hkg2", "wx-mad2"], v: 490,
+      fact: "Madrid's Terminal 4 has a bamboo ceiling.", fact_es: "La Terminal 4 de Madrid tiene un techo de bambú." },
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const mix = (c1, c2, t) => c1.map((v, i) => Math.round(lerp(v, c2[i], t)));
+  const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const fmtH = h => { h = ((h % 24) + 24) % 24; const hh = Math.floor(h), mm = Math.floor((h - hh) * 60); return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0"); };
+  let results = [];
+
+  function brief(li) {
+    stopSpeaking(); const L = LEGS[li], ph = P.find(p => p.id === L.ph);
+    stage.innerHTML = `<p class="eyebrow eyebrow--dot">${T("Flight", "Vuelo")} ${li + 1} / ${LEGS.length} · ${esc(L.airline)} ${esc(L.flight)}</p><h2>${esc(L.from)} → ${esc(L.to)}</h2>
+      <div class="word-head" style="max-width:640px"><img class="word-pic__img" style="width:200px;height:130px" src="${photoSrc(ph)}" alt="${esc(ph.name)}"><div><p>${T("Aircraft", "Avión")}: <strong>${esc(L.craft)}</strong></p><p>${T("Distance", "Distancia")}: <strong>${L.mi.toLocaleString()} ${T("miles", "millas")}</strong></p><p>${T("Takes off at", "Despega a las")} <strong>${fmtH(L.dep)}</strong> ${T("local time", "hora local")}</p></div></div>
+      <p class="lede">${T("You are the pilot. 1) Push the throttle up. 2) When the speed reaches 140, pull up to take off. 3) Fly: catch stars and clouds. 4) Descend over the city and land.", "Eres el piloto. 1) Sube el acelerador. 2) Cuando la velocidad llegue a 140, tira hacia ti para despegar. 3) Vuela: atrapa estrellas y nubes. 4) Desciende sobre la ciudad y aterriza.")}</p>
+      <p><button class="btn btn--lg" id="go" type="button">${T("Start the engines!", "¡Arranca los motores!")}</button></p>`;
+    document.getElementById("go").onclick = () => fly(li);
   }
-  function intro() {
-    state = "idle"; cancelAnimationFrame(raf); stopSpeaking(); renderLegs(); setPauseLabel();
-    const l = LEGS[leg];
-    document.documentElement.dataset.theme = l.theme;
-    hudLeg.textContent = `${l.from} → ${l.to}`; hudStars.textContent = T("Stars: ", "Estrellas: ") + total; hudTime.textContent = "";
-    draw();
-    panel.innerHTML = `<p class="lede">${T("Ready for the next part of the journey?", "¿Listo para la siguiente parte del viaje?")} <strong>${l.from} → ${l.to}</strong></p>
-      <p class="muted">${INFO[leg] || ""}</p>
-      <p><button class="btn btn--lg" id="go">${T("Take off!", "¡Despegamos!")}</button></p>`;
-    document.getElementById("go").onclick = start;
-  }
-  function start() {
-    items = []; got = 0; y = targetY = H / 2; t0 = performance.now(); last = t0; spawn = 0; state = "play"; setPauseLabel();
-    panel.innerHTML = `<p class="muted">${T("Catch the stars!", "¡Atrapa las estrellas!")}</p>`;
-    cv.focus(); raf = requestAnimationFrame(loop);
-  }
-  function loop(now) {
-    if (state !== "play") return;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const l = LEGS[leg], elapsed = (now - t0) / 1000, left = Math.max(0, l.seconds - elapsed);
-    if (keys.ArrowUp || keys.w) targetY -= 330 * dt;
-    if (keys.ArrowDown || keys.s) targetY += 330 * dt;
-    targetY = Math.max(40, Math.min(H - 40, targetY));
-    y += (targetY - y) * Math.min(1, dt * 10);
-    spawn -= dt;
-    if (spawn <= 0 && left > 2) {
-      spawn = 0.55 + Math.random() * 0.35;
-      items.push({ x: W + 30, y: 40 + Math.random() * (H - 80), bad: Math.random() < 0.42, hit: false });
-    }
-    const speed = calm() ? 140 : 210;
-    items.forEach(it => {
-      it.x -= speed * dt;
-      if (!it.hit && Math.abs(it.x - 120) < 36 && Math.abs(it.y - y) < 38) {
-        it.hit = true;
-        if (it.bad) got = Math.max(0, got - 1); else got++;
-      }
+
+  async function fly(li) {
+    const L = LEGS[li], gi = await Promise.all(L.g.map(id => loadImg(photoSrc(P.find(p => p.id === id)))));
+    stage.innerHTML = `<div class="arcade" id="host"></div>${controlsHTML(`<button class="btn" id="thm" type="button">${T("Throttle −", "Acelerador −")}</button><button class="btn" id="thp" type="button">${T("Throttle +", "Acelerador +")}</button><button class="btn btn--lg" id="pull" type="button">${T("Pull up / Land", "Tirar hacia ti / Aterrizar")}</button>`)}
+      <div class="pad"><span></span><button class="btn" id="bu" type="button" aria-label="${T("Up", "Arriba")}">^</button><span></span><button class="btn" id="bl" type="button" aria-label="${T("Left", "Izquierda")}">&lt;</button><button class="btn" id="bd" type="button" aria-label="${T("Down", "Abajo")}">v</button><button class="btn" id="br" type="button" aria-label="${T("Right", "Derecha")}">&gt;</button></div>
+      <p class="quiz__fb" id="fb" aria-live="polite">${T("Keys: W / S = throttle, arrows = steer, Space = pull up.", "Teclas: W / S = acelerador, flechas = dirigir, espacio = tirar hacia ti.")}</p>`;
+    const fb = document.getElementById("fb"), hold = { u: 0, d: 0, l: 0, r: 0, tp: 0, tm: 0 };
+    [["bu", "u"], ["bd", "d"], ["bl", "l"], ["br", "r"], ["thp", "tp"], ["thm", "tm"]].forEach(([id, k]) => { const b = document.getElementById(id); b.addEventListener("pointerdown", e => { e.preventDefault(); hold[k] = 1; }); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => hold[k] = 0)); });
+    const S = { phase: "takeoff", thr: 0, spd: 0, alt: 0, prog: 0, px: 0, py: 0, stars: 0, clouds: 0, items: [], spawn: 0, off: 0, rotated: false, t: 0, smooth: true, msg: "", msgT: 0 };
+    const say = m => { S.msg = m; S.msgT = 4; fb.textContent = m; };
+    say(T("Push the throttle up to speed along the runway!", "¡Sube el acelerador para correr por la pista!"));
+    const A = createArcade(document.getElementById("host"), {
+      update(dt) {
+        const k = A.keys; S.t += dt; S.msgT -= dt;
+        const tin = (k.has("w") || k.has("W") || hold.tp ? 1 : 0) - (k.has("s") || k.has("S") || hold.tm ? 1 : 0); S.thr = clamp(S.thr + tin * 0.5 * dt, 0, 1);
+        const dx = ((k.has("ArrowRight") || hold.r) ? 1 : 0) - ((k.has("ArrowLeft") || hold.l) ? 1 : 0), dy = ((k.has("ArrowDown") || hold.d) ? 1 : 0) - ((k.has("ArrowUp") || hold.u) ? 1 : 0);
+        S.px = clamp(S.px + dx * 0.9 * dt, -1, 1); S.py = clamp(S.py + dy * 0.7 * dt, -0.8, 0.8);
+        if (S.phase === "takeoff") {
+          S.spd += (S.thr * 175 - S.spd) * Math.min(1, dt * 0.45); S.off += S.spd * dt * 0.0016;
+          if (S.spd > 140 && !S.rotated) { S.rotated = true; say(T("Rotate! Pull up now!", "¡Rotación! ¡Tira hacia ti ahora!")); }
+        } else if (S.phase === "climb") {
+          S.alt += 3200 * dt; S.spd += (S.v * 0.8 - S.spd) * dt * 0.4; S.off += S.spd * dt * 0.0016; S.px *= 0.995;
+          if (S.alt >= L.alt) { S.alt = L.alt; S.phase = "cruise"; say(T("Cruising altitude! Catch the stars and clouds.", "¡Altitud de crucero! Atrapa estrellas y nubes.")); }
+        } else if (S.phase === "cruise" || S.phase === "descent") {
+          S.spd += (Math.max(L.v * (0.55 + 0.45 * S.thr), 0) - S.spd) * dt * 0.5; S.prog = Math.min(1, S.prog + dt / L.dur);
+          if (S.phase === "cruise" && S.prog > 0.9) { S.phase = "descent"; S.smooth = true; say(T("Starting the descent: look, the city is below! Lower the throttle.", "Empieza el descenso: ¡mira, la ciudad está abajo! Baja el acelerador.")); }
+          if (S.phase === "descent") { S.alt = Math.max(0, S.alt - (L.alt / (L.dur * 0.1)) * dt * 0.98); S.off += S.spd * dt * 0.0012; if (S.alt <= 400) { S.phase = "landing"; } }
+          S.spawn -= dt; if (S.phase === "cruise" && S.spawn <= 0) { S.spawn = 0.55; S.items.push({ t: Math.random() < 0.5 ? "star" : "cloud", x: (Math.random() * 2 - 1) * 0.9, y: (Math.random() * 1.2 - 0.6) * 0.8, z: 1 }); }
+          S.items.forEach(o => { o.z -= dt * 0.42; });
+          S.items = S.items.filter(o => { if (o.z < 0.07) { if (Math.abs(o.x - S.px) < 0.24 && Math.abs(o.y - S.py) < 0.26) { if (o.t === "star") { S.stars++; gameWin(A.cv); A.burst(480, 240, "#fdd835", 10); } else { S.clouds++; A.burst(480, 240, "#ffffff", 8); } } return false; } return true; });
+        } else if (S.phase === "landing") {
+          S.spd = Math.max(0, S.spd - 70 * dt); S.off += S.spd * dt * 0.001; if (S.spd < 90 && !S.done) { S.done = true; const sm = S.thr < 0.55 && Math.abs(S.px) < 0.5; S.smooth = sm; A.pause(false); setTimeout(() => arrived(li, S), 1200); say(sm ? T("Smooth landing! Welcome to " + L.to + "!", "¡Aterrizaje suave! ¡Bienvenido a " + L.to + "!") : T("A bumpy landing, but we are safe! Welcome to " + L.to + "!", "¡Aterrizaje movido, pero a salvo! ¡Bienvenido a " + L.to + "!")); }
+        }
+      },
+      draw(c) {
+        const h = ((L.dep + S.prog * L.durH + S.prog * (L.tz[1] - L.tz[0])) % 24 + 24) % 24, sunE = Math.cos((h - 13) / 24 * 2 * Math.PI), tday = clamp((sunE + 0.1) / 0.5, 0, 1), warm = clamp(1 - Math.abs(sunE + 0.05) / 0.22, 0, 1);
+        const pitch = S.phase === "climb" ? 70 : S.phase === "descent" ? -30 : S.py * 40, hz = 245 + pitch;
+        const top = mix([5, 11, 31], [63, 155, 232], tday), bot = mix(mix([27, 42, 74], [207, 233, 251], tday), [255, 154, 77], warm * 0.6);
+        const g = c.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot)); c.fillStyle = g; c.fillRect(0, 0, 960, hz);
+        if (tday < 0.55) { c.fillStyle = "rgba(255,255,255," + (0.8 * (1 - tday)).toFixed(2) + ")"; for (let i = 0; i < 90; i++) c.fillRect((i * 173) % 960, (i * 59) % Math.max(1, hz - 20), i % 5 ? 1.5 : 2.5, i % 5 ? 1.5 : 2.5); }
+        if (tday > 0.2) { c.fillStyle = "#ffe27a"; c.beginPath(); c.arc(760 - S.px * 40, hz - 120 - tday * 40, 34, 0, 7); c.fill(); } else { c.fillStyle = "#f2efe0"; c.beginPath(); c.arc(220 - S.px * 40, 90, 22, 0, 7); c.fill(); }
+        /* ground */
+        const low = S.phase === "takeoff" || S.phase === "landing" || S.phase === "descent" || (S.phase === "climb" && S.alt < 6000);
+        if (low) {
+          const img = S.phase === "takeoff" || S.phase === "climb" ? gi[0] : gi[1]; const N = 150, vis = S.phase === "descent" ? clamp(1 - S.alt / (L.alt * 0.4), 0.15, 1) : 1;
+          c.fillStyle = "#3b4a3a"; c.fillRect(0, hz, 960, 540 - hz);
+          if (img) for (let r = 0; r < N; r++) { const t = r / N, y = hz + t * (460 - hz), sw = img.width / (0.35 + t * 2.0), sy = (((S.off + 0.25 / (t + 0.08)) % 1) + 1) % 1 * (img.height - 2); c.globalAlpha = vis; c.drawImage(img, clamp((img.width - sw) / 2 + S.px * sw * 0.25, 0, Math.max(0, img.width - sw)), sy, sw, 2, 0, y, 960, (460 - hz) / N + 1.5); }
+          c.globalAlpha = 1; if (tday < 0.5) { c.fillStyle = "rgba(5,11,31," + (0.6 * (1 - tday)).toFixed(2) + ")"; c.fillRect(0, hz, 960, 460 - hz); }
+          if (S.phase !== "descent") { c.fillStyle = "#4a4f55"; c.beginPath(); c.moveTo(480 - 12, hz); c.lineTo(480 + 12, hz); c.lineTo(480 + 190 - S.px * 40, 460); c.lineTo(480 - 190 - S.px * 40, 460); c.fill(); c.fillStyle = "#fff"; for (let i = 0; i < 10; i++) { const t = ((i / 10 + S.off * 3) % 1), y = hz + t * t * (460 - hz), w = 2 + t * 10, hh = 3 + t * 22; c.fillRect(480 - w / 2 - S.px * 40 * t, y, w, hh); } }
+        } else {
+          const sea = mix(mix([8, 20, 50], [60, 120, 190], tday), [255, 170, 90], warm * 0.35), gg = c.createLinearGradient(0, hz, 0, 460); gg.addColorStop(0, rgb(mix(sea, [235, 245, 255], 0.35))); gg.addColorStop(1, rgb(sea)); c.fillStyle = gg; c.fillRect(0, hz, 960, 460 - hz);
+          c.fillStyle = "rgba(255,255,255," + (0.12 + 0.18 * tday).toFixed(2) + ")"; for (let i = 0; i < 14; i++) { const t = (((i / 14) + S.t * 0.04) % 1), y = hz + t * t * (460 - hz); c.fillRect(0, y, 960, 2 + t * 6); }
+        }
+        /* stars and clouds in the air */
+        S.items.slice().sort((a, b) => b.z - a.z).forEach(o => { const f = 1 / (0.25 + o.z * 2), sx = 480 + (o.x - S.px) * 700 * f, sy = 250 + (o.y - S.py) * 480 * f, sz = 110 * f; if (o.t === "star") { c.fillStyle = "#fdd835"; c.strokeStyle = "#8a6d00"; c.lineWidth = 3; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr2 = i % 2 ? sz * 0.22 : sz * 0.5; c.lineTo(sx + Math.cos(a) * rr2, sy + Math.sin(a) * rr2); } c.closePath(); c.fill(); c.stroke(); } else { c.fillStyle = "rgba(255,255,255," + (0.55 + 0.35 * tday).toFixed(2) + ")"; [[0, 0, 0.42], [-0.35, 0.1, 0.3], [0.35, 0.1, 0.3], [0.1, -0.15, 0.3]].forEach(([ox, oy, rs]) => { c.beginPath(); c.arc(sx + ox * sz, sy + oy * sz, rs * sz, 0, 7); c.fill(); }); } });
+        /* cockpit */
+        c.fillStyle = "#16181d"; c.beginPath(); c.moveTo(0, 0); c.lineTo(960, 0); c.lineTo(960, 40); c.lineTo(0, 40); c.fill(); c.beginPath(); c.moveTo(0, 0); c.lineTo(60, 0); c.lineTo(110, 380); c.lineTo(0, 460); c.fill(); c.beginPath(); c.moveTo(960, 0); c.lineTo(900, 0); c.lineTo(850, 380); c.lineTo(960, 460); c.fill();
+        c.fillStyle = "#2a2e36"; c.fillRect(0, 440, 960, 100); const dg = c.createLinearGradient(0, 400, 0, 540); dg.addColorStop(0, "#3a3f49"); dg.addColorStop(1, "#1a1d22"); c.fillStyle = dg; c.beginPath(); c.moveTo(0, 460); c.quadraticCurveTo(480, 380, 960, 460); c.lineTo(960, 540); c.lineTo(0, 540); c.fill();
+        const dial = (x, y, r, val, max, label, unit) => { c.fillStyle = "#0c0e12"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = "#8d96a5"; c.lineWidth = 3; c.stroke(); c.fillStyle = "#cfd6e0"; c.font = "700 11px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(label, x, y - r * 0.45); const a = -Math.PI * 0.8 + clamp(val / max, 0, 1) * Math.PI * 1.6; c.strokeStyle = "#ff9f1c"; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.8); c.stroke(); c.fillStyle = "#fff"; c.font = "800 14px system-ui, sans-serif"; c.fillText(Math.round(val).toLocaleString() + unit, x, y + r * 0.62); };
+        dial(190, 485, 48, S.spd, 520, T("SPEED", "VELOC."), " kt"); dial(770, 485, 48, S.alt, 40000, T("ALT", "ALTURA"), " ft");
+        c.fillStyle = "#0c0e12"; rr(c, 400, 450, 160, 70, 8); c.fill(); c.fillStyle = "#8d96a5"; c.font = "700 11px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(T("THROTTLE", "ACELERADOR"), 480, 466); [440, 520].forEach(x => { c.fillStyle = "#222730"; c.fillRect(x - 5, 472, 10, 44); c.fillStyle = "#e53935"; rr(c, x - 14, 512 - S.thr * 40, 28, 14, 4); c.fill(); });
+        const yk = S.px * 30; c.strokeStyle = "#0a0b0e"; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.moveTo(310 + yk, 540); c.lineTo(310 + yk, 505); c.lineTo(360 + yk, 505); c.stroke(); c.beginPath(); c.moveTo(650 + yk, 540); c.lineTo(650 + yk, 505); c.lineTo(600 + yk, 505); c.stroke();
+        /* HUD */
+        c.fillStyle = "rgba(0,0,0,.55)"; rr(c, 120, 48, 720, 40, 10); c.fill(); c.fillStyle = "#fff"; c.font = "700 17px system-ui, sans-serif"; c.textAlign = "left";
+        const left = Math.round((1 - S.prog) * L.mi), eta = (1 - S.prog) * L.durH; c.fillText(`${L.from} → ${L.to}`, 134, 74); c.textAlign = "center"; c.fillText(`${T("Miles to go", "Millas que faltan")}: ${left.toLocaleString()}`, 470, 74); c.textAlign = "right"; c.fillText(`${T("Local time", "Hora local")} ${fmtH(h)} · ${tday > 0.5 ? T("day", "día") : T("night", "noche")} · ${T("Stars", "Estrellas")} ${S.stars}`, 826, 74);
+        if (S.msgT > 0) { c.fillStyle = "rgba(20,33,61,.82)"; rr(c, 180, 100, 600, 40, 10); c.fill(); c.fillStyle = "#fff"; c.textAlign = "center"; c.font = "700 16px system-ui, sans-serif"; c.fillText(S.msg.slice(0, 80), 480, 126); }
+        if (S.phase === "takeoff") { c.fillStyle = S.spd > 140 ? "#43a047" : "#fdd835"; c.font = "800 22px system-ui, sans-serif"; c.textAlign = "center"; c.fillText(S.spd > 140 ? T("PULL UP!", "¡TIRA HACIA TI!") : T("Throttle up: speed " + Math.round(S.spd) + " / 140", "Acelera: velocidad " + Math.round(S.spd) + " / 140"), 480, 200); }
+      },
+      onPause(v) { document.getElementById("apause").textContent = v ? T("Play", "Seguir") : T("Pause", "Pausa"); }
     });
-    items = items.filter(it => it.x > -50 && !(it.hit));
-    hudStars.textContent = T("Stars: ", "Estrellas: ") + (total + got); hudTime.textContent = T("Arriving in ", "Llegamos en ") + Math.ceil(left) + " s";
-    draw();
-    if (left <= 0) return arrive();
-    raf = requestAnimationFrame(loop);
+    A.cv.setAttribute("aria-label", T("Flight simulator cockpit", "Cabina del simulador de vuelo"));
+    const pull = () => { if (S.phase === "takeoff") { if (S.spd >= 140) { S.phase = "climb"; say(T("Lift off! Climbing...", "¡Despegamos! Subiendo...")); gameWin(A.cv); } else { gameMiss(); say(T("Too slow! Push the throttle up until 140.", "¡Muy lento! Sube el acelerador hasta 140.")); } } else if (S.phase === "descent" || S.phase === "cruise") { if (S.phase === "cruise") say(T("Wait for the descent, then land.", "Espera al descenso y luego aterriza.")); else { S.phase = "landing"; } } };
+    addEventListener("keydown", function kd(e) { if (!document.getElementById("host")) { removeEventListener("keydown", kd); return; } if (e.key === " ") pull(); });
+    document.getElementById("pull").onclick = pull; document.getElementById("apause").onclick = () => A.pause();
+    S.A = A; A.start();
   }
-  function draw() {
-    const l = LEGS[leg];
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, l.sky[0]); g.addColorStop(1, l.sky[1]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    if (l.vehicle === "train") { ctx.fillStyle = "#8FC46B"; ctx.fillRect(0, H - 60, W, 60); ctx.fillStyle = "#6B6B6B"; ctx.fillRect(0, H - 34, W, 6); }
-    items.forEach(it => shape(it.bad ? l.bad : l.star, it.x, it.y, 1));
-    shape(l.vehicle, 120, y, 1.5);
+
+  function arrived(li, S) {
+    S.A.stop(); const L = LEGS[li]; results.push({ stars: S.stars, smooth: S.smooth }); stopSpeaking();
+    const last = li === LEGS.length - 1;
+    stage.innerHTML = `<h2>${S.smooth ? T("Smooth landing!", "¡Aterrizaje suave!") : T("Landed safely!", "¡Aterrizaje seguro!")} ${esc(L.to)}</h2><p>${T("Stars caught", "Estrellas atrapadas")}: <strong>${S.stars}</strong> · ${T("Clouds", "Nubes")}: <strong>${S.clouds}</strong></p>
+      <p class="lede">${esc(T(L.fact, L.fact_es))}</p>${last ? `<p class="lede">${T("You made it to Madrid! The last part to Vitoria is by Alsa bus from the airport, or maybe by Alvia train. Well done, captain!", "¡Has llegado a Madrid! El último tramo hasta Vitoria es en autobús Alsa desde el aeropuerto, o quizá en tren Alvia. ¡Bien hecho, capitán!")}</p>` : ""}
+      <p><button class="btn btn--lg" id="nx" type="button">${last ? T("Fly the whole trip again", "Volar todo el viaje otra vez") : T("Next flight", "Siguiente vuelo")}</button></p>`;
+    if (last) { const st = results.reduce((a, r) => a + r.stars, 0), sm = results.filter(r => r.smooth).length; award("journey", sm === 3 && st >= 20 ? 3 : st >= 10 ? 2 : 1); }
+    document.getElementById("nx").onclick = () => { if (last) { results = []; brief(0); } else brief(li + 1); };
   }
-  /* pieces are drawn as simple solid shapes: no emoji, no flicker */
-  function shape(kind, x, y, k) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.lineJoin = "round"; ctx.lineWidth = 2; ctx.strokeStyle = "#23282D";
-    if (kind === "plane") {
-      ctx.fillStyle = "#1F3F8F"; ctx.beginPath(); ctx.moveTo(-26, -3); ctx.lineTo(-34, -19); ctx.lineTo(-22, -19); ctx.lineTo(-10, -3); ctx.closePath(); ctx.fill(); ctx.stroke();   /* tail fin */
-      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.ellipse(0, 0, 33, 9, 0, 0, 7); ctx.fill(); ctx.stroke();                                                            /* body */
-      ctx.fillStyle = "#1F3F8F"; ctx.beginPath(); ctx.moveTo(-8, 3); ctx.lineTo(-20, 22); ctx.lineTo(-8, 22); ctx.lineTo(10, 3); ctx.closePath(); ctx.fill(); ctx.stroke();      /* wing */
-      ctx.fillStyle = "#9CC9E8"; for (let i = -14; i < 22; i += 8) { ctx.beginPath(); ctx.arc(i, -2, 2.2, 0, 7); ctx.fill(); }                                              /* windows */
-      ctx.beginPath(); ctx.moveTo(22, -6); ctx.quadraticCurveTo(30, -6, 31, -1); ctx.fillStyle = "#9CC9E8"; ctx.fill();                                                    /* cockpit */
-    } else if (kind === "train") {
-      ctx.fillStyle = "#E8E8E8"; ctx.beginPath(); ctx.roundRect(-34, -14, 68, 28, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#AA151B"; ctx.fillRect(-32, 4, 64, 5);
-      ctx.fillStyle = "#4A7FB5"; for (let i = -26; i < 24; i += 14) ctx.fillRect(i, -9, 9, 8);
-      ctx.fillStyle = "#23282D"; ctx.beginPath(); ctx.arc(-20, 16, 4, 0, 7); ctx.arc(20, 16, 4, 0, 7); ctx.fill();
-    } else if (kind === "star") {
-      ctx.fillStyle = "#F1BF00"; ctx.beginPath();
-      for (let i = 0; i < 10; i++) { const r = i % 2 ? 9 : 20, a = -Math.PI / 2 + i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-    } else if (kind === "cloud") {
-      ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-14, 4, 12, 0, 7); ctx.arc(0, -4, 16, 0, 7); ctx.arc(16, 4, 12, 0, 7); ctx.rect(-14, 4, 30, 12); ctx.fill(); ctx.strokeStyle = "#8FA3B3"; ctx.stroke();
-    } else if (kind === "apple") {
-      ctx.fillStyle = "#C0392F"; ctx.beginPath(); ctx.arc(-6, 2, 11, 0, 7); ctx.arc(6, 2, 11, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#3C8C4A"; ctx.beginPath(); ctx.ellipse(4, -10, 7, 4, -0.5, 0, 7); ctx.fill();
-    } else if (kind === "sheep") {
-      ctx.fillStyle = "#FAFAFA"; ctx.beginPath(); ctx.arc(-9, 0, 10, 0, 7); ctx.arc(2, -5, 11, 0, 7); ctx.arc(12, 1, 10, 0, 7); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#3B3B3B"; ctx.beginPath(); ctx.arc(-20, -2, 7, 0, 7); ctx.fill();
-    }
-    ctx.restore();
-  }
-  function arrive() {
-    state = "done"; total += got; const l = LEGS[leg];
-    hudStars.textContent = T("Stars: ", "Estrellas: ") + total; hudTime.textContent = "";
-    const finalLeg = leg === LEGS.length - 1;
-    const best = Math.max(+localStorage.getItem(pk("spain27-game-best")) || 0, finalLeg ? total : 0);
-    if (finalLeg) { localStorage.setItem(pk("spain27-game-best"), best); award("journey", total >= 12 ? 3 : total >= 6 ? 2 : 1); }
-    panel.innerHTML = `<h2>${l.to}!</h2>${(() => { const p = PH.find(x => x.id === l.photo); return p ? `<img class="quiz__img" src="../${p.file}" alt="${p.name}"><p class="photo-credit">${T("Photo:", "Foto:")} ${p.author}, ${p.license}</p>` : ""; })()}<p class="lede"><span id="ft">${l.fact}</span> <span id="sp"></span></p>
-      <p>${T("Stars this leg", "Estrellas en este tramo")}: <strong>${got}</strong> · ${T("Total", "Total")}: <strong>${total}</strong></p>
-      <p><button class="btn btn--lg" id="nx">${finalLeg ? T("Play the whole journey again", "Jugar todo el viaje otra vez") : T("Next flight →", "Siguiente tramo →")}</button></p>`;
-    document.getElementById("sp").append(speakerButton(() => l.fact));
-    document.getElementById("nx").onclick = () => { if (finalLeg) { leg = 0; total = 0; } else leg++; intro(); };
-    document.getElementById("nx").focus();
-  }
-  addEventListener("keydown", e => { if (["ArrowUp", "ArrowDown"].includes(e.key) && state === "play") e.preventDefault(); keys[e.key] = true; });
-  addEventListener("keyup", e => { keys[e.key] = false; });
-  const setFromPointer = e => { const r = cv.getBoundingClientRect(); targetY = (e.clientY - r.top) / r.height * H; };
-  cv.addEventListener("pointermove", e => { if (state === "play" && (e.buttons || e.pointerType === "mouse")) setFromPointer(e); });
-  cv.addEventListener("pointerdown", e => { if (state === "play") setFromPointer(e); });
-  intro();
+  brief(0);
 </script>
 </body>
 </html>

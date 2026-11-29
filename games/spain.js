@@ -47,11 +47,11 @@ async function obby() {
       <div class="pad"><button class="btn" id="bl" type="button" aria-label="${T("Left", "Izquierda")}">&lt;</button><button class="btn btn--lg" id="bj" type="button">${T("Jump", "Saltar")}</button><button class="btn" id="br" type="button" aria-label="${T("Right", "Derecha")}">&gt;</button></div>
       <p class="quiz__fb" id="fb" aria-live="polite">${T("Walk with the arrow keys or the buttons. Jump with Space.", "Anda con las flechas o los botones. Salta con la barra espaciadora.")}</p>`;
     const fb = document.getElementById("fb"), look = getLook();
-    let qi = 0, mistakes = 0, pads, lock = 0, finished = false;
+    const hold = { l: 0, r: 0, j: 0 }; let qi = 0, mistakes = 0, pads, lock = 0, finished = false; let A_keys_clear = () => {};
     const me = { x: 70, y: 380, vx: 0, vy: 0, on: false, face: 1 };
-    const mk = () => { const order = shuffle([0, 1, 2, 3]), ys = [410, 370, 410, 370]; pads = order.map((lv, i) => ({ lv, x: 290 + i * 150, y: ys[i], w: 120, fall: 0, state: "idle" })); me.x = 70; me.y = 380; me.vx = me.vy = 0; lock = 0; };
+    const mk = () => { const order = shuffle([0, 1, 2, 3]), ys = [410, 370, 410, 370]; pads = order.map((lv, i) => ({ lv, x: 280 + i * 150, y: ys[i], w: 112, fall: 0, state: "idle" })); me.x = 70; me.y = 376; me.vx = me.vy = 0; me.on = true; lock = 0; Object.keys(hold).forEach(k => hold[k] = 0); A_keys_clear(); };
     mk();
-    const hold = { l: 0, r: 0, j: 0 };
+    
     const bind = (id, k) => { const b = document.getElementById(id); b.addEventListener("pointerdown", e => { e.preventDefault(); hold[k] = 1; }); ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => hold[k] = 0)); };
     bind("bl", "l"); bind("br", "r"); bind("bj", "j");
     const A = createArcade(document.getElementById("host"), {
@@ -68,7 +68,7 @@ async function obby() {
         }
         if (!me.on) lock = 0;
         pads.forEach(p => { if (p.state === "crumble") { p.fall += 220 * dt; if (p.fall > 260) p.state = "gone"; } });
-        if (me.y > 640) { me.x = 70; me.y = 380; me.vx = me.vy = 0; lock = 0; }
+        if (me.y > 640) { mk(); }
       },
       draw(c) {
         const bg = c.createLinearGradient(0, 0, 0, 540); bg.addColorStop(0, "#7ec8ff"); bg.addColorStop(1, "#d8f1ff"); c.fillStyle = bg; c.fillRect(0, 0, 960, 540);
@@ -87,6 +87,7 @@ async function obby() {
       },
       onPause(v) { document.getElementById("apause").textContent = v ? T("Play", "Seguir") : T("Pause", "Pausa"); }
     });
+    A_keys_clear = () => A.keys.clear();
     A.cv.setAttribute("aria-label", T("Platform game: choose the right platform", "Juego de plataformas: elige la plataforma correcta"));
     function touch(p, dt) {
       if (p.state === "crumble" || p.state === "ok") return; lock += dt; if (lock < 0.45) return; lock = 0;

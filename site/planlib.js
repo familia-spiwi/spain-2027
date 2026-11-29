@@ -9,7 +9,7 @@ export const nz = r => r == null ? `<span class="muted">not quoted</span>` : r[0
 export const btn = (href, label, ghost = true) => `<a class="btn ${ghost ? "btn--ghost" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 
 export function subnav(active) {
-  const L = [["overview", "plan/", "Overview"], ["booking", "plan/booking/", "Pending to book"], ["things", "plan/things/", "Hong Kong things to do"], ["food", "plan/food/", "Where to eat"], ["maps", "plan/maps/", "Google Maps list"]];
+  const L = [["overview", "plan/", "Overview"], ["booking", "plan/booking/", "Pending to book"], ["things", "plan/things/", "Hong Kong things to do"], ["food", "plan/food/", "Where to eat"], ["maps", "plan/maps/", "Google Maps list"], ["ontrip", "plan/ontrip/", "Whilst on the trip"], ["safety", "plan/safety/", "Safety"]];
   return `<nav class="subnav" aria-label="Plan sections">${L.map(([id, p, t]) => `<a href="${ROOT}${p}" ${id === active ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
 }
 /* "done" ticks, saved on this device; the first tick of each item earns XP */

@@ -39,10 +39,10 @@ document.body.insertAdjacentHTML("beforeend", `
   <div class="shell site-foot__inner">
     <span data-lang="en">Spain 2027 – a family trip planner. Private: please don't share the link. <a href="${ROOT}credits/">Photo credits</a></span>
     <span data-lang="es" hidden>España 2027 – el planificador del viaje en familia. Privado: por favor, no compartas el enlace. <a href="${ROOT}credits/">Créditos de las fotos</a></span>
-    <span data-lang="en">Your settings stay on this device. Read-aloud text never leaves it; the only outside requests are the one-time voice download from Hugging Face and the weather lookup from Open-Meteo (it only sends the coordinates of our five places).</span>
+    <span data-lang="en">Your settings stay on this device. Read-aloud text never leaves it; the only outside requests are the one-time voice download from Hugging Face the weather lookup from Open-Meteo (only the coordinates of our five places) and the exchange rates from open.er-api.com.</span>
     <span data-lang="en">This website keeps growing: new information, games and quizzes are added as we plan the trip (hotels, insurance and more). <a href="${ROOT}about/">About this project</a></span>
     <span data-lang="es" hidden>Esta web sigue creciendo: añadimos información, juegos y cuestionarios a medida que planificamos el viaje (hoteles, seguro y más). <a href="${ROOT}about/">Sobre este proyecto</a></span>
-    <span data-lang="es" hidden>Tus ajustes se quedan en este dispositivo. El texto de la lectura en voz alta nunca sale de él; lo único que se pide fuera es la descarga de la voz, una sola vez, desde Hugging Face, y el tiempo, desde Open-Meteo (solo se envían las coordenadas de nuestros cinco sitios).</span>
+    <span data-lang="es" hidden>Tus ajustes se quedan en este dispositivo. El texto de la lectura en voz alta nunca sale de él; lo único que se pide fuera es la descarga de la voz, una sola vez, desde Hugging Face, el tiempo, desde Open-Meteo (solo las coordenadas de nuestros cinco sitios) y los tipos de cambio, desde open.er-api.com.</span>
   </div>
 </footer>`);
 

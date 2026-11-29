@@ -1,0 +1,144 @@
+{
+ "facts": [
+  {
+   "id": "f1",
+   "place": "dud",
+   "topic": "geography",
+   "en": "Dunedin Airport is on the Taieri Plain, about 30 kilometres from the city. The drive takes about half an hour.",
+   "es": "El aeropuerto de Dunedin está en la llanura de Taieri, a unos 30 kilómetros de la ciudad. El trayecto dura media hora más o menos."
+  },
+  {
+   "id": "f2",
+   "place": "akl",
+   "topic": "geography",
+   "en": "Auckland Airport sits next to Manukau Harbour. Look at the aerial photo: water on one side, farm land on the other.",
+   "es": "El aeropuerto de Auckland está junto al puerto de Manukau. Mira la foto aérea: agua a un lado y campos al otro."
+  },
+  {
+   "id": "f3",
+   "place": "akl",
+   "topic": "politics",
+   "en": "New Zealand protects its nature with strict biosecurity rules. You must tell the officers about food, plants and muddy shoes, or you can get a fine.",
+   "es": "Nueva Zelanda protege su naturaleza con reglas estrictas. Hay que declarar comida, plantas y zapatos con barro, o te pueden multar."
+  },
+  {
+   "id": "f4",
+   "place": "nz",
+   "topic": "politics",
+   "en": "New Zealand has a king as head of state, but a parliament and a prime minister run the country. People vote to choose the parliament.",
+   "es": "Nueva Zelanda tiene un rey como jefe del Estado, pero un parlamento y un primer ministro gobiernan el país. La gente vota para elegir el parlamento."
+  },
+  {
+   "id": "f5",
+   "place": "nz",
+   "topic": "celebration",
+   "en": "Matariki is the Māori new year. It is celebrated in winter, around June or July, when a group of stars rises in the sky.",
+   "es": "Matariki es el año nuevo maorí. Se celebra en invierno, hacia junio o julio, cuando sale en el cielo un grupo de estrellas."
+  },
+  {
+   "id": "f6",
+   "place": "hkg",
+   "topic": "history",
+   "en": "Hong Kong airport is on Chek Lap Kok, an island that people made bigger with land from the sea. It opened on 6 July 1998.",
+   "es": "El aeropuerto de Hong Kong está en Chek Lap Kok, una isla que la gente agrandó con tierra del mar. Abrió el 6 de julio de 1998."
+  },
+  {
+   "id": "f7",
+   "place": "hkg",
+   "topic": "history",
+   "en": "Before 1998 planes landed at Kai Tak, in the middle of the city. Pilots flew between tall buildings, and a checkerboard hill showed where to turn.",
+   "es": "Antes de 1998 los aviones aterrizaban en Kai Tak, en medio de la ciudad. Los pilotos volaban entre edificios altos y una colina con cuadros indicaba dónde girar."
+  },
+  {
+   "id": "f8",
+   "place": "hk",
+   "topic": "politics",
+   "en": "Hong Kong was a British colony until 1 July 1997. Now it is part of China but has its own rules, its own money (the Hong Kong dollar) and its own flag. Cars drive on the left.",
+   "es": "Hong Kong fue colonia británica hasta el 1 de julio de 1997. Ahora es parte de China, pero tiene sus propias reglas, su dinero (el dólar de Hong Kong) y su bandera. Los coches circulan por la izquierda."
+  },
+  {
+   "id": "f9",
+   "place": "hk",
+   "topic": "climate",
+   "en": "Hong Kong has four seasons, but winters are mild and summers are hot and wet. Typhoons can come from about May to November, mostly in July, August and September. If a strong typhoon signal is on, stay inside.",
+   "es": "Hong Kong tiene cuatro estaciones, pero los inviernos son suaves y los veranos calurosos y húmedos. Los tifones pueden llegar de mayo a noviembre, sobre todo en julio, agosto y septiembre. Si hay una señal fuerte de tifón, quédate dentro."
+  },
+  {
+   "id": "f10",
+   "place": "hk",
+   "topic": "culture",
+   "en": "In Hong Kong people celebrate the Mid-Autumn Festival with lanterns and mooncakes, and the Dragon Boat Festival, usually in June, with boat races.",
+   "es": "En Hong Kong se celebra el Festival del Medio Otoño con farolillos y pasteles de luna, y el Festival del Barco Dragón, normalmente en junio, con carreras de barcos."
+  },
+  {
+   "id": "f11",
+   "place": "hk",
+   "topic": "geography",
+   "en": "Hong Kong is one of the places with the most skyscrapers in the world, and most people live in tall apartment buildings because there is little flat land.",
+   "es": "Hong Kong es uno de los lugares con más rascacielos del mundo, y casi todos viven en edificios altos porque hay poca tierra llana."
+  },
+  {
+   "id": "f12",
+   "place": "mad",
+   "topic": "culture",
+   "en": "Madrid airport's Terminal 4 has a wavy bamboo ceiling in many colours. It was designed by Richard Rogers and Estudio Lamela and opened in 2006.",
+   "es": "La Terminal 4 del aeropuerto de Madrid tiene un techo ondulado de bambú de muchos colores. La diseñaron Richard Rogers y Estudio Lamela y abrió en 2006."
+  },
+  {
+   "id": "f13",
+   "place": "mad",
+   "topic": "geography",
+   "en": "Madrid is about 650 metres above the sea, one of the highest capital cities in Europe. That is why the air can feel dry and the sun strong.",
+   "es": "Madrid está a unos 650 metros sobre el mar, una de las capitales más altas de Europa. Por eso el aire puede sentirse seco y el sol fuerte."
+  },
+  {
+   "id": "f14",
+   "place": "mad",
+   "topic": "culture",
+   "en": "A statue of a bear reaching for a strawberry tree stands in Puerta del Sol. The bear and the tree are on Madrid's coat of arms.",
+   "es": "En la Puerta del Sol hay una estatua de un oso que alcanza un madroño. El oso y el madroño están en el escudo de Madrid."
+  },
+  {
+   "id": "f15",
+   "place": "es",
+   "topic": "politics",
+   "en": "Spain is a country with a king as head of state and a parliament. It is split into 17 big regions called comunidades autónomas, each with its own government for some things.",
+   "es": "España es un país con un rey como jefe del Estado y un parlamento. Se divide en 17 grandes regiones llamadas comunidades autónomas, cada una con su propio gobierno para algunas cosas."
+  },
+  {
+   "id": "f16",
+   "place": "es",
+   "topic": "celebration",
+   "en": "On the night of 23 June, San Juan, many places in Spain light bonfires on the beach or in the park to welcome summer.",
+   "es": "En la noche del 23 de junio, San Juan, en muchos lugares de España se encienden hogueras en la playa o en el parque para dar la bienvenida al verano."
+  },
+  {
+   "id": "f17",
+   "place": "es",
+   "topic": "culture",
+   "en": "In Spain people eat late: lunch is often at 2 pm and dinner at 9 pm or later. Many small shops close for a few hours in the afternoon.",
+   "es": "En España se come tarde: el almuerzo suele ser a las 2 y la cena a las 9 o más tarde. Muchas tiendas pequeñas cierran unas horas por la tarde."
+  },
+  {
+   "id": "f18",
+   "place": "vit",
+   "topic": "geography",
+   "en": "Vitoria-Gasteiz was named European Green Capital in 2012. It has a green ring of parks and wetlands around the city.",
+   "es": "Vitoria-Gasteiz fue Capital Verde Europea en 2012. Tiene un anillo verde de parques y humedales alrededor de la ciudad."
+  },
+  {
+   "id": "f19",
+   "place": "vit",
+   "topic": "politics",
+   "en": "Vitoria-Gasteiz is the capital of the Basque Country, where people speak Spanish and also Euskera, a very old language. Kaixo means hello!",
+   "es": "Vitoria-Gasteiz es la capital del País Vasco, donde se habla castellano y también euskera, una lengua muy antigua. ¡Kaixo significa hola!"
+  },
+  {
+   "id": "f20",
+   "place": "vit",
+   "topic": "culture",
+   "en": "Vitoria has a famous playing-card museum, the Fournier museum, because a big playing-card factory was founded here.",
+   "es": "Vitoria tiene un famoso museo de naipes, el museo Fournier, porque aquí se fundó una gran fábrica de cartas."
+  }
+ ]
+}

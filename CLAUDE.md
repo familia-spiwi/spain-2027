@@ -97,3 +97,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Weather cards show a rotating photo per place (`PICS` in site/weather.js; new aerial photos `wx-*` in photos.json, place "wx").
 - Madrid to Vitoria is left open: Alsa bus direct from Madrid Barajas, or maybe the Alvia train (maybe next day).
 - Rebuilt as video games: sort, spain, words, market, spy, airport, memory (Memory Hall), jigsaw (Piece Builder). Still old-style: time-machine, quizzes, learn cards.
+
+## Money, facts, safety, on-trip (added 2026-11-29)
+- `site/money.js` live NZD/HKD/EUR converter (open.er-api.com, attribution link required), on home and `plan/ontrip/`. `site/facts.js` + `data/facts.json`: bilingual curious facts (topics: geography, history, politics, culture, celebration, climate), home page.
+- `plan/safety/` emergency numbers, hospitals, cautions; `plan/ontrip/` money, "help near me" Maps buttons, Hong Kong things filtered by live weather with tick-offs, Vitoria family/cultural ideas and Madrid (Universidad Autónoma area) baby-friendly ideas. Hospital names and activity lists come from general knowledge and web results: the insurer's approved hospitals are NOT verified.
+- Platform game fix: pads reset after every respawn so the next pad is always reachable.
+- TO DO (asked, not built): scaffolded difficulty (simple to complex facts), more subjects (maths, science, computing, culture) in games/quizzes, varied quiz formats, bilingual XP gate (must complete challenges in both languages), adult-friendly modes, rebuild time-machine, quizzes and learn cards as video games, more Madrid/Hong Kong detail.

@@ -16,7 +16,7 @@ const short = p => `${p.author}, ${p.license}`;
 
 /* --- gallery ---------------------------------------------------------- */
 const grid = document.getElementById("gallery");
-grid.innerHTML = mine.map(p => `<figure class="card photo-card">
+grid.innerHTML = mine.map(p => `<figure class="card photo-card" id="ph-${p.id}">
     <button class="photo-card__btn" type="button" data-id="${p.id}" aria-label="${e(txt(p, "name"))} – ${es ? "ampliar" : "enlarge"}">
       <img src="${ROOT}${p.file}" alt="${e(txt(p, "name"))}" loading="lazy" width="1200" height="800"><span class="photo-cover" aria-hidden="true"><b>?</b><small>${T("Tap to discover", "Toca para descubrir")}</small></span></button>
     <figcaption><strong>${e(txt(p, "name"))}</strong><br><span class="speak-row"><span>${e(txt(p, "caption"))}</span><span data-spk="${p.id}"></span></span>
@@ -81,3 +81,5 @@ start();
 /* --- credits for this page's photos ------------------------------------ */
 document.getElementById("credits").innerHTML = mine.map(p =>
   `<li>${e(txt(p, "name"))} – ${e(p.author)}, <a href="${e(p.source)}" target="_blank" rel="noopener">${e(p.license)}</a> (Wikimedia Commons)</li>`).join("");
+
+{ const h = decodeURIComponent(location.hash.slice(1)), el = h && document.getElementById(h); if (el && el.classList.contains("photo-card")) { el.classList.add("is-target"); setTimeout(() => el.scrollIntoView({ block: "center" }), 400); } }

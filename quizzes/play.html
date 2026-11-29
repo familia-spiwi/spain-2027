@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quiz – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=59">
+<link rel="stylesheet" href="../site/site.css?v=60">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=18"></script>
 </head>
@@ -131,15 +131,11 @@
       /* not passed: nothing is saved, the quiz locks again, and we point to the exact cards or page to study */
       const o = JSON.parse(localStorage.getItem(okKey()) || "{}"); delete o[quiz.id]; localStorage.setItem(okKey(), JSON.stringify(o));
       msg = (es ? `Has acertado ${score} de ${total}. Necesitas ${need} para aprobar.` : `You got ${score} out of ${total}. You need ${need} to pass.`);
-      let links = [];
-      if (quiz.learnPage) links = [{ url: ROOT + quiz.learnPage[1], title: es ? quiz.learnPage[3] : quiz.learnPage[2] }];
-      else if ((quiz.learn || []).length) {
-        const L = await fetch(ROOT + "data/learn.json").then(r => r.json()), cards = (quiz.learn || []).map(id => L.topics.find(x => x.id === id)).filter(Boolean);
-        const words = s => new Set(norm(s).split(" ").filter(w => w.length > 3));
-        const score1 = (card, q) => { const cw = words([card.title, card.fact, ...(card.bullets || [])].join(" ")), qw = words([q.q, q.why, ...(Array.isArray(q.o) ? q.o.flat() : [])].join(" ")); let n = 0; qw.forEach(w => { if (cw.has(w)) n++; }); return n; };
-        const pick = new Map(); (wrong.length ? wrong : [{}]).forEach(q => { const best = cards.map(c => [c, score1(c, q)]).sort((a, b) => b[1] - a[1])[0][0]; pick.set(best.id, best); });
-        links = [...pick.values()].map(c => ({ url: ROOT + "learn/#" + c.id, title: es ? (c.title_es || c.title) : c.title }));
-      }
+      let links = []; const L = await fetch(ROOT + "data/learn.json").then(r => r.json()), seen = new Set();
+      (wrong.length ? wrong : qs).forEach(q => { const sc = q.sec; if (!sc) return; const key = sc.card || sc.page; if (seen.has(key)) return; seen.add(key);
+        if (sc.card) { const c = L.topics.find(x => x.id === sc.card); if (c) links.push({ url: ROOT + "learn/#" + c.id, title: es ? (c.title_es || c.title) : c.title }); }
+        else links.push({ url: ROOT + sc.page, title: es ? (sc.t_es || sc.t) : sc.t }); });
+      links = links.slice(0, 6);
       if (links.length) { sessionStorage.setItem("spain27-back", JSON.stringify({ url: location.pathname + location.search, title: pl(quiz, "title"), id: quiz.id })); extra = `<div class="callout"><p><strong>${es ? "Estudia justo esto y vuelve a intentarlo:" : "Study exactly this, then try again:"}</strong></p><p class="cluster">${links.map(l => `<a class="btn btn--lg" href="${l.url}">${es ? "Ir a" : "Go to"}: ${l.title}</a>`).join("")}</p><p class="muted">${es ? "Cuando termines, pulsa «Hacer el cuestionario» en la barra de arriba y se abrirá enseguida." : "When you finish, press “Take the quiz” in the bar and it opens straight away."}</p></div>`; }
     }
     root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>

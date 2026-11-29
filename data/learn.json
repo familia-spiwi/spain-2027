@@ -29,6 +29,11 @@
    "id": "history",
    "title": "A trip through time",
    "title_es": "Un viaje en el tiempo"
+  },
+  {
+   "id": "skills",
+   "title": "Maths, computers, languages and big ideas",
+   "title_es": "Matemáticas, informática, idiomas y grandes ideas"
   }
  ],
  "topics": [
@@ -1357,6 +1362,573 @@
     }
    ],
    "flag": "es"
+  },
+  {
+   "id": "skill-time",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "hkg",
+   "flag": "",
+   "title": "Clocks and trip times",
+   "title_es": "Relojes y horas del viaje",
+   "bullets": [
+    "Clocks on trips use 24 hours: after 12:00 comes 13:00, 14:00, 15:00 and so on.",
+    "To go earlier, take hours away. We reach the airport 3 hours before the flight: 15:15 minus 3 hours is 12:15.",
+    "To find the landing time, add the flight time: 10:10 plus 2 hours is 12:10."
+   ],
+   "bullets_es": [
+    "Los relojes de viaje usan 24 horas: después de las 12:00 vienen las 13:00, 14:00, 15:00 y así.",
+    "Para ir antes, resta horas. Llegamos al aeropuerto 3 horas antes del vuelo: 15:15 menos 3 horas son las 12:15.",
+    "Para saber la hora de aterrizaje, suma lo que dura el vuelo: 10:10 más 2 horas son las 12:10."
+   ],
+   "fact": "A landing time is always the clock time of the place where you land.",
+   "fact_es": "La hora de aterrizaje es siempre la hora del reloj del lugar donde aterrizas.",
+   "quiz": [
+    {
+     "q": "A plane leaves at 18:00. We must be at the airport 3 hours before. What time is that?",
+     "q_es": "Un avión sale a las 18:00. Debemos estar en el aeropuerto 3 horas antes. ¿A qué hora?",
+     "o": [
+      "15:00",
+      "21:00",
+      "16:00"
+     ],
+     "o_es": [
+      "15:00",
+      "21:00",
+      "16:00"
+     ]
+    },
+    {
+     "q": "A flight leaves at 09:30 and lasts 3 hours. What time does it land?",
+     "q_es": "Un vuelo sale a las 09:30 y dura 3 horas. ¿A qué hora aterriza?",
+     "o": [
+      "12:30",
+      "06:30",
+      "13:30"
+     ],
+     "o_es": [
+      "12:30",
+      "06:30",
+      "13:30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-money",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "hk-market",
+   "flag": "",
+   "title": "Prices, totals and our money",
+   "title_es": "Precios, totales y nuestro dinero",
+   "bullets": [
+    "To add prices: an egg tart for 6 plus a milk tea for 9 makes 15.",
+    "Nights times price: 4 nights at 100 dollars a night is 4 × 100 = 400.",
+    "Same price for each person: 4 tickets at 12 dollars is 4 × 12 = 48. Floors times rooms: 10 floors with 6 rooms each is 60 rooms.",
+    "New Zealand uses the NZ dollar, Hong Kong the HK dollar and Spain the euro."
+   ],
+   "bullets_es": [
+    "Para sumar precios: una tartita de huevo de 6 más un té con leche de 9 son 15.",
+    "Noches por precio: 4 noches a 100 dólares son 4 × 100 = 400.",
+    "Mismo precio para cada persona: 4 entradas de 12 dólares son 4 × 12 = 48. Pisos por habitaciones: 10 pisos con 6 habitaciones son 60 habitaciones.",
+    "Nueva Zelanda usa el dólar neozelandés, Hong Kong el dólar de Hong Kong y España el euro."
+   ],
+   "fact": "Multiplying is a quick way to add the same number again and again.",
+   "fact_es": "Multiplicar es una forma rápida de sumar el mismo número una y otra vez.",
+   "quiz": [
+    {
+     "q": "A hotel costs 50 dollars a night. How much for 3 nights?",
+     "q_es": "Un hotel cuesta 50 dólares la noche. ¿Cuánto son 3 noches?",
+     "o": [
+      "150",
+      "53",
+      "100"
+     ],
+     "o_es": [
+      "150",
+      "53",
+      "100"
+     ]
+    },
+    {
+     "q": "Which money do people use in Spain?",
+     "q_es": "¿Qué dinero usa la gente en España?",
+     "o": [
+      "The euro",
+      "The HK dollar",
+      "The NZ dollar"
+     ],
+     "o_es": [
+      "El euro",
+      "El dólar de Hong Kong",
+      "El dólar neozelandés"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-order",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "hk-mtr",
+   "flag": "",
+   "title": "Putting numbers in order, and quick sums",
+   "title_es": "Ordenar números y sumas rápidas",
+   "bullets": [
+    "To order numbers from smallest to biggest, compare them: 7, 15, 48, 100.",
+    "Four sums: 6 + 9 = 15 (add), 20 − 8 = 12 (take away), 4 × 5 = 20 (times), 18 ÷ 3 = 6 (share).",
+    "Our trip order of airports is Dunedin, then Auckland, then Hong Kong."
+   ],
+   "bullets_es": [
+    "Para ordenar números de menor a mayor, compáralos: 7, 15, 48, 100.",
+    "Cuatro operaciones: 6 + 9 = 15 (sumar), 20 − 8 = 12 (restar), 4 × 5 = 20 (multiplicar), 18 ÷ 3 = 6 (repartir).",
+    "El orden de nuestros aeropuertos es Dunedin, luego Auckland, luego Hong Kong."
+   ],
+   "fact": "A number with more digits is usually bigger.",
+   "fact_es": "Un número con más cifras suele ser mayor.",
+   "quiz": [
+    {
+     "q": "What is 7 × 3?",
+     "q_es": "¿Cuánto es 7 × 3?",
+     "o": [
+      "21",
+      "10",
+      "24"
+     ],
+     "o_es": [
+      "21",
+      "10",
+      "24"
+     ]
+    },
+    {
+     "q": "Which is the smallest: 12, 5 or 30?",
+     "q_es": "¿Cuál es el menor: 12, 5 o 30?",
+     "o": [
+      "5",
+      "12",
+      "30"
+     ],
+     "o_es": [
+      "5",
+      "12",
+      "30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-passwords",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "hk-octopus",
+   "flag": "",
+   "title": "Strong passwords and safe Wi-Fi",
+   "title_es": "Contraseñas fuertes y Wi-Fi seguro",
+   "bullets": [
+    "A strong password is long and mixes letters, numbers and symbols, like tR7!plane_Madrid42. It is not your name or 1234.",
+    "Free Wi-Fi at an airport is open to everyone, so never type bank passwords on it.",
+    "A web address that starts with https is safer than http: the s means secure."
+   ],
+   "bullets_es": [
+    "Una contraseña fuerte es larga y mezcla letras, números y símbolos, como tR7!plane_Madrid42. No es tu nombre ni 1234.",
+    "El Wi-Fi gratis de un aeropuerto es abierto para todos: nunca escribas contraseñas del banco en él.",
+    "Una dirección web que empieza por https es más segura que http: la s significa seguro."
+   ],
+   "fact": "Never share your passwords, not even with friends.",
+   "fact_es": "Nunca compartas tus contraseñas, ni con amigos.",
+   "quiz": [
+    {
+     "q": "Which web address start is safer?",
+     "q_es": "¿Qué comienzo de dirección web es más seguro?",
+     "o": [
+      "https://",
+      "http://",
+      "www only"
+     ],
+     "o_es": [
+      "https://",
+      "http://",
+      "solo www"
+     ]
+    },
+    {
+     "q": "At the airport you use open Wi-Fi. What is a safe rule?",
+     "q_es": "En el aeropuerto usas Wi-Fi abierto. ¿Qué regla es segura?",
+     "o": [
+      "Do not type bank passwords on it",
+      "Share your password with everyone",
+      "Use 1234 as a password"
+     ],
+     "o_es": [
+      "No escribas contraseñas del banco",
+      "Comparte tu contraseña con todos",
+      "Usa 1234 como contraseña"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-keys",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "map-hk-old",
+   "flag": "",
+   "title": "Map apps and keyboard shortcuts",
+   "title_es": "Aplicaciones de mapas y atajos de teclado",
+   "bullets": [
+    "To get somewhere with a map app: open the app, type the place name, choose walking or train, then follow the blue line.",
+    "Ctrl + C copies, Ctrl + V pastes, Ctrl + Z undoes and Ctrl + F finds a word."
+   ],
+   "bullets_es": [
+    "Para llegar a un sitio con una app de mapas: abre la app, escribe el nombre del lugar, elige a pie o tren y sigue la línea azul.",
+    "Ctrl + C copia, Ctrl + V pega, Ctrl + Z deshace y Ctrl + F busca una palabra."
+   ],
+   "fact": "On a tablet or phone you can often pinch the screen to zoom the map.",
+   "fact_es": "En una tablet o móvil puedes pellizcar la pantalla para ampliar el mapa.",
+   "quiz": [
+    {
+     "q": "Which keys paste what you copied?",
+     "q_es": "¿Qué teclas pegan lo que copiaste?",
+     "o": [
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + Z"
+     ],
+     "o_es": [
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + Z"
+     ]
+    },
+    {
+     "q": "In a map app, what do you do after typing the place name?",
+     "q_es": "En una app de mapas, ¿qué haces después de escribir el nombre del lugar?",
+     "o": [
+      "Choose walking or train",
+      "Close the app",
+      "Turn off the phone"
+     ],
+     "o_es": [
+      "Elegir a pie o tren",
+      "Cerrar la app",
+      "Apagar el móvil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-words",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "mad",
+   "flag": "",
+   "title": "Words in two languages, and one in Cantonese",
+   "title_es": "Palabras en dos idiomas, y una en cantonés",
+   "bullets": [
+    "English to Spanish: airport is aeropuerto, passport is pasaporte, suitcase is maleta, train is tren, bus is autobús.",
+    "Thank you in Spanish is gracias.",
+    "In Cantonese, m-goi (say it like mm-goy) is the polite thank you for a service, such as a waiter."
+   ],
+   "bullets_es": [
+    "De inglés a español: airport es aeropuerto, passport es pasaporte, suitcase es maleta, train es tren, bus es autobús.",
+    "Gracias en español es gracias.",
+    "En cantonés, m-goi (se dice «mm-goi») es el gracias educado por un servicio, como el de un camarero."
+   ],
+   "fact": "Many words look alike in English and Spanish, like hotel and hotel!",
+   "fact_es": "¡Muchas palabras se parecen en inglés y español, como hotel y hotel!",
+   "quiz": [
+    {
+     "q": "What does maleta mean?",
+     "q_es": "¿Qué significa maleta?",
+     "o": [
+      "Suitcase",
+      "Passport",
+      "Train"
+     ],
+     "o_es": [
+      "Maleta (suitcase)",
+      "Pasaporte",
+      "Tren"
+     ]
+    },
+    {
+     "q": "Which Cantonese word thanks a waiter?",
+     "q_es": "¿Qué palabra cantonesa da las gracias a un camarero?",
+     "o": [
+      "M-goi",
+      "Nei hou",
+      "Gracias"
+     ],
+     "o_es": [
+      "M-goi",
+      "Nei hou",
+      "Gracias"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-govern",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "p-legco",
+   "flag": "",
+   "title": "How our places are run",
+   "title_es": "Cómo se gobiernan nuestros lugares",
+   "bullets": [
+    "New Zealand has a parliament with one chamber and a prime minister.",
+    "Spain is a monarchy with a parliament of two chambers (the Cortes Generales: the Congress and the Senate).",
+    "Hong Kong is a special region led by a Chief Executive. \"One country, two systems\" means it is part of China with its own rules.",
+    "In a democracy, voters decide who sits in parliament."
+   ],
+   "bullets_es": [
+    "Nueva Zelanda tiene un parlamento de una cámara y un primer ministro.",
+    "España es una monarquía con un parlamento de dos cámaras (las Cortes Generales: el Congreso y el Senado).",
+    "Hong Kong es una región especial dirigida por un Jefe Ejecutivo. «Un país, dos sistemas» significa que es parte de China con sus propias reglas.",
+    "En una democracia, los votantes deciden quién se sienta en el parlamento."
+   ],
+   "fact": "A chamber is one group of lawmakers who meet and vote together.",
+   "fact_es": "Una cámara es un grupo de legisladores que se reúnen y votan juntos.",
+   "quiz": [
+    {
+     "q": "How many chambers has Spain's parliament?",
+     "q_es": "¿Cuántas cámaras tiene el parlamento de España?",
+     "o": [
+      "Two",
+      "One",
+      "Three"
+     ],
+     "o_es": [
+      "Dos",
+      "Una",
+      "Tres"
+     ]
+    },
+    {
+     "q": "Which place is led by a Chief Executive?",
+     "q_es": "¿Qué lugar dirige un Jefe Ejecutivo?",
+     "o": [
+      "Hong Kong",
+      "Spain",
+      "New Zealand"
+     ],
+     "o_es": [
+      "Hong Kong",
+      "España",
+      "Nueva Zelanda"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-dates",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "hk-taio",
+   "flag": "",
+   "title": "Key dates to remember",
+   "title_es": "Fechas clave para recordar",
+   "bullets": [
+    "1181: Vitoria is founded. 1561: Madrid becomes the capital of Spain.",
+    "1840: the Treaty of Waitangi in New Zealand. 1841: the British take possession of Hong Kong Island.",
+    "1893: New Zealand women win the right to vote, the first country where this happened.",
+    "1978: Spain writes its Constitution. The 1970s: the Hong Kong MTR opens. 1997: Hong Kong returns to China."
+   ],
+   "bullets_es": [
+    "1181: se funda Vitoria. 1561: Madrid se convierte en la capital de España.",
+    "1840: el Tratado de Waitangi en Nueva Zelanda. 1841: los británicos toman posesión de la isla de Hong Kong.",
+    "1893: las mujeres de Nueva Zelanda ganan el derecho al voto, el primer país donde ocurrió.",
+    "1978: España escribe su Constitución. Los años 70: se abre el metro MTR de Hong Kong. 1997: Hong Kong vuelve a China."
+   ],
+   "fact": "To order dates, remember: the smaller the year, the longer ago.",
+   "fact_es": "Para ordenar fechas, recuerda: cuanto menor el año, hace más tiempo.",
+   "quiz": [
+    {
+     "q": "Which year did New Zealand women win the vote?",
+     "q_es": "¿En qué año ganaron el voto las mujeres de Nueva Zelanda?",
+     "o": [
+      "1893",
+      "1978",
+      "1997"
+     ],
+     "o_es": [
+      "1893",
+      "1978",
+      "1997"
+     ]
+    },
+    {
+     "q": "Which came first?",
+     "q_es": "¿Qué fue antes?",
+     "o": [
+      "Madrid becomes the capital (1561)",
+      "The Treaty of Waitangi (1840)",
+      "They were the same year"
+     ],
+     "o_es": [
+      "Madrid capital (1561)",
+      "El Tratado de Waitangi (1840)",
+      "El mismo año"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skill-geo",
+   "group": "skills",
+   "theme": "trip",
+   "photo": "map-spain",
+   "flag": "",
+   "title": "Places on the map",
+   "title_es": "Lugares en el mapa",
+   "bullets": [
+    "New Zealand from north to south: Auckland, Wellington, Dunedin. Auckland is the biggest city and Wellington is the capital.",
+    "The Basque Country has three provinces: Álava, Bizkaia and Gipuzkoa. Vitoria is in Álava and Bilbao is in the Basque Country.",
+    "Hong Kong is Hong Kong Island, Kowloon, the New Territories and Lantau and the other islands."
+   ],
+   "bullets_es": [
+    "Nueva Zelanda de norte a sur: Auckland, Wellington, Dunedin. Auckland es la mayor ciudad y Wellington la capital.",
+    "El País Vasco tiene tres provincias: Álava, Bizkaia y Gipuzkoa. Vitoria está en Álava y Bilbao está en el País Vasco.",
+    "Hong Kong es la isla de Hong Kong, Kowloon, los Nuevos Territorios, Lantau y las otras islas."
+   ],
+   "fact": "Kowloon is across the harbour from Hong Kong Island.",
+   "fact_es": "Kowloon está al otro lado del puerto, frente a la isla de Hong Kong.",
+   "quiz": [
+    {
+     "q": "Which city is furthest south?",
+     "q_es": "¿Qué ciudad está más al sur?",
+     "o": [
+      "Dunedin",
+      "Auckland",
+      "Wellington"
+     ],
+     "o_es": [
+      "Dunedin",
+      "Auckland",
+      "Wellington"
+     ]
+    },
+    {
+     "q": "How many provinces has the Basque Country?",
+     "q_es": "¿Cuántas provincias tiene el País Vasco?",
+     "o": [
+      "Three",
+      "Two",
+      "Seven"
+     ],
+     "o_es": [
+      "Tres",
+      "Dos",
+      "Siete"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hk-basics",
+   "group": "skills",
+   "theme": "hk",
+   "photo": "hk-skyline",
+   "flag": "",
+   "title": "Hong Kong basics",
+   "title_es": "Lo básico de Hong Kong",
+   "bullets": [
+    "Hong Kong is in Asia, on the south coast of China, a long way north of New Zealand. People speak Cantonese and English, use Hong Kong dollars and drive on the left, like New Zealand.",
+    "It has hundreds of skyscrapers. The Star Ferry carries people across the harbour. Trams have two floors and are called \"ding ding\" because of their bell. The Peak Tram climbs up Victoria Peak.",
+    "The Big Buddha on Lantau Island is a giant bronze statue. Dim sum is small bites, many steamed in stacked baskets. Every night the Symphony of Lights is a light show over the harbour.",
+    "Dates: the Peak Tram opens in 1888, trams begin in 1904, the Big Buddha is finished in 1993 and the new airport opens in 1998."
+   ],
+   "bullets_es": [
+    "Hong Kong está en Asia, en la costa sur de China, muy al norte de Nueva Zelanda. Se habla cantonés e inglés, se usan dólares de Hong Kong y se conduce por la izquierda, como en Nueva Zelanda.",
+    "Tiene cientos de rascacielos. El Star Ferry cruza el puerto. Los tranvías tienen dos pisos y se llaman «ding ding» por su campana. El Peak Tram sube a Victoria Peak.",
+    "El Gran Buda de la isla Lantau es una estatua gigante de bronce. El dim sum son bocaditos, muchos al vapor en cestas apiladas. Cada noche la Sinfonía de Luces es un espectáculo de luz sobre el puerto.",
+    "Fechas: el Peak Tram se abre en 1888, los tranvías empiezan en 1904, el Gran Buda se termina en 1993 y el nuevo aeropuerto se abre en 1998."
+   ],
+   "fact": "Hong Kong has hundreds of skyscrapers, more than almost anywhere.",
+   "fact_es": "Hong Kong tiene cientos de rascacielos, más que casi ningún sitio.",
+   "quiz": [
+    {
+     "q": "Which side of the road do people drive on in Hong Kong?",
+     "q_es": "¿Por qué lado de la carretera se conduce en Hong Kong?",
+     "o": [
+      "The left",
+      "The right",
+      "The middle"
+     ],
+     "o_es": [
+      "La izquierda",
+      "La derecha",
+      "El centro"
+     ]
+    },
+    {
+     "q": "What are the Peak Tram and the Star Ferry?",
+     "q_es": "¿Qué son el Peak Tram y el Star Ferry?",
+     "o": [
+      "Ways to travel",
+      "Foods",
+      "Hotels"
+     ],
+     "o_es": [
+      "Formas de viajar",
+      "Comidas",
+      "Hoteles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "festivals",
+   "group": "skills",
+   "theme": "hk",
+   "photo": "hk-lantern",
+   "flag": "",
+   "title": "Festivals around the year",
+   "title_es": "Fiestas durante el año",
+   "bullets": [
+    "Matariki is the New Zealand new year, in the middle of the southern winter (June or July).",
+    "In Hong Kong, the Dragon Boat Festival has boat races and the Mid-Autumn Festival has lanterns. At Chinese New Year children often get red packets called lai see for good luck.",
+    "In Spain, San Juan bonfire night is on the night of 23 June."
+   ],
+   "bullets_es": [
+    "Matariki es el año nuevo de Nueva Zelanda, a mitad del invierno austral (junio o julio).",
+    "En Hong Kong, la Fiesta del Barco Dragón tiene carreras de barcos y la Fiesta del Medio Otoño tiene farolillos. En el Año Nuevo chino los niños suelen recibir sobres rojos llamados lai see para la buena suerte.",
+    "En España, la noche de San Juan con hogueras es el 23 de junio."
+   ],
+   "fact": "Many festivals follow the seasons, the moon or history.",
+   "fact_es": "Muchas fiestas siguen las estaciones, la luna o la historia.",
+   "quiz": [
+    {
+     "q": "What do children often get at Chinese New Year in Hong Kong?",
+     "q_es": "¿Qué reciben los niños en el Año Nuevo chino en Hong Kong?",
+     "o": [
+      "Red packets (lai see)",
+      "Snow",
+      "Bonfires"
+     ],
+     "o_es": [
+      "Sobres rojos (lai see)",
+      "Nieve",
+      "Hogueras"
+     ]
+    },
+    {
+     "q": "On which night is the San Juan bonfire night in Spain?",
+     "q_es": "¿En qué noche es la noche de San Juan en España?",
+     "o": [
+      "23 June",
+      "1 January",
+      "12 July"
+     ],
+     "o_es": [
+      "23 de junio",
+      "1 de enero",
+      "12 de julio"
+     ]
+    }
+   ]
   }
  ]
 }

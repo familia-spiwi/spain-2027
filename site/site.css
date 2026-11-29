@@ -720,3 +720,4 @@ main input[type="range"]:active { cursor: grabbing; } main input[type="range"]:f
 .card, .plan-card, .tile, .callout, .tl__card, .route li, .badge, .quest-stop, .readiness { border-color: #e6d3b3 !important; }
 .card:hover, .tile:hover, .plan-card:hover { border-color: #fca311 !important; }
 .learn-card.is-target { outline: 4px solid #fca311; outline-offset: 4px; }
+.photo-card.is-target, .plan-card.is-target, .lab.is-target { outline: 4px solid #fca311; outline-offset: 4px; }

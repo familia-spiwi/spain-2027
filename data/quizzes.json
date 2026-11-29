@@ -26,7 +26,10 @@
      ],
      "a": 0,
      "why": "Blue with four red stars and the Union Jack.",
-     "why_es": "Azul con cuatro estrellas rojas y la Union Jack."
+     "why_es": "Azul con cuatro estrellas rojas y la Union Jack.",
+     "sec": {
+      "card": "f-nz"
+     }
     },
     {
      "img": "flags/hk.png",
@@ -44,7 +47,10 @@
      ],
      "a": 0,
      "why": "Red with a white five-petal flower.",
-     "why_es": "Roja con una flor blanca de cinco pétalos."
+     "why_es": "Roja con una flor blanca de cinco pétalos.",
+     "sec": {
+      "card": "f-hk"
+     }
     },
     {
      "img": "flags/es.png",
@@ -62,7 +68,10 @@
      ],
      "a": 0,
      "why": "Red, yellow, red.",
-     "why_es": "Roja, amarilla y roja."
+     "why_es": "Roja, amarilla y roja.",
+     "sec": {
+      "card": "f-hk"
+     }
     },
     {
      "img": "flags/madrid.png",
@@ -80,7 +89,10 @@
      ],
      "a": 0,
      "why": "Red with seven white stars.",
-     "why_es": "Roja con siete estrellas blancas."
+     "why_es": "Roja con siete estrellas blancas.",
+     "sec": {
+      "card": "f-madrid"
+     }
     },
     {
      "img": "flags/vitoria.png",
@@ -98,7 +110,10 @@
      ],
      "a": 0,
      "why": "A red X on white with the city's coat of arms.",
-     "why_es": "Una X roja sobre blanco con el escudo de la ciudad."
+     "why_es": "Una X roja sobre blanco con el escudo de la ciudad.",
+     "sec": {
+      "card": "f-madrid"
+     }
     },
     {
      "img": "flags/basque.png",
@@ -116,7 +131,10 @@
      ],
      "a": 0,
      "why": "The ikurriña: red with green and white crosses.",
-     "why_es": "La ikurriña: roja con cruces verde y blanca."
+     "why_es": "La ikurriña: roja con cruces verde y blanca.",
+     "sec": {
+      "card": "f-basque"
+     }
     }
    ],
    "lvl": 1,
@@ -154,7 +172,10 @@
      ],
      "a": 0,
      "why": "There are 17 of them, like País Vasco and the Comunidad de Madrid.",
-     "why_es": "Hay 17, como el País Vasco y la Comunidad de Madrid."
+     "why_es": "Hay 17, como el País Vasco y la Comunidad de Madrid.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "img": "flags/basque.png",
@@ -172,7 +193,10 @@
      ],
      "a": 0,
      "why": "Vitoria-Gasteiz is the capital of the País Vasco.",
-     "why_es": "Vitoria-Gasteiz es la capital del País Vasco."
+     "why_es": "Vitoria-Gasteiz es la capital del País Vasco.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "q": "How many provinces does the País Vasco have?",
@@ -189,7 +213,10 @@
      ],
      "a": 0,
      "why": "Álava, Bizkaia and Gipuzkoa.",
-     "why_es": "Álava, Bizkaia y Gipuzkoa."
+     "why_es": "Álava, Bizkaia y Gipuzkoa.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "q": "Vitoria-Gasteiz is a city in the province of…",
@@ -206,7 +233,10 @@
      ],
      "a": 0,
      "why": "It is the capital of Álava.",
-     "why_es": "Es la capital de Álava."
+     "why_es": "Es la capital de Álava.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "img": "flags/madrid.png",
@@ -224,7 +254,10 @@
      ],
      "a": 0,
      "why": "Madrid is a comunidad, a province and a city.",
-     "why_es": "Madrid es una comunidad, una provincia y una ciudad."
+     "why_es": "Madrid es una comunidad, una provincia y una ciudad.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "q": "Which is the biggest: country, province or city?",
@@ -241,7 +274,10 @@
      ],
      "a": 0,
      "why": "Like Russian dolls: country, comunidad, province, city.",
-     "why_es": "Como muñecas rusas: país, comunidad, provincia, ciudad."
+     "why_es": "Como muñecas rusas: país, comunidad, provincia, ciudad.",
+     "sec": {
+      "card": "spain-org"
+     }
     }
    ],
    "lvl": 3,
@@ -274,7 +310,10 @@
      "a": 0,
      "why": "D-U-D! Every airport has a code of three letters.",
      "why_es": "¡D-U-D! Cada aeropuerto tiene un código de tres letras.",
-     "img": "photos/dud.jpg"
+     "img": "photos/dud.jpg",
+     "sec": {
+      "card": "dud"
+     }
     },
     {
      "q": "Which Auckland terminal is for flights inside New Zealand?",
@@ -292,7 +331,10 @@
      "a": 0,
      "why": "Domestic means inside your own country.",
      "why_es": "Doméstico significa dentro de tu propio país.",
-     "img": "photos/akl.jpg"
+     "img": "photos/akl.jpg",
+     "sec": {
+      "card": "akl"
+     }
     },
     {
      "q": "Hong Kong's airport is built on…",
@@ -310,7 +352,12 @@
      "a": 0,
      "why": "People flattened an island and made it bigger with new land.",
      "why_es": "La gente allanó una isla y la agrandó con tierra nueva.",
-     "img": "photos/hkg.jpg"
+     "img": "photos/hkg.jpg",
+     "sec": {
+      "page": "places/hong-kong/#ph-hkg",
+      "t": "Photo: Hong Kong Airport, Terminal 1",
+      "t_es": "Foto: Aeropuerto de Hong Kong, Terminal 1"
+     }
     },
     {
      "q": "What is the ceiling made of in Madrid's Terminal 4?",
@@ -328,7 +375,12 @@
      "a": 0,
      "why": "The wavy ceiling is covered in bamboo.",
      "why_es": "El techo ondulado está cubierto de bambú.",
-     "img": "photos/mad.jpg"
+     "img": "photos/mad.jpg",
+     "sec": {
+      "page": "places/madrid/#ph-mad",
+      "t": "Photo: Madrid Airport, Terminal 4",
+      "t_es": "Foto: Aeropuerto de Madrid, Terminal 4"
+     }
     },
     {
      "q": "What is Madrid's airport code?",
@@ -345,7 +397,10 @@
      ],
      "a": 0,
      "why": "M-A-D. Madrid!",
-     "why_es": "M-A-D. ¡Madrid!"
+     "why_es": "M-A-D. ¡Madrid!",
+     "sec": {
+      "card": "mad"
+     }
     },
     {
      "q": "What takes us from the Satellite building to the main terminal in Madrid?",
@@ -362,7 +417,10 @@
      ],
      "a": 0,
      "why": "A little train carries passengers between the buildings.",
-     "why_es": "Un trenecito lleva a los pasajeros entre los edificios."
+     "why_es": "Un trenecito lleva a los pasajeros entre los edificios.",
+     "sec": {
+      "card": "mad"
+     }
     },
     {
      "q": "Our longest flight is Hong Kong to Madrid. How long is it?",
@@ -379,7 +437,10 @@
      ],
      "a": 0,
      "why": "14 hours and 30 minutes. Time to sleep and watch films!",
-     "why_es": "14 horas y 30 minutos. ¡Tiempo para dormir y ver películas!"
+     "why_es": "14 horas y 30 minutos. ¡Tiempo para dormir y ver películas!",
+     "sec": {
+      "card": "akl"
+     }
     }
    ],
    "thumb": "photos/hkg.jpg",
@@ -416,7 +477,12 @@
      "a": 0,
      "why": "800 years ago! Older than your great-great-great-grandparents.",
      "why_es": "¡Hace más de 800 años! Mucho más que tus tatarabuelos.",
-     "img": "photos/vi-correria.jpg"
+     "img": "photos/vi-correria.jpg",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-correria",
+      "t": "Photo: Calle Correría",
+      "t_es": "Foto: Calle Correría"
+     }
     },
     {
      "q": "What does the name Hong Kong often mean?",
@@ -433,7 +499,10 @@
      ],
      "a": 0,
      "why": "Fragrant Harbour.",
-     "why_es": "Puerto Fragante."
+     "why_es": "Puerto Fragante.",
+     "sec": {
+      "card": "hk-history"
+     }
     },
     {
      "q": "Long ago, many people in Hong Kong worked as…",
@@ -451,7 +520,12 @@
      "a": 0,
      "why": "They lived in fishing villages by the sea.",
      "why_es": "Vivían en pueblos pesqueros junto al mar.",
-     "img": "photos/hk-taio.jpg"
+     "img": "photos/hk-taio.jpg",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-taio",
+      "t": "Photo: Tai O fishing village",
+      "t_es": "Foto: Pueblo pesquero de Tai O"
+     }
     },
     {
      "q": "Which came first in Hong Kong?",
@@ -466,7 +540,10 @@
      ],
      "a": 0,
      "why": "The Peak Tram is more than 100 years older than the Big Buddha.",
-     "why_es": "El tranvía del Peak es más de 100 años más antiguo que el Gran Buda."
+     "why_es": "El tranvía del Peak es más de 100 años más antiguo que el Gran Buda.",
+     "sec": {
+      "card": "hk-history"
+     }
     },
     {
      "q": "The Star Ferry started in 1888. Is that…",
@@ -483,7 +560,10 @@
      ],
      "a": 0,
      "why": "More than 100 years ago, and it still crosses the harbour today.",
-     "why_es": "Hace más de 100 años, y todavía cruza la bahía hoy."
+     "why_es": "Hace más de 100 años, y todavía cruza la bahía hoy.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "What is a capital?",
@@ -500,7 +580,10 @@
      ],
      "a": 0,
      "why": "Madrid became the capital of Spain in 1561.",
-     "why_es": "Madrid se convirtió en la capital de España en 1561."
+     "why_es": "Madrid se convirtió en la capital de España en 1561.",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "Which animal is on Madrid's symbol?",
@@ -518,7 +601,12 @@
      "a": 0,
      "why": "A bear leaning on a strawberry tree.",
      "why_es": "Un oso apoyado en un madroño.",
-     "img": "photos/mad-bear.jpg"
+     "img": "photos/mad-bear.jpg",
+     "sec": {
+      "page": "places/madrid/#ph-mad-bear",
+      "t": "Photo: The Bear and the Strawberry Tree",
+      "t_es": "Foto: El Oso y el Madroño"
+     }
     }
    ],
    "thumb": "photos/hk-peaktram.jpg",
@@ -556,7 +644,12 @@
      ],
      "a": 0,
      "why": "Skyscrapers glow all around Victoria Harbour after dark.",
-     "why_es": "Los rascacielos brillan alrededor de la bahía Victoria al caer la noche."
+     "why_es": "Los rascacielos brillan alrededor de la bahía Victoria al caer la noche.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-harbour",
+      "t": "Photo: Victoria Harbour at night",
+      "t_es": "Foto: La bahía Victoria de noche"
+     }
     },
     {
      "img": "photos/hk-skyline.jpg",
@@ -574,7 +667,12 @@
      ],
      "a": 0,
      "why": "Tall towers with green mountains right behind them.",
-     "why_es": "Torres altísimas con montañas verdes justo detrás."
+     "why_es": "Torres altísimas con montañas verdes justo detrás.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-skyline",
+      "t": "Photo: Hong Kong Island skyline",
+      "t_es": "Foto: El perfil de la isla de Hong Kong"
+     }
     },
     {
      "img": "photos/hk-peak.jpg",
@@ -592,7 +690,12 @@
      ],
      "a": 0,
      "why": "From the top of Victoria Peak you can see the whole city and the sea.",
-     "why_es": "Desde lo alto de Victoria Peak se ve toda la ciudad y el mar."
+     "why_es": "Desde lo alto de Victoria Peak se ve toda la ciudad y el mar.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-peak",
+      "t": "Photo: View from Victoria Peak",
+      "t_es": "Foto: Vista desde Victoria Peak"
+     }
     },
     {
      "img": "photos/hk-buddha.jpg",
@@ -610,7 +713,12 @@
      ],
      "a": 0,
      "why": "The giant bronze Buddha sits on a hill on Lantau Island.",
-     "why_es": "El enorme Buda de bronce está sentado en una colina de la isla de Lantau."
+     "why_es": "El enorme Buda de bronce está sentado en una colina de la isla de Lantau.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-buddha",
+      "t": "Photo: The Big Buddha (Tian Tan Buddha)",
+      "t_es": "Foto: El Gran Buda (Tian Tan)"
+     }
     },
     {
      "img": "photos/hk-ferry.jpg",
@@ -628,7 +736,12 @@
      ],
      "a": 0,
      "why": "The Star Ferry carries people across the harbour.",
-     "why_es": "El Star Ferry lleva a la gente de una orilla de la bahía a la otra."
+     "why_es": "El Star Ferry lleva a la gente de una orilla de la bahía a la otra.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-ferry",
+      "t": "Photo: The Star Ferry",
+      "t_es": "Foto: El Star Ferry"
+     }
     },
     {
      "img": "photos/hk-tram.jpg",
@@ -646,7 +759,12 @@
      ],
      "a": 0,
      "why": "Hong Kong's trams have two floors. People call them “ding ding”.",
-     "why_es": "Los tranvías de Hong Kong tienen dos pisos. La gente los llama «ding ding»."
+     "why_es": "Los tranvías de Hong Kong tienen dos pisos. La gente los llama «ding ding».",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-tram",
+      "t": "Photo: A double-decker tram",
+      "t_es": "Foto: Un tranvía de dos pisos"
+     }
     },
     {
      "img": "photos/hk-peaktram.jpg",
@@ -664,7 +782,12 @@
      ],
      "a": 0,
      "why": "The Peak Tram climbs the steep hill up to Victoria Peak.",
-     "why_es": "El tranvía del Peak sube la empinada colina hasta Victoria Peak."
+     "why_es": "El tranvía del Peak sube la empinada colina hasta Victoria Peak.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-peaktram",
+      "t": "Photo: The Peak Tram",
+      "t_es": "Foto: El tranvía del Peak"
+     }
     },
     {
      "img": "photos/hk-lights.jpg",
@@ -682,7 +805,12 @@
      ],
      "a": 0,
      "why": "Every night the buildings by the harbour join in a light show.",
-     "why_es": "Cada noche los edificios junto a la bahía forman un espectáculo de luces."
+     "why_es": "Cada noche los edificios junto a la bahía forman un espectáculo de luces.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-lights",
+      "t": "Photo: Symphony of Lights",
+      "t_es": "Foto: Sinfonía de Luces"
+     }
     },
     {
      "img": "photos/hk-dimsum.jpg",
@@ -700,7 +828,12 @@
      ],
      "a": 0,
      "why": "Small tasty bites, often steamed in bamboo baskets.",
-     "why_es": "Bocaditos ricos, muchos cocinados al vapor en cestas de bambú."
+     "why_es": "Bocaditos ricos, muchos cocinados al vapor en cestas de bambú.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-dimsum",
+      "t": "Photo: Dim sum",
+      "t_es": "Foto: Dim sum"
+     }
     },
     {
      "img": "photos/hk-ngong.jpg",
@@ -718,7 +851,12 @@
      ],
      "a": 0,
      "why": "A cable car flies over the hills to the Big Buddha.",
-     "why_es": "Un teleférico vuela sobre las colinas hasta el Gran Buda."
+     "why_es": "Un teleférico vuela sobre las colinas hasta el Gran Buda.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-ngong",
+      "t": "Photo: Ngong Ping 360 cable car",
+      "t_es": "Foto: Teleférico Ngong Ping 360"
+     }
     },
     {
      "img": "photos/hk-taxi.jpg",
@@ -736,7 +874,12 @@
      ],
      "a": 0,
      "why": "City taxis in Hong Kong are red.",
-     "why_es": "Los taxis de la ciudad de Hong Kong son rojos."
+     "why_es": "Los taxis de la ciudad de Hong Kong son rojos.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-taxi",
+      "t": "Photo: Red taxis",
+      "t_es": "Foto: Taxis rojos"
+     }
     },
     {
      "img": "photos/hk-plane.jpg",
@@ -754,7 +897,12 @@
      ],
      "a": 0,
      "why": "A Cathay Pacific plane at Hong Kong International Airport.",
-     "why_es": "Un avión de Cathay Pacific en el aeropuerto internacional de Hong Kong."
+     "why_es": "Un avión de Cathay Pacific en el aeropuerto internacional de Hong Kong.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-plane",
+      "t": "Photo: Cathay Pacific plane",
+      "t_es": "Foto: Avión de Cathay Pacific"
+     }
     },
     {
      "img": "photos/hk-temple.jpg",
@@ -772,7 +920,12 @@
      ],
      "a": 0,
      "why": "Giant spirals of incense hang from the ceiling of the temple.",
-     "why_es": "Enormes espirales de incienso cuelgan del techo del templo."
+     "why_es": "Enormes espirales de incienso cuelgan del techo del templo.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-temple",
+      "t": "Photo: Man Mo Temple",
+      "t_es": "Foto: Templo Man Mo"
+     }
     },
     {
      "img": "photos/hkg.jpg",
@@ -790,7 +943,12 @@
      ],
      "a": 0,
      "why": "Inside Terminal 1, where we land in Hong Kong.",
-     "why_es": "Dentro de la Terminal 1, donde aterrizamos en Hong Kong."
+     "why_es": "Dentro de la Terminal 1, donde aterrizamos en Hong Kong.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hkg",
+      "t": "Photo: Hong Kong Airport, Terminal 1",
+      "t_es": "Foto: Aeropuerto de Hong Kong, Terminal 1"
+     }
     },
     {
      "img": "photos/hk-taio.jpg",
@@ -808,7 +966,12 @@
      ],
      "a": 0,
      "why": "Houses on stilts over the water: a fishing village like the ones long ago.",
-     "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo."
+     "why_es": "Casas sobre pilotes en el agua: un pueblo pesquero como los de hace mucho tiempo.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-taio",
+      "t": "Photo: Tai O fishing village",
+      "t_es": "Foto: Pueblo pesquero de Tai O"
+     }
     },
     {
      "img": "photos/hk-eggtart.jpg",
@@ -826,7 +989,12 @@
      ],
      "a": 0,
      "why": "A small, sweet tart with a smooth yellow filling.",
-     "why_es": "Una tartita dulce con un relleno amarillo suave."
+     "why_es": "Una tartita dulce con un relleno amarillo suave.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-eggtart",
+      "t": "Photo: Egg tart",
+      "t_es": "Foto: Tarta de huevo"
+     }
     },
     {
      "img": "photos/hk-wonton.jpg",
@@ -844,7 +1012,12 @@
      ],
      "a": 0,
      "why": "Noodles in soup with little dumplings called wontons.",
-     "why_es": "Fideos en caldo con empanadillas pequeñas llamadas wantán."
+     "why_es": "Fideos en caldo con empanadillas pequeñas llamadas wantán.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-wonton",
+      "t": "Photo: Wonton noodles",
+      "t_es": "Foto: Fideos con wantán"
+     }
     },
     {
      "img": "photos/hk-eggwaffle.jpg",
@@ -862,7 +1035,12 @@
      ],
      "a": 0,
      "why": "A bubbly waffle made of lots of little round bubbles.",
-     "why_es": "Un gofre burbujeante hecho de muchas bolitas."
+     "why_es": "Un gofre burbujeante hecho de muchas bolitas.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-eggwaffle",
+      "t": "Photo: Egg waffle",
+      "t_es": "Foto: Gofre de huevo"
+     }
     },
     {
      "img": "photos/hk-milktea.jpg",
@@ -880,7 +1058,12 @@
      ],
      "a": 0,
      "why": "A famous Hong Kong drink: strong tea with milk.",
-     "why_es": "Una bebida famosa de Hong Kong: té fuerte con leche."
+     "why_es": "Una bebida famosa de Hong Kong: té fuerte con leche.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-milktea",
+      "t": "Photo: Milk tea",
+      "t_es": "Foto: Té con leche"
+     }
     },
     {
      "img": "photos/hk-charsiu.jpg",
@@ -898,7 +1081,12 @@
      ],
      "a": 0,
      "why": "Sweet roast pork, a favourite in Hong Kong.",
-     "why_es": "Cerdo asado dulce, un favorito en Hong Kong."
+     "why_es": "Cerdo asado dulce, un favorito en Hong Kong.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-charsiu",
+      "t": "Photo: Char siu",
+      "t_es": "Foto: Char siu"
+     }
     },
     {
      "img": "photos/hk-fishball.jpg",
@@ -916,7 +1104,12 @@
      ],
      "a": 0,
      "why": "A popular street snack served on a stick.",
-     "why_es": "Un aperitivo callejero muy popular, servido en palillo."
+     "why_es": "Un aperitivo callejero muy popular, servido en palillo.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-fishball",
+      "t": "Photo: Curry fish balls",
+      "t_es": "Foto: Bolitas de pescado con curry"
+     }
     },
     {
      "img": "photos/hk-congee.jpg",
@@ -934,7 +1127,12 @@
      ],
      "a": 0,
      "why": "A warm, creamy rice porridge, often eaten for breakfast.",
-     "why_es": "Una papilla de arroz caliente y cremosa, a menudo para desayunar."
+     "why_es": "Una papilla de arroz caliente y cremosa, a menudo para desayunar.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-congee",
+      "t": "Photo: Congee",
+      "t_es": "Foto: Congee (arroz caldoso)"
+     }
     },
     {
      "img": "photos/hk-mtr.jpg",
@@ -952,7 +1150,12 @@
      ],
      "a": 0,
      "why": "Fast trains that take you all around the city.",
-     "why_es": "Trenes rápidos que te llevan por toda la ciudad."
+     "why_es": "Trenes rápidos que te llevan por toda la ciudad.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-mtr",
+      "t": "Photo: MTR train",
+      "t_es": "Foto: Tren MTR"
+     }
     },
     {
      "img": "photos/hk-octopus.jpg",
@@ -970,7 +1173,12 @@
      ],
      "a": 0,
      "why": "You tap an Octopus card to pay for trains, trams and buses.",
-     "why_es": "Se toca una tarjeta Octopus para pagar trenes, tranvías y autobuses."
+     "why_es": "Se toca una tarjeta Octopus para pagar trenes, tranvías y autobuses.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-octopus",
+      "t": "Photo: Octopus card machine",
+      "t_es": "Foto: Máquina de tarjetas Octopus"
+     }
     },
     {
      "img": "photos/hk-junk.jpg",
@@ -988,7 +1196,12 @@
      ],
      "a": 0,
      "why": "A traditional wooden sailing boat called a junk.",
-     "why_es": "Un barco tradicional de vela, de madera, llamado junco."
+     "why_es": "Un barco tradicional de vela, de madera, llamado junco.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-junk",
+      "t": "Photo: A junk boat",
+      "t_es": "Foto: Un junco"
+     }
     },
     {
      "img": "photos/hk-neon.jpg",
@@ -1006,7 +1219,12 @@
      ],
      "a": 0,
      "why": "Bright signs light up the streets at night.",
-     "why_es": "Los letreros luminosos iluminan las calles por la noche."
+     "why_es": "Los letreros luminosos iluminan las calles por la noche.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-neon",
+      "t": "Photo: A street at night",
+      "t_es": "Foto: Una calle de noche"
+     }
     },
     {
      "img": "photos/hk-disney.jpg",
@@ -1024,7 +1242,12 @@
      ],
      "a": 0,
      "why": "A castle in the theme park on Lantau Island.",
-     "why_es": "Un castillo en el parque de atracciones de la isla de Lantau."
+     "why_es": "Un castillo en el parque de atracciones de la isla de Lantau.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-disney",
+      "t": "Photo: Hong Kong Disneyland",
+      "t_es": "Foto: Disneyland Hong Kong"
+     }
     },
     {
      "img": "photos/hk-oceanpark.jpg",
@@ -1042,7 +1265,12 @@
      ],
      "a": 0,
      "why": "A big park with animals and rides.",
-     "why_es": "Un gran parque con animales y atracciones."
+     "why_es": "Un gran parque con animales y atracciones.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-oceanpark",
+      "t": "Photo: Ocean Park",
+      "t_es": "Foto: Ocean Park"
+     }
     },
     {
      "img": "photos/hk-lantern.jpg",
@@ -1060,7 +1288,12 @@
      ],
      "a": 0,
      "why": "People carry glowing lanterns at the Mid-Autumn Festival.",
-     "why_es": "La gente lleva faroles luminosos en el Festival del Medio Otoño."
+     "why_es": "La gente lleva faroles luminosos en el Festival del Medio Otoño.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-lantern",
+      "t": "Photo: Mid-Autumn lanterns",
+      "t_es": "Foto: Faroles del Festival del Medio Otoño"
+     }
     },
     {
      "img": "photos/hk-bruce.jpg",
@@ -1078,7 +1311,12 @@
      ],
      "a": 0,
      "why": "A statue of a famous kung fu film star on the harbour promenade.",
-     "why_es": "Una estatua de un famoso actor de kung fu en el paseo marítimo."
+     "why_es": "Una estatua de un famoso actor de kung fu en el paseo marítimo.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-bruce",
+      "t": "Photo: Bruce Lee statue",
+      "t_es": "Foto: Estatua de Bruce Lee"
+     }
     },
     {
      "img": "photos/hk-market.jpg",
@@ -1096,7 +1334,12 @@
      ],
      "a": 0,
      "why": "Street markets sell fruit, fish and lots more.",
-     "why_es": "Los mercados callejeros venden fruta, pescado y mucho más."
+     "why_es": "Los mercados callejeros venden fruta, pescado y mucho más.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-market",
+      "t": "Photo: Fruit stall",
+      "t_es": "Foto: Puesto de fruta"
+     }
     }
    ],
    "lvl": 1,
@@ -1131,7 +1374,12 @@
      ],
      "a": 0,
      "why": "A small, sweet tart with a smooth yellow filling.",
-     "why_es": "Una tartita dulce con un relleno amarillo suave."
+     "why_es": "Una tartita dulce con un relleno amarillo suave.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-eggtart",
+      "t": "Photo: Egg tart",
+      "t_es": "Foto: Tarta de huevo"
+     }
     },
     {
      "img": "photos/hk-milktea.jpg",
@@ -1149,7 +1397,12 @@
      ],
      "a": 0,
      "why": "Strong tea with milk, a Hong Kong favourite.",
-     "why_es": "Té fuerte con leche, un favorito de Hong Kong."
+     "why_es": "Té fuerte con leche, un favorito de Hong Kong.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-milktea",
+      "t": "Photo: Milk tea",
+      "t_es": "Foto: Té con leche"
+     }
     },
     {
      "img": "photos/hk-eggwaffle.jpg",
@@ -1167,7 +1420,12 @@
      ],
      "a": 0,
      "why": "A waffle made of lots of little round bubbles.",
-     "why_es": "Un gofre hecho de muchas bolitas."
+     "why_es": "Un gofre hecho de muchas bolitas.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-eggwaffle",
+      "t": "Photo: Egg waffle",
+      "t_es": "Foto: Gofre de huevo"
+     }
     },
     {
      "img": "photos/hk-dimsum.jpg",
@@ -1185,7 +1443,12 @@
      ],
      "a": 0,
      "why": "Small bites, often steamed in bamboo baskets.",
-     "why_es": "Bocaditos, muchos al vapor en cestas de bambú."
+     "why_es": "Bocaditos, muchos al vapor en cestas de bambú.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-dimsum",
+      "t": "Photo: Dim sum",
+      "t_es": "Foto: Dim sum"
+     }
     },
     {
      "img": "photos/hk-wonton.jpg",
@@ -1203,7 +1466,12 @@
      ],
      "a": 0,
      "why": "Noodles in soup with little dumplings.",
-     "why_es": "Fideos en caldo con empanadillas pequeñas."
+     "why_es": "Fideos en caldo con empanadillas pequeñas.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-wonton",
+      "t": "Photo: Wonton noodles",
+      "t_es": "Foto: Fideos con wantán"
+     }
     },
     {
      "img": "photos/hk-charsiu.jpg",
@@ -1221,7 +1489,12 @@
      ],
      "a": 0,
      "why": "Sweet roast pork.",
-     "why_es": "Cerdo asado dulce."
+     "why_es": "Cerdo asado dulce.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-charsiu",
+      "t": "Photo: Char siu",
+      "t_es": "Foto: Char siu"
+     }
     },
     {
      "img": "photos/hk-congee.jpg",
@@ -1239,7 +1512,12 @@
      ],
      "a": 0,
      "why": "A warm, creamy rice porridge.",
-     "why_es": "Una papilla de arroz caliente y cremosa."
+     "why_es": "Una papilla de arroz caliente y cremosa.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-congee",
+      "t": "Photo: Congee",
+      "t_es": "Foto: Congee (arroz caldoso)"
+     }
     },
     {
      "img": "photos/hk-fishball.jpg",
@@ -1257,7 +1535,12 @@
      ],
      "a": 0,
      "why": "A popular street snack on a stick.",
-     "why_es": "Un aperitivo callejero popular, en palillo."
+     "why_es": "Un aperitivo callejero popular, en palillo.",
+     "sec": {
+      "page": "places/hong-kong/#ph-hk-fishball",
+      "t": "Photo: Curry fish balls",
+      "t_es": "Foto: Bolitas de pescado con curry"
+     }
     }
    ],
    "lvl": 1,
@@ -1288,7 +1571,10 @@
      ],
      "a": 0,
      "why": "Hong Kong is in Asia.",
-     "why_es": "Hong Kong está en Asia."
+     "why_es": "Hong Kong está en Asia.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Hong Kong is on the coast of a very big country. Which one?",
@@ -1305,7 +1591,10 @@
      ],
      "a": 0,
      "why": "Hong Kong is on the south coast of China.",
-     "why_es": "Hong Kong está en la costa sur de China."
+     "why_es": "Hong Kong está en la costa sur de China.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Flying from New Zealand to Hong Kong, which way do we go?",
@@ -1322,7 +1611,10 @@
      ],
      "a": 0,
      "why": "Hong Kong is a long way north of New Zealand.",
-     "why_es": "Hong Kong está muy al norte de Nueva Zelanda."
+     "why_es": "Hong Kong está muy al norte de Nueva Zelanda.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Hong Kong has hundreds of very tall buildings. What are they called?",
@@ -1339,7 +1631,10 @@
      ],
      "a": 0,
      "why": "Skyscrapers! They almost scrape the sky.",
-     "why_es": "¡Rascacielos! Casi tocan el cielo."
+     "why_es": "¡Rascacielos! Casi tocan el cielo.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Which famous boat crosses the harbour in Hong Kong?",
@@ -1356,7 +1651,10 @@
      ],
      "a": 0,
      "why": "The Star Ferry has carried people across the harbour for a very long time.",
-     "why_es": "El Star Ferry lleva a la gente de una orilla a otra desde hace muchísimo tiempo."
+     "why_es": "El Star Ferry lleva a la gente de una orilla a otra desde hace muchísimo tiempo.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Which two languages will we hear in Hong Kong?",
@@ -1373,7 +1671,10 @@
      ],
      "a": 0,
      "why": "People speak Cantonese and English there.",
-     "why_es": "Allí se habla cantonés e inglés."
+     "why_es": "Allí se habla cantonés e inglés.",
+     "sec": {
+      "card": "hk-basics"
+     }
     }
    ],
    "theme": "hk",
@@ -1381,7 +1682,7 @@
    "lvl": 2,
    "subject": "geography",
    "learn": [
-    "hk-history"
+    "hk-basics"
    ]
   },
   {
@@ -1406,7 +1707,10 @@
      ],
      "a": 0,
      "why": "People call the trams “ding ding” because of their bell.",
-     "why_es": "A los tranvías les llaman «ding ding» por su campana."
+     "why_es": "A los tranvías les llaman «ding ding» por su campana.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "What does the Peak Tram climb up?",
@@ -1423,7 +1727,10 @@
      ],
      "a": 0,
      "why": "From the top you can see the whole city and the sea.",
-     "why_es": "Desde arriba se ve toda la ciudad y el mar."
+     "why_es": "Desde arriba se ve toda la ciudad y el mar.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "The Big Buddha sits on Lantau Island. What is it made of?",
@@ -1440,7 +1747,10 @@
      ],
      "a": 0,
      "why": "It is a giant bronze statue.",
-     "why_es": "Es una estatua gigante de bronce."
+     "why_es": "Es una estatua gigante de bronce.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Dim sum is lots of small tasty bites. How is much of it cooked?",
@@ -1457,7 +1767,10 @@
      ],
      "a": 0,
      "why": "The little baskets are stacked up and steamed.",
-     "why_es": "Las cestitas se apilan y se cocinan al vapor."
+     "why_es": "Las cestitas se apilan y se cocinan al vapor.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "What money do people use in Hong Kong?",
@@ -1474,7 +1787,10 @@
      ],
      "a": 0,
      "why": "They use Hong Kong dollars.",
-     "why_es": "Usan dólares de Hong Kong."
+     "why_es": "Usan dólares de Hong Kong.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Every night the buildings by the harbour light up in a show. What is it called?",
@@ -1491,7 +1807,10 @@
      ],
      "a": 0,
      "why": "The Symphony of Lights is a light show over the harbour.",
-     "why_es": "La Sinfonía de Luces es un espectáculo de luces sobre la bahía."
+     "why_es": "La Sinfonía de Luces es un espectáculo de luces sobre la bahía.",
+     "sec": {
+      "card": "hk-basics"
+     }
     }
    ],
    "theme": "hk",
@@ -1499,7 +1818,7 @@
    "lvl": 2,
    "subject": "geography",
    "learn": [
-    "hk-history"
+    "hk-basics"
    ]
   },
   {
@@ -1524,7 +1843,10 @@
      ],
      "a": 0,
      "why": "It is New Zealand's own airline.",
-     "why_es": "Es la aerolínea de Nueva Zelanda."
+     "why_es": "Es la aerolínea de Nueva Zelanda.",
+     "sec": {
+      "card": "airnz"
+     }
     },
     {
      "q": "Air New Zealand's logo is a curly shape from a young fern. What is it called?",
@@ -1541,7 +1863,10 @@
      ],
      "a": 0,
      "why": "The koru is a Māori symbol of new life.",
-     "why_es": "El koru es un símbolo maorí de nueva vida."
+     "why_es": "El koru es un símbolo maorí de nueva vida.",
+     "sec": {
+      "card": "airnz"
+     }
     },
     {
      "q": "Cathay Pacific is based in which city?",
@@ -1558,7 +1883,10 @@
      ],
      "a": 0,
      "why": "Hong Kong is Cathay Pacific's home.",
-     "why_es": "Hong Kong es el hogar de Cathay Pacific."
+     "why_es": "Hong Kong es el hogar de Cathay Pacific.",
+     "sec": {
+      "card": "cathay"
+     }
     },
     {
      "q": "Which colours are Cathay Pacific planes?",
@@ -1575,7 +1903,10 @@
      ],
      "a": 0,
      "why": "Look for the green wing-shaped brush on the tail.",
-     "why_es": "Busca el pincel verde en forma de ala en la cola."
+     "why_es": "Busca el pincel verde en forma de ala en la cola.",
+     "sec": {
+      "card": "cathay"
+     }
     },
     {
      "q": "Where do the pilots sit?",
@@ -1592,7 +1923,10 @@
      ],
      "a": 0,
      "why": "The cockpit is at the very front of the plane.",
-     "why_es": "La cabina está en la parte delantera del avión."
+     "why_es": "La cabina está en la parte delantera del avión.",
+     "sec": {
+      "card": "airnz"
+     }
     },
     {
      "q": "What helps most on a very long flight?",
@@ -1609,7 +1943,10 @@
      ],
      "a": 0,
      "why": "Water and a little walk keep us feeling good.",
-     "why_es": "El agua y un pequeño paseo nos hacen sentir bien."
+     "why_es": "El agua y un pequeño paseo nos hacen sentir bien.",
+     "sec": {
+      "card": "cathay"
+     }
     }
    ],
    "theme": "nz",
@@ -1643,7 +1980,10 @@
      ],
      "a": 0,
      "why": "Madrid is the capital of Spain.",
-     "why_es": "Madrid es la capital de España."
+     "why_es": "Madrid es la capital de España.",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "How do you say “hello” in Spanish?",
@@ -1660,7 +2000,10 @@
      ],
      "a": 0,
      "why": "“Hola” – the H is silent!",
-     "why_es": "«Hola»: ¡la h no se pronuncia!"
+     "why_es": "«Hola»: ¡la h no se pronuncia!",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "“Gracias” means…",
@@ -1677,7 +2020,10 @@
      ],
      "a": 0,
      "why": "Gracias = thank you.",
-     "why_es": "Gracias = thank you, en inglés."
+     "why_es": "Gracias = thank you, en inglés.",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "A famous snack in Madrid is…",
@@ -1694,7 +2040,10 @@
      ],
      "a": 0,
      "why": "You dip the churros in thick hot chocolate.",
-     "why_es": "Se mojan los churros en chocolate caliente espeso."
+     "why_es": "Se mojan los churros en chocolate caliente espeso.",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "In Retiro Park you can go in a little boat on a…",
@@ -1711,7 +2060,10 @@
      ],
      "a": 0,
      "why": "The Retiro has a big pond where you can row.",
-     "why_es": "El Retiro tiene un gran estanque donde se puede remar."
+     "why_es": "El Retiro tiene un gran estanque donde se puede remar.",
+     "sec": {
+      "card": "madrid-history"
+     }
     },
     {
      "q": "What is “please” in Spanish?",
@@ -1728,7 +2080,10 @@
      ],
      "a": 0,
      "why": "Always say “por favor” and “gracias”!",
-     "why_es": "¡Siempre «por favor» y «gracias»!"
+     "why_es": "¡Siempre «por favor» y «gracias»!",
+     "sec": {
+      "card": "madrid-history"
+     }
     }
    ],
    "theme": "madrid",
@@ -1762,7 +2117,10 @@
      ],
      "a": 0,
      "why": "Alvia trains are fast trains run by Renfe.",
-     "why_es": "Los Alvia son trenes rápidos de Renfe."
+     "why_es": "Los Alvia son trenes rápidos de Renfe.",
+     "sec": {
+      "card": "alvia"
+     }
     },
     {
      "q": "The Alvia is a…",
@@ -1779,7 +2137,10 @@
      ],
      "a": 0,
      "why": "Alvia trains are fast trains run by Renfe.",
-     "why_es": "Los Alvia son trenes rápidos de Renfe."
+     "why_es": "Los Alvia son trenes rápidos de Renfe.",
+     "sec": {
+      "card": "alvia"
+     }
     },
     {
      "q": "Where does our train go from and to?",
@@ -1796,7 +2157,10 @@
      ],
      "a": 0,
      "why": "We travel north from Madrid to Vitoria.",
-     "why_es": "Viajamos hacia el norte, de Madrid a Vitoria."
+     "why_es": "Viajamos hacia el norte, de Madrid a Vitoria.",
+     "sec": {
+      "card": "alvia"
+     }
     },
     {
      "q": "About how long is the train ride?",
@@ -1813,7 +2177,10 @@
      ],
      "a": 0,
      "why": "A few hours: time for snacks, a book and the window view.",
-     "why_es": "Unas horas: tiempo para merendar, leer y mirar por la ventana."
+     "why_es": "Unas horas: tiempo para merendar, leer y mirar por la ventana.",
+     "sec": {
+      "card": "alsa"
+     }
     },
     {
      "q": "What do you need to get on the train?",
@@ -1830,7 +2197,10 @@
      ],
      "a": 0,
      "why": "Keep the ticket handy until the end of the trip.",
-     "why_es": "Guarda el billete a mano hasta el final del viaje."
+     "why_es": "Guarda el billete a mano hasta el final del viaje.",
+     "sec": {
+      "card": "alvia"
+     }
     },
     {
      "q": "Which is a good rule on a train?",
@@ -1847,7 +2217,10 @@
      ],
      "a": 0,
      "why": "Sitting safely keeps everyone safe.",
-     "why_es": "Ir sentado nos mantiene seguros a todos."
+     "why_es": "Ir sentado nos mantiene seguros a todos.",
+     "sec": {
+      "card": "alvia"
+     }
     },
     {
      "q": "What is “train” in Spanish?",
@@ -1864,7 +2237,10 @@
      ],
      "a": 0,
      "why": "Tren – almost the same word!",
-     "why_es": "Tren: ¡casi la misma palabra que en inglés!"
+     "why_es": "Tren: ¡casi la misma palabra que en inglés!",
+     "sec": {
+      "card": "alvia"
+     }
     }
    ],
    "theme": "spain",
@@ -1898,7 +2274,10 @@
      ],
      "a": 0,
      "why": "It is the capital of the Basque Country, in the north of Spain.",
-     "why_es": "Es la capital del País Vasco, en el norte de España."
+     "why_es": "Es la capital del País Vasco, en el norte de España.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "Vitoria is famous for lots of…",
@@ -1915,7 +2294,10 @@
      ],
      "a": 0,
      "why": "It was named Green Capital of Europe in 2012.",
-     "why_es": "En 2012 fue Capital Verde Europea."
+     "why_es": "En 2012 fue Capital Verde Europea.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "In the Basque language, “Kaixo” means…",
@@ -1932,7 +2314,10 @@
      ],
      "a": 0,
      "why": "Kaixo = hello in Basque.",
-     "why_es": "Kaixo = hola en euskera."
+     "why_es": "Kaixo = hola en euskera.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "At the August fiesta, Celedón comes down from a church tower holding a…",
@@ -1949,7 +2334,10 @@
      ],
      "a": 0,
      "why": "Celedón floats down with an umbrella to open the fiestas.",
-     "why_es": "Celedón baja con su paraguas para abrir las fiestas."
+     "why_es": "Celedón baja con su paraguas para abrir las fiestas.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "Vitoria's old town is shaped like an almond. “Almond” in Spanish is…",
@@ -1966,7 +2354,10 @@
      ],
      "a": 0,
      "why": "People call it “la Almendra medieval”.",
-     "why_es": "Lo llaman «la Almendra medieval»."
+     "why_es": "Lo llaman «la Almendra medieval».",
+     "sec": {
+      "card": "vitoria-history"
+     }
     },
     {
      "q": "The Salburua wetlands are home to lots of…",
@@ -1983,7 +2374,10 @@
      ],
      "a": 0,
      "why": "Bring your eyes and ears: birds and frogs live there.",
-     "why_es": "Abre bien ojos y oídos: allí viven pájaros y ranas."
+     "why_es": "Abre bien ojos y oídos: allí viven pájaros y ranas.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     }
    ],
    "theme": "vitoria",
@@ -2020,7 +2414,12 @@
      ],
      "a": 0,
      "why": "The main square of Vitoria, where the fiestas begin in August.",
-     "why_es": "La plaza principal de Vitoria, donde empiezan las fiestas de agosto."
+     "why_es": "La plaza principal de Vitoria, donde empiezan las fiestas de agosto.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-virgen",
+      "t": "Photo: Plaza de la Virgen Blanca",
+      "t_es": "Foto: Plaza de la Virgen Blanca"
+     }
     },
     {
      "img": "photos/vi-sanmiguel.jpg",
@@ -2038,7 +2437,12 @@
      ],
      "a": 0,
      "why": "Every August, Celedón comes down from this church tower holding an umbrella.",
-     "why_es": "Cada agosto, Celedón baja de la torre de esta iglesia con su paraguas."
+     "why_es": "Cada agosto, Celedón baja de la torre de esta iglesia con su paraguas.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-sanmiguel",
+      "t": "Photo: San Miguel church",
+      "t_es": "Foto: Iglesia de San Miguel"
+     }
     },
     {
      "img": "photos/vi-newcathedral.jpg",
@@ -2056,7 +2460,12 @@
      ],
      "a": 0,
      "why": "The New Cathedral stands next to a park with neatly clipped trees.",
-     "why_es": "La Catedral Nueva está junto a un parque con árboles muy bien recortados."
+     "why_es": "La Catedral Nueva está junto a un parque con árboles muy bien recortados.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-newcathedral",
+      "t": "Photo: The New Cathedral",
+      "t_es": "Foto: La Catedral Nueva"
+     }
     },
     {
      "img": "photos/vi-salburua.jpg",
@@ -2074,7 +2483,12 @@
      ],
      "a": 0,
      "why": "A calm wetland full of birds and frogs, right next to the city.",
-     "why_es": "Un humedal tranquilo lleno de pájaros y ranas, junto a la ciudad."
+     "why_es": "Un humedal tranquilo lleno de pájaros y ranas, junto a la ciudad.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-salburua",
+      "t": "Photo: Salburua wetlands",
+      "t_es": "Foto: Humedales de Salburua"
+     }
     },
     {
      "img": "photos/vi-anillo.jpg",
@@ -2092,7 +2506,12 @@
      ],
      "a": 0,
      "why": "The Green Ring is a circle of parks and paths around the city.",
-     "why_es": "El Anillo Verde es un círculo de parques y caminos alrededor de la ciudad."
+     "why_es": "El Anillo Verde es un círculo de parques y caminos alrededor de la ciudad.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-anillo",
+      "t": "Photo: The Green Ring",
+      "t_es": "Foto: El Anillo Verde"
+     }
     },
     {
      "img": "photos/vi-correria.jpg",
@@ -2110,7 +2529,12 @@
      ],
      "a": 0,
      "why": "A street in the medieval “Almendra” (the almond-shaped old town).",
-     "why_es": "Una calle de la «Almendra» medieval, el casco antiguo con forma de almendra."
+     "why_es": "Una calle de la «Almendra» medieval, el casco antiguo con forma de almendra.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-correria",
+      "t": "Photo: Calle Correría",
+      "t_es": "Foto: Calle Correría"
+     }
     },
     {
      "img": "photos/vi-wall.jpg",
@@ -2128,7 +2552,12 @@
      ],
      "a": 0,
      "why": "Parts of the old city wall are still standing.",
-     "why_es": "Todavía se conservan partes de la antigua muralla."
+     "why_es": "Todavía se conservan partes de la antigua muralla.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-wall",
+      "t": "Photo: The medieval wall",
+      "t_es": "Foto: La muralla medieval"
+     }
     },
     {
      "img": "photos/vi-artium.jpg",
@@ -2146,7 +2575,12 @@
      ],
      "a": 0,
      "why": "A modern art museum with colourful exhibitions.",
-     "why_es": "Un museo de arte moderno con exposiciones muy coloridas."
+     "why_es": "Un museo de arte moderno con exposiciones muy coloridas.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-artium",
+      "t": "Photo: Artium Museum",
+      "t_es": "Foto: Museo Artium"
+     }
     },
     {
      "img": "photos/vi-florida.jpg",
@@ -2164,7 +2598,12 @@
      ],
      "a": 0,
      "why": "A leafy park close to the centre, great for a picnic.",
-     "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
+     "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic.",
+     "sec": {
+      "page": "places/vitoria/#ph-vi-florida",
+      "t": "Photo: La Florida Park",
+      "t_es": "Foto: Parque de La Florida"
+     }
     }
    ],
    "lvl": 1,
@@ -2199,7 +2638,12 @@
      ],
      "a": 0,
      "why": "Terminal 4 has a wavy roof with bright colours.",
-     "why_es": "La Terminal 4 tiene un techo ondulado de colores vivos."
+     "why_es": "La Terminal 4 tiene un techo ondulado de colores vivos.",
+     "sec": {
+      "page": "places/madrid/#ph-mad",
+      "t": "Photo: Madrid Airport, Terminal 4",
+      "t_es": "Foto: Aeropuerto de Madrid, Terminal 4"
+     }
     },
     {
      "img": "photos/mad-t4s.jpg",
@@ -2217,7 +2661,12 @@
      ],
      "a": 0,
      "why": "The Satellite building, where we get off the plane.",
-     "why_es": "El edificio Satélite, donde bajamos del avión."
+     "why_es": "El edificio Satélite, donde bajamos del avión.",
+     "sec": {
+      "page": "places/madrid/#ph-mad-t4s",
+      "t": "Photo: Terminal 4 Satellite",
+      "t_es": "Foto: Terminal 4 Satélite"
+     }
     },
     {
      "img": "photos/mad-chamartin.jpg",
@@ -2235,7 +2684,12 @@
      ],
      "a": 0,
      "why": "A big train station in Madrid.",
-     "why_es": "Una gran estación de tren de Madrid."
+     "why_es": "Una gran estación de tren de Madrid.",
+     "sec": {
+      "page": "places/madrid/#ph-mad-chamartin",
+      "t": "Photo: Chamartín train station",
+      "t_es": "Foto: Estación de Chamartín"
+     }
     },
     {
      "img": "photos/mad-plaza.jpg",
@@ -2253,7 +2707,12 @@
      ],
      "a": 0,
      "why": "A big square with arcades, right in the middle of old Madrid.",
-     "why_es": "Una gran plaza con soportales, en pleno centro del Madrid antiguo."
+     "why_es": "Una gran plaza con soportales, en pleno centro del Madrid antiguo.",
+     "sec": {
+      "page": "places/madrid/#ph-mad-plaza",
+      "t": "Photo: Plaza Mayor",
+      "t_es": "Foto: Plaza Mayor"
+     }
     },
     {
      "img": "photos/mad-bear.jpg",
@@ -2271,7 +2730,12 @@
      ],
      "a": 0,
      "why": "The bear is the symbol of Madrid.",
-     "why_es": "El oso es el símbolo de Madrid."
+     "why_es": "El oso es el símbolo de Madrid.",
+     "sec": {
+      "page": "places/madrid/#ph-mad-bear",
+      "t": "Photo: The Bear and the Strawberry Tree",
+      "t_es": "Foto: El Oso y el Madroño"
+     }
     },
     {
      "img": "photos/mad-palace.jpg",
@@ -2289,7 +2753,12 @@
      ],
      "a": 0,
      "why": "A giant palace in Madrid.",
-     "why_es": "Un palacio gigante en Madrid."
+     "why_es": "Un palacio gigante en Madrid.",
+     "sec": {
+      "page": "places/madrid/#ph-mad-palace",
+      "t": "Photo: Royal Palace",
+      "t_es": "Foto: Palacio Real"
+     }
     },
     {
      "img": "photos/sp-churros.jpg",
@@ -2307,7 +2776,12 @@
      ],
      "a": 0,
      "why": "Long sweet snacks that you dip in thick hot chocolate.",
-     "why_es": "Dulces largos que se mojan en chocolate caliente espeso."
+     "why_es": "Dulces largos que se mojan en chocolate caliente espeso.",
+     "sec": {
+      "page": "places/madrid/#ph-sp-churros",
+      "t": "Photo: Churros with chocolate",
+      "t_es": "Foto: Churros con chocolate"
+     }
     }
    ],
    "lvl": 1,
@@ -2342,7 +2816,12 @@
       "Pedir la comida",
       "Comer y compartir los platos",
       "Pedir la cuenta"
-     ]
+     ],
+     "sec": {
+      "page": "customs/#cust-7",
+      "t": "Hong Kong customs: Restaurants",
+      "t_es": "Costumbres de Hong Kong: Restaurantes"
+     }
     },
     {
      "t": null,
@@ -2360,7 +2839,12 @@
       "Dejarlos en el soporte",
       "Ponerlos sobre el cuenco"
      ],
-     "a": 0
+     "a": 0,
+     "sec": {
+      "page": "customs/#cust-4",
+      "t": "Hong Kong customs: Chopsticks",
+      "t_es": "Costumbres de Hong Kong: Palillos"
+     }
     },
     {
      "t": "match",
@@ -2403,7 +2887,12 @@
        "Escalera mecánica",
        "Ponerse a la derecha"
       ]
-     ]
+     ],
+     "sec": {
+      "page": "customs/#cust-0",
+      "t": "Hong Kong customs: Saying hello",
+      "t_es": "Costumbres de Hong Kong: Decir hola"
+     }
     },
     {
      "t": null,
@@ -2421,7 +2910,12 @@
       "Sí, siempre el doble",
       "Solo si llueve"
      ],
-     "a": 0
+     "a": 0,
+     "sec": {
+      "page": "customs/#cust-12",
+      "t": "Hong Kong customs: Tips",
+      "t_es": "Costumbres de Hong Kong: Propinas"
+     }
     },
     {
      "t": "type",
@@ -2434,7 +2928,12 @@
       "eight",
       "ocho"
      ],
-     "num": true
+     "num": true,
+     "sec": {
+      "page": "customs/#cust-5",
+      "t": "Hong Kong customs: Gifts and numbers",
+      "t_es": "Costumbres de Hong Kong: Regalos y números"
+     }
     }
    ],
    "lvl": 3,
@@ -2465,7 +2964,10 @@
       "12:15",
       "12 15",
       "1215"
-     ]
+     ],
+     "sec": {
+      "card": "skill-time"
+     }
     },
     {
      "t": "type",
@@ -2476,7 +2978,10 @@
      "ans": [
       "15"
      ],
-     "num": true
+     "num": true,
+     "sec": {
+      "card": "skill-money"
+     }
     },
     {
      "t": "order",
@@ -2493,7 +2998,10 @@
       "Aeropuerto de Dunedin",
       "Aeropuerto de Auckland",
       "Aeropuerto de Hong Kong"
-     ]
+     ],
+     "sec": {
+      "card": "skill-order"
+     }
     },
     {
      "t": "type",
@@ -2504,7 +3012,10 @@
      "ans": [
       "400"
      ],
-     "num": true
+     "num": true,
+     "sec": {
+      "card": "skill-money"
+     }
     },
     {
      "t": "match",
@@ -2539,11 +3050,19 @@
        "España",
        "Euro"
       ]
-     ]
+     ],
+     "sec": {
+      "card": "skill-money"
+     }
     }
    ],
    "lvl": 1,
-   "subject": "maths"
+   "subject": "maths",
+   "learn": [
+    "skill-money",
+    "skill-order",
+    "skill-time"
+   ]
   },
   {
    "id": "science-sky",
@@ -2571,7 +3090,12 @@
       "Verano",
       "Otoño",
       "Invierno"
-     ]
+     ],
+     "sec": {
+      "page": "places/dunedin/#sim-daylight",
+      "t": "Dunedin simulations: daylight and seasons",
+      "t_es": "Dunedin, simulaciones: luz del día y estaciones"
+     }
     },
     {
      "t": null,
@@ -2589,7 +3113,12 @@
       "Verano",
       "Primavera"
      ],
-     "a": 0
+     "a": 0,
+     "sec": {
+      "page": "places/dunedin/#sim-daylight",
+      "t": "Dunedin simulations: daylight and seasons",
+      "t_es": "Dunedin, simulaciones: luz del día y estaciones"
+     }
     },
     {
      "t": "match",
@@ -2624,7 +3153,12 @@
        "Madrid",
        "Norte"
       ]
-     ]
+     ],
+     "sec": {
+      "page": "places/dunedin/#sim-daylight",
+      "t": "Dunedin simulations: daylight and seasons",
+      "t_es": "Dunedin, simulaciones: luz del día y estaciones"
+     }
     },
     {
      "t": null,
@@ -2642,7 +3176,12 @@
       "El Sol se apaga",
       "España está bajo una nube"
      ],
-     "a": 0
+     "a": 0,
+     "sec": {
+      "page": "places/dunedin/#sim-daylight",
+      "t": "Dunedin simulations: daylight and seasons",
+      "t_es": "Dunedin, simulaciones: luz del día y estaciones"
+     }
     }
    ],
    "lvl": 2,
@@ -2681,7 +3220,10 @@
      "a": 0,
      "why": "Wellington is the capital. Auckland is the biggest city.",
      "why_es": "Wellington es la capital. Auckland es la ciudad más grande.",
-     "img": "photos/p-beehive.jpg"
+     "img": "photos/p-beehive.jpg",
+     "sec": {
+      "card": "f-nz"
+     }
     },
     {
      "q": "Who chooses the people in New Zealand's parliament?",
@@ -2698,7 +3240,10 @@
      ],
      "a": 0,
      "why": "In a democracy people vote for who makes the laws.",
-     "why_es": "En una democracia la gente vota a quien hace las leyes."
+     "why_es": "En una democracia la gente vota a quien hace las leyes.",
+     "sec": {
+      "card": "f-nz"
+     }
     },
     {
      "t": "match",
@@ -2741,7 +3286,10 @@
       ]
      ],
      "why": "Te reo Māori is an official language of New Zealand.",
-     "why_es": "El te reo maorí es un idioma oficial de Nueva Zelanda."
+     "why_es": "El te reo maorí es un idioma oficial de Nueva Zelanda.",
+     "sec": {
+      "card": "f-nz"
+     }
     },
     {
      "t": "type",
@@ -2752,7 +3300,10 @@
      ],
      "num": true,
      "why": "It was signed in 1840 between Māori chiefs and the British Crown.",
-     "why_es": "Se firmó en 1840 entre jefes maoríes y la Corona británica."
+     "why_es": "Se firmó en 1840 entre jefes maoríes y la Corona británica.",
+     "sec": {
+      "card": "f-nz"
+     }
     }
    ],
    "learn": [
@@ -2786,7 +3337,10 @@
      "a": 0,
      "why": "On 1 July 1997 Hong Kong became a Special Administrative Region of China.",
      "why_es": "El 1 de julio de 1997 Hong Kong pasó a ser Región Administrativa Especial de China.",
-     "img": "photos/p-legco.jpg"
+     "img": "photos/p-legco.jpg",
+     "sec": {
+      "card": "hk-history"
+     }
     },
     {
      "q": "Which money is used in Hong Kong?",
@@ -2803,7 +3357,10 @@
      ],
      "a": 0,
      "why": "Hong Kong keeps its own money and its own rules.",
-     "why_es": "Hong Kong mantiene su propio dinero y sus propias normas."
+     "why_es": "Hong Kong mantiene su propio dinero y sus propias normas.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "t": "order",
@@ -2822,7 +3379,10 @@
       "Abre el nuevo aeropuerto (1998)"
      ],
      "why": "From 1888 to 1998: trams first, the airport much later.",
-     "why_es": "De 1888 a 1998: primero los tranvías y mucho después el aeropuerto."
+     "why_es": "De 1888 a 1998: primero los tranvías y mucho después el aeropuerto.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "q": "Which languages do most people in Hong Kong speak and read?",
@@ -2839,7 +3399,10 @@
      ],
      "a": 0,
      "why": "Cantonese is spoken daily; English is also an official language.",
-     "why_es": "El cantonés se habla a diario; el inglés también es lengua oficial."
+     "why_es": "El cantonés se habla a diario; el inglés también es lengua oficial.",
+     "sec": {
+      "card": "hk-basics"
+     }
     },
     {
      "t": "type",
@@ -2851,11 +3414,15 @@
      ],
      "num": false,
      "why": "Like New Zealand, Hong Kong drives on the left.",
-     "why_es": "Como Nueva Zelanda, Hong Kong conduce por la izquierda."
+     "why_es": "Como Nueva Zelanda, Hong Kong conduce por la izquierda.",
+     "sec": {
+      "card": "hk-basics"
+     }
     }
    ],
    "learn": [
-    "hk-history"
+    "hk-history",
+    "hk-basics"
    ]
   },
   {
@@ -2885,7 +3452,10 @@
      "a": 0,
      "why": "Spain is a parliamentary monarchy: a king, and a parliament that people vote for.",
      "why_es": "España es una monarquía parlamentaria: un rey y un parlamento que la gente vota.",
-     "img": "photos/p-felipe.jpg"
+     "img": "photos/p-felipe.jpg",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "t": "type",
@@ -2898,7 +3468,10 @@
      ],
      "num": true,
      "why": "There are 17, plus two autonomous cities, Ceuta and Melilla.",
-     "why_es": "Hay 17, además de dos ciudades autónomas, Ceuta y Melilla."
+     "why_es": "Hay 17, además de dos ciudades autónomas, Ceuta y Melilla.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "t": "match",
@@ -2941,7 +3514,10 @@
       ]
      ],
      "why": "Spain became a democracy again after 1975 and wrote its Constitution in 1978.",
-     "why_es": "España volvió a ser una democracia tras 1975 y escribió su Constitución en 1978."
+     "why_es": "España volvió a ser una democracia tras 1975 y escribió su Constitución en 1978.",
+     "sec": {
+      "card": "spain-org"
+     }
     },
     {
      "q": "Spain joined the European Union in which year?",
@@ -2958,7 +3534,10 @@
      ],
      "a": 0,
      "why": "Spain joined what is now the EU in 1986.",
-     "why_es": "España entró en lo que hoy es la UE en 1986."
+     "why_es": "España entró en lo que hoy es la UE en 1986.",
+     "sec": {
+      "card": "spain-org"
+     }
     }
    ],
    "learn": [
@@ -2991,7 +3570,10 @@
      ],
      "a": 0,
      "why": "Vitoria-Gasteiz is the capital; Bilbao is the biggest city.",
-     "why_es": "Vitoria-Gasteiz es la capital; Bilbao es la ciudad más grande."
+     "why_es": "Vitoria-Gasteiz es la capital; Bilbao es la ciudad más grande.",
+     "sec": {
+      "card": "f-basque"
+     }
     },
     {
      "t": "order",
@@ -3010,7 +3592,10 @@
       "Vitoria-Gasteiz"
      ],
      "why": "Country, comunidad, province, city: like Russian dolls.",
-     "why_es": "País, comunidad, provincia, ciudad: como muñecas rusas."
+     "why_es": "País, comunidad, provincia, ciudad: como muñecas rusas.",
+     "sec": {
+      "card": "f-basque"
+     }
     },
     {
      "t": "type",
@@ -3021,7 +3606,10 @@
      ],
      "num": false,
      "why": "Kaixo means hello in Euskera.",
-     "why_es": "Kaixo significa hola en euskera."
+     "why_es": "Kaixo significa hola en euskera.",
+     "sec": {
+      "card": "f-basque"
+     }
     },
     {
      "q": "Which year was Vitoria-Gasteiz European Green Capital?",
@@ -3038,7 +3626,10 @@
      ],
      "a": 0,
      "why": "It won the title in 2012 for its parks and green ring.",
-     "why_es": "Ganó el título en 2012 por sus parques y su anillo verde."
+     "why_es": "Ganó el título en 2012 por sus parques y su anillo verde.",
+     "sec": {
+      "card": "vitoria-history"
+     }
     }
    ],
    "learn": [
@@ -3072,7 +3663,10 @@
      ],
      "a": 0,
      "why": "Chek Lap Kok was enlarged by reclaiming land from the sea.",
-     "why_es": "Chek Lap Kok se agrandó ganando tierra al mar."
+     "why_es": "Chek Lap Kok se agrandó ganando tierra al mar.",
+     "sec": {
+      "card": "hkg"
+     }
     },
     {
      "q": "What did pilots look for when landing at the old Kai Tak airport?",
@@ -3089,7 +3683,10 @@
      ],
      "a": 0,
      "why": "A checkerboard pattern on a hill showed where to turn between buildings.",
-     "why_es": "Un dibujo de cuadros en una colina indicaba dónde girar entre los edificios."
+     "why_es": "Un dibujo de cuadros en una colina indicaba dónde girar entre los edificios.",
+     "sec": {
+      "card": "akl"
+     }
     },
     {
      "t": "match",
@@ -3132,7 +3729,10 @@
       ]
      ],
      "why": "Every airport has its own story.",
-     "why_es": "Cada aeropuerto tiene su propia historia."
+     "why_es": "Cada aeropuerto tiene su propia historia.",
+     "sec": {
+      "card": "akl"
+     }
     },
     {
      "q": "On arrival in New Zealand you must declare...",
@@ -3149,7 +3749,10 @@
      ],
      "a": 0,
      "why": "Strict biosecurity protects New Zealand's nature.",
-     "why_es": "Una bioseguridad estricta protege la naturaleza de Nueva Zelanda."
+     "why_es": "Una bioseguridad estricta protege la naturaleza de Nueva Zelanda.",
+     "sec": {
+      "card": "akl"
+     }
     },
     {
      "t": "order",
@@ -3168,7 +3771,10 @@
       "Madrid"
      ],
      "why": "Dunedin, Auckland, Hong Kong, Madrid, and then on to Vitoria.",
-     "why_es": "Dunedin, Auckland, Hong Kong, Madrid y luego a Vitoria."
+     "why_es": "Dunedin, Auckland, Hong Kong, Madrid y luego a Vitoria.",
+     "sec": {
+      "card": "dud"
+     }
     }
    ],
    "learn": [
@@ -3230,7 +3836,10 @@
       ]
      ],
      "why": "Each place has festivals that follow the seasons, the moon or history.",
-     "why_es": "Cada lugar tiene fiestas que siguen las estaciones, la luna o la historia."
+     "why_es": "Cada lugar tiene fiestas que siguen las estaciones, la luna o la historia.",
+     "sec": {
+      "card": "festivals"
+     }
     },
     {
      "q": "What do children often get at Chinese New Year in Hong Kong?",
@@ -3247,7 +3856,10 @@
      ],
      "a": 0,
      "why": "Red packets, called lai see, bring good luck.",
-     "why_es": "Los sobres rojos, llamados lai see, traen suerte."
+     "why_es": "Los sobres rojos, llamados lai see, traen suerte.",
+     "sec": {
+      "card": "festivals"
+     }
     },
     {
      "t": "type",
@@ -3258,7 +3870,10 @@
      ],
      "num": true,
      "why": "San Juan is celebrated on the night of 23 June.",
-     "why_es": "San Juan se celebra en la noche del 23 de junio."
+     "why_es": "San Juan se celebra en la noche del 23 de junio.",
+     "sec": {
+      "card": "festivals"
+     }
     },
     {
      "q": "Matariki happens in which season in New Zealand?",
@@ -3275,11 +3890,14 @@
      ],
      "a": 0,
      "why": "It is in the middle of the southern winter, June or July.",
-     "why_es": "Es en pleno invierno del sur, en junio o julio."
+     "why_es": "Es en pleno invierno del sur, en junio o julio.",
+     "sec": {
+      "card": "festivals"
+     }
     }
    ],
    "learn": [
-    "hk-history"
+    "festivals"
    ]
   },
   {
@@ -3308,7 +3926,12 @@
      ],
      "a": 0,
      "why": "New Zealand is in the southern hemisphere, so June and July are winter.",
-     "why_es": "Nueva Zelanda está en el hemisferio sur, así que junio y julio son invierno."
+     "why_es": "Nueva Zelanda está en el hemisferio sur, así que junio y julio son invierno.",
+     "sec": {
+      "page": "places/dunedin/#sim-daylight",
+      "t": "Dunedin simulations: daylight and seasons",
+      "t_es": "Dunedin, simulaciones: luz del día y estaciones"
+     }
     },
     {
      "q": "Which weather danger can come to Hong Kong between May and November?",
@@ -3325,7 +3948,12 @@
      ],
      "a": 0,
      "why": "Typhoons are strong storms; stay inside when a strong signal is raised.",
-     "why_es": "Los tifones son tormentas fuertes; quédate dentro cuando suban una señal fuerte."
+     "why_es": "Los tifones son tormentas fuertes; quédate dentro cuando suban una señal fuerte.",
+     "sec": {
+      "page": "places/dunedin/#sim-climate",
+      "t": "Dunedin simulations: climate",
+      "t_es": "Dunedin, simulaciones: clima"
+     }
     },
     {
      "t": "match",
@@ -3368,7 +3996,12 @@
       ]
      ],
      "why": "Weather depends on how close you are to the sea, the mountains and the equator.",
-     "why_es": "El tiempo depende de la cercanía al mar, a las montañas y al ecuador."
+     "why_es": "El tiempo depende de la cercanía al mar, a las montañas y al ecuador.",
+     "sec": {
+      "page": "places/dunedin/#sim-climate",
+      "t": "Dunedin simulations: climate",
+      "t_es": "Dunedin, simulaciones: clima"
+     }
     },
     {
      "t": "order",
@@ -3387,7 +4020,12 @@
       "Hong Kong"
      ],
      "why": "July is winter in Dunedin and a hot summer in Hong Kong.",
-     "why_es": "Julio es invierno en Dunedin y un verano caluroso en Hong Kong."
+     "why_es": "Julio es invierno en Dunedin y un verano caluroso en Hong Kong.",
+     "sec": {
+      "page": "places/dunedin/#sim-climate",
+      "t": "Dunedin simulations: climate",
+      "t_es": "Dunedin, simulaciones: clima"
+     }
     }
    ],
    "learnPage": [
@@ -3423,7 +4061,10 @@
      ],
      "a": 0,
      "why": "Long passwords with letters, numbers and symbols are hardest to guess.",
-     "why_es": "Las contraseñas largas con letras, números y símbolos son más difíciles de adivinar."
+     "why_es": "Las contraseñas largas con letras, números y símbolos son más difíciles de adivinar.",
+     "sec": {
+      "card": "skill-passwords"
+     }
     },
     {
      "t": "order",
@@ -3442,7 +4083,10 @@
       "Seguir la línea azul"
      ],
      "why": "Search first, choose how to go, then follow the route.",
-     "why_es": "Primero busca, elige cómo ir y sigue la ruta."
+     "why_es": "Primero busca, elige cómo ir y sigue la ruta.",
+     "sec": {
+      "card": "skill-keys"
+     }
     },
     {
      "t": "match",
@@ -3485,7 +4129,10 @@
       ]
      ],
      "why": "Shortcuts save time.",
-     "why_es": "Los atajos ahorran tiempo."
+     "why_es": "Los atajos ahorran tiempo.",
+     "sec": {
+      "card": "skill-keys"
+     }
     },
     {
      "q": "At an airport, free Wi-Fi is open to everyone. What is a safe rule?",
@@ -3502,7 +4149,10 @@
      ],
      "a": 0,
      "why": "Open Wi-Fi can be watched by strangers.",
-     "why_es": "El wifi abierto puede ser vigilado por desconocidos."
+     "why_es": "El wifi abierto puede ser vigilado por desconocidos.",
+     "sec": {
+      "card": "skill-passwords"
+     }
     },
     {
      "t": "type",
@@ -3513,8 +4163,15 @@
      ],
      "num": false,
      "why": "The s means secure: the page is protected.",
-     "why_es": "La s significa segura: la página está protegida."
+     "why_es": "La s significa segura: la página está protegida.",
+     "sec": {
+      "card": "skill-passwords"
+     }
     }
+   ],
+   "learn": [
+    "skill-keys",
+    "skill-passwords"
    ]
   },
   {
@@ -3569,7 +4226,10 @@
       ]
      ],
      "why": "Many travel words are similar in both languages.",
-     "why_es": "Muchas palabras de viaje se parecen en los dos idiomas."
+     "why_es": "Muchas palabras de viaje se parecen en los dos idiomas.",
+     "sec": {
+      "card": "skill-words"
+     }
     },
     {
      "t": "type",
@@ -3580,7 +4240,10 @@
      ],
      "num": false,
      "why": "Gracias! And muchas gracias is thank you very much.",
-     "why_es": "¡Gracias! Y muchas gracias es thank you very much."
+     "why_es": "¡Gracias! Y muchas gracias es thank you very much.",
+     "sec": {
+      "card": "skill-words"
+     }
     },
     {
      "t": "type",
@@ -3591,7 +4254,10 @@
      ],
      "num": false,
      "why": "It is the same word in English: bus. Alsa runs buses to Vitoria.",
-     "why_es": "Es la misma palabra en inglés: bus. Alsa tiene autobuses a Vitoria."
+     "why_es": "Es la misma palabra en inglés: bus. Alsa tiene autobuses a Vitoria.",
+     "sec": {
+      "card": "skill-words"
+     }
     },
     {
      "q": "How do you say a polite thank you to a waiter in Cantonese?",
@@ -3608,8 +4274,14 @@
      ],
      "a": 0,
      "why": "M-goi is thank you for a service in Cantonese.",
-     "why_es": "M-goi es gracias por un servicio en cantonés."
+     "why_es": "M-goi es gracias por un servicio en cantonés.",
+     "sec": {
+      "card": "skill-words"
+     }
     }
+   ],
+   "learn": [
+    "skill-words"
    ]
   },
   {
@@ -3634,7 +4306,10 @@
      ],
      "num": false,
      "why": "10:10 plus 2 hours is 12:10.",
-     "why_es": "10:10 más 2 horas son las 12:10."
+     "why_es": "10:10 más 2 horas son las 12:10.",
+     "sec": {
+      "card": "skill-time"
+     }
     },
     {
      "t": "type",
@@ -3645,7 +4320,10 @@
      ],
      "num": true,
      "why": "4 tickets × 12 = 48 dollars.",
-     "why_es": "4 billetes × 12 = 48 dólares."
+     "why_es": "4 billetes × 12 = 48 dólares.",
+     "sec": {
+      "card": "skill-money"
+     }
     },
     {
      "t": "order",
@@ -3664,7 +4342,10 @@
       "100"
      ],
      "why": "7 is smallest, 100 is biggest.",
-     "why_es": "El 7 es el menor y el 100 el mayor."
+     "why_es": "El 7 es el menor y el 100 el mayor.",
+     "sec": {
+      "card": "skill-order"
+     }
     },
     {
      "t": "type",
@@ -3675,7 +4356,10 @@
      ],
      "num": true,
      "why": "10 × 6 = 60 rooms.",
-     "why_es": "10 × 6 = 60 habitaciones."
+     "why_es": "10 × 6 = 60 habitaciones.",
+     "sec": {
+      "card": "skill-money"
+     }
     },
     {
      "t": "match",
@@ -3718,8 +4402,16 @@
       ]
      ],
      "why": "Practice makes it quick.",
-     "why_es": "Practicar lo hace rápido."
+     "why_es": "Practicar lo hace rápido.",
+     "sec": {
+      "card": "skill-order"
+     }
     }
+   ],
+   "learn": [
+    "skill-money",
+    "skill-order",
+    "skill-time"
    ]
   },
   {
@@ -3766,7 +4458,10 @@
       ]
      ],
      "why": "New Zealand's parliament has one chamber; Spain's Cortes Generales have two (Congress and Senate); Hong Kong has a Chief Executive and a Legislative Council.",
-     "why_es": "El parlamento de Nueva Zelanda tiene una cámara; las Cortes Generales de España tienen dos (Congreso y Senado); Hong Kong tiene un jefe del Ejecutivo y un Consejo Legislativo."
+     "why_es": "El parlamento de Nueva Zelanda tiene una cámara; las Cortes Generales de España tienen dos (Congreso y Senado); Hong Kong tiene un jefe del Ejecutivo y un Consejo Legislativo.",
+     "sec": {
+      "card": "skill-govern"
+     }
     },
     {
      "q": "What does \"one country, two systems\" describe?",
@@ -3784,7 +4479,10 @@
      "a": 0,
      "why": "It is the idea used for Hong Kong since 1997.",
      "why_es": "Es la idea que se aplica en Hong Kong desde 1997.",
-     "img": "photos/p-legco.jpg"
+     "img": "photos/p-legco.jpg",
+     "sec": {
+      "card": "skill-govern"
+     }
     },
     {
      "t": "order",
@@ -3799,7 +4497,10 @@
       "España (dos cámaras)"
      ],
      "why": "One chamber, then two.",
-     "why_es": "Una cámara y luego dos."
+     "why_es": "Una cámara y luego dos.",
+     "sec": {
+      "card": "skill-govern"
+     }
     },
     {
      "t": "type",
@@ -3812,7 +4513,10 @@
      ],
      "num": true,
      "why": "Congress of Deputies and Senate.",
-     "why_es": "Congreso de los Diputados y Senado."
+     "why_es": "Congreso de los Diputados y Senado.",
+     "sec": {
+      "card": "skill-govern"
+     }
     },
     {
      "q": "In a democracy, who decides who sits in parliament?",
@@ -3829,8 +4533,14 @@
      ],
      "a": 0,
      "why": "Citizens vote at elections.",
-     "why_es": "Los ciudadanos votan en las elecciones."
+     "why_es": "Los ciudadanos votan en las elecciones.",
+     "sec": {
+      "card": "skill-govern"
+     }
     }
+   ],
+   "learn": [
+    "skill-govern"
    ]
   },
   {
@@ -3853,7 +4563,10 @@
      ],
      "num": true,
      "why": "In 1841; it was formally given to Britain the next year.",
-     "why_es": "En 1841; se cedió formalmente a Gran Bretaña al año siguiente."
+     "why_es": "En 1841; se cedió formalmente a Gran Bretaña al año siguiente.",
+     "sec": {
+      "card": "skill-dates"
+     }
     },
     {
      "t": "type",
@@ -3864,7 +4577,10 @@
      ],
      "num": true,
      "why": "The Spanish Constitution dates from 1978.",
-     "why_es": "La Constitución española es de 1978."
+     "why_es": "La Constitución española es de 1978.",
+     "sec": {
+      "card": "skill-dates"
+     }
     },
     {
      "t": "type",
@@ -3875,7 +4591,10 @@
      ],
      "num": true,
      "why": "In 1893 New Zealand became the first self-governing country to give women the vote.",
-     "why_es": "En 1893 Nueva Zelanda fue el primer país autónomo en dar el voto a las mujeres."
+     "why_es": "En 1893 Nueva Zelanda fue el primer país autónomo en dar el voto a las mujeres.",
+     "sec": {
+      "card": "skill-dates"
+     }
     },
     {
      "t": "order",
@@ -3894,7 +4613,10 @@
       "Hong Kong vuelve a China (1997)"
      ],
      "why": "From 1181 to 1997.",
-     "why_es": "De 1181 a 1997."
+     "why_es": "De 1181 a 1997.",
+     "sec": {
+      "card": "skill-dates"
+     }
     },
     {
      "q": "The Hong Kong MTR train system opened in which decade?",
@@ -3911,8 +4633,14 @@
      ],
      "a": 0,
      "why": "The MTR started running in 1979.",
-     "why_es": "El MTR empezó a funcionar en 1979."
+     "why_es": "El MTR empezó a funcionar en 1979.",
+     "sec": {
+      "card": "skill-dates"
+     }
     }
+   ],
+   "learn": [
+    "skill-dates"
    ]
   },
   {
@@ -3967,7 +4695,10 @@
       ]
      ],
      "why": "Four cities, four places.",
-     "why_es": "Cuatro ciudades, cuatro lugares."
+     "why_es": "Cuatro ciudades, cuatro lugares.",
+     "sec": {
+      "card": "skill-geo"
+     }
     },
     {
      "q": "Hong Kong is made of Hong Kong Island, Kowloon, the New Territories and...",
@@ -3984,7 +4715,10 @@
      ],
      "a": 0,
      "why": "Lantau Island has the airport and the Big Buddha.",
-     "why_es": "La isla de Lantau tiene el aeropuerto y el Gran Buda."
+     "why_es": "La isla de Lantau tiene el aeropuerto y el Gran Buda.",
+     "sec": {
+      "card": "skill-geo"
+     }
     },
     {
      "t": "order",
@@ -4001,7 +4735,10 @@
       "Dunedin"
      ],
      "why": "Auckland is in the north, Wellington at the bottom of the North Island, Dunedin in the south.",
-     "why_es": "Auckland está al norte, Wellington al sur de la isla Norte y Dunedin en el sur."
+     "why_es": "Auckland está al norte, Wellington al sur de la isla Norte y Dunedin en el sur.",
+     "sec": {
+      "card": "skill-geo"
+     }
     },
     {
      "t": "type",
@@ -4014,7 +4751,10 @@
      ],
      "num": true,
      "why": "Álava, Bizkaia and Gipuzkoa.",
-     "why_es": "Álava, Bizkaia y Gipuzkoa."
+     "why_es": "Álava, Bizkaia y Gipuzkoa.",
+     "sec": {
+      "card": "skill-geo"
+     }
     },
     {
      "q": "Which is the biggest city in New Zealand?",
@@ -4031,8 +4771,14 @@
      ],
      "a": 0,
      "why": "Auckland is the biggest; Wellington is the capital.",
-     "why_es": "Auckland es la mayor; Wellington es la capital."
+     "why_es": "Auckland es la mayor; Wellington es la capital.",
+     "sec": {
+      "card": "skill-geo"
+     }
     }
+   ],
+   "learn": [
+    "skill-geo"
    ]
   },
   {
@@ -4064,7 +4810,10 @@
      ],
      "a": 0,
      "why": "Alsa runs buses that leave from the airport.",
-     "why_es": "Alsa tiene autobuses que salen del aeropuerto."
+     "why_es": "Alsa tiene autobuses que salen del aeropuerto.",
+     "sec": {
+      "card": "alsa"
+     }
     },
     {
      "q": "How do you say bus in Spanish?",
@@ -4081,7 +4830,10 @@
      ],
      "a": 0,
      "why": "Autobús.",
-     "why_es": "Autobús."
+     "why_es": "Autobús.",
+     "sec": {
+      "card": "alsa"
+     }
     },
     {
      "t": "order",
@@ -4100,7 +4852,10 @@
       "Llegar a Vitoria"
      ],
      "why": "Airport, bus stop, the road north, Vitoria.",
-     "why_es": "Aeropuerto, parada, carretera al norte, Vitoria."
+     "why_es": "Aeropuerto, parada, carretera al norte, Vitoria.",
+     "sec": {
+      "card": "alsa"
+     }
     }
    ]
   },
@@ -4135,7 +4890,10 @@
       "Dunedin"
      ],
      "why": "Country, island, region, city.",
-     "why_es": "País, isla, región, ciudad."
+     "why_es": "País, isla, región, ciudad.",
+     "sec": {
+      "card": "nz-org"
+     }
     },
     {
      "t": "type",
@@ -4148,7 +4906,10 @@
      ],
      "num": true,
      "why": "There are 16 regions.",
-     "why_es": "Hay 16 regiones."
+     "why_es": "Hay 16 regiones.",
+     "sec": {
+      "card": "nz-org"
+     }
     },
     {
      "q": "Auckland is...",
@@ -4165,7 +4926,10 @@
      ],
      "a": 0,
      "why": "Auckland is both.",
-     "why_es": "Auckland es las dos cosas."
+     "why_es": "Auckland es las dos cosas.",
+     "sec": {
+      "card": "nz-org"
+     }
     }
    ]
   },
@@ -4200,7 +4964,10 @@
       "Un barrio de Sha Tin"
      ],
      "why": "Region, area, district, neighbourhood.",
-     "why_es": "Región, zona, distrito, barrio."
+     "why_es": "Región, zona, distrito, barrio.",
+     "sec": {
+      "card": "hk-org"
+     }
     },
     {
      "t": "type",
@@ -4213,7 +4980,10 @@
      ],
      "num": true,
      "why": "There are 18 districts.",
-     "why_es": "Hay 18 distritos."
+     "why_es": "Hay 18 distritos.",
+     "sec": {
+      "card": "hk-org"
+     }
     },
     {
      "q": "The airport is on which island?",
@@ -4230,7 +5000,10 @@
      ],
      "a": 0,
      "why": "Chek Lap Kok, next to Lantau.",
-     "why_es": "Chek Lap Kok, junto a Lantau."
+     "why_es": "Chek Lap Kok, junto a Lantau.",
+     "sec": {
+      "card": "hk-org"
+     }
     }
    ]
   }

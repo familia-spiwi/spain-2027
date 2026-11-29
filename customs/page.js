@@ -1,6 +1,7 @@
 import { pk, T, esc, mark, ROOT } from "../site/kit.js?v=15";
 import { speakerButton } from "../engine/accessibility.js?v=2";
-const sec = (h, items) => `<section class="block"><h2>${h}</h2><div class="plan-list">${items.map(([t, b]) => `<article class="card plan-card"><h3>${t}</h3><p>${b}</p></article>`).join("")}</div></section>`;
+let CN = 0;
+const sec = (h, items) => `<section class="block"><h2>${h}</h2><div class="plan-list">${items.map(([t, b]) => `<article class="card plan-card" id="cust-${CN++}"><h3>${t}</h3><p>${b}</p></article>`).join("")}</div></section>`;
 const S = [
  [T("Hong Kong customs: what a visitor often does not know", "Costumbres de Hong Kong: lo que un visitante suele no saber"), null],
 ];
@@ -60,6 +61,8 @@ draw();
 try { const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn["customs"] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); } catch {}
 
 root.insertAdjacentHTML("beforeend", `<section class="block" data-sim="moonphases"></section><section class="block" data-sim="daynight"></section>`);
-import("../site/sims.js?v=6").then(m => m.mountSims(root));
+import("../site/sims.js?v=7").then(m => m.mountSims(root));
 
 import("../site/mannersgame.js?v=1").then(m => m.renderManners(document.getElementById("manners")));
+
+{ const h = decodeURIComponent(location.hash.slice(1)); if (/^cust-/.test(h)) setTimeout(() => { const el = document.getElementById(h); if (el) { el.classList.add("is-target"); el.scrollIntoView({ block: "center" }); } }, 600); }

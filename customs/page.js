@@ -1,4 +1,4 @@
-import { T, esc, mark, ROOT } from "../site/kit.js?v=9";
+import { T, esc, mark, ROOT } from "../site/kit.js?v=10";
 import { speakerButton } from "../engine/accessibility.js?v=1";
 const sec = (h, items) => `<section class="block"><h2>${h}</h2><div class="plan-list">${items.map(([t, b]) => `<article class="card plan-card"><h3>${t}</h3><p>${b}</p></article>`).join("")}</div></section>`;
 const S = [

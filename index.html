@@ -8,7 +8,7 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=30">
+<link rel="stylesheet" href="./site/site.css?v=31">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="./site/shell.js?v=10"></script>
@@ -116,7 +116,7 @@
     el.innerHTML = `<span><b>${dd}</b>${es ? "días" : "days"}</span><span><b>${pad(hh)}</b>${es ? "horas" : "hours"}</span><span><b>${pad(mm)}</b>${es ? "min" : "minutes"}</span><span><b>${pad(ss)}</b>${es ? "seg" : "seconds"}</span>`; });
   tick(); setInterval(tick, 1000);
 
-  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=9";
+  import { T, esc, playerName, txt, photos, photoSrc, progress, levelInfo, unlockedBadges, BADGES, LEVELS, ROOT } from "./site/kit.js?v=10";
   const P = await photos(), prog = progress(), L = levelInfo(prog.xp);
   document.getElementById("explorerCard").innerHTML = `<div class="explorer__lvl"><span class="explorer__num">${L.index + 1}</span><div><strong>${esc(L.name)}</strong><br><span class="muted">${prog.xp} XP${L.max ? "" : " · " + T(`${L.toNext} XP to the next level`, `${L.toNext} XP para el siguiente nivel`)}</span></div></div>
     <span class="meter meter--big"><i style="width:${L.pct}%"></i></span>

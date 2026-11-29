@@ -3624,6 +3624,318 @@
      "why_es": "Practicar lo hace rápido."
     }
    ]
+  },
+  {
+   "id": "compare-systems",
+   "title": "Three ways to run a place",
+   "title_es": "Tres formas de gobernar un lugar",
+   "intro": "Compare New Zealand, Spain and Hong Kong.",
+   "intro_es": "Compara Nueva Zelanda, España y Hong Kong.",
+   "theme": "trip",
+   "thumb": "flags/es.png",
+   "lvl": 3,
+   "subject": "politics",
+   "questions": [
+    {
+     "t": "match",
+     "q": "Match each place with how it is run.",
+     "q_es": "Une cada lugar con cómo se gobierna.",
+     "o": [
+      [
+       "New Zealand",
+       "Parliament with one chamber and a prime minister"
+      ],
+      [
+       "Spain",
+       "Monarchy with a parliament of two chambers"
+      ],
+      [
+       "Hong Kong",
+       "Special region led by a Chief Executive"
+      ]
+     ],
+     "o_es": [
+      [
+       "Nueva Zelanda",
+       "Parlamento de una cámara y primer ministro"
+      ],
+      [
+       "España",
+       "Monarquía con parlamento de dos cámaras"
+      ],
+      [
+       "Hong Kong",
+       "Región especial dirigida por un jefe del Ejecutivo"
+      ]
+     ],
+     "why": "New Zealand's parliament has one chamber; Spain's Cortes Generales have two (Congress and Senate); Hong Kong has a Chief Executive and a Legislative Council.",
+     "why_es": "El parlamento de Nueva Zelanda tiene una cámara; las Cortes Generales de España tienen dos (Congreso y Senado); Hong Kong tiene un jefe del Ejecutivo y un Consejo Legislativo."
+    },
+    {
+     "q": "What does \"one country, two systems\" describe?",
+     "q_es": "¿Qué describe «un país, dos sistemas»?",
+     "o": [
+      "Hong Kong being part of China with its own rules",
+      "Spain having two kings",
+      "New Zealand having two parliaments"
+     ],
+     "o_es": [
+      "Hong Kong, parte de China con normas propias",
+      "España con dos reyes",
+      "Nueva Zelanda con dos parlamentos"
+     ],
+     "a": 0,
+     "why": "It is the idea used for Hong Kong since 1997.",
+     "why_es": "Es la idea que se aplica en Hong Kong desde 1997."
+    },
+    {
+     "t": "order",
+     "q": "Put these in order of how many chambers (parts) the parliament has, fewest first.",
+     "q_es": "Ordena por cuántas cámaras tiene el parlamento, de menos a más.",
+     "o": [
+      "New Zealand (one chamber)",
+      "Spain (two chambers)"
+     ],
+     "o_es": [
+      "Nueva Zelanda (una cámara)",
+      "España (dos cámaras)"
+     ],
+     "why": "One chamber, then two.",
+     "why_es": "Una cámara y luego dos."
+    },
+    {
+     "t": "type",
+     "q": "How many chambers does Spain's parliament (the Cortes Generales) have? (a number)",
+     "q_es": "¿Cuántas cámaras tiene el parlamento de España (las Cortes Generales)? (un número)",
+     "ans": [
+      "2",
+      "two",
+      "dos"
+     ],
+     "num": true,
+     "why": "Congress of Deputies and Senate.",
+     "why_es": "Congreso de los Diputados y Senado."
+    },
+    {
+     "q": "In a democracy, who decides who sits in parliament?",
+     "q_es": "En una democracia, ¿quién decide quién se sienta en el parlamento?",
+     "o": [
+      "Voters",
+      "Pilots",
+      "Tourists"
+     ],
+     "o_es": [
+      "Los votantes",
+      "Los pilotos",
+      "Los turistas"
+     ],
+     "a": 0,
+     "why": "Citizens vote at elections.",
+     "why_es": "Los ciudadanos votan en las elecciones."
+    }
+   ]
+  },
+  {
+   "id": "timeline-hard",
+   "title": "Years that changed places",
+   "title_es": "Años que cambiaron lugares",
+   "intro": "Write the year or put the events in order.",
+   "intro_es": "Escribe el año o ordena los sucesos.",
+   "theme": "trip",
+   "thumb": "photos/hk-peaktram.jpg",
+   "lvl": 3,
+   "subject": "history",
+   "questions": [
+    {
+     "t": "type",
+     "q": "In which year did the British take possession of Hong Kong Island? (a number)",
+     "q_es": "¿En qué año tomaron los británicos la isla de Hong Kong? (un número)",
+     "ans": [
+      "1841"
+     ],
+     "num": true,
+     "why": "In 1841; it was formally given to Britain the next year.",
+     "why_es": "En 1841; se cedió formalmente a Gran Bretaña al año siguiente."
+    },
+    {
+     "t": "type",
+     "q": "In which year did Spain write its Constitution? (a number)",
+     "q_es": "¿En qué año escribió España su Constitución? (un número)",
+     "ans": [
+      "1978"
+     ],
+     "num": true,
+     "why": "The Spanish Constitution dates from 1978.",
+     "why_es": "La Constitución española es de 1978."
+    },
+    {
+     "t": "type",
+     "q": "In which year did New Zealand women win the right to vote? (a number)",
+     "q_es": "¿En qué año lograron el voto las mujeres de Nueva Zelanda? (un número)",
+     "ans": [
+      "1893"
+     ],
+     "num": true,
+     "why": "In 1893 New Zealand became the first self-governing country to give women the vote.",
+     "why_es": "En 1893 Nueva Zelanda fue el primer país autónomo en dar el voto a las mujeres."
+    },
+    {
+     "t": "order",
+     "q": "Put these in order, oldest first.",
+     "q_es": "Ordénalos, del más antiguo al más nuevo.",
+     "o": [
+      "Vitoria is founded (1181)",
+      "Madrid becomes the capital (1561)",
+      "Treaty of Waitangi (1840)",
+      "Hong Kong returns to China (1997)"
+     ],
+     "o_es": [
+      "Se funda Vitoria (1181)",
+      "Madrid, capital (1561)",
+      "Tratado de Waitangi (1840)",
+      "Hong Kong vuelve a China (1997)"
+     ],
+     "why": "From 1181 to 1997.",
+     "why_es": "De 1181 a 1997."
+    },
+    {
+     "q": "The Hong Kong MTR train system opened in which decade?",
+     "q_es": "El metro MTR de Hong Kong abrió en qué década?",
+     "o": [
+      "The 1970s",
+      "The 1870s",
+      "The 2010s"
+     ],
+     "o_es": [
+      "En los años 70",
+      "En los años 1870",
+      "En los años 2010"
+     ],
+     "a": 0,
+     "why": "The MTR started running in 1979.",
+     "why_es": "El MTR empezó a funcionar en 1979."
+    }
+   ]
+  },
+  {
+   "id": "geo-challenge",
+   "title": "Geography challenge",
+   "title_es": "Reto de geografía",
+   "intro": "Maps, regions and capitals.",
+   "intro_es": "Mapas, regiones y capitales.",
+   "theme": "trip",
+   "thumb": "photos/wx-akl1.jpg",
+   "lvl": 3,
+   "subject": "geography",
+   "questions": [
+    {
+     "t": "match",
+     "q": "Match the city with its country or region.",
+     "q_es": "Une cada ciudad con su país o región.",
+     "o": [
+      [
+       "Wellington",
+       "New Zealand"
+      ],
+      [
+       "Bilbao",
+       "Basque Country"
+      ],
+      [
+       "Kowloon",
+       "Hong Kong"
+      ],
+      [
+       "Madrid",
+       "Spain"
+      ]
+     ],
+     "o_es": [
+      [
+       "Wellington",
+       "Nueva Zelanda"
+      ],
+      [
+       "Bilbao",
+       "País Vasco"
+      ],
+      [
+       "Kowloon",
+       "Hong Kong"
+      ],
+      [
+       "Madrid",
+       "España"
+      ]
+     ],
+     "why": "Four cities, four places.",
+     "why_es": "Cuatro ciudades, cuatro lugares."
+    },
+    {
+     "q": "Hong Kong is made of Hong Kong Island, Kowloon, the New Territories and...",
+     "q_es": "Hong Kong está formado por la isla de Hong Kong, Kowloon, los Nuevos Territorios y...",
+     "o": [
+      "Lantau and other islands",
+      "The Alps",
+      "Tasmania"
+     ],
+     "o_es": [
+      "Lantau y otras islas",
+      "Los Alpes",
+      "Tasmania"
+     ],
+     "a": 0,
+     "why": "Lantau Island has the airport and the Big Buddha.",
+     "why_es": "La isla de Lantau tiene el aeropuerto y el Gran Buda."
+    },
+    {
+     "t": "order",
+     "q": "Put these in order from the north to the south of New Zealand.",
+     "q_es": "Ordénalas de norte a sur en Nueva Zelanda.",
+     "o": [
+      "Auckland",
+      "Wellington",
+      "Dunedin"
+     ],
+     "o_es": [
+      "Auckland",
+      "Wellington",
+      "Dunedin"
+     ],
+     "why": "Auckland is in the north, Wellington at the bottom of the North Island, Dunedin in the south.",
+     "why_es": "Auckland está al norte, Wellington al sur de la isla Norte y Dunedin en el sur."
+    },
+    {
+     "t": "type",
+     "q": "How many provinces does the Basque Country have? (a number)",
+     "q_es": "¿Cuántas provincias tiene el País Vasco? (un número)",
+     "ans": [
+      "3",
+      "three",
+      "tres"
+     ],
+     "num": true,
+     "why": "Álava, Bizkaia and Gipuzkoa.",
+     "why_es": "Álava, Bizkaia y Gipuzkoa."
+    },
+    {
+     "q": "Which is the biggest city in New Zealand?",
+     "q_es": "¿Cuál es la ciudad más grande de Nueva Zelanda?",
+     "o": [
+      "Auckland",
+      "Dunedin",
+      "Wellington"
+     ],
+     "o_es": [
+      "Auckland",
+      "Dunedin",
+      "Wellington"
+     ],
+     "a": 0,
+     "why": "Auckland is the biggest; Wellington is the capital.",
+     "why_es": "Auckland es la mayor; Wellington es la capital."
+    }
+   ]
   }
  ]
 }

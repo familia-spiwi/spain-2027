@@ -2,7 +2,7 @@
    - game state lives in the game; this file only gives: a responsive canvas, a fixed-step loop that pauses when the tab is hidden,
      particles and floating text, a gentle screen shake (off with Reduce motion), cached images, an avatar and an avatar picker.
    - Safety: nothing flashes; effects fade slowly; reduced motion removes shake and slows everything. No sound. */
-import { pk, T, esc } from "./kit.js?v=9";
+import { pk, T, esc } from "./kit.js?v=10";
 
 export const reduced = () => document.documentElement.dataset.reducedMotion === "on" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IMGS = new Map();
@@ -24,6 +24,8 @@ export function createArcade(host, { w = 960, h = 540, update, draw, onPause } =
   const onKey = e => { if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) e.preventDefault(); if (e.type === "keydown") A.keys.add(e.key); else A.keys.delete(e.key); };
   addEventListener("keydown", onKey); addEventListener("keyup", onKey);
   document.addEventListener("visibilitychange", () => { if (document.hidden) A.pause(true); });
+  const bo = () => { A._boost = true; A.pause(true); }, bc = () => { A._boost = false; A.pause(false); };
+  document.addEventListener("boost-open", bo); document.addEventListener("boost-close", bc);
   let last = 0;
   const frame = ts => {
     if (!A.running) return;
@@ -44,7 +46,7 @@ export function createArcade(host, { w = 960, h = 540, update, draw, onPause } =
     requestAnimationFrame(frame);
   };
   A.start = () => { if (!A.running) { A.running = true; last = 0; requestAnimationFrame(frame); } };
-  A.stop = () => { A.running = false; removeEventListener("keydown", onKey); removeEventListener("keyup", onKey); cv.remove(); };
+  A.stop = () => { A.running = false; document.removeEventListener("boost-open", bo); document.removeEventListener("boost-close", bc); removeEventListener("keydown", onKey); removeEventListener("keyup", onKey); cv.remove(); };
   return A;
 }
 

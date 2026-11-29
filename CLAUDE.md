@@ -115,3 +115,7 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 
 ## Motion polish (added 2026-11-29)
 - `site/motion.js` (loaded by shell.js): blocks fade/slide in once on scroll (`.rv`), photos get a slow one-way zoom to 105% inside a clipping wrapper (`.zw` + `.kb`), page `h1` titles are typed fast with no caret. No loops, no blinking, off with "Reduce motion" or the device setting. Uses setTimeout (not rAF) after observers because some browsers throttle rAF. Elements scrolled past before reveal are shown instantly.
+
+## Brain boost and harder level 3 (added 2026-11-29)
+- `site/boost.js`: every 6th right move in a game (pages under /games/), the game pauses for a quick maths, science, language, computing or geography question (skippable, +15 points when right, +1 XP once per question). Arcade engine pauses/resumes via `boost-open` / `boost-close` events. To add questions edit the `B` list.
+- Three more level 3 quizzes: compare-systems, timeline-hard, geo-challenge (30 quizzes in total). Facts are from general knowledge: check dates before relying on them.

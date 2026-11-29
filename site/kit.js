@@ -207,7 +207,10 @@ function pop(el, text) {
   s.style.left = Math.min(Math.max(r.left + r.width / 2, 30), innerWidth - 60) + "px"; s.style.top = Math.max(r.top, 60) + "px";
   document.body.appendChild(s); setTimeout(() => s.remove(), 1500);
 }
+export function gameBonus(n) { G.score += n; hudDraw(); }
+let wins = 0;
 function win(el) {
+  wins++; if (wins % 6 === 0 && /\/games\/(?!index)/.test(location.pathname)) setTimeout(() => import("./boost.js?v=1").then(m => m.openBoost()).catch(() => {}), 900);
   const mult = Math.min(1 + Math.floor(G.combo / 3), 5), gain = 10 * mult;
   G.combo++; G.best = Math.max(G.best, G.combo); G.score += gain; G.power++; pop(el, "+" + gain);
   if (G.combo === 3 || G.combo === 6 || G.combo === 9 || G.combo === 12) toast(T(`Combo x${Math.min(1 + Math.floor(G.combo / 3), 5)}! Keep going!`, `¡Combo x${Math.min(1 + Math.floor(G.combo / 3), 5)}! ¡Sigue así!`));

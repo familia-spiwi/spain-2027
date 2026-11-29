@@ -1,5 +1,5 @@
 /* Curious facts about the places: history, politics, culture, climate. One at a time, with a button for another. First time a fact is read = 1 XP. */
-import { T, es, esc, ROOT, mark, shuffle } from "./kit.js?v=9";
+import { T, es, esc, ROOT, mark, shuffle } from "./kit.js?v=10";
 import { speakerButton } from "../engine/accessibility.js?v=1";
 
 const TOPIC = { geography: ["Geography", "Geografía"], history: ["History", "Historia"], politics: ["How it is run", "Cómo se gobierna"], culture: ["Culture", "Cultura"], celebration: ["Celebration", "Celebración"], climate: ["Climate", "Clima"] };

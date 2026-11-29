@@ -8,10 +8,10 @@
 <link rel="preload" href="./engine/vendor/fonts/public-sans-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./engine/vendor/fonts/atkinson-latin-7.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./engine/style.css?v=1">
-<link rel="stylesheet" href="./site/site.css?v=66">
+<link rel="stylesheet" href="./site/site.css?v=67">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='27' fill='none' stroke='%232F7F7C' stroke-width='4'/><circle cx='45' cy='22' r='7' fill='%23E3B230'/></svg>">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;var l=localStorage.getItem("dl-lang");if(l==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="./site/shell.js?v=19"></script>
+<script type="module" src="./site/shell.js?v=20"></script>
 </head>
 <body data-nav="home">
 <main id="main">
@@ -165,7 +165,7 @@
   import("./site/widgets.js?v=3").then(m => m.renderClock(document.getElementById("clocks")));
   /* a simple start: three big doors, and everything else waits behind small buttons */
   { const route = document.querySelector(".route"); if (route) route.closest("section").id = "journey"; const tiles = document.querySelector(".grid-tiles"); if (tiles) tiles.closest("section").hidden = true;
-    const SECS = [["quest", "Quest map", "Mapa de la misión"], ["explorer", "My explorer card", "Mi carné de explorador"], ["weather", "Weather at our places", "El tiempo en nuestros sitios"], ["fact", "Mystery cards", "Cartas misteriosas"], ["money", "Money converter", "Conversor de dinero"], ["currencies", "Know your money", "Conoce tu dinero"], ["journey", "The journey", "El recorrido"]];
+    const SECS = [["quest", "Quest map", "Mapa de la misión"], ["explorer", "My explorer card", "Mi carné de explorador"], ["weather", "Weather at our places", "El tiempo en nuestros sitios"], ["fact", "Mystery cards", "Cartas misteriosas"], ["money", "Currency exchange", "Cambio de moneda"], ["currencies", "Know your money", "Conoce tu dinero"], ["journey", "The journey", "El recorrido"]];
     const L = document.getElementById("launcher"); const ES = getLang() === "es";
     L.innerHTML = `<div class="launch"><a class="launch__big launch__big--learn" href="./learn/"><b>${ES ? "Aprende" : "Learn"}</b><span>${ES ? "Tarjetas y datos curiosos" : "Cards and curious facts"}</span></a><a class="launch__big launch__big--play" href="./games/"><b>${ES ? "Juega" : "Play"}</b><span>${ES ? "Videojuegos del viaje" : "Video games of the trip"}</span></a><a class="launch__big launch__big--culture" href="./customs/"><b>${ES ? "Costumbres" : "Customs"}</b><span>${ES ? "Qué hacer y qué no en Hong Kong" : "Dos and don'ts in Hong Kong"}</span></a><a class="launch__big launch__big--plan" href="./plan/"><b>${ES ? "Planifica" : "Plan the trip"}</b><span>${ES ? "Vuelos, hoteles y qué hacer" : "Flights, hotels and things to do"}</span></a></div>
       <h2 class="launch__h">${ES ? "Y hay más por descubrir" : "And there is more to discover"}</h2><div class="launch__pills">${SECS.map(([id, en, es]) => `<button class="pill" type="button" data-s="${id}" aria-expanded="false">${ES ? es : en}</button>`).join("")}<a class="pill pill--link" href="./customs/">${ES ? "Costumbres de Hong Kong" : "Hong Kong customs"}</a><a class="pill pill--link" href="./places/">${ES ? "Lugares" : "Places"}</a><a class="pill pill--link" href="./quizzes/">${ES ? "Cuestionarios" : "Quizzes"}</a></div>`;

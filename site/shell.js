@@ -22,7 +22,7 @@ const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true">
 
 /* "All sections": one clear list of every part of the site, in plain words */
 const MAP = [
-  [["Plan the trip", "Planificar el viaje"], [["plan/", "Trip plan", "El viaje", "Flights, buses, taxis, trains and the timeline", "Vuelos, autobuses, taxis, trenes y la línea del tiempo"], ["plan/booking/", "Pending to book", "Pendiente de reservar", "Hotels (ranked your way), insurance, Madrid to Vitoria", "Hoteles (ordenados a tu manera), seguro, Madrid a Vitoria"], ["plan/things/", "Hong Kong things to do", "Qué hacer en Hong Kong", "Free first, rainy-day and hot-day plans", "Primero lo gratis, planes para lluvia y calor"], ["plan/food/", "Where to eat", "Dónde comer", "Cheap, clean food ranked by the AIs", "Comida barata y limpia ordenada por las IA"], ["plan/maps/", "Maps", "Mapas", "Every place on one map, and the old map of Hong Kong", "Todos los sitios en un mapa y el mapa antiguo de Hong Kong"], ["plan/ontrip/", "Whilst on the trip", "Durante el viaje", "Money, help near me, tick off places", "Dinero, ayuda cerca, marcar sitios"], ["plan/safety/", "Safety and hospitals", "Seguridad y hospitales", "Emergency numbers and what to be careful with", "Teléfonos de emergencia y qué cuidar"]]],
+  [["Plan the trip", "Planificar el viaje"], [["#money", "Currency exchange", "Cambio de moneda", "Live NZ dollar, HK dollar and euro rates, with a calculator", "Tipos de cambio en directo del dólar neozelandés, el de Hong Kong y el euro, con calculadora"], ["plan/", "Trip plan", "El viaje", "Flights, buses, taxis, trains and the timeline", "Vuelos, autobuses, taxis, trenes y la línea del tiempo"], ["plan/booking/", "Pending to book", "Pendiente de reservar", "Hotels (ranked your way), insurance, Madrid to Vitoria", "Hoteles (ordenados a tu manera), seguro, Madrid a Vitoria"], ["plan/things/", "Hong Kong things to do", "Qué hacer en Hong Kong", "Free first, rainy-day and hot-day plans", "Primero lo gratis, planes para lluvia y calor"], ["plan/food/", "Where to eat", "Dónde comer", "Cheap, clean food ranked by the AIs", "Comida barata y limpia ordenada por las IA"], ["plan/maps/", "Maps", "Mapas", "Every place on one map, and the old map of Hong Kong", "Todos los sitios en un mapa y el mapa antiguo de Hong Kong"], ["plan/ontrip/", "Whilst on the trip", "Durante el viaje", "Money, help near me, tick off places", "Dinero, ayuda cerca, marcar sitios"], ["plan/safety/", "Safety and hospitals", "Seguridad y hospitales", "Emergency numbers and what to be careful with", "Teléfonos de emergencia y qué cuidar"]]],
   [["Learn", "Aprender"], [["learn/", "Learn cards", "Tarjetas", "Cards about our places, airports, airlines and history", "Tarjetas de nuestros sitios, aeropuertos, aerolíneas e historia"], ["customs/", "Hong Kong customs and manners", "Costumbres y modales en Hong Kong", "What is polite, what is rude, paying and tipping", "Qué es educado, qué no, pagar y propinas"], ["places/", "Places, photos and science simulations", "Lugares, fotos y simulaciones de ciencias", "Each place has photos, a challenge and science simulations with sliders", "Cada lugar tiene fotos, un reto y simulaciones de ciencias con barras"], ["quizzes/", "Quizzes", "Cuestionarios", "Quizzes in levels, with a boss", "Cuestionarios por niveles, con un jefe"]]],
   [["Play", "Jugar"], [["games/", "Video games", "Videojuegos", "Twelve games, including the flight simulator and the Manners Café", "Doce juegos, con el simulador de vuelo y el Café de los buenos modales"]]],
   [["About", "Sobre esta web"], [["about/", "About this project", "Sobre este proyecto", "How it works, your progress and reset", "Cómo funciona, tu progreso y reiniciar"], ["credits/", "Photo credits", "Créditos de fotos", "Who took every photo", "Quién hizo cada foto"]]],
@@ -30,10 +30,17 @@ const MAP = [
 const L2 = ((localStorage.getItem("dl-lang") || "en") === "es");
 function openAll() {
   let d = document.getElementById("allsec-dlg"); if (d) d.remove(); d = document.createElement("dialog"); d.id = "allsec-dlg"; d.className = "lightbox qdlg allsec";
-  d.innerHTML = `<h2>${L2 ? "Todo lo que hay en la web" : "Everything on this website"}</h2><div class="allsec__grid">${MAP.map(([[a, b], items]) => `<section><h3>${L2 ? b : a}</h3><ul>${items.map(([p, en, es, de, dees]) => `<li><a href="${ROOT}${p}"><strong>${L2 ? es : en}</strong><span>${L2 ? dees : de}</span></a></li>`).join("")}</ul></section>`).join("")}</div><p><button class="btn" type="button" data-close>${L2 ? "Cerrar" : "Close"}</button></p>`;
+  d.innerHTML = `<h2>${L2 ? "Todo lo que hay en la web" : "Everything on this website"}</h2><div class="allsec__grid">${MAP.map(([[a, b], items]) => `<section><h3>${L2 ? b : a}</h3><ul>${items.map(([p, en, es, de, dees]) => `<li><a href="${p[0] === "#" ? p : ROOT + p}"${p === "#money" ? " data-money" : ""}><strong>${L2 ? es : en}</strong><span>${L2 ? dees : de}</span></a></li>`).join("")}</ul></section>`).join("")}</div><p><button class="btn" type="button" data-close>${L2 ? "Cerrar" : "Close"}</button></p>`;
   document.body.appendChild(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); d.addEventListener("close", () => d.remove()); d.showModal();
 }
-document.addEventListener("click", e => { if (e.target.closest("#allsec, [data-allsec]")) openAll(); });
+function openMoney() {
+  let d = document.getElementById("money-dlg"); if (d) d.remove(); d = document.createElement("dialog"); d.id = "money-dlg"; d.className = "lightbox qdlg";
+  d.innerHTML = `<div id="mroot" class="block"></div><p><button class="btn btn--ghost" type="button" data-close>${L2 ? "Cerrar" : "Close"}</button></p>`;
+  document.body.appendChild(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); d.addEventListener("close", () => d.remove()); d.showModal();
+  import("./money.js?v=3").then(m => m.renderMoney(d.querySelector("#mroot")));
+}
+window.openMoney = openMoney;
+document.addEventListener("click", e => { if (e.target.closest("#allsec, [data-allsec]")) openAll(); const m = e.target.closest("#moneybtn, [data-money]"); if (m) { e.preventDefault(); const a = document.getElementById("allsec-dlg"); if (a) a.close(); openMoney(); } });
 
 const here = document.body.dataset.nav || "";
 const links = NAV.map(([id, path, en, es]) =>
@@ -46,7 +53,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <header class="site-head">
   <div class="shell site-head__inner">
     <a class="wordmark" href="${ROOT}">${MARK}<span class="wordmark__text">Spain&nbsp;and&nbsp;HK&nbsp;2027</span></a>
-    <nav class="site-nav" aria-label="Main">${links}<button class="site-nav__link site-nav__all" type="button" id="allsec" aria-haspopup="dialog"><span data-lang="en">All sections</span><span data-lang="es" hidden>Todo</span></button></nav>
+    <nav class="site-nav" aria-label="Main">${links}<button class="site-nav__link site-nav__money" type="button" id="moneybtn" aria-haspopup="dialog"><span aria-hidden="true">💱</span> <span data-lang="en">Currency</span><span data-lang="es" hidden>Cambio</span></button><button class="site-nav__link site-nav__all" type="button" id="allsec" aria-haspopup="dialog"><span data-lang="en">All sections</span><span data-lang="es" hidden>Todo</span></button></nav>
   </div>
 </header>`);
 

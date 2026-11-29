@@ -734,3 +734,5 @@ html:not([data-tint="dark"]) { --ink-3: #566069; }
 /* button rows must use the full width, not the reading width of a paragraph */
 .cluster, p.cluster, .cluster-gap, .ai-pick, .seg, .subnav { max-width: none; }
 .wordmark__text { white-space: nowrap; }
+
+.site-nav__money { background: linear-gradient(180deg, #ffe08a, #fca311); color: #14213d !important; border: 0; border-radius: 99px; cursor: pointer; font: inherit; font-weight: 800; padding-inline: 1rem; } .site-nav__money:hover { filter: brightness(1.06); }

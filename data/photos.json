@@ -1451,6 +1451,90 @@
    "author": "Andy Witchger",
    "license": "CC BY 2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Yellow-eyed_penguin_-_otago_peninsula_-_dunedin_-_new_zealand_-_endangered_species_(45162019734).jpg"
+  },
+  {
+   "id": "cur-hkd10-obv",
+   "file": "photos/cur-hkd10-obv.jpg",
+   "place": "extra",
+   "name": "An older Hong Kong 10-dollar note (front, Chartered Bank)",
+   "name_es": "Un billete antiguo de 10 dólares de Hong Kong (anverso, Chartered Bank)",
+   "caption": "Older design: today's notes look different.",
+   "caption_es": "Diseño antiguo: los billetes de hoy son distintos.",
+   "author": "Greatbaconbits",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hkd_10dollar_note_sc_obverse.jpg"
+  },
+  {
+   "id": "cur-hkd10-rev",
+   "file": "photos/cur-hkd10-rev.jpg",
+   "place": "extra",
+   "name": "An older Hong Kong 10-dollar note (back, with the harbour)",
+   "name_es": "Un billete antiguo de 10 dólares de Hong Kong (reverso, con el puerto)",
+   "caption": "Older design with Victoria Harbour.",
+   "caption_es": "Diseño antiguo con la bahía Victoria.",
+   "author": "Greatbaconbits",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hkd_10dollar_note_sc_reverse.jpg"
+  },
+  {
+   "id": "cur-hk10c",
+   "file": "photos/cur-hk10c.jpg",
+   "place": "extra",
+   "name": "An older Hong Kong 10-cent coin (with the Queen, before 1997)",
+   "name_es": "Una moneda antigua de 10 centavos de Hong Kong (con la Reina, antes de 1997)",
+   "caption": "Today's coins show the bauhinia flower.",
+   "caption_es": "Las monedas de hoy llevan la flor bauhinia.",
+   "author": "FifthSparrow",
+   "license": "CC BY-SA 4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Hong_Kong_10_cents.jpg"
+  },
+  {
+   "id": "cur-eur-all",
+   "file": "photos/cur-eur-all.jpg",
+   "place": "extra",
+   "name": "All the euro notes",
+   "name_es": "Todos los billetes de euro",
+   "caption": "All the euro notes.",
+   "caption_es": "Todos los billetes de euro.",
+   "author": "Bericht",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:All_Euro_banknotes.png"
+  },
+  {
+   "id": "cur-es2",
+   "file": "photos/cur-es2.jpg",
+   "place": "extra",
+   "name": "A Spanish 2-euro coin",
+   "name_es": "Una moneda española de 2 euros",
+   "caption": "A Spanish 2-euro coin.",
+   "caption_es": "Una moneda española de 2 euros.",
+   "author": "TeodS",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:2_euro_es.jpg"
+  },
+  {
+   "id": "cur-es20",
+   "file": "photos/cur-es20.jpg",
+   "place": "extra",
+   "name": "A Spanish 20-cent coin",
+   "name_es": "Una moneda española de 20 céntimos",
+   "caption": "A Spanish 20-cent coin.",
+   "caption_es": "Una moneda española de 20 céntimos.",
+   "author": "Bin-Trop",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:ESP-S3-20cent.png"
+  },
+  {
+   "id": "cur-es-multi",
+   "file": "photos/cur-es-multi.jpg",
+   "place": "extra",
+   "name": "Spanish coins: 2 euros, 50 cents and 5 cents",
+   "name_es": "Monedas españolas: 2 euros, 50 y 5 céntimos",
+   "caption": "Spanish coins: 2 euros, 50 cents and 5 cents.",
+   "caption_es": "Monedas españolas: 2 euros, 50 y 5 céntimos.",
+   "author": "TeodS",
+   "license": "CC0",
+   "source": "https://commons.wikimedia.org/wiki/File:%C5%A0panielske_euromince_hodnoty_2_eur%C3%A1,_50_a_5_centov.jpg"
   }
  ]
 }

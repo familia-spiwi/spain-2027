@@ -18,8 +18,6 @@ const card = t => `<article class="card plan-card thing" data-hot="${t.hot}" dat
 const free = things.filter(t => t.type === "free").sort((a, b) => a.prio - b.prio), paid = things.filter(t => t.type === "paid").sort((a, b) => a.prio - b.prio);
 
 root.innerHTML = `
-<section class="block"><div class="card"><h2>The rules we are following</h2><ol><li>Free amazing things first, always.</li><li>Paid only when really essential, and only after the free options are used up.</li><li>Disneyland is the one guaranteed paid day (the July family day).</li><li>Everything works for a 7-year-old and a 2-year-old; under-3s are usually free.</li><li>Every day has a plan B for heat and for rain.</li></ol>
-<p class="muted">Prices are NZ$ estimates from 2026 information (HK$ converted at about 23 cents) and may rise by 2027. Check before you go. Each of your three stays includes a Wednesday (26 May, 9 June, 14 July), when the Science and Space museums are free.</p></div></section>
 <section class="block" id="weather"><h2>What is the weather like today?</h2>
   <p class="cluster"><button class="btn" type="button" data-f="all">Show everything</button><button class="btn btn--ghost" type="button" data-f="hot">It is too hot</button><button class="btn btn--ghost" type="button" data-f="rain">It is wet or miserable</button></p>
   <figure class="wx-banner"><img id="wximg" src="${ROOT}photos/wx-nice.jpg" alt=""><figcaption id="wxcap"></figcaption></figure>
@@ -28,7 +26,9 @@ root.innerHTML = `
 <section class="block"><h2>Paid, only the essential ones</h2><div class="plan-list" id="paid">${paid.map(card).join("")}</div></section>
 <section class="block"><h2>Plan B quick lists</h2><div class="plan-list">
   <article class="card plan-card"><h3>Too hot (go early or indoors)</h3><ul><li>Science Museum and Space Museum (free Wednesdays)</li><li>Museum of History</li><li>Hong Kong Park aviary in the morning</li><li>Nina Mall and Citygate playgrounds, food courts and supermarkets</li><li>Star Ferry lower deck and the tram's open windows</li><li>Symphony of Lights at dusk</li></ul></article>
-  <article class="card plan-card"><h3>Wet or miserable</h3><ul><li>Science Museum, Space Museum and Museum of History</li><li>Man Mo Temple and Chi Lin Nunnery's covered halls</li><li>Goldfish Market under awnings</li><li>Malls linked to the MTR (Nina Mall, MOKO, Citygate)</li><li>A tram ride, then a cha chaan teng breakfast</li><li>At Disneyland: indoor shows and rides</li></ul></article></div></section>`;
+  <article class="card plan-card"><h3>Wet or miserable</h3><ul><li>Science Museum, Space Museum and Museum of History</li><li>Man Mo Temple and Chi Lin Nunnery's covered halls</li><li>Goldfish Market under awnings</li><li>Malls linked to the MTR (Nina Mall, MOKO, Citygate)</li><li>A tram ride, then a cha chaan teng breakfast</li><li>At Disneyland: indoor shows and rides</li></ul></article></div></section><section class="block" id="rules"><h2>Do you know the rules we use to choose places?</h2><p class="cluster"><button class="btn btn--ghost" type="button" id="rulesbtn" aria-expanded="false">Show me the rules</button></p><div class="card" id="rulesbody" hidden><h2>The rules we are following</h2><ol><li>Free amazing things first, always.</li><li>Paid only when really essential, and only after the free options are used up.</li><li>Disneyland is the one guaranteed paid day (the July family day).</li><li>Everything works for a 7-year-old and a 2-year-old; under-3s are usually free.</li><li>Every day has a plan B for heat and for rain.</li></ol>
+<p class="muted">Prices are NZ$ estimates from 2026 information (HK$ converted at about 23 cents) and may rise by 2027. Check before you go. Each of your three stays includes a Wednesday (26 May, 9 June, 14 July), when the Science and Space museums are free.</p></div></section>
+`;
 
 const help = { all: "", hot: "Showing the things that work well in the heat. Go early and carry water.", rain: "Showing the things that still work in wet weather." };
 root.querySelector("#weather").addEventListener("click", ev => {
@@ -44,3 +44,5 @@ wireTicks(root, 4);
 mountMaps(document);
 translateDom(document.body);
 document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';
+
+{ const b = document.getElementById("rulesbtn"), c = document.getElementById("rulesbody"), SH = tr("Show me the rules"), HI = tr("Hide the rules"); b.addEventListener("click", () => { c.hidden = !c.hidden; b.setAttribute("aria-expanded", String(!c.hidden)); b.textContent = c.hidden ? SH : HI; }); }

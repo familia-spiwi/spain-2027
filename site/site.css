@@ -738,3 +738,6 @@ html:not([data-tint="dark"]) { --ink-3: #566069; }
 .site-nav__money { background: linear-gradient(180deg, #ffe08a, #fca311); color: #14213d !important; border: 0; border-radius: 99px; cursor: pointer; font: inherit; font-weight: 800; padding-inline: 1rem; } .site-nav__money:hover { filter: brightness(1.06); }
 
 a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-underline-offset: 3px; font-weight: inherit; cursor: pointer; } a.fxlink:hover, a.fxlink:focus-visible { background: #fff3d6; color: #14213d; border-radius: 4px; }
+
+/* things page: the things to do come first, so the weather picture stays slim */
+#weather .wx-banner img { max-height: 6.5rem; } #weather.block { padding-block: var(--sp-3); } #weather h2 { font-size: var(--step-1); }

@@ -103,3 +103,10 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - `plan/safety/` emergency numbers, hospitals, cautions; `plan/ontrip/` money, "help near me" Maps buttons, Hong Kong things filtered by live weather with tick-offs, Vitoria family/cultural ideas and Madrid (Universidad Autónoma area) baby-friendly ideas. Hospital names and activity lists come from general knowledge and web results: the insurer's approved hospitals are NOT verified.
 - Platform game fix: pads reset after every respawn so the next pad is always reachable.
 - TO DO (asked, not built): scaffolded difficulty (simple to complex facts), more subjects (maths, science, computing, culture) in games/quizzes, varied quiz formats, bilingual XP gate (must complete challenges in both languages), adult-friendly modes, rebuild time-machine, quizzes and learn cards as video games, more Madrid/Hong Kong detail.
+
+## Customs, quiz formats, learning breaks, language rule (added 2026-11-29)
+- `customs/` Hong Kong customs (greetings, taboos, entering places, paying/tips) plus a "Polite or not?" game. Level target: a 7-year-old (turning 7 during the trip) but useful for adults.
+- Quiz question types in `quizzes/play.html`: default multiple choice, plus `t: "order"`, `"match"`, `"type"` (see hk-manners, numbers-trip, science-sky in quizzes.json).
+- Celebration is now ONE firework emoji (user request: no more than one).
+- Kid mode (`isKid()`: player.kid or the default Leo): after a game, 8 XP of learning is needed before the next game page opens; max 4 games a day; grown-up multiplication unlock. Kids also have a two-language rule: past 120 XP, 30 XP must be earned in each language (`LANG_CAP`, `LANG_MIN` in kit.js); extra XP waits in a bank.
+- TO DO still: scaffolded difficulty (simple to complex facts), more subjects in the games themselves, rebuild time-machine, quizzes and learn cards as video games, more airport/country facts and politics quizzes.

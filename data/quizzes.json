@@ -2233,6 +2233,326 @@
      "why_es": "Dulces largos que se mojan en chocolate caliente espeso."
     }
    ]
+  },
+  {
+   "id": "hk-manners",
+   "title": "Hong Kong manners",
+   "title_es": "Buenos modales en Hong Kong",
+   "intro": "Things a visitor from New Zealand or Spain might not know.",
+   "intro_es": "Cosas que un visitante de Nueva Zelanda o España quizá no sepa.",
+   "theme": "trip",
+   "thumb": "flags/hk.png",
+   "questions": [
+    {
+     "t": "order",
+     "q": "Put the steps of a Hong Kong tea-house meal in order.",
+     "q_es": "Ordena los pasos de una comida en una casa de té de Hong Kong.",
+     "why": "First a pot of tea arrives, then you order, you eat and share, and last you ask for the bill.",
+     "why_es": "Primero llega una tetera, luego pides, comes y compartes, y al final pides la cuenta.",
+     "o": [
+      "Sit down and get a pot of tea",
+      "Order the food",
+      "Eat and share the dishes",
+      "Ask for the bill"
+     ],
+     "o_es": [
+      "Sentarse y recibir una tetera",
+      "Pedir la comida",
+      "Comer y compartir los platos",
+      "Pedir la cuenta"
+     ]
+    },
+    {
+     "t": null,
+     "q": "Your chopsticks are in your rice bowl. What must you NOT do?",
+     "q_es": "Tus palillos están en el cuenco de arroz. ¿Qué NO debes hacer?",
+     "why": "Chopsticks standing up in rice look like incense at a funeral, so lay them on the rest or across the bowl.",
+     "why_es": "Los palillos de pie en el arroz parecen el incienso de un funeral: déjalos en el soporte o sobre el cuenco.",
+     "o": [
+      "Stick them straight up in the rice",
+      "Lay them on the rest",
+      "Put them across the bowl"
+     ],
+     "o_es": [
+      "Clavarlos de pie en el arroz",
+      "Dejarlos en el soporte",
+      "Ponerlos sobre el cuenco"
+     ],
+     "a": 0
+    },
+    {
+     "t": "match",
+     "q": "Match the thing with what to do in Hong Kong.",
+     "q_es": "Une cada cosa con lo que se hace en Hong Kong.",
+     "why": "These are friendly habits: a nod and handshake, tapping fingers to say thanks for tea, an Octopus card for the train.",
+     "why_es": "Son costumbres amables: un gesto con la cabeza y un apretón de manos, dar golpecitos con los dedos para agradecer el té y la tarjeta Octopus para el tren.",
+     "o": [
+      [
+       "Saying hello",
+       "Nod or shake hands"
+      ],
+      [
+       "Someone pours you tea",
+       "Tap two fingers on the table"
+      ],
+      [
+       "Riding the MTR",
+       "Pay with an Octopus card"
+      ],
+      [
+       "Escalator",
+       "Stand on the right"
+      ]
+     ],
+     "o_es": [
+      [
+       "Saludar",
+       "Un gesto o un apretón de manos"
+      ],
+      [
+       "Te sirven té",
+       "Dar dos golpecitos en la mesa"
+      ],
+      [
+       "Ir en el MTR",
+       "Pagar con la tarjeta Octopus"
+      ],
+      [
+       "Escalera mecánica",
+       "Ponerse a la derecha"
+      ]
+     ]
+    },
+    {
+     "t": null,
+     "q": "A restaurant bill in Hong Kong already has a service charge of about 10%. Do you have to add a big tip?",
+     "q_es": "La cuenta de un restaurante de Hong Kong ya incluye un cargo de servicio de un 10 %. ¿Hay que dejar una gran propina?",
+     "why": "No. The service charge is the tip. A few coins are a kind extra, never a must.",
+     "why_es": "No. El cargo de servicio es la propina. Unas monedas son un detalle, nunca una obligación.",
+     "o": [
+      "No, it is not expected",
+      "Yes, always double",
+      "Only if it is raining"
+     ],
+     "o_es": [
+      "No, no se espera",
+      "Sí, siempre el doble",
+      "Solo si llueve"
+     ],
+     "a": 0
+    },
+    {
+     "t": "type",
+     "q": "Which number is lucky in Hong Kong? Write it: 4 or 8?",
+     "q_es": "¿Qué número da suerte en Hong Kong? Escríbelo: ¿4 u 8?",
+     "why": "Eight sounds like \"get rich\". Four sounds like the word for death, so people avoid it.",
+     "why_es": "El ocho suena como «hacerse rico». El cuatro suena como la palabra «muerte», así que se evita.",
+     "ans": [
+      "8",
+      "eight",
+      "ocho"
+     ],
+     "num": true
+    }
+   ]
+  },
+  {
+   "id": "numbers-trip",
+   "title": "Maths on the trip",
+   "title_es": "Matemáticas del viaje",
+   "intro": "Use numbers like a real traveller.",
+   "intro_es": "Usa los números como un viajero de verdad.",
+   "theme": "trip",
+   "thumb": "flags/es.png",
+   "questions": [
+    {
+     "t": "type",
+     "q": "Our plane leaves at 15:15. We must be at the airport 3 hours before. What time is that? (write it like 12:15)",
+     "q_es": "Nuestro avión sale a las 15:15. Hay que estar en el aeropuerto 3 horas antes. ¿A qué hora es? (escríbela así 12:15)",
+     "why": "15:15 minus 3 hours is 12:15.",
+     "why_es": "15:15 menos 3 horas son las 12:15.",
+     "ans": [
+      "12:15",
+      "12 15",
+      "1215"
+     ]
+    },
+    {
+     "t": "type",
+     "q": "An egg tart costs 6 dollars and a milk tea costs 9. How much for both?",
+     "q_es": "Una tarta de huevo cuesta 6 dólares y un té con leche 9. ¿Cuánto cuestan los dos?",
+     "why": "6 + 9 = 15 dollars.",
+     "why_es": "6 + 9 = 15 dólares.",
+     "ans": [
+      "15"
+     ],
+     "num": true
+    },
+    {
+     "t": "order",
+     "q": "Put these in order from the smallest to the biggest.",
+     "q_es": "Ordénalos de menor a mayor.",
+     "why": "Dunedin Airport is small, Auckland is bigger, Hong Kong is huge.",
+     "why_es": "El aeropuerto de Dunedin es pequeño, el de Auckland más grande y el de Hong Kong enorme.",
+     "o": [
+      "Dunedin Airport",
+      "Auckland Airport",
+      "Hong Kong Airport"
+     ],
+     "o_es": [
+      "Aeropuerto de Dunedin",
+      "Aeropuerto de Auckland",
+      "Aeropuerto de Hong Kong"
+     ]
+    },
+    {
+     "t": "type",
+     "q": "We stay 4 nights in a hotel. It is 100 dollars a night. How much is that in total?",
+     "q_es": "Nos quedamos 4 noches en un hotel. Cuesta 100 dólares la noche. ¿Cuánto es en total?",
+     "why": "4 × 100 = 400 dollars.",
+     "why_es": "4 × 100 = 400 dólares.",
+     "ans": [
+      "400"
+     ],
+     "num": true
+    },
+    {
+     "t": "match",
+     "q": "Match the money with the place.",
+     "q_es": "Une el dinero con el lugar.",
+     "why": "New Zealand uses the NZ dollar, Hong Kong the HK dollar, and Spain the euro.",
+     "why_es": "Nueva Zelanda usa el dólar neozelandés, Hong Kong el dólar de Hong Kong y España el euro.",
+     "o": [
+      [
+       "New Zealand",
+       "NZ dollar"
+      ],
+      [
+       "Hong Kong",
+       "HK dollar"
+      ],
+      [
+       "Spain",
+       "Euro"
+      ]
+     ],
+     "o_es": [
+      [
+       "Nueva Zelanda",
+       "Dólar neozelandés"
+      ],
+      [
+       "Hong Kong",
+       "Dólar de Hong Kong"
+      ],
+      [
+       "España",
+       "Euro"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science-sky",
+   "title": "Science: sun, seasons and sky",
+   "title_es": "Ciencia: sol, estaciones y cielo",
+   "intro": "Why it is day here and night there.",
+   "intro_es": "Por qué aquí es de día y allí de noche.",
+   "theme": "trip",
+   "thumb": "flags/nz.png",
+   "questions": [
+    {
+     "t": "order",
+     "q": "Put the seasons in order, starting with spring.",
+     "q_es": "Ordena las estaciones, empezando por la primavera.",
+     "why": "Spring, summer, autumn, winter, and then spring again.",
+     "why_es": "Primavera, verano, otoño, invierno y otra vez primavera.",
+     "o": [
+      "Spring",
+      "Summer",
+      "Autumn",
+      "Winter"
+     ],
+     "o_es": [
+      "Primavera",
+      "Verano",
+      "Otoño",
+      "Invierno"
+     ]
+    },
+    {
+     "t": null,
+     "q": "When it is summer in Spain, what is it in Dunedin?",
+     "q_es": "Cuando es verano en España, ¿qué estación es en Dunedin?",
+     "why": "New Zealand is in the southern hemisphere, so the seasons are the other way round.",
+     "why_es": "Nueva Zelanda está en el hemisferio sur, así que las estaciones van al revés.",
+     "o": [
+      "Winter",
+      "Summer",
+      "Spring"
+     ],
+     "o_es": [
+      "Invierno",
+      "Verano",
+      "Primavera"
+     ],
+     "a": 0
+    },
+    {
+     "t": "match",
+     "q": "Match the place with its hemisphere.",
+     "q_es": "Une el lugar con su hemisferio.",
+     "why": "Dunedin and Auckland are south of the equator. Hong Kong, Madrid and Vitoria are north of it.",
+     "why_es": "Dunedin y Auckland están al sur del ecuador. Hong Kong, Madrid y Vitoria están al norte.",
+     "o": [
+      [
+       "Dunedin",
+       "Southern"
+      ],
+      [
+       "Hong Kong",
+       "Northern"
+      ],
+      [
+       "Madrid",
+       "Northern"
+      ]
+     ],
+     "o_es": [
+      [
+       "Dunedin",
+       "Sur"
+      ],
+      [
+       "Hong Kong",
+       "Norte"
+      ],
+      [
+       "Madrid",
+       "Norte"
+      ]
+     ]
+    },
+    {
+     "t": null,
+     "q": "Why is it night in Spain when it is day in New Zealand?",
+     "q_es": "¿Por qué es de noche en España cuando es de día en Nueva Zelanda?",
+     "why": "The Earth spins, so the Sun lights one side at a time.",
+     "why_es": "La Tierra gira, así que el Sol alumbra un lado cada vez.",
+     "o": [
+      "The Earth spins",
+      "The Sun goes out",
+      "Spain is under a cloud"
+     ],
+     "o_es": [
+      "La Tierra gira",
+      "El Sol se apaga",
+      "España está bajo una nube"
+     ],
+     "a": 0
+    }
+   ]
   }
  ]
 }

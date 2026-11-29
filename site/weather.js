@@ -1,6 +1,6 @@
 /* Weather, local time, season and day/night for the five places on the trip.
    Data: Open-Meteo (free, no key). The only thing sent is the coordinates of the five places: nothing about the visitor. */
-import { T, esc, photos, photoSrc, txt } from "./kit.js?v=8";
+import { T, esc, photos, photoSrc, txt } from "./kit.js?v=9";
 import { getLang } from "../engine/i18n.js?v=1";
 import { speakerButton } from "../engine/accessibility.js?v=1";
 

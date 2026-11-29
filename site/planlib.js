@@ -1,5 +1,5 @@
 /* Helpers shared by the grown-ups' planning pages: AI badges, thumbnails, NZ$ ranges, sub-menu, "done" ticks with XP. */
-import { ROOT, esc, mark, es } from "./kit.js?v=8";
+import { ROOT, esc, mark, es } from "./kit.js?v=9";
 
 export const AINAME = { chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude", perplexity: "Perplexity", copilot: "Copilot" };
 export const chips = ai => (ai || []).map(a => `<span class="ai-chip ai-${a}">${AINAME[a]}</span>`).join("");
@@ -9,7 +9,7 @@ export const nz = r => r == null ? `<span class="muted">not quoted</span>` : r[0
 export const btn = (href, label, ghost = true) => `<a class="btn ${ghost ? "btn--ghost" : ""}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>`;
 
 export function subnav(active) {
-  const L = [["overview", "plan/", "Overview"], ["booking", "plan/booking/", "Pending to book"], ["things", "plan/things/", "Hong Kong things to do"], ["food", "plan/food/", "Where to eat"], ["maps", "plan/maps/", "Google Maps list"], ["ontrip", "plan/ontrip/", "Whilst on the trip"], ["safety", "plan/safety/", "Safety"]];
+  const L = [["overview", "plan/", "Overview"], ["booking", "plan/booking/", "Pending to book"], ["things", "plan/things/", "Hong Kong things to do"], ["food", "plan/food/", "Where to eat"], ["maps", "plan/maps/", "Google Maps list"], ["ontrip", "plan/ontrip/", "Whilst on the trip"], ["safety", "plan/safety/", "Safety"], ["customs", "customs/", "Hong Kong customs"]];
   return `<nav class="subnav" aria-label="Plan sections">${L.map(([id, p, t]) => `<a href="${ROOT}${p}" ${id === active ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
 }
 /* "done" ticks, saved on this device; the first tick of each item earns XP */

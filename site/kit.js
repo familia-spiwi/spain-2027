@@ -22,6 +22,7 @@ export const photoSrc = p => ROOT + p.file;
 const PL_KEY = "spain27-players", CUR_KEY = "spain27-player";
 export const players = () => { try { const p = JSON.parse(localStorage.getItem(PL_KEY) || "null"); if (Array.isArray(p) && p.length) return p; } catch { /* ignore */ } return [{ id: "leo", name: "Leo" }, { id: "diego", name: "Diego" }, { id: "aimee", name: "Aimee" }]; };
 export const playerId = () => localStorage.getItem(CUR_KEY) || "leo";
+export const isKid = () => { const p = players().find(x => x.id === playerId()); return !!(p && (p.kid === true || (p.kid === undefined && p.id === "leo"))); };
 export const playerName = () => (players().find(p => p.id === playerId()) || players()[0]).name;
 export const pk = (base, id = playerId()) => id === "leo" ? base : base + ":" + id;
 const kKey = () => pk("spain27-progress");
@@ -34,7 +35,25 @@ export const LEVELS = [
   { xp: 400, en: "Super Explorer", es: "Superexplorador" }
 ];
 export const progress = () => { const d = { xp: 0, done: {}, facts: {}, found: {}, missions: {}, streak: { last: "", count: 0 }, stats: { attempts: 0, correct: 0 } }; try { return { ...d, ...JSON.parse(localStorage.getItem(kKey()) || "{}") }; } catch { return d; } };
-const save = p => { try { localStorage.setItem(kKey(), JSON.stringify(p)); } catch { /* private mode */ } renderPill(); };
+/* Two-language challenge (for young players): XP is counted per language. Past LANG_CAP XP the player must also earn LANG_MIN XP in the OTHER language
+   before more XP counts; extra XP waits in a bank and is released when both languages have LANG_MIN. */
+export const LANG_CAP = 120, LANG_MIN = 30;
+let langWarned = false;
+const save = p => {
+  try {
+    if (isKid()) {
+      let old = 0; try { old = JSON.parse(localStorage.getItem(kKey()) || "{}").xp || 0; } catch { /* ignore */ }
+      const gain = p.xp - old, L = es ? "es" : "en", other = es ? "en" : "es";
+      p.byLang = p.byLang || { en: 0, es: 0 }; if (gain > 0) p.byLang[L] += gain;
+      const locked = p.byLang.en < LANG_MIN || p.byLang.es < LANG_MIN;
+      if (locked && p.xp > LANG_CAP) { const keep = Math.max(old, LANG_CAP); p.bank = (p.bank || 0) + (p.xp - keep); p.xp = keep;
+        if (!langWarned) { langWarned = true; setTimeout(() => toast(T(`Language challenge! To keep levelling up, earn ${Math.max(0, LANG_MIN - p.byLang[other])} more XP in ${other === "es" ? "Spanish" : "English"}. Use the flags at the top.`, `¡Reto de idiomas! Para seguir subiendo, gana ${Math.max(0, LANG_MIN - p.byLang[other])} XP más en ${other === "es" ? "español" : "inglés"}. Usa las banderas de arriba.`)), 300); } }
+      else if (!locked && p.bank) { p.xp += p.bank; p.bank = 0; }
+    }
+    localStorage.setItem(kKey(), JSON.stringify(p));
+  } catch { /* private mode */ }
+  renderPill();
+};
 export function levelInfo(xp = progress().xp) {
   let i = 0; LEVELS.forEach((l, k) => { if (xp >= l.xp) i = k; });
   const cur = LEVELS[i], nxt = LEVELS[i + 1];
@@ -47,7 +66,7 @@ export function toast(msg) {
 }
 /* award(id, stars): first time = 10 XP per star, each extra star later = 5 XP, a replay = 2 XP */
 export function award(id, starsEarned = 1) {
-  setTimeout(() => celebrate(), 150);
+  setTimeout(() => celebrate(), 150); if (!/^quiz-/.test(id)) noteGamePlayed();
   const p = progress(), before = levelInfo(p.xp).index, best = p.done[id] || 0;
   let gain = starsEarned > best ? (best === 0 ? 10 * starsEarned : 5 * (starsEarned - best)) : 2;
   p.done[id] = Math.max(best, starsEarned); p.xp += gain; save(p);
@@ -149,7 +168,7 @@ if (!chosen()) setTimeout(askName, 400);
 /* ---------- celebration: a small, calm pop of emoji when something is answered right ----------
    One observer watches for the "is-right" / "is-done" class being added anywhere, so every game and quiz gets it.
    No flashing: the emoji float up slowly and fade. With Reduce motion on they just appear and fade without moving. */
-const CEL = ["🎆", "🎉", "✨", "🎇", "🎊", "⭐"];
+const CEL = ["🎆", "🎇", "🎉", "🎆"];
 let celLast = 0;
 export function celebrate(anchor) {
   const now = Date.now(); if (now - celLast < 500) return; celLast = now;
@@ -157,9 +176,8 @@ export function celebrate(anchor) {
   const box = document.createElement("div"); box.className = "celebrate"; box.setAttribute("aria-hidden", "true");
   box.style.left = Math.min(Math.max(r.left + r.width / 2, 40), innerWidth - 40) + "px";
   box.style.top = Math.min(Math.max(r.top + r.height / 2, 40), innerHeight - 40) + "px";
-  for (let i = 0; i < 5; i++) {
-    const s = document.createElement("span"); s.textContent = CEL[(i + now) % CEL.length];
-    s.style.setProperty("--dx", ((i - 2) * 22) + "px"); s.style.animationDelay = (i * 60) + "ms"; box.appendChild(s);
+  {
+    const s = document.createElement("span"); s.textContent = CEL[now % CEL.length]; s.style.setProperty("--dx", "0px"); box.appendChild(s);
   }
   document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
 }
@@ -238,6 +256,7 @@ export function askName() {
   d.innerHTML = `<form method="dialog" class="dlg__body"><h2>${T("Welcome! What is your name?", "¡Bienvenido! ¿Cómo te llamas?")}</h2>
     <p class="muted">${T("The website will use your name for your explorer card and your missions. You can change it later.", "La web usará tu nombre en tu carné de explorador y en tus misiones. Puedes cambiarlo después.")}</p>
     <p><label class="sr-only" for="nm">${T("Your name", "Tu nombre")}</label><input id="nm" class="reset-input" style="width:100%" maxlength="20" autocomplete="off" placeholder="${T("Type your name", "Escribe tu nombre")}"></p>
+    <p><label><input type="checkbox" id="nm-kid"> ${T("I am a child (under 12)", "Soy un niño o niña (menos de 12 años)")}</label></p>
     <p><button class="btn btn--lg" type="button" id="nm-go">${T("Let's go!", "¡Vamos!")}</button></p>
     <p class="muted">${T("Already playing here? Tap your name:", "¿Ya juegas aquí? Toca tu nombre:")}</p>
     <div class="player-list">${known.map(p => `<button class="opt" type="button" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join("")}</div></form>`;
@@ -248,7 +267,7 @@ export function askName() {
     const list = players(), hit = list.find(p => p.name.toLowerCase() === name.toLowerCase());
     if (hit) return finish(hit.id);
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 12) || "p" + Date.now().toString(36);
-    list.push({ id: list.some(p => p.id === id) ? id + Date.now().toString(36).slice(-3) : id, name });
+    list.push({ id: list.some(p => p.id === id) ? id + Date.now().toString(36).slice(-3) : id, name, kid: d.querySelector("#nm-kid").checked });
     localStorage.setItem(PL_KEY, JSON.stringify(list)); finish(list[list.length - 1].id);
   });
   d.querySelector("#nm").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); d.querySelector("#nm-go").click(); } });
@@ -268,3 +287,26 @@ function personalize() {
   new MutationObserver(() => { clearTimeout(t); t = setTimeout(go, 60); }).observe(document.body, { childList: true, subtree: true, characterData: true });
 }
 try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", personalize); else personalize(); } catch {}
+
+/* ---------- learning breaks for young players: after a game, earn some XP by learning before the next one; a daily limit of games ---------- */
+const GAME_XP_BREAK = 8, GAMES_PER_DAY = 4;
+const gKey = () => pk("spain27-gate"), today = () => dayKey(new Date());
+export function noteGamePlayed() {
+  if (!isKid()) return; const g = JSON.parse(localStorage.getItem(gKey()) || "{}");
+  const n = g.day === today() ? (g.n || 0) + 1 : 1; localStorage.setItem(gKey(), JSON.stringify({ day: today(), n, needXp: progress().xp + GAME_XP_BREAK }));
+}
+function gateCheck() {
+  if (!isKid() || !/\/games\/(?!index)[^/]+\.html$/.test(location.pathname) || !chosen()) return;
+  const g = JSON.parse(localStorage.getItem(gKey()) || "{}"); if (!g.day) return; const xp = progress().xp, sameDay = g.day === today();
+  const tooMany = sameDay && g.n >= GAMES_PER_DAY, needLearn = g.needXp && xp + (progress().bank || 0) < g.needXp && sameDay;
+  if (!tooMany && !needLearn) return;
+  const o = document.createElement("div"); o.className = "gate"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+  const base = ROOT;
+  o.innerHTML = tooMany ? `<div class="gate__box"><h2>${T("Great playing today!", "¡Qué bien has jugado hoy!")}</h2><p>${T(`You played ${g.n} games. Time for a rest, a book or a walk. You can still learn: read fact cards and do quizzes.`, `Has jugado ${g.n} juegos. Es hora de descansar, leer o pasear. Aún puedes aprender: lee tarjetas y haz cuestionarios.`)}</p>
+      <p><a class="btn btn--lg" href="${base}learn/">${T("Learn cards", "Tarjetas")}</a> <a class="btn btn--lg" href="${base}quizzes/">${T("Quizzes", "Cuestionarios")}</a> <button class="btn btn--ghost" id="gate-grown" type="button">${T("Grown-up unlock", "Desbloqueo para mayores")}</button></p></div>`
+    : `<div class="gate__box"><h2>${T("Learning break!", "¡Descanso para aprender!")}</h2><p>${T(`Before the next game, earn ${Math.max(1, g.needXp - xp)} more XP by learning: read a fact card or do a quiz.`, `Antes del siguiente juego, gana ${Math.max(1, g.needXp - xp)} XP más aprendiendo: lee una tarjeta o haz un cuestionario.`)}</p>
+      <p><a class="btn btn--lg" href="${base}learn/">${T("Learn cards", "Tarjetas")}</a> <a class="btn btn--lg" href="${base}quizzes/">${T("Quizzes", "Cuestionarios")}</a> <a class="btn btn--ghost" href="${base}customs/">${T("Hong Kong customs", "Costumbres de Hong Kong")}</a> <button class="btn btn--ghost" id="gate-grown" type="button">${T("Grown-up unlock", "Desbloqueo para mayores")}</button></p></div>`;
+  document.body.appendChild(o);
+  o.querySelector("#gate-grown").addEventListener("click", () => { const a = 12 + Math.floor(Math.random() * 6), b = 6 + Math.floor(Math.random() * 4); const v = prompt(T(`Grown-up check: what is ${a} × ${b}?`, `Comprobación para mayores: ¿cuánto es ${a} × ${b}?`)); if (v !== null && +v === a * b) { localStorage.setItem(gKey(), JSON.stringify({ day: today(), n: 0, needXp: 0 })); o.remove(); } });
+}
+try { if (document.readyState === "loading") addEventListener("DOMContentLoaded", gateCheck); else gateCheck(); } catch {}

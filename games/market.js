@@ -1,7 +1,7 @@
 /* Game: MARKET RUSH (video-game version of Market maths). Format: time-management (Overcooked style).
    Customers queue at your stall with an order and a price. Build the exact change with coins and pay the front customer.
    Customers never leave angry: if one waits too long they step to the back of the queue. Game prices, no sound, no flashing. */
-import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=8";
+import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=9";
 import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
 import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, LOOKS } from "../site/arcade.js?v=1";
 

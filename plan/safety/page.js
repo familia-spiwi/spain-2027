@@ -1,4 +1,4 @@
-import { T, esc } from "../../site/kit.js?v=8";
+import { T, esc } from "../../site/kit.js?v=9";
 import { subnav } from "../../site/planlib.js?v=2";
 document.getElementById("subnav").innerHTML = subnav("safety");
 const tel = n => `<a href="tel:${n.replace(/\s/g, "")}"><strong>${esc(n)}</strong></a>`;

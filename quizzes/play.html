@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Quiz – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=24">
+<link rel="stylesheet" href="../site/site.css?v=26">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
 <script type="module" src="../site/shell.js?v=6"></script>
 </head>
@@ -15,7 +15,7 @@
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
   import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=1";
-  import { award, pk } from "../site/kit.js?v=8";
+  import { award, pk } from "../site/kit.js?v=9";
   const es = getLang() === "es";
   const id = new URLSearchParams(location.search).get("q");
   const { quizzes } = await fetch("../data/quizzes.json").then(r => r.json());
@@ -29,10 +29,60 @@
   const shuffle = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
   const text = (o, f) => es ? (o[f + "_es"] ?? o[f]) : o[f];
 
+
+  /* ---- other question types: order (tap in the right order), type (write the answer), match (pair things), tf (true or false) ---- */
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  function feedback(right, q, host) {
+    if (right) score++;
+    const fb = document.getElementById("fb"); fb.hidden = false;
+    fb.innerHTML = `<strong>${right ? (es ? "¡Correcto!" : "Correct!") : (es ? "¡Casi!" : "Nearly!")}</strong> ${text(q, "why")}<span id="fbspk"></span>`;
+    document.getElementById("fbspk").append(speakerButton(() => text(q, "why")));
+    const n = document.getElementById("next"); n.hidden = false; n.textContent = i + 1 < qs.length ? (es ? "Siguiente →" : "Next →") : (es ? "Ver mis estrellas" : "See my stars"); n.focus();
+    n.onclick = () => { i++; i < qs.length ? show() : finish(); };
+  }
+  const cheer = el => { el.classList.add("is-right"); };
+  const TYPES = {
+    order(q) {
+      const items = text(q, "o"), host = document.createElement("div"); host.className = "quiz__opts"; document.getElementById("qtext").closest(".quiz__q").after(host);
+      const hint = document.createElement("p"); hint.className = "muted"; hint.textContent = es ? "Toca en el orden correcto." : "Tap them in the right order."; host.before(hint);
+      let next = 0, bad = 0; shuffle(items.map((label, k) => ({ label, k }))).forEach(o => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o.label; host.append(b);
+        b.addEventListener("click", () => {
+          if (o.k === next) { b.disabled = true; cheer(b); b.textContent = (next + 1) + ". " + o.label; next++; if (next === items.length) feedback(bad === 0, q); }
+          else { bad++; b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 600); }
+        });
+      });
+    },
+    type(q) {
+      const host = document.createElement("div"); host.className = "cluster"; host.innerHTML = `<label class="sr-only" for="ans">${es ? "Tu respuesta" : "Your answer"}</label><input id="ans" class="reset-input" autocomplete="off" inputmode="${q.num ? "numeric" : "text"}" style="width:12rem"> <button class="btn" id="chk" type="button">${es ? "Comprobar" : "Check"}</button>`;
+      document.getElementById("qtext").closest(".quiz__q").after(host); const inp = host.querySelector("#ans"); let tries = 0;
+      const check = () => {
+        const v = norm(inp.value), ok = (q.ans || []).map(String).map(norm).includes(v); if (!v) return;
+        if (ok) { cheer(host.querySelector("#chk")); inp.disabled = true; host.querySelector("#chk").disabled = true; feedback(tries === 0, q); }
+        else { tries++; inp.classList.add("is-wrong"); setTimeout(() => inp.classList.remove("is-wrong"), 600); if (tries >= 3) { inp.disabled = true; host.querySelector("#chk").disabled = true; const fb = document.getElementById("fb"); feedback(false, { ...q, why: (es ? "La respuesta era: " : "The answer was: ") + (q.ans || [""])[0] + ". " + text(q, "why") }); } }
+      };
+      host.querySelector("#chk").onclick = check; inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); }); inp.focus();
+    },
+    match(q) {
+      const pairs = text(q, "o"), host = document.createElement("div"); host.className = "match"; document.getElementById("qtext").closest(".quiz__q").after(host);
+      host.innerHTML = `<div class="quiz__opts" id="ml"></div><div class="quiz__opts" id="mr"></div>`;
+      const L = host.querySelector("#ml"), Rr = host.querySelector("#mr"); let sel = null, done = 0, bad = 0;
+      const mk = (parent, label, k, side) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = label; b.dataset.k = k; b.dataset.side = side; parent.append(b); return b; };
+      shuffle(pairs.map((p, k) => [p[0], k])).forEach(([l, k]) => mk(L, l, k, "l")); shuffle(pairs.map((p, k) => [p[1], k])).forEach(([r, k]) => mk(Rr, r, k, "r"));
+      host.addEventListener("click", e => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        if (b.dataset.side === "l") { host.querySelectorAll('[data-side="l"]').forEach(x => x.classList.remove("is-sel")); sel = b; b.classList.add("is-sel"); return; }
+        if (!sel) return;
+        if (sel.dataset.k === b.dataset.k) { sel.disabled = b.disabled = true; cheer(sel); cheer(b); sel = null; done++; if (done === pairs.length) feedback(bad === 0, q); }
+        else { bad++; b.classList.add("is-wrong"); setTimeout(() => b.classList.remove("is-wrong"), 600); }
+      });
+    },
+  };
+
   function show() {
     stopSpeaking();
     const q = qs[i];
-    const opts = text(q, "o").map((label, idx) => ({ label, right: idx === q.a }));
+    const opts = (q.t === "type" ? [] : text(q, "o").map((label, idx) => ({ label: String(label), right: idx === q.a })));
     const order = shuffle(opts);
     root.innerHTML = `<p class="eyebrow eyebrow--dot">${pl(quiz, "title")}</p>
       <div class="quiz__bar" role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${i}"><i style="width:${i / qs.length * 100}%"></i></div>
@@ -40,7 +90,8 @@
       <div class="quiz__q"><span id="qtext">${text(q, "q")}</span><span id="spk"></span></div>
       <div class="quiz__opts" id="opts"></div><div class="quiz__fb" id="fb" hidden></div>
       <p class="cluster-gap"><button class="btn btn--lg" id="next" hidden></button></p>`;
-    document.getElementById("spk").append(speakerButton(() => text(q, "q") + ". " + order.map(o => o.label).join(". ")));
+    document.getElementById("spk").append(speakerButton(() => text(q, "q") + ". " + q.t ? "" : order.map(o => o.label).join(". ")));
+    if (q.t && TYPES[q.t]) { document.getElementById("opts").remove(); TYPES[q.t](q); return; }
     const box = document.getElementById("opts");
     order.forEach(o => {
       const b = document.createElement("button");

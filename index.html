@@ -162,7 +162,7 @@
 
   import { renderTripline } from "./site/tripline.js?v=1";
   renderTripline(document.getElementById("tripline"));
-  import("./site/widgets.js?v=1").then(m => m.renderClock(document.getElementById("clocks")));
+  import("./site/widgets.js?v=3").then(m => m.renderClock(document.getElementById("clocks")));
   /* a simple start: three big doors, and everything else waits behind small buttons */
   { const route = document.querySelector(".route"); if (route) route.closest("section").id = "journey"; const tiles = document.querySelector(".grid-tiles"); if (tiles) tiles.closest("section").hidden = true;
     const SECS = [["quest", "Quest map", "Mapa de la misión"], ["explorer", "My explorer card", "Mi carné de explorador"], ["weather", "Weather at our places", "El tiempo en nuestros sitios"], ["fact", "Mystery cards", "Cartas misteriosas"], ["money", "Money converter", "Conversor de dinero"], ["currencies", "Know your money", "Conoce tu dinero"], ["journey", "The journey", "El recorrido"]];

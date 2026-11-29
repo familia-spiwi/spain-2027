@@ -119,7 +119,8 @@
      "why_es": "La ikurriña: roja con cruces verde y blanca."
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "geography"
   },
   {
    "id": "spain-org",
@@ -235,7 +236,8 @@
      "why_es": "Como muñecas rusas: país, comunidad, provincia, ciudad."
     }
    ],
-   "lvl": 3
+   "lvl": 3,
+   "subject": "politics"
   },
   {
    "id": "airports",
@@ -370,7 +372,8 @@
     }
    ],
    "thumb": "photos/hkg.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "geography"
   },
   {
    "id": "history",
@@ -502,7 +505,8 @@
     }
    ],
    "thumb": "photos/hk-taio.jpg",
-   "lvl": 3
+   "lvl": 3,
+   "subject": "history"
   },
   {
    "id": "spot-hk",
@@ -1073,7 +1077,8 @@
      "why_es": "Los mercados callejeros venden fruta, pescado y mucho más."
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "geography"
   },
   {
    "id": "hk-food",
@@ -1230,7 +1235,8 @@
      "why_es": "Un aperitivo callejero popular, en palillo."
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "culture"
   },
   {
    "id": "hk-where",
@@ -1344,7 +1350,8 @@
    ],
    "theme": "hk",
    "thumb": "photos/hk-skyline.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "geography"
   },
   {
    "id": "hk-explore",
@@ -1458,7 +1465,8 @@
    ],
    "theme": "hk",
    "thumb": "photos/hk-tram.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "geography"
   },
   {
    "id": "airlines",
@@ -1572,7 +1580,8 @@
    ],
    "theme": "nz",
    "thumb": "photos/nz787.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "culture"
   },
   {
    "id": "madrid",
@@ -1686,7 +1695,8 @@
    ],
    "theme": "madrid",
    "thumb": "photos/mad-plaza.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "history"
   },
   {
    "id": "alvia",
@@ -1818,7 +1828,8 @@
    ],
    "theme": "spain",
    "thumb": "photos/mad-alvia.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "science"
   },
   {
    "id": "vitoria",
@@ -1932,7 +1943,8 @@
    ],
    "theme": "vitoria",
    "thumb": "photos/vi-virgen.jpg",
-   "lvl": 2
+   "lvl": 2,
+   "subject": "history"
   },
   {
    "id": "spot-vitoria",
@@ -2107,7 +2119,8 @@
      "why_es": "Un parque frondoso cerca del centro, ideal para un pícnic."
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "geography"
   },
   {
    "id": "spot-madrid",
@@ -2246,7 +2259,8 @@
      "why_es": "Dulces largos que se mojan en chocolate caliente espeso."
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "geography"
   },
   {
    "id": "hk-manners",
@@ -2369,7 +2383,8 @@
      "num": true
     }
    ],
-   "lvl": 3
+   "lvl": 3,
+   "subject": "culture"
   },
   {
    "id": "numbers-trip",
@@ -2467,7 +2482,8 @@
      ]
     }
    ],
-   "lvl": 1
+   "lvl": 1,
+   "subject": "maths"
   },
   {
    "id": "science-sky",
@@ -2569,7 +2585,1045 @@
      "a": 0
     }
    ],
-   "lvl": 2
+   "lvl": 2,
+   "subject": "science"
+  },
+  {
+   "id": "nz-how",
+   "title": "How New Zealand is run",
+   "title_es": "Cómo se gobierna Nueva Zelanda",
+   "intro": "Capital, parliament, language and a famous promise.",
+   "intro_es": "Capital, parlamento, idioma y una promesa famosa.",
+   "theme": "trip",
+   "thumb": "flags/nz.png",
+   "lvl": 2,
+   "subject": "politics",
+   "questions": [
+    {
+     "q": "What is the capital city of New Zealand?",
+     "q_es": "¿Cuál es la capital de Nueva Zelanda?",
+     "o": [
+      "Wellington",
+      "Auckland",
+      "Dunedin"
+     ],
+     "o_es": [
+      "Wellington",
+      "Auckland",
+      "Dunedin"
+     ],
+     "a": 0,
+     "why": "Wellington is the capital. Auckland is the biggest city.",
+     "why_es": "Wellington es la capital. Auckland es la ciudad más grande."
+    },
+    {
+     "q": "Who chooses the people in New Zealand's parliament?",
+     "q_es": "¿Quién elige a las personas del parlamento de Nueva Zelanda?",
+     "o": [
+      "The people, by voting",
+      "Only the king",
+      "A game of chance"
+     ],
+     "o_es": [
+      "La gente, votando",
+      "Solo el rey",
+      "Un juego de azar"
+     ],
+     "a": 0,
+     "why": "In a democracy people vote for who makes the laws.",
+     "why_es": "En una democracia la gente vota a quien hace las leyes."
+    },
+    {
+     "t": "match",
+     "q": "Match the word with its meaning.",
+     "q_es": "Une cada palabra con su significado.",
+     "o": [
+      [
+       "Kia ora",
+       "Hello (Māori)"
+      ],
+      [
+       "Aotearoa",
+       "Land of the long white cloud"
+      ],
+      [
+       "Wellington",
+       "The capital"
+      ],
+      [
+       "Matariki",
+       "Māori new year"
+      ]
+     ],
+     "o_es": [
+      [
+       "Kia ora",
+       "Hola (maorí)"
+      ],
+      [
+       "Aotearoa",
+       "Tierra de la larga nube blanca"
+      ],
+      [
+       "Wellington",
+       "La capital"
+      ],
+      [
+       "Matariki",
+       "Año nuevo maorí"
+      ]
+     ],
+     "why": "Te reo Māori is an official language of New Zealand.",
+     "why_es": "El te reo maorí es un idioma oficial de Nueva Zelanda."
+    },
+    {
+     "t": "type",
+     "q": "In which year was the Treaty of Waitangi signed? (a number)",
+     "q_es": "¿En qué año se firmó el Tratado de Waitangi? (un número)",
+     "ans": [
+      "1840"
+     ],
+     "num": true,
+     "why": "It was signed in 1840 between Māori chiefs and the British Crown.",
+     "why_es": "Se firmó en 1840 entre jefes maoríes y la Corona británica."
+    }
+   ]
+  },
+  {
+   "id": "hk-how",
+   "title": "How Hong Kong is run",
+   "title_es": "Cómo se gobierna Hong Kong",
+   "intro": "From a British colony to a special region of China.",
+   "intro_es": "De colonia británica a región especial de China.",
+   "theme": "trip",
+   "thumb": "flags/hk.png",
+   "lvl": 3,
+   "subject": "politics",
+   "questions": [
+    {
+     "q": "On which date did Hong Kong return to China?",
+     "q_es": "¿En qué fecha volvió Hong Kong a China?",
+     "o": [
+      "1 July 1997",
+      "1 January 2000",
+      "25 December 1950"
+     ],
+     "o_es": [
+      "1 de julio de 1997",
+      "1 de enero de 2000",
+      "25 de diciembre de 1950"
+     ],
+     "a": 0,
+     "why": "On 1 July 1997 Hong Kong became a Special Administrative Region of China.",
+     "why_es": "El 1 de julio de 1997 Hong Kong pasó a ser Región Administrativa Especial de China."
+    },
+    {
+     "q": "Which money is used in Hong Kong?",
+     "q_es": "¿Qué dinero se usa en Hong Kong?",
+     "o": [
+      "Hong Kong dollar",
+      "Euro",
+      "NZ dollar"
+     ],
+     "o_es": [
+      "Dólar de Hong Kong",
+      "Euro",
+      "Dólar neozelandés"
+     ],
+     "a": 0,
+     "why": "Hong Kong keeps its own money and its own rules.",
+     "why_es": "Hong Kong mantiene su propio dinero y sus propias normas."
+    },
+    {
+     "t": "order",
+     "q": "Put these in order, oldest first.",
+     "q_es": "Ordénalos del más antiguo al más nuevo.",
+     "o": [
+      "The Peak Tram opens (1888)",
+      "Trams begin (1904)",
+      "The Big Buddha is finished (1993)",
+      "The new airport opens (1998)"
+     ],
+     "o_es": [
+      "Se abre el tranvía del Peak (1888)",
+      "Empiezan los tranvías (1904)",
+      "Se termina el Gran Buda (1993)",
+      "Abre el nuevo aeropuerto (1998)"
+     ],
+     "why": "From 1888 to 1998: trams first, the airport much later.",
+     "why_es": "De 1888 a 1998: primero los tranvías y mucho después el aeropuerto."
+    },
+    {
+     "q": "Which languages do most people in Hong Kong speak and read?",
+     "q_es": "¿Qué idiomas hablan y leen la mayoría en Hong Kong?",
+     "o": [
+      "Cantonese and English",
+      "Spanish and Basque",
+      "Māori and English"
+     ],
+     "o_es": [
+      "Cantonés e inglés",
+      "Español y euskera",
+      "Maorí e inglés"
+     ],
+     "a": 0,
+     "why": "Cantonese is spoken daily; English is also an official language.",
+     "why_es": "El cantonés se habla a diario; el inglés también es lengua oficial."
+    },
+    {
+     "t": "type",
+     "q": "Hong Kong drives on the left or the right? Write left or right.",
+     "q_es": "¿En Hong Kong se conduce por la izquierda o por la derecha? Escribe izquierda o derecha.",
+     "ans": [
+      "left",
+      "izquierda"
+     ],
+     "num": false,
+     "why": "Like New Zealand, Hong Kong drives on the left.",
+     "why_es": "Como Nueva Zelanda, Hong Kong conduce por la izquierda."
+    }
+   ]
+  },
+  {
+   "id": "spain-how",
+   "title": "How Spain is run",
+   "title_es": "Cómo se gobierna España",
+   "intro": "King, parliament, regions and the euro.",
+   "intro_es": "Rey, parlamento, regiones y el euro.",
+   "theme": "trip",
+   "thumb": "flags/es.png",
+   "lvl": 3,
+   "subject": "politics",
+   "questions": [
+    {
+     "q": "Who is the head of state of Spain?",
+     "q_es": "¿Quién es el jefe del Estado de España?",
+     "o": [
+      "The king",
+      "A president chosen every year",
+      "The mayor of Madrid"
+     ],
+     "o_es": [
+      "El rey",
+      "Un presidente elegido cada año",
+      "El alcalde de Madrid"
+     ],
+     "a": 0,
+     "why": "Spain is a parliamentary monarchy: a king, and a parliament that people vote for.",
+     "why_es": "España es una monarquía parlamentaria: un rey y un parlamento que la gente vota."
+    },
+    {
+     "t": "type",
+     "q": "How many comunidades autónomas does Spain have? (a number)",
+     "q_es": "¿Cuántas comunidades autónomas tiene España? (un número)",
+     "ans": [
+      "17",
+      "diecisiete",
+      "seventeen"
+     ],
+     "num": true,
+     "why": "There are 17, plus two autonomous cities, Ceuta and Melilla.",
+     "why_es": "Hay 17, además de dos ciudades autónomas, Ceuta y Melilla."
+    },
+    {
+     "t": "match",
+     "q": "Match the thing with what it is.",
+     "q_es": "Une cada cosa con lo que es.",
+     "o": [
+      [
+       "Cortes Generales",
+       "Spain's parliament"
+      ],
+      [
+       "Euro",
+       "Spain's money"
+      ],
+      [
+       "Madrid",
+       "Capital of Spain"
+      ],
+      [
+       "Constitution 1978",
+       "Spain's main law"
+      ]
+     ],
+     "o_es": [
+      [
+       "Cortes Generales",
+       "El parlamento de España"
+      ],
+      [
+       "Euro",
+       "El dinero de España"
+      ],
+      [
+       "Madrid",
+       "Capital de España"
+      ],
+      [
+       "Constitución de 1978",
+       "La ley principal de España"
+      ]
+     ],
+     "why": "Spain became a democracy again after 1975 and wrote its Constitution in 1978.",
+     "why_es": "España volvió a ser una democracia tras 1975 y escribió su Constitución en 1978."
+    },
+    {
+     "q": "Spain joined the European Union in which year?",
+     "q_es": "¿En qué año entró España en la Unión Europea?",
+     "o": [
+      "1986",
+      "1950",
+      "2010"
+     ],
+     "o_es": [
+      "1986",
+      "1950",
+      "2010"
+     ],
+     "a": 0,
+     "why": "Spain joined what is now the EU in 1986.",
+     "why_es": "España entró en lo que hoy es la UE en 1986."
+    }
+   ]
+  },
+  {
+   "id": "basque-how",
+   "title": "The Basque Country",
+   "title_es": "El País Vasco",
+   "intro": "Vitoria's region, its language and its three provinces.",
+   "intro_es": "La región de Vitoria, su lengua y sus tres provincias.",
+   "theme": "trip",
+   "thumb": "flags/basque.png",
+   "lvl": 2,
+   "subject": "geography",
+   "questions": [
+    {
+     "q": "Which city is the capital of the Basque Country?",
+     "q_es": "¿Qué ciudad es la capital del País Vasco?",
+     "o": [
+      "Vitoria-Gasteiz",
+      "Bilbao",
+      "San Sebastián"
+     ],
+     "o_es": [
+      "Vitoria-Gasteiz",
+      "Bilbao",
+      "San Sebastián"
+     ],
+     "a": 0,
+     "why": "Vitoria-Gasteiz is the capital; Bilbao is the biggest city.",
+     "why_es": "Vitoria-Gasteiz es la capital; Bilbao es la ciudad más grande."
+    },
+    {
+     "t": "order",
+     "q": "Order the layers of Spain from biggest to smallest.",
+     "q_es": "Ordena las capas de España de mayor a menor.",
+     "o": [
+      "Spain",
+      "País Vasco",
+      "Álava",
+      "Vitoria-Gasteiz"
+     ],
+     "o_es": [
+      "España",
+      "País Vasco",
+      "Álava",
+      "Vitoria-Gasteiz"
+     ],
+     "why": "Country, comunidad, province, city: like Russian dolls.",
+     "why_es": "País, comunidad, provincia, ciudad: como muñecas rusas."
+    },
+    {
+     "t": "type",
+     "q": "How do you say hello in Basque? Write it.",
+     "q_es": "¿Cómo se dice hola en euskera? Escríbelo.",
+     "ans": [
+      "kaixo"
+     ],
+     "num": false,
+     "why": "Kaixo means hello in Euskera.",
+     "why_es": "Kaixo significa hola en euskera."
+    },
+    {
+     "q": "Which year was Vitoria-Gasteiz European Green Capital?",
+     "q_es": "¿En qué año fue Vitoria-Gasteiz Capital Verde Europea?",
+     "o": [
+      "2012",
+      "1990",
+      "2025"
+     ],
+     "o_es": [
+      "2012",
+      "1990",
+      "2025"
+     ],
+     "a": 0,
+     "why": "It won the title in 2012 for its parks and green ring.",
+     "why_es": "Ganó el título en 2012 por sus parques y su anillo verde."
+    }
+   ]
+  },
+  {
+   "id": "airport-facts",
+   "title": "Airport detective",
+   "title_es": "Detective de aeropuertos",
+   "intro": "Strange and true facts about our airports.",
+   "intro_es": "Datos raros y ciertos de nuestros aeropuertos.",
+   "theme": "trip",
+   "thumb": "photos/hkg.jpg",
+   "lvl": 2,
+   "subject": "history",
+   "questions": [
+    {
+     "q": "Hong Kong airport sits on an island that was...",
+     "q_es": "El aeropuerto de Hong Kong está en una isla que fue...",
+     "o": [
+      "Made bigger with land from the sea",
+      "Moved from Spain",
+      "Built on top of a volcano"
+     ],
+     "o_es": [
+      "Agrandada con tierra del mar",
+      "Traída desde España",
+      "Construida sobre un volcán"
+     ],
+     "a": 0,
+     "why": "Chek Lap Kok was enlarged by reclaiming land from the sea.",
+     "why_es": "Chek Lap Kok se agrandó ganando tierra al mar."
+    },
+    {
+     "q": "What did pilots look for when landing at the old Kai Tak airport?",
+     "q_es": "¿Qué buscaban los pilotos al aterrizar en el viejo aeropuerto de Kai Tak?",
+     "o": [
+      "A checkerboard hill",
+      "A red balloon",
+      "A big clock"
+     ],
+     "o_es": [
+      "Una colina con cuadros",
+      "Un globo rojo",
+      "Un gran reloj"
+     ],
+     "a": 0,
+     "why": "A checkerboard pattern on a hill showed where to turn between buildings.",
+     "why_es": "Un dibujo de cuadros en una colina indicaba dónde girar entre los edificios."
+    },
+    {
+     "t": "match",
+     "q": "Match the airport with a fact.",
+     "q_es": "Une el aeropuerto con un dato.",
+     "o": [
+      [
+       "Dunedin",
+       "On the Taieri Plain"
+      ],
+      [
+       "Auckland",
+       "Next to Manukau Harbour"
+      ],
+      [
+       "Hong Kong",
+       "Opened in 1998"
+      ],
+      [
+       "Madrid T4",
+       "Bamboo ceiling"
+      ]
+     ],
+     "o_es": [
+      [
+       "Dunedin",
+       "En la llanura de Taieri"
+      ],
+      [
+       "Auckland",
+       "Junto al puerto de Manukau"
+      ],
+      [
+       "Hong Kong",
+       "Abrió en 1998"
+      ],
+      [
+       "Madrid T4",
+       "Techo de bambú"
+      ]
+     ],
+     "why": "Every airport has its own story.",
+     "why_es": "Cada aeropuerto tiene su propia historia."
+    },
+    {
+     "q": "On arrival in New Zealand you must declare...",
+     "q_es": "Al llegar a Nueva Zelanda hay que declarar...",
+     "o": [
+      "Food, plants and muddy shoes",
+      "Your favourite song",
+      "Your height"
+     ],
+     "o_es": [
+      "Comida, plantas y zapatos con barro",
+      "Tu canción favorita",
+      "Tu altura"
+     ],
+     "a": 0,
+     "why": "Strict biosecurity protects New Zealand's nature.",
+     "why_es": "Una bioseguridad estricta protege la naturaleza de Nueva Zelanda."
+    },
+    {
+     "t": "order",
+     "q": "Put our route in order from Dunedin.",
+     "q_es": "Ordena nuestra ruta desde Dunedin.",
+     "o": [
+      "Dunedin",
+      "Auckland",
+      "Hong Kong",
+      "Madrid"
+     ],
+     "o_es": [
+      "Dunedin",
+      "Auckland",
+      "Hong Kong",
+      "Madrid"
+     ],
+     "why": "Dunedin, Auckland, Hong Kong, Madrid, and then on to Vitoria.",
+     "why_es": "Dunedin, Auckland, Hong Kong, Madrid y luego a Vitoria."
+    }
+   ]
+  },
+  {
+   "id": "celebrations",
+   "title": "Big celebrations",
+   "title_es": "Grandes celebraciones",
+   "intro": "Festivals in the places we visit.",
+   "intro_es": "Fiestas de los lugares que visitamos.",
+   "theme": "trip",
+   "thumb": "photos/hk-lantern.jpg",
+   "lvl": 2,
+   "subject": "culture",
+   "questions": [
+    {
+     "t": "match",
+     "q": "Match the celebration with the place.",
+     "q_es": "Une la celebración con el lugar.",
+     "o": [
+      [
+       "Matariki",
+       "New Zealand"
+      ],
+      [
+       "Dragon Boat Festival",
+       "Hong Kong"
+      ],
+      [
+       "San Juan bonfires",
+       "Spain"
+      ],
+      [
+       "Mid-Autumn lanterns",
+       "Hong Kong"
+      ]
+     ],
+     "o_es": [
+      [
+       "Matariki",
+       "Nueva Zelanda"
+      ],
+      [
+       "Festival del Barco Dragón",
+       "Hong Kong"
+      ],
+      [
+       "Hogueras de San Juan",
+       "España"
+      ],
+      [
+       "Farolillos del Medio Otoño",
+       "Hong Kong"
+      ]
+     ],
+     "why": "Each place has festivals that follow the seasons, the moon or history.",
+     "why_es": "Cada lugar tiene fiestas que siguen las estaciones, la luna o la historia."
+    },
+    {
+     "q": "What do children often get at Chinese New Year in Hong Kong?",
+     "q_es": "¿Qué suelen recibir los niños en el Año Nuevo chino en Hong Kong?",
+     "o": [
+      "Red envelopes with money",
+      "A pair of socks",
+      "A map"
+     ],
+     "o_es": [
+      "Sobres rojos con dinero",
+      "Unos calcetines",
+      "Un mapa"
+     ],
+     "a": 0,
+     "why": "Red packets, called lai see, bring good luck.",
+     "why_es": "Los sobres rojos, llamados lai see, traen suerte."
+    },
+    {
+     "t": "type",
+     "q": "On which night of June is the San Juan bonfire night in Spain? (a number)",
+     "q_es": "¿Qué noche de junio es la noche de San Juan en España? (un número)",
+     "ans": [
+      "23"
+     ],
+     "num": true,
+     "why": "San Juan is celebrated on the night of 23 June.",
+     "why_es": "San Juan se celebra en la noche del 23 de junio."
+    },
+    {
+     "q": "Matariki happens in which season in New Zealand?",
+     "q_es": "¿En qué estación es Matariki en Nueva Zelanda?",
+     "o": [
+      "Winter",
+      "Summer",
+      "Spring"
+     ],
+     "o_es": [
+      "Invierno",
+      "Verano",
+      "Primavera"
+     ],
+     "a": 0,
+     "why": "It is in the middle of the southern winter, June or July.",
+     "why_es": "Es en pleno invierno del sur, en junio o julio."
+    }
+   ]
+  },
+  {
+   "id": "climate-places",
+   "title": "Climate around the places",
+   "title_es": "El clima de los lugares",
+   "intro": "Hot, wet, dry, green: what weather to expect.",
+   "intro_es": "Calor, lluvia, sequedad, verde: qué tiempo esperar.",
+   "theme": "trip",
+   "thumb": "photos/wx-vit2.jpg",
+   "lvl": 2,
+   "subject": "science",
+   "questions": [
+    {
+     "q": "Dunedin in June and July is in which season?",
+     "q_es": "Dunedin en junio y julio está en qué estación?",
+     "o": [
+      "Winter",
+      "Summer",
+      "Autumn"
+     ],
+     "o_es": [
+      "Invierno",
+      "Verano",
+      "Otoño"
+     ],
+     "a": 0,
+     "why": "New Zealand is in the southern hemisphere, so June and July are winter.",
+     "why_es": "Nueva Zelanda está en el hemisferio sur, así que junio y julio son invierno."
+    },
+    {
+     "q": "Which weather danger can come to Hong Kong between May and November?",
+     "q_es": "¿Qué peligro del tiempo puede llegar a Hong Kong entre mayo y noviembre?",
+     "o": [
+      "Typhoons",
+      "Blizzards",
+      "Sandstorms"
+     ],
+     "o_es": [
+      "Tifones",
+      "Ventiscas",
+      "Tormentas de arena"
+     ],
+     "a": 0,
+     "why": "Typhoons are strong storms; stay inside when a strong signal is raised.",
+     "why_es": "Los tifones son tormentas fuertes; quédate dentro cuando suban una señal fuerte."
+    },
+    {
+     "t": "match",
+     "q": "Match the place with its summer weather.",
+     "q_es": "Une el lugar con su tiempo de verano.",
+     "o": [
+      [
+       "Hong Kong",
+       "Hot and humid"
+      ],
+      [
+       "Madrid",
+       "Hot and dry"
+      ],
+      [
+       "Vitoria",
+       "Mild and green"
+      ],
+      [
+       "Dunedin",
+       "Cool, often windy"
+      ]
+     ],
+     "o_es": [
+      [
+       "Hong Kong",
+       "Calor y humedad"
+      ],
+      [
+       "Madrid",
+       "Calor y sequedad"
+      ],
+      [
+       "Vitoria",
+       "Suave y verde"
+      ],
+      [
+       "Dunedin",
+       "Fresco y a menudo ventoso"
+      ]
+     ],
+     "why": "Weather depends on how close you are to the sea, the mountains and the equator.",
+     "why_es": "El tiempo depende de la cercanía al mar, a las montañas y al ecuador."
+    },
+    {
+     "t": "order",
+     "q": "Put these places from the coldest to the hottest in July.",
+     "q_es": "Ordena estos lugares del más frío al más caluroso en julio.",
+     "o": [
+      "Dunedin",
+      "Vitoria",
+      "Madrid",
+      "Hong Kong"
+     ],
+     "o_es": [
+      "Dunedin",
+      "Vitoria",
+      "Madrid",
+      "Hong Kong"
+     ],
+     "why": "July is winter in Dunedin and a hot summer in Hong Kong.",
+     "why_es": "Julio es invierno en Dunedin y un verano caluroso en Hong Kong."
+    }
+   ]
+  },
+  {
+   "id": "computers-safe",
+   "title": "Computer skills",
+   "title_es": "Competencia digital",
+   "intro": "Be smart and safe online while we travel.",
+   "intro_es": "Usa internet con cabeza y seguridad mientras viajamos.",
+   "theme": "trip",
+   "thumb": "photos/hk-mtr.jpg",
+   "lvl": 2,
+   "subject": "computing",
+   "questions": [
+    {
+     "q": "Which password is the strongest?",
+     "q_es": "¿Qué contraseña es la más fuerte?",
+     "o": [
+      "tR7!plane_Madrid42",
+      "1234",
+      "password"
+     ],
+     "o_es": [
+      "tR7!plane_Madrid42",
+      "1234",
+      "password"
+     ],
+     "a": 0,
+     "why": "Long passwords with letters, numbers and symbols are hardest to guess.",
+     "why_es": "Las contraseñas largas con letras, números y símbolos son más difíciles de adivinar."
+    },
+    {
+     "t": "order",
+     "q": "Put the steps of getting to a place with a map app in order.",
+     "q_es": "Ordena los pasos para llegar a un sitio con una app de mapas.",
+     "o": [
+      "Open the map app",
+      "Type the place name",
+      "Choose walking or train",
+      "Follow the blue line"
+     ],
+     "o_es": [
+      "Abrir la app de mapas",
+      "Escribir el nombre del lugar",
+      "Elegir a pie o tren",
+      "Seguir la línea azul"
+     ],
+     "why": "Search first, choose how to go, then follow the route.",
+     "why_es": "Primero busca, elige cómo ir y sigue la ruta."
+    },
+    {
+     "t": "match",
+     "q": "Match the keys with what they do.",
+     "q_es": "Une las teclas con lo que hacen.",
+     "o": [
+      [
+       "Ctrl + C",
+       "Copy"
+      ],
+      [
+       "Ctrl + V",
+       "Paste"
+      ],
+      [
+       "Ctrl + Z",
+       "Undo"
+      ],
+      [
+       "Ctrl + F",
+       "Find a word"
+      ]
+     ],
+     "o_es": [
+      [
+       "Ctrl + C",
+       "Copiar"
+      ],
+      [
+       "Ctrl + V",
+       "Pegar"
+      ],
+      [
+       "Ctrl + Z",
+       "Deshacer"
+      ],
+      [
+       "Ctrl + F",
+       "Buscar una palabra"
+      ]
+     ],
+     "why": "Shortcuts save time.",
+     "why_es": "Los atajos ahorran tiempo."
+    },
+    {
+     "q": "At an airport, free Wi-Fi is open to everyone. What is a safe rule?",
+     "q_es": "En un aeropuerto el wifi gratis es abierto. ¿Qué regla es segura?",
+     "o": [
+      "Do not type bank passwords on it",
+      "Share your passwords with friends",
+      "Turn off your phone lock"
+     ],
+     "o_es": [
+      "No escribas contraseñas del banco",
+      "Comparte tus contraseñas con amigos",
+      "Quita el bloqueo del móvil"
+     ],
+     "a": 0,
+     "why": "Open Wi-Fi can be watched by strangers.",
+     "why_es": "El wifi abierto puede ser vigilado por desconocidos."
+    },
+    {
+     "t": "type",
+     "q": "What do the letters in a web address start with: http or https? Write the safer one.",
+     "q_es": "¿Con qué empieza una dirección web: http o https? Escribe la más segura.",
+     "ans": [
+      "https"
+     ],
+     "num": false,
+     "why": "The s means secure: the page is protected.",
+     "why_es": "La s significa segura: la página está protegida."
+    }
+   ]
+  },
+  {
+   "id": "two-languages",
+   "title": "English and Spanish",
+   "title_es": "Inglés y español",
+   "intro": "Words for the journey in both languages.",
+   "intro_es": "Palabras del viaje en los dos idiomas.",
+   "theme": "trip",
+   "thumb": "flags/es.png",
+   "lvl": 1,
+   "subject": "languages",
+   "questions": [
+    {
+     "t": "match",
+     "q": "Match the English with the Spanish.",
+     "q_es": "Une el inglés con el español.",
+     "o": [
+      [
+       "airport",
+       "aeropuerto"
+      ],
+      [
+       "passport",
+       "pasaporte"
+      ],
+      [
+       "suitcase",
+       "maleta"
+      ],
+      [
+       "train",
+       "tren"
+      ]
+     ],
+     "o_es": [
+      [
+       "aeropuerto",
+       "airport"
+      ],
+      [
+       "pasaporte",
+       "passport"
+      ],
+      [
+       "maleta",
+       "suitcase"
+      ],
+      [
+       "tren",
+       "train"
+      ]
+     ],
+     "why": "Many travel words are similar in both languages.",
+     "why_es": "Muchas palabras de viaje se parecen en los dos idiomas."
+    },
+    {
+     "t": "type",
+     "q": "How do you say thank you in Spanish? Write it.",
+     "q_es": "¿Cómo se dice thank you en español? Escríbelo.",
+     "ans": [
+      "gracias"
+     ],
+     "num": false,
+     "why": "Gracias! And muchas gracias is thank you very much.",
+     "why_es": "¡Gracias! Y muchas gracias es thank you very much."
+    },
+    {
+     "t": "type",
+     "q": "Write the English word for autobús.",
+     "q_es": "Escribe en inglés la palabra autobús.",
+     "ans": [
+      "bus"
+     ],
+     "num": false,
+     "why": "It is the same word in English: bus. Alsa runs buses to Vitoria.",
+     "why_es": "Es la misma palabra en inglés: bus. Alsa tiene autobuses a Vitoria."
+    },
+    {
+     "q": "How do you say a polite thank you to a waiter in Cantonese?",
+     "q_es": "¿Cómo se dice en cantonés un gracias educado a un camarero?",
+     "o": [
+      "M-goi",
+      "Gracias",
+      "Kia ora"
+     ],
+     "o_es": [
+      "M-goi",
+      "Gracias",
+      "Kia ora"
+     ],
+     "a": 0,
+     "why": "M-goi is thank you for a service in Cantonese.",
+     "why_es": "M-goi es gracias por un servicio en cantonés."
+    }
+   ]
+  },
+  {
+   "id": "maths-journey",
+   "title": "Maths of the journey",
+   "title_es": "Matemáticas del viaje",
+   "intro": "Add, subtract, multiply and tell the time.",
+   "intro_es": "Suma, resta, multiplica y di la hora.",
+   "theme": "trip",
+   "thumb": "photos/hk-plane.jpg",
+   "lvl": 2,
+   "subject": "maths",
+   "questions": [
+    {
+     "t": "type",
+     "q": "A flight leaves at 10:10 and lasts 2 hours. What time does it land? (like 12:10)",
+     "q_es": "Un vuelo sale a las 10:10 y dura 2 horas. ¿A qué hora aterriza? (como 12:10)",
+     "ans": [
+      "12:10",
+      "1210",
+      "12 10"
+     ],
+     "num": false,
+     "why": "10:10 plus 2 hours is 12:10.",
+     "why_es": "10:10 más 2 horas son las 12:10."
+    },
+    {
+     "t": "type",
+     "q": "We have 2 grown-ups and 2 children. Each ticket costs 12 dollars. How much for everyone? (a number)",
+     "q_es": "Somos 2 adultos y 2 niños. Cada billete cuesta 12 dólares. ¿Cuánto es para todos? (un número)",
+     "ans": [
+      "48"
+     ],
+     "num": true,
+     "why": "4 tickets × 12 = 48 dollars.",
+     "why_es": "4 billetes × 12 = 48 dólares."
+    },
+    {
+     "t": "order",
+     "q": "Put these numbers in order from smallest to biggest.",
+     "q_es": "Ordena estos números de menor a mayor.",
+     "o": [
+      "7",
+      "15",
+      "48",
+      "100"
+     ],
+     "o_es": [
+      "7",
+      "15",
+      "48",
+      "100"
+     ],
+     "why": "7 is smallest, 100 is biggest.",
+     "why_es": "El 7 es el menor y el 100 el mayor."
+    },
+    {
+     "t": "type",
+     "q": "A big hotel has 10 floors with 6 rooms on each floor. How many rooms? (a number)",
+     "q_es": "Un hotel grande tiene 10 plantas con 6 habitaciones cada una. ¿Cuántas habitaciones? (un número)",
+     "ans": [
+      "60"
+     ],
+     "num": true,
+     "why": "10 × 6 = 60 rooms.",
+     "why_es": "10 × 6 = 60 habitaciones."
+    },
+    {
+     "t": "match",
+     "q": "Match the sum with its answer.",
+     "q_es": "Une la suma con su resultado.",
+     "o": [
+      [
+       "6 + 9",
+       "15"
+      ],
+      [
+       "20 - 8",
+       "12"
+      ],
+      [
+       "4 × 5",
+       "20"
+      ],
+      [
+       "18 / 3",
+       "6"
+      ]
+     ],
+     "o_es": [
+      [
+       "6 + 9",
+       "15"
+      ],
+      [
+       "20 - 8",
+       "12"
+      ],
+      [
+       "4 × 5",
+       "20"
+      ],
+      [
+       "18 / 3",
+       "6"
+      ]
+     ],
+     "why": "Practice makes it quick.",
+     "why_es": "Practicar lo hace rápido."
+    }
+   ]
   }
  ]
 }

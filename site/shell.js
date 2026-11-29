@@ -7,6 +7,7 @@ const NAV = [
   ["home", "", "Home", "Inicio"],
   ["plan", "plan/", "Trip plan", "El viaje"],
   ["learn", "learn/", "Learn", "Aprende"],
+  ["culture", "customs/", "Culture", "Cultura"],
   ["places", "places/", "Places", "Lugares"],
   ["games", "games/", "Games", "Juegos"],
   ["lab", "lab/", "Lab", "Laboratorio"],
@@ -20,6 +21,21 @@ const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true">
   <path d="M32 32 A27 27 0 0 1 53 21" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
   <circle cx="45" cy="22" r="5" fill="var(--signal)"/><circle cx="32" cy="32" r="2.5" fill="currentColor"/></svg>`;
 
+/* "All sections": one clear list of every part of the site, in plain words */
+const MAP = [
+  [["Plan the trip", "Planificar el viaje"], [["plan/", "Trip plan", "El viaje", "Flights, buses, taxis, trains and the timeline", "Vuelos, autobuses, taxis, trenes y la línea del tiempo"], ["plan/booking/", "Pending to book", "Pendiente de reservar", "Hotels (ranked your way), insurance, Madrid to Vitoria", "Hoteles (ordenados a tu manera), seguro, Madrid a Vitoria"], ["plan/things/", "Hong Kong things to do", "Qué hacer en Hong Kong", "Free first, rainy-day and hot-day plans", "Primero lo gratis, planes para lluvia y calor"], ["plan/food/", "Where to eat", "Dónde comer", "Cheap, clean food ranked by the AIs", "Comida barata y limpia ordenada por las IA"], ["plan/maps/", "Maps", "Mapas", "Every place on one map, and the old map of Hong Kong", "Todos los sitios en un mapa y el mapa antiguo de Hong Kong"], ["plan/ontrip/", "Whilst on the trip", "Durante el viaje", "Money, help near me, tick off places", "Dinero, ayuda cerca, marcar sitios"], ["plan/safety/", "Safety and hospitals", "Seguridad y hospitales", "Emergency numbers and what to be careful with", "Teléfonos de emergencia y qué cuidar"]]],
+  [["Learn", "Aprender"], [["learn/", "Learn cards", "Tarjetas", "Cards about our places, airports, airlines and history", "Tarjetas de nuestros sitios, aeropuertos, aerolíneas e historia"], ["customs/", "Hong Kong customs and manners", "Costumbres y modales en Hong Kong", "What is polite, what is rude, paying and tipping", "Qué es educado, qué no, pagar y propinas"], ["places/", "Places and photos", "Lugares y fotos", "Dunedin, Auckland, Hong Kong, Madrid, Vitoria", "Dunedin, Auckland, Hong Kong, Madrid, Vitoria"], ["lab/", "Science lab", "Laboratorio de ciencias", "Simulations with sliders", "Simulaciones con barras"], ["quizzes/", "Quizzes", "Cuestionarios", "Quizzes in levels, with a boss", "Cuestionarios por niveles, con un jefe"]]],
+  [["Play", "Jugar"], [["games/", "Video games", "Videojuegos", "Eleven games, including the flight simulator", "Once juegos, con el simulador de vuelo"]]],
+  [["About", "Sobre esta web"], [["about/", "About this project", "Sobre este proyecto", "How it works, your progress and reset", "Cómo funciona, tu progreso y reiniciar"], ["credits/", "Photo credits", "Créditos de fotos", "Who took every photo", "Quién hizo cada foto"]]],
+];
+const L2 = ((localStorage.getItem("dl-lang") || "en") === "es");
+function openAll() {
+  let d = document.getElementById("allsec-dlg"); if (d) d.remove(); d = document.createElement("dialog"); d.id = "allsec-dlg"; d.className = "lightbox qdlg allsec";
+  d.innerHTML = `<h2>${L2 ? "Todo lo que hay en la web" : "Everything on this website"}</h2><div class="allsec__grid">${MAP.map(([[a, b], items]) => `<section><h3>${L2 ? b : a}</h3><ul>${items.map(([p, en, es, de, dees]) => `<li><a href="${ROOT}${p}"><strong>${L2 ? es : en}</strong><span>${L2 ? dees : de}</span></a></li>`).join("")}</ul></section>`).join("")}</div><p><button class="btn" type="button" data-close>${L2 ? "Cerrar" : "Close"}</button></p>`;
+  document.body.appendChild(d); d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }); d.addEventListener("close", () => d.remove()); d.showModal();
+}
+document.addEventListener("click", e => { if (e.target.closest("#allsec, [data-allsec]")) openAll(); });
+
 const here = document.body.dataset.nav || "";
 const links = NAV.map(([id, path, en, es]) =>
   `<a class="site-nav__link" href="${ROOT}${path}"${id === here ? ' aria-current="page"' : ""}>
@@ -31,7 +47,7 @@ document.body.insertAdjacentHTML("afterbegin", `
 <header class="site-head">
   <div class="shell site-head__inner">
     <a class="wordmark" href="${ROOT}">${MARK}<span class="wordmark__text">Spain&nbsp;2027</span></a>
-    <nav class="site-nav" aria-label="Main">${links}</nav>
+    <nav class="site-nav" aria-label="Main">${links}<button class="site-nav__link site-nav__all" type="button" id="allsec" aria-haspopup="dialog"><span data-lang="en">All sections</span><span data-lang="es" hidden>Todo</span></button></nav>
   </div>
 </header>`);
 

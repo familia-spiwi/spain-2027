@@ -39,7 +39,7 @@ const GAME = [
  [T("Wait in an orderly queue.", "Esperar en una cola con orden."), true, T("Yes, people queue patiently in Hong Kong.", "Sí, la gente hace cola con paciencia en Hong Kong.")],
 ];
 const root = document.getElementById("root");
-root.innerHTML = sec(T("Greetings and manners", "Saludos y modales"), GREET) + sec(T("What is taboo", "Lo que es tabú"), TABOO) + sec(T("Going into places and eating", "Entrar en sitios y comer"), ENTER) + sec(T("Paying and tipping", "Pagar y propinas"), PAY) + `<section class="block" id="dd"></section>`;
+root.innerHTML = sec(T("Greetings and manners", "Saludos y modales"), GREET) + sec(T("What is taboo", "Lo que es tabú"), TABOO) + sec(T("Going into places and eating", "Entrar en sitios y comer"), ENTER) + sec(T("Paying and tipping", "Pagar y propinas"), PAY) + `<section class="block" id="manners"></section><section class="block" id="dd"></section>`;
 let i = 0, ok = 0;
 const dd = document.getElementById("dd");
 function draw() {
@@ -58,3 +58,8 @@ function draw() {
 draw();
 
 try { const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn["customs"] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); } catch {}
+
+root.insertAdjacentHTML("beforeend", `<section class="block" data-sim="moonphases"></section><section class="block" data-sim="daynight"></section>`);
+import("../site/sims.js?v=4").then(m => m.mountSims(root));
+
+import("../site/mannersgame.js?v=1").then(m => m.renderManners(document.getElementById("manners")));

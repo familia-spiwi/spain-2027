@@ -24,7 +24,7 @@ const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true">
 const MAP = [
   [["Plan the trip", "Planificar el viaje"], [["plan/", "Trip plan", "El viaje", "Flights, buses, taxis, trains and the timeline", "Vuelos, autobuses, taxis, trenes y la línea del tiempo"], ["plan/booking/", "Pending to book", "Pendiente de reservar", "Hotels (ranked your way), insurance, Madrid to Vitoria", "Hoteles (ordenados a tu manera), seguro, Madrid a Vitoria"], ["plan/things/", "Hong Kong things to do", "Qué hacer en Hong Kong", "Free first, rainy-day and hot-day plans", "Primero lo gratis, planes para lluvia y calor"], ["plan/food/", "Where to eat", "Dónde comer", "Cheap, clean food ranked by the AIs", "Comida barata y limpia ordenada por las IA"], ["plan/maps/", "Maps", "Mapas", "Every place on one map, and the old map of Hong Kong", "Todos los sitios en un mapa y el mapa antiguo de Hong Kong"], ["plan/ontrip/", "Whilst on the trip", "Durante el viaje", "Money, help near me, tick off places", "Dinero, ayuda cerca, marcar sitios"], ["plan/safety/", "Safety and hospitals", "Seguridad y hospitales", "Emergency numbers and what to be careful with", "Teléfonos de emergencia y qué cuidar"]]],
   [["Learn", "Aprender"], [["learn/", "Learn cards", "Tarjetas", "Cards about our places, airports, airlines and history", "Tarjetas de nuestros sitios, aeropuertos, aerolíneas e historia"], ["customs/", "Hong Kong customs and manners", "Costumbres y modales en Hong Kong", "What is polite, what is rude, paying and tipping", "Qué es educado, qué no, pagar y propinas"], ["places/", "Places, photos and science simulations", "Lugares, fotos y simulaciones de ciencias", "Each place has photos, a challenge and science simulations with sliders", "Cada lugar tiene fotos, un reto y simulaciones de ciencias con barras"], ["quizzes/", "Quizzes", "Cuestionarios", "Quizzes in levels, with a boss", "Cuestionarios por niveles, con un jefe"]]],
-  [["Play", "Jugar"], [["games/", "Video games", "Videojuegos", "Eleven games, including the flight simulator", "Once juegos, con el simulador de vuelo"]]],
+  [["Play", "Jugar"], [["games/", "Video games", "Videojuegos", "Twelve games, including the flight simulator and the Manners Café", "Doce juegos, con el simulador de vuelo y el Café de los buenos modales"]]],
   [["About", "Sobre esta web"], [["about/", "About this project", "Sobre este proyecto", "How it works, your progress and reset", "Cómo funciona, tu progreso y reiniciar"], ["credits/", "Photo credits", "Créditos de fotos", "Who took every photo", "Quién hizo cada foto"]]],
 ];
 const L2 = ((localStorage.getItem("dl-lang") || "en") === "es");
@@ -72,4 +72,5 @@ await import(`../engine/accessibility.js?v=2`);
 await import(`./kit.js?v=13`);
 import(`./motion.js?v=4`).catch(() => {});
 import(`./readaloud.js?v=1`).catch(() => {});
+import(`./decorate.js?v=2`).catch(() => {});
 document.dispatchEvent(new Event("shell-ready"));

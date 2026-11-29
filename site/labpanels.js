@@ -4,7 +4,7 @@ const RAD = Math.PI / 180, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const PLACES = [["Dunedin", -45.87, "#ff8a00"], ["Auckland", -36.85, "#00acc1"], ["Hong Kong", 22.32, "#e53935"], ["Madrid", 40.42, "#fdd835"], ["Vitoria", 42.85, "#43a047"]];
 const MON = es ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dayStr = d => { const x = new Date(2027, 0, 1 + d); return x.getDate() + " " + MON[x.getMonth()]; };
-const panel = (id, title, intro, body) => `<section class="block lab" id="${id}"><h2>${title}</h2><p class="muted">${intro}</p><div class="lab__grid">${body}</div></section>`;
+const panel = (id, title, intro, body) => `<section class="block lab" id="${id}"><h2>${title}</h2><p class="muted">${intro}</p><p class="sim__hint">👆 ${T("Drag the orange knobs and watch the numbers change!", "¡Arrastra las bolitas naranjas y mira cómo cambian los números!")}</p><div class="lab__grid">${body}</div></section>`;
 const bar = (label, val, max, unit, color) => `<div class="lbar"><span>${label}</span><span class="lbar__t"><i style="width:${clamp(val / max * 100, 0, 100)}%;background:${color || "#1e88e5"}"></i></span><b>${val.toFixed(1)} ${unit}</b></div>`;
 const slider = (id, label, min, max, step, val) => `<label class="lslider"><span>${label}: <b id="${id}-v"></b></span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
 

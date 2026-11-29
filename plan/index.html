@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Trip plan – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=52">
+<link rel="stylesheet" href="../site/site.css?v=57">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=14"></script>
+<script type="module" src="../site/shell.js?v=17"></script>
 </head>
 <body data-nav="plan">
 <main id="main"><div class="shell">
@@ -21,14 +21,14 @@
   </section>
 
   <p class="cluster mission-jump"><a class="btn btn--lg" href="#missions"><span data-lang="en">Your trip missions ↓ <span id="mcount"></span></span><span data-lang="es" hidden>Tus misiones del viaje ↓ <span id="mcount2"></span></span></a></p>
-  <section class="block"><h2>Plan sections</h2><div class="plan-list">
-    <a class="card plan-card plan-link" href="./booking/"><h3>Pending to book</h3><p>Auckland airport hotels, Hong Kong hotels, travel insurance and the Madrid to Vitoria bus (or a train, if new ones appear).</p></a>
-    <a class="card plan-card plan-link" href="./things/"><h3>Hong Kong things to do</h3><p>Free first, paid only if essential, with plans for hot and wet days.</p></a>
-    <a class="card plan-card plan-link" href="./food/"><h3>Where to eat</h3><p>Cheap, clean, local food ranked by how many AIs recommended it.</p></a>
-    <a class="card plan-card plan-link" href="./maps/"><h3>Google Maps list</h3><p>Every place on one map.</p></a>
-    <a class="card plan-card plan-link" href="./ontrip/"><h3>Whilst on the trip</h3><p>Money, help near me, what to do now and tick off places.</p></a>
-    <a class="card plan-card plan-link" href="./safety/"><h3>Safety and hospitals</h3><p>Emergency numbers, hospitals and what to be careful with.</p></a>
-    <a class="card plan-card plan-link" href="../customs/"><h3>Hong Kong customs and manners</h3><p>What is polite, what is rude, how to pay and tip.</p></a></div></section>
+  <section class="block"><h2>🧭 Plan sections</h2><div class="plan-list">
+    <a class="card plan-card plan-link" href="./booking/"><img class="plan-card__img" src="../photos/h-nina.jpg" alt=""><h3>🏨 Pending to book</h3><p>Auckland airport hotels, Hong Kong hotels, travel insurance and the Madrid to Vitoria bus (or a train, if new ones appear).</p></a>
+    <a class="card plan-card plan-link" href="./things/"><img class="plan-card__img" src="../photos/hk-buddha.jpg" alt=""><h3>🎡 Hong Kong things to do</h3><p>Free first, paid only if essential, with plans for hot and wet days.</p></a>
+    <a class="card plan-card plan-link" href="./food/"><img class="plan-card__img" src="../photos/hk-dimsum.jpg" alt=""><h3>🍜 Where to eat</h3><p>Cheap, clean, local food ranked by how many AIs recommended it.</p></a>
+    <a class="card plan-card plan-link" href="./maps/"><img class="plan-card__img" src="../photos/map-hk-old.jpg" alt=""><h3>🗺️ Google Maps list</h3><p>Every place on one map.</p></a>
+    <a class="card plan-card plan-link" href="./ontrip/"><img class="plan-card__img" src="../photos/hk-mtr.jpg" alt=""><h3>🎒 Whilst on the trip</h3><p>Money, help near me, what to do now and tick off places.</p></a>
+    <a class="card plan-card plan-link" href="./safety/"><h3>🚑 Safety and hospitals</h3><p>Emergency numbers, hospitals and what to be careful with.</p></a>
+    <a class="card plan-card plan-link" href="../customs/"><img class="plan-card__img" src="../photos/hk-tram.jpg" alt=""><h3>🙏 Hong Kong customs and manners</h3><p>What is polite, what is rude, how to pay and tip.</p></a></div></section>
   <section class="block"><h2><span data-lang="en">At a glance</span><span data-lang="es" hidden>De un vistazo</span></h2><div id="glance" class="plan-list"></div></section>
   <section class="block"><h2><span data-lang="en">Flights, buses, taxis and trains</span><span data-lang="es" hidden>Vuelos, autobuses, taxis y trenes</span></h2><div id="groups" class="plan-list"></div><div id="together" class="cluster-gap"></div></section>
   <section class="block"><h2><span data-lang="en">Hotels</span><span data-lang="es" hidden>Hoteles</span></h2><div id="hotels" class="plan-list"></div></section>
@@ -37,7 +37,9 @@
     <p class="muted" data-lang="en">Complete every mission to get ready for take-off. Each one earns XP. Ticks are saved on this device only.</p><p class="muted" data-lang="es" hidden>Completa todas las misiones para estar listos para despegar. Cada una da XP. Las marcas se guardan solo en este dispositivo.</p>
     <div class="readiness" id="ready"></div>
     <ul class="todo" id="todo"></ul></section>
-</div></main>
+<section class="block" data-sim="flightlab"></section>
+  <section class="block" data-sim="climate"></section>
+  </div></main>
 <script type="module">
   import { getLang, pl } from "../engine/i18n.js?v=1";
   import { mark } from "../site/kit.js?v=13";
@@ -104,5 +106,6 @@
   translateDom(document.getElementById('subnav'));
   translateDom(document.querySelector('.plan-link')?.closest('section') || document.body);
 </script>
+<script type="module">import("../site/sims.js?v=4").then(m => m.mountSims());</script>
 </body>
 </html>

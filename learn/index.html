@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Learn – Spain 2027</title>
 <link rel="stylesheet" href="../engine/style.css?v=1">
-<link rel="stylesheet" href="../site/site.css?v=52">
+<link rel="stylesheet" href="../site/site.css?v=57">
 <script>try{if(!localStorage.getItem("dl-lang")){var z="",l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var sp=/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Montevideo|Guayaquil|La_Paz|Asuncion|Costa_Rica|Panama|Havana|Santo_Domingo|El_Salvador|Guatemala|Tegucigalpa|Managua|Puerto_Rico|Argentina\/.*)|Pacific\/Easter)$/.test(z);localStorage.setItem("dl-lang",(sp||/^es(-|,|$)/.test(l))?"es":"en")}}catch(e){}try{var a=JSON.parse(localStorage.getItem("dl-a11y-v1")||"{}"),h=document.documentElement;if(a.tint)h.dataset.tint=a.tint;if(a.textSize)h.dataset.textSize=a.textSize;if(localStorage.getItem("dl-lang")==="es")h.lang="es"}catch(e){}</script>
-<script type="module" src="../site/shell.js?v=14"></script>
+<script type="module" src="../site/shell.js?v=17"></script>
 </head>
 <body data-nav="learn">
 <main id="main"><div class="shell">
@@ -26,7 +26,9 @@
   <div id="album" class="album"></div>
   <div id="topics"></div>
   <p class="muted"><a href="../credits/"><span data-lang="en">Photo credits</span><span data-lang="es" hidden>Créditos de las fotos</span></a></p>
-<dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog></div></main>
+<dialog id="qdlg" class="lightbox qdlg"><div id="qbody"></div></dialog><section class="block" data-sim="fly"></section>
+  <section class="block" data-sim="moon"></section>
+  </div></main>
 <script type="module">
   import { getLang } from "../engine/i18n.js?v=1";
   import { speakerButton } from "../engine/accessibility.js?v=2";
@@ -100,5 +102,6 @@
   };
   new MutationObserver(drawAlbum).observe(document.getElementById("topics"), { childList: true, subtree: true, attributes: true }); drawAlbum();
 </script>
+<script type="module">import("../site/sims.js?v=4").then(m => m.mountSims());</script>
 </body>
 </html>

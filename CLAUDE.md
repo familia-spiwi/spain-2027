@@ -188,3 +188,4 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 ## Wing lab, small read-aloud (added 2026-11-29)
 - `wingSim` in sims.js (`data-sim="wing"`): air particles stream past a wing; sliders for angle of attack (-5 to 25) and air speed; lift/drag bars; stall above 15 degrees. Placed beside the plane sim on Games, Learn, Plan, Auckland and Madrid.
 - Read-aloud button is a small round icon; it reads selected text, else the paragraph/box at screen centre. Box borders are warm tan (override at end of site.css).
+- Plane sim (`flySim`): route buttons (Dunedin to Auckland A320, Auckland to Hong Kong 787-9, Hong Kong to Madrid A350) with airport names, rotation speed Vr (140/160/165 kt), Vref, real runway lengths (DUD 1900, AKL 3635, HKG 3800, MAD 4350 m), acceleration in kt/s, runway-used bar, "out of runway" resets without crash, time-speed slider. Numbers are rounded typical values.

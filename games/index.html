@@ -77,6 +77,6 @@
   document.querySelectorAll(".tile__stars").forEach(el => { const s = p.done[el.dataset.game] || 0; el.innerHTML = s ? stars(s) : ""; });
 </script>
 <script type="module">import { makeCarousel } from "../site/carousel.js?v=2"; setTimeout(() => makeCarousel(document.querySelectorAll(".grid-tiles")), 700);</script>
-<script type="module">import("../site/sims.js?v=5").then(m => m.mountSims());</script>
+<script type="module">import("../site/sims.js?v=6").then(m => m.mountSims());</script>
 </body>
 </html>

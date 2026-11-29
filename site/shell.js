@@ -69,6 +69,14 @@ document.body.insertAdjacentHTML("beforeend", `
   </div>
 </footer>`);
 
+/* on phones and small tablets the top bar slides away while scrolling down (more room to read) and returns when scrolling up or at the top */
+{ const head = document.querySelector(".site-head"), small = matchMedia("(max-width: 900px)"); let last = scrollY, tick = false;
+  const upd = () => { tick = false; const y = scrollY, d = y - last;
+    if (!small.matches || y < 80 || head.contains(document.activeElement) || document.querySelector("dialog[open]")) head.classList.remove("is-away");
+    else if (d > 6) head.classList.add("is-away"); else if (d < -6) head.classList.remove("is-away");
+    if (Math.abs(d) > 6) last = y; };
+  addEventListener("scroll", () => { if (!tick) { tick = true; setTimeout(upd, 60); } }, { passive: true });
+  small.addEventListener?.("change", upd); }
 /* a friendly note on the main pages: the site is still growing */
 { const p = location.pathname, isIndex = /\/$|index\.html$/.test(p) && !/\/credits\/|\/about\//.test(p);
   const main = document.querySelector("main .shell");

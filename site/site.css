@@ -744,3 +744,8 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 #weather:not([data-on="1"]) .wx-banner { display: none; }
 
 .a11y-speak.is-off, .ra-fab__main.is-off { opacity: .8; } .a11y-speak.is-off svg { opacity: .75; } .tts-slash { filter: drop-shadow(0 0 1px #fff); }
+
+/* top bar hides while scrolling down on small screens */
+.site-head { transition: transform .3s ease; will-change: transform; }
+@media (max-width: 900px) { .site-head.is-away { transform: translateY(-110%); } }
+@media (prefers-reduced-motion: reduce) { .site-head { transition: none; } } html[data-reduced-motion="on"] .site-head { transition: none; }

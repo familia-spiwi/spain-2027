@@ -322,8 +322,8 @@
   },
   {
    "id": "alvia-out",
-   "text": "Decide and book Madrid to Vitoria for Diego and Leo: the Alsa bus direct from Madrid Barajas airport, or maybe the Alvia train (it may need to be the next day).",
-   "text_es": "Decidir y reservar Madrid a Vitoria para Diego y Leo: el autobús Alsa directo desde el aeropuerto de Madrid Barajas, o quizá el tren Alvia (puede que tenga que ser al día siguiente)."
+   "text": "Book Madrid to Vitoria for Diego and Leo: probably the Alsa bus direct from Madrid Barajas airport, unless new afternoon Alvia trains are published (the train may need to be the next day).",
+   "text_es": "Reservar Madrid a Vitoria para Diego y Leo: probablemente el autobús Alsa directo desde el aeropuerto de Madrid Barajas, salvo que publiquen trenes Alvia por la tarde (el tren quizá tenga que ser al día siguiente)."
   },
   {
    "id": "alvia-back",

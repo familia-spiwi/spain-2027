@@ -1743,8 +1743,8 @@
    "id": "alvia",
    "title": "The Alvia train",
    "title_es": "El tren Alvia",
-   "intro": "Madrid to Vitoria by train.",
-   "intro_es": "De Madrid a Vitoria en tren.",
+   "intro": "The train option from Madrid to Vitoria. (Probably we will take the Alsa bus.)",
+   "intro_es": "La opción del tren de Madrid a Vitoria. (Probablemente iremos en autobús Alsa.)",
    "questions": [
     {
      "img": "photos/mad-alvia.jpg",
@@ -1868,7 +1868,7 @@
     }
    ],
    "theme": "spain",
-   "thumb": "photos/mad-alsa.jpg",
+   "thumb": "photos/mad-alvia.jpg",
    "lvl": 2,
    "subject": "science",
    "learn": [
@@ -4032,6 +4032,75 @@
      "a": 0,
      "why": "Auckland is the biggest; Wellington is the capital.",
      "why_es": "Auckland es la mayor; Wellington es la capital."
+    }
+   ]
+  },
+  {
+   "id": "alsa-bus",
+   "title": "The Alsa bus",
+   "title_es": "El autobús Alsa",
+   "intro": "Probably how we go from Madrid to Vitoria.",
+   "intro_es": "Probablemente cómo vamos de Madrid a Vitoria.",
+   "theme": "spain",
+   "thumb": "photos/mad-alsa.jpg",
+   "lvl": 2,
+   "subject": "geography",
+   "learn": [
+    "alsa"
+   ],
+   "questions": [
+    {
+     "q": "Which company has buses from Madrid Barajas airport to Vitoria?",
+     "q_es": "¿Qué empresa tiene autobuses del aeropuerto de Madrid Barajas a Vitoria?",
+     "o": [
+      "Alsa",
+      "Renfe",
+      "Cathay Pacific"
+     ],
+     "o_es": [
+      "Alsa",
+      "Renfe",
+      "Cathay Pacific"
+     ],
+     "a": 0,
+     "why": "Alsa runs buses that leave from the airport.",
+     "why_es": "Alsa tiene autobuses que salen del aeropuerto."
+    },
+    {
+     "q": "How do you say bus in Spanish?",
+     "q_es": "¿Cómo se dice bus en español?",
+     "o": [
+      "Autobús",
+      "Tren",
+      "Avión"
+     ],
+     "o_es": [
+      "Autobús",
+      "Tren",
+      "Avión"
+     ],
+     "a": 0,
+     "why": "Autobús.",
+     "why_es": "Autobús."
+    },
+    {
+     "t": "order",
+     "q": "Put the trip in order.",
+     "q_es": "Ordena el viaje.",
+     "o": [
+      "Land at Madrid Barajas",
+      "Walk to the Alsa bus stop",
+      "Ride the bus north",
+      "Arrive in Vitoria"
+     ],
+     "o_es": [
+      "Aterrizar en Madrid Barajas",
+      "Ir a la parada del autobús Alsa",
+      "Viajar en autobús hacia el norte",
+      "Llegar a Vitoria"
+     ],
+     "why": "Airport, bus stop, the road north, Vitoria.",
+     "why_es": "Aeropuerto, parada, carretera al norte, Vitoria."
     }
    ]
   }

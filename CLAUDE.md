@@ -164,3 +164,9 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Quizzes need learning first: each quiz lists the learn cards it needs (`learn`) or a page (`learnPage`: customs or lab). Unveiling a card (or visiting the page) is remembered per player in `spain27-seen`. Otherwise a pop-up sends the player to learn, and a "Take the quiz" bar brings them back. Adults can skip.
 - Flight simulator: the real sun (date, plane position, time) decides day, sunrise, sunset and night; lowering the throttle in the air makes the plane sink; smoother take-off climb. NaN speed bug fixed.
 - `site/widgets.js`: world clock slider (home and lab) and "what to pack" month slider on each place page. Lab moon panel also shows the Moon as seen from Dunedin, Hong Kong and Madrid (rotated).
+
+## Simulations and fixes (added 2026-11-29)
+- `site/sims.js`: PhET-style simulations placed on the pages where they fit with `<section data-sim="name">` + `mountSims()`: moon orbit, how planes fly, day and night map, ferry buoyancy, Peak Tram forces on a slope, climate chart, sun angle / why it is colder far from the equator. Where: Hong Kong (boat, tram, day-night, climate), Dunedin (sun, moon, climate), Auckland (fly, day-night), Madrid (fly, climate), Vitoria (climate, sun), home (day-night map behind a button), all of them on `lab/`.
+- Quiz levels: a level opens only when every quiz of the previous level has at least one star; locked tiles are black and white with a lock; grown-ups can unlock a level with a multiplication.
+- Madrid to Vitoria is described as "probably the Alsa bus, unless new afternoon Alvia trains are published". New quiz "The Alsa bus"; the Alvia quiz shows a train photo.
+- Hotels: ranking table with up and down arrows, and a "rank as each AI did" picker (rank taken from the "#n" in that AI's text; if none, "recommended, no rank given").

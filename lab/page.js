@@ -78,3 +78,5 @@ function energy() {
 try { const sn = JSON.parse(localStorage.getItem(pk("spain27-seen")) || "{}"); sn["lab"] = 1; localStorage.setItem(pk("spain27-seen"), JSON.stringify(sn)); } catch {}
 
 import("../site/widgets.js?v=1").then(m => { const s = document.createElement("section"); s.className = "block lab"; s.id = "clock"; root.appendChild(s); m.renderClock(s); });
+
+import("../site/sims.js?v=1").then(m => { for (const k of Object.keys(m.SIMS)) { const s = document.createElement("section"); s.className = "block"; s.dataset.sim = k; root.appendChild(s); } m.mountSims(root); });

@@ -29,14 +29,21 @@ if (!reduced()) {
     });
     root.querySelectorAll("main img").forEach(wrapImg);
   }
-  /* typed titles */
+  /* typed titles: every visible h1, including headings with nested spans (the text nodes are filled in order) */
   const typed = new WeakSet();
   function typeTitles() {
     document.querySelectorAll("main h1").forEach(h => {
-      if (typed.has(h)) return; const tgt = [...h.querySelectorAll("[data-lang]")].find(x => !x.hidden) || (h.children.length ? null : h); if (!tgt) return;
-      const full = tgt.textContent; if (!full.trim() || full.length > 140) return; typed.add(h); h.setAttribute("aria-label", full);
-      let i = 0; const step = Math.max(10, Math.min(30, 650 / full.length)); tgt.textContent = ""; tgt.style.minHeight = "1.2em";
-      const t = setInterval(() => { i += full.length > 40 ? 2 : 1; tgt.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(t); tgt.textContent = full; } }, step);
+      if (typed.has(h) || h.closest("[hidden]") || h.hidden || !h.getClientRects().length) return;
+      const root = [...h.children].filter(x => x.hasAttribute("data-lang")).find(x => !x.hidden) || h;
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+      const parts = nodes.map(n => n.nodeValue), total = parts.join("").length; if (!total || total > 140) return;
+      typed.add(h); h.setAttribute("aria-label", h.textContent.trim()); nodes.forEach(n => n.nodeValue = "");
+      const step = Math.max(10, Math.min(30, 650 / total)); let shown = 0;
+      const t = setInterval(() => {
+        shown = Math.min(total, shown + (total > 40 ? 2 : 1)); let left = shown;
+        nodes.forEach((n, i) => { const k = Math.max(0, Math.min(parts[i].length, left)); n.nodeValue = parts[i].slice(0, k); left -= k; });
+        if (shown >= total) { clearInterval(t); nodes.forEach((n, i) => n.nodeValue = parts[i]); }
+      }, step);
     });
   }
   const start = () => { document.documentElement.classList.add("motion-on"); typeTitles(); scan(); };

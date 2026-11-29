@@ -534,3 +534,4 @@ html[data-reduced-motion="on"] .pts { animation-name: celfade; } html[data-reduc
 .motion-on main { animation: pagein .6s ease both; }
 @media (prefers-reduced-motion: reduce) { .motion-on .rv, .kb, .motion-on main { transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important; } }
 html[data-reduced-motion="on"] .rv, html[data-reduced-motion="on"] .kb, html[data-reduced-motion="on"] main { transition: none !important; animation: none !important; transform: none !important; opacity: 1 !important; }
+.motion-on main h1 { min-height: 1.15em; }

@@ -1,7 +1,7 @@
 /* Place pages: photo gallery + "tap the right photo" game + credits.
    Used by places/hong-kong and places/vitoria (<body data-place="hk|vitoria">). */
 import { getLang } from "../engine/i18n.js?v=1";
-import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=1";
+import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=2";
 import { mark, award, progress, T, celebrate } from "./kit.js?v=13";
 
 const ROOT = new URL("../", import.meta.url).href;

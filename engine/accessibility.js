@@ -235,6 +235,7 @@ function browserSpeak(text, lang) {
     speech.speak(u);
   }, 0);
 }
+export function setVoicePrefs(o) { prefs = { ...prefs, ...o }; save(prefs); }
 export function stopSpeaking() { stopNatural(); if (speech) speech.cancel(); }
 
 /* A single, importable "silence everything" switch — so any sound-making
@@ -260,16 +261,16 @@ export function speakerButton(getText, label = t("a11y.speak")) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "a11y-speak";
-  b.hidden = !ttsEnabled();
+  b.hidden = false;
   b.setAttribute("aria-label", label);
   b.title = label;
   b.innerHTML = svgSpeaker();
-  b.addEventListener("click", () => speak(typeof getText === "function" ? getText() : getText));
+  b.addEventListener("click", () => { const tx = typeof getText === "function" ? getText() : getText; if (!ttsEnabled()) { document.dispatchEvent(new CustomEvent("readaloud-setup", { detail: { text: tx } })); return; } speak(tx); });
   speakerButtons.push(b);
   return b;
 }
 const speakerButtons = [];
-function refreshSpeakers() { speakerButtons.forEach(b => { b.hidden = !ttsEnabled(); }); }
+function refreshSpeakers() { speakerButtons.forEach(b => { b.hidden = false; }); }
 
 /* --- panel UI ------------------------------------------------------------ */
 function el(tag, cls, text) {
@@ -581,4 +582,4 @@ if (document.readyState === "loading") {
   mountPanel();
 }
 
-export default { applyPrefs, speak, stopSpeaking, ttsEnabled, speakerButton, setTTS };
+export default { applyPrefs, speak, stopSpeaking, ttsEnabled, speakerButton, setTTS, setVoicePrefs };

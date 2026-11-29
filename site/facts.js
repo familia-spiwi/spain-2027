@@ -1,7 +1,7 @@
 /* Curious facts: a mystery card. Click to unveil the picture and the secret, then answer one quick question for a bonus.
    First time a fact is unveiled = 1 XP, a right answer = 1 more XP. */
 import { T, es, esc, ROOT, mark, shuffle, photos, photoSrc } from "./kit.js?v=13";
-import { speakerButton } from "../engine/accessibility.js?v=1";
+import { speakerButton } from "../engine/accessibility.js?v=2";
 
 const TOPIC = { geography: ["Geography", "Geografía"], history: ["History", "Historia"], politics: ["How it is run", "Cómo se gobierna"], culture: ["Culture", "Cultura"], celebration: ["Celebration", "Celebración"], climate: ["Climate", "Clima"] };
 const PLACE = { dud: ["Dunedin", "Dunedin"], akl: ["Auckland", "Auckland"], nz: ["New Zealand", "Nueva Zelanda"], hkg: ["Hong Kong Airport", "Aeropuerto de Hong Kong"], hk: ["Hong Kong", "Hong Kong"], mad: ["Madrid", "Madrid"], es: ["Spain", "España"], vit: ["Vitoria-Gasteiz", "Vitoria-Gasteiz"] };

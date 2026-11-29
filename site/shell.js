@@ -75,7 +75,7 @@ document.body.insertAdjacentHTML("beforeend", `
   if (isIndex && main) main.insertAdjacentHTML("afterbegin", `<aside class="growing" role="note"><span data-lang="en"><strong>Work in progress.</strong> New information, games and quizzes are added as we plan the trip. Hotels are still being compared, and insurance details will come next.</span><span data-lang="es" hidden><strong>En construcción.</strong> Añadimos información, juegos y cuestionarios a medida que planificamos el viaje. Todavía estamos comparando hoteles y después llegarán los detalles del seguro.</span></aside>`); }
 /* i18n first (wires the flags + shows the right language), then the comfort panel */
 await import(`../engine/i18n.js${V}`);
-await import(`../engine/accessibility.js?v=2`);
+await import(`../engine/accessibility.js?v=3`);
 await import(`./kit.js?v=15`);
 import(`./motion.js?v=4`).catch(() => {});
 import(`./readaloud.js?v=2`).catch(() => {});

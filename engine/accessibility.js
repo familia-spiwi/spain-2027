@@ -270,7 +270,19 @@ export function speakerButton(getText, label = t("a11y.speak")) {
   return b;
 }
 const speakerButtons = [];
-function refreshSpeakers() { speakerButtons.forEach(b => { b.hidden = false; }); }
+function refreshSpeakers() {
+  speakerButtons.forEach(b => { b.hidden = false; });
+  /* every speaker icon shows its state: normal when read-aloud is on, crossed out when it is off */
+  const on = ttsEnabled(), NS = "http://www.w3.org/2000/svg", tip = on ? t("a11y.speak") : (document.documentElement.lang === "es" ? "Lectura en voz alta apagada" : "Read aloud is off");
+  document.querySelectorAll(".a11y-speak, .ra-fab__main").forEach(b => {
+    b.classList.toggle("is-off", !on); b.setAttribute("data-tts", on ? "on" : "off");
+    const svg = b.querySelector("svg"); if (!svg) return; let sl = svg.querySelector(".tts-slash");
+    if (!on && !sl) { sl = document.createElementNS(NS, "path"); sl.setAttribute("class", "tts-slash"); sl.setAttribute("d", "M3.5 3.5L20.5 20.5"); sl.setAttribute("stroke", "#c62828"); sl.setAttribute("stroke-width", "2.6"); sl.setAttribute("stroke-linecap", "round"); sl.setAttribute("fill", "none"); svg.appendChild(sl); }
+    if (on && sl) sl.remove();
+    if (!b.classList.contains("ra-fab__main")) b.title = tip;
+  });
+}
+let rsT = 0; new MutationObserver(() => { clearTimeout(rsT); rsT = setTimeout(refreshSpeakers, 300); }).observe(document.documentElement, { childList: true, subtree: true });
 
 /* --- panel UI ------------------------------------------------------------ */
 function el(tag, cls, text) {
@@ -515,6 +527,7 @@ function injectStyles() {
 let prefs = load();
 applyPrefs(prefs);
 ttsOn = !!prefs.tts;
+setTimeout(refreshSpeakers, 0);
 
 function mountPanel() {
   injectStyles();

@@ -1,5 +1,5 @@
 import { pk, T, esc, mark, ROOT } from "../site/kit.js?v=15";
-import { speakerButton } from "../engine/accessibility.js?v=2";
+import { speakerButton } from "../engine/accessibility.js?v=3";
 let CN = 0;
 const sec = (h, items) => `<section class="block"><h2>${h}</h2><div class="plan-list">${items.map(([t, b]) => `<article class="card plan-card" id="cust-${CN++}"><h3>${t}</h3><p>${b}</p></article>`).join("")}</div></section>`;
 const S = [

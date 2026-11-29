@@ -1,7 +1,7 @@
 /* Game: PIECE BUILDER (video-game version of the Photo puzzle). Format: carry-and-assemble.
    Pieces lie on the workshop floor. Grab one, carry it to the frame and drop it where it belongs. A faint ghost of the photo helps. Wrong spot: the piece drops back and you try again. */
 import { T, txt, esc, shuffle, photos, play, photoSrc, award, stars, gameWin, gameMiss } from "../site/kit.js?v=15";
-import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=2";
+import { speakerButton, stopSpeaking } from "../engine/accessibility.js?v=3";
 import { createArcade, loadImg, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook, padHTML, bindPad, dirOf } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();

@@ -2,7 +2,7 @@
    Read the riddle, explore the park with your character, walk up to the matching photo sign and take its picture.
    A wrong picture only greys the sign out and gives a hint. No lives, no sound, no flashing. */
 import { T, txt, esc, shuffle, pick, photos, play, photoSrc, award, stars, gameWin, gameMiss, gameBonus } from "../site/kit.js?v=15";
-import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=2";
+import { speakerButton, speak, stopSpeaking } from "../engine/accessibility.js?v=3";
 import { createArcade, loadImg, photoCard, rr, reduced, controlsHTML, pickAvatar, drawAvatar, getLook } from "../site/arcade.js?v=3";
 
 const P = await photos(), D = await play();

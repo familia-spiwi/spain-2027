@@ -24,7 +24,7 @@ function intro() {
   stopSpeaking();
   const s = SLIDES[slide];
   stage.innerHTML = `<p class="eyebrow eyebrow--dot">${T("Story", "Historia")} ${slide + 1} / ${SLIDES.length}</p>
-    <div class="dolls-row">${(s.flag ? F(s.flag) : "") + (s.flag2 ? F(s.flag2) : "")}</div>
+    <div class="spain-intro"><img class="spain-map" src="${ROOT}photos/map-spain.jpg" alt="${T("Map of Spain and its regions", "Mapa de España y sus comunidades")}"><div class="dolls-row dolls-row--small">${(s.flag ? F(s.flag) : "") + (s.flag2 ? F(s.flag2) : "")}</div></div>
     <p class="lede">${esc(T(s.en, s.es))} <span id="ispk"></span></p>
     <p><button class="btn btn--lg" id="nx">${slide + 1 < SLIDES.length ? T("Next", "Siguiente") : T("Let's play!", "¡A jugar!")}</button></p>`;
   document.getElementById("ispk").append(speakerButton(() => T(s.en, s.es)));

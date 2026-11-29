@@ -2,7 +2,7 @@
 import { ROOT, esc, mark, es } from "./kit.js?v=11";
 
 export const AINAME = { chatgpt: "ChatGPT", gemini: "Gemini", claude: "Claude", perplexity: "Perplexity", copilot: "Copilot" };
-export const chips = ai => (ai || []).map(a => `<span class="ai-chip ai-${a}">${AINAME[a]}</span>`).join("");
+export const chips = ai => (ai || []).map(a => `<span class="ai-chip ai-${a}" title="${AINAME[a]}"><img class="ai-logo" src="${ROOT}logos/logo-${a}.png" alt="${AINAME[a]}"></span>`).join("");
 export const img = (photo, fallback, cls = "plan-thumb") => `<img class="${cls}" src="${ROOT}photos/${photo}.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='${ROOT}photos/${fallback}.jpg'">`;
 const fmt = n => Math.round(n).toLocaleString("en-NZ");
 export const nz = r => r == null ? `<span class="muted">not quoted</span>` : r[0] === r[1] ? `NZ$${fmt(r[0])}` : `NZ$${fmt(r[0])} to ${fmt(r[1])}`;

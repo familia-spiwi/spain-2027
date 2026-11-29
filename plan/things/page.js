@@ -1,4 +1,4 @@
-import { ROOT, esc } from "../../site/kit.js?v=11";
+import { ROOT, esc, T } from "../../site/kit.js?v=11";
 import { chips, img, btn, subnav, tick, wireTicks , loadEs, translateDom, tr } from "../../site/planlib.js?v=3";
 
 document.getElementById("subnav").innerHTML = subnav("things");
@@ -22,6 +22,7 @@ root.innerHTML = `
 <p class="muted">Prices are NZ$ estimates from 2026 information (HK$ converted at about 23 cents) and may rise by 2027. Check before you go. Each of your three stays includes a Wednesday (26 May, 9 June, 14 July), when the Science and Space museums are free.</p></div></section>
 <section class="block" id="weather"><h2>What is the weather like today?</h2>
   <p class="cluster"><button class="btn" type="button" data-f="all">Show everything</button><button class="btn btn--ghost" type="button" data-f="hot">It is too hot</button><button class="btn btn--ghost" type="button" data-f="rain">It is wet or miserable</button></p>
+  <figure class="wx-banner"><img id="wximg" src="${ROOT}photos/wx-nice.jpg" alt=""><figcaption id="wxcap"></figcaption></figure>
   <p id="wxhelp" class="muted"></p></section>
 <section class="block"><h2>Free (priority)</h2><div class="plan-list" id="free">${free.map(card).join("")}</div></section>
 <section class="block"><h2>Paid, only the essential ones</h2><div class="plan-list" id="paid">${paid.map(card).join("")}</div></section>
@@ -35,8 +36,10 @@ root.querySelector("#weather").addEventListener("click", ev => {
   root.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("btn--ghost", x !== b));
   root.querySelectorAll(".thing").forEach(c => { const v = f === "all" ? "good" : c.dataset[f]; c.hidden = !(v === "good" || v === "ok"); });
   document.getElementById("wxhelp").textContent = tr(help[f]);
+  const PIC = { all: ["photos/wx-nice.jpg", "A lovely day: anything goes", "Un día bonito: vale todo"], hot: ["photos/wx-hot.svg", "A hot day: shade, water and early starts", "Un día de calor: sombra, agua y madrugar"], rain: ["photos/wx-rain.jpg", "A rainy day: umbrellas and indoor plans", "Un día de lluvia: paraguas y planes bajo techo"] }[f];
+  document.getElementById("wximg").src = ROOT + PIC[0]; document.getElementById("wxcap").textContent = T(PIC[1], PIC[2]);
 });
 wireTicks(root, 4);
 
 translateDom(document.body);
-document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';
+document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

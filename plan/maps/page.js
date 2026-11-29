@@ -22,5 +22,6 @@ ${group("Free attractions", TH.things.filter(t => t.type === "free").map(t => ({
 ${group("Paid attractions", TH.things.filter(t => t.type === "paid").map(t => ({ name: t.name, map: t.map, tag: "PAID" })))}
 ${group("Food", F.food.map(f => ({ name: f.name, map: f.map })))}</div></section>`;
 
+root.insertAdjacentHTML("afterbegin", `<section class="block"><figure class="oldmap"><img src="${ROOT}photos/map-hk-old.jpg" alt="${T("An old map of Hong Kong", "Un mapa antiguo de Hong Kong")}" loading="lazy"><figcaption>${T("An old map of Hong Kong (1874). The island, Kowloon and the harbour looked very different then!", "Un mapa antiguo de Hong Kong (1874). ¡La isla, Kowloon y el puerto eran muy distintos entonces!")}</figcaption></figure></section>`);
 translateDom(document.body);
-document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';
+document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

@@ -26,7 +26,8 @@
    "place": "nz",
    "topic": "politics",
    "en": "New Zealand has a king as head of state, but a parliament and a prime minister run the country. People vote to choose the parliament.",
-   "es": "Nueva Zelanda tiene un rey como jefe del Estado, pero un parlamento y un primer ministro gobiernan el país. La gente vota para elegir el parlamento."
+   "es": "Nueva Zelanda tiene un rey como jefe del Estado, pero un parlamento y un primer ministro gobiernan el país. La gente vota para elegir el parlamento.",
+   "img": "p-charles"
   },
   {
    "id": "f5",
@@ -54,7 +55,8 @@
    "place": "hk",
    "topic": "politics",
    "en": "Hong Kong was a British colony until 1 July 1997. Now it is part of China but has its own rules, its own money (the Hong Kong dollar) and its own flag. Cars drive on the left.",
-   "es": "Hong Kong fue colonia británica hasta el 1 de julio de 1997. Ahora es parte de China, pero tiene sus propias reglas, su dinero (el dólar de Hong Kong) y su bandera. Los coches circulan por la izquierda."
+   "es": "Hong Kong fue colonia británica hasta el 1 de julio de 1997. Ahora es parte de China, pero tiene sus propias reglas, su dinero (el dólar de Hong Kong) y su bandera. Los coches circulan por la izquierda.",
+   "img": "p-legco"
   },
   {
    "id": "f9",
@@ -103,7 +105,8 @@
    "place": "es",
    "topic": "politics",
    "en": "Spain is a country with a king as head of state and a parliament. It is split into 17 big regions called comunidades autónomas, each with its own government for some things.",
-   "es": "España es un país con un rey como jefe del Estado y un parlamento. Se divide en 17 grandes regiones llamadas comunidades autónomas, cada una con su propio gobierno para algunas cosas."
+   "es": "España es un país con un rey como jefe del Estado y un parlamento. Se divide en 17 grandes regiones llamadas comunidades autónomas, cada una con su propio gobierno para algunas cosas.",
+   "img": "p-felipe"
   },
   {
    "id": "f16",
@@ -131,7 +134,8 @@
    "place": "vit",
    "topic": "politics",
    "en": "Vitoria-Gasteiz is the capital of the Basque Country, where people speak Spanish and also Euskera, a very old language. Kaixo means hello!",
-   "es": "Vitoria-Gasteiz es la capital del País Vasco, donde se habla castellano y también euskera, una lengua muy antigua. ¡Kaixo significa hola!"
+   "es": "Vitoria-Gasteiz es la capital del País Vasco, donde se habla castellano y también euskera, una lengua muy antigua. ¡Kaixo significa hola!",
+   "img": "p-cortes"
   },
   {
    "id": "f20",

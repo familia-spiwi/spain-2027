@@ -126,3 +126,10 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Home hero is a two-column grid: text and timers on the left, `site/slides.js` slideshow on the right (about 32 Hong Kong and airline photos in a random order each visit, 7 s cross-fade, one slow zoom each; static with Reduce motion). The "work in progress" banner spans both columns.
 - Weather is now five compact chips in one row with a "Next 3 days" button that opens the forecast and the hemisphere explanation.
 - Header bar is a gradient in the colours of NZ, Hong Kong, Spain and the Basque Country. Buttons, option buttons, cards and tiles have a 3D look (bevel, depth shadow, press-down).
+
+## Visual pass 2 (added 2026-11-29)
+- `site/earth.js`: interactive globe (Canvas 2D, NASA picture `photos/earth-tex.jpg`) with the 23.44 degree tilt, a day-of-year slider, drag to turn, equator and tropics, Dunedin / Hong Kong / Madrid / Vitoria markers and a table of noon sun height, daylight hours and season. Lazy-loaded on the home page (`#earth`).
+- Old Hong Kong map (1874, public domain) on `plan/maps` and `places/hong-kong`; the things-to-do weather buttons show a picture per weather (`wx-nice`, `wx-rain` photos, `wx-hot.svg` own drawing).
+- AI names are now logos from Wikimedia Commons (`logos/`, credited in photos.json, place "logo"); the logos are trademarks of their owners.
+- Spain game intro shows a map of Spain (`photos/map-spain.jpg`) with small flags instead of big flags. Portraits and buildings (King Felipe VI, King Charles III, the Beehive, Legislative Council, Congress) appear in facts and a few quiz questions. No prime minister or chief executive photos on purpose, because those office-holders change.
+- Pages use a wider shell (92rem).

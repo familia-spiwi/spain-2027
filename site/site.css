@@ -570,3 +570,15 @@ html[data-reduced-motion="on"] .hs { transition: none; } @media (prefers-reduced
 .wx-more { margin-top: var(--sp-3); } .wx-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-3); } .wx-days h4 { margin: 0 0 .25rem; }
 .trip-hero__inner > :not(.trip-hero__text):not(.hero-slides) { grid-column: 1 / -1; }
 .trip-hero .timer__digits { gap: var(--sp-2); } .trip-hero .timer__digits b { font-size: var(--step-2); } .trip-hero .timer__digits span { min-width: 2.6rem; }
+.earth { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: var(--sp-5); align-items: start; margin-top: var(--sp-3); } @media (max-width: 900px) { .earth { grid-template-columns: 1fr; } }
+.earth canvas { width: 100%; height: auto; border-radius: 22px; background: #050b1f; box-shadow: 0 24px 40px -20px rgb(5 11 31 / .7); cursor: grab; border: 4px solid #fff; } .earth__hint { text-align: center; margin: .3rem 0 0; }
+.earth__lab { display: grid; gap: .4rem; font-weight: 600; } .earth__lab input { width: 100%; } .earth__spin { display: block; margin: var(--sp-2) 0; }
+.earth__table table { width: 100%; border-collapse: collapse; } .earth__table th, .earth__table td { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
+
+/* wider pages, map and portrait visuals */
+.shell { --shell: 92rem; } .shell--narrow { --shell: 52rem; }
+.oldmap { margin: 0 0 var(--sp-4); } .oldmap img { width: 100%; max-height: 24rem; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 20px 36px -20px rgb(20 33 61 / .55); filter: sepia(.25); } .oldmap figcaption { color: var(--ink-3); font-size: var(--step--1); margin-top: .4rem; }
+.wx-banner { margin: var(--sp-3) 0; } .wx-banner img { width: 100%; max-height: 14rem; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 16px 30px -18px rgb(20 33 61 / .5); display: block; } .wx-banner figcaption { font-weight: 600; margin-top: .4rem; }
+.ai-chip { display: inline-flex; align-items: center; padding: .15rem .5rem; border-radius: 10px; background: #fff; border: 1px solid var(--line-strong); box-shadow: 0 2px 4px rgb(20 33 61 / .12); } .ai-logo { height: 18px; width: auto; max-width: 92px; display: block; }
+.spain-intro { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; } .spain-map { max-height: 15rem; width: auto; border-radius: 12px; background: #eef2f6; } .dolls-row--small .flag { width: 2.4rem; height: 1.6rem; }
+.fact-img { width: 100%; max-width: 15rem; max-height: 11rem; object-fit: cover; border-radius: 12px; float: right; margin: 0 0 var(--sp-2) var(--sp-3); border: 3px solid #fff; box-shadow: 0 10px 18px -10px rgb(20 33 61 / .5); }

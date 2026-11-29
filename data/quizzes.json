@@ -2614,7 +2614,8 @@
      ],
      "a": 0,
      "why": "Wellington is the capital. Auckland is the biggest city.",
-     "why_es": "Wellington es la capital. Auckland es la ciudad más grande."
+     "why_es": "Wellington es la capital. Auckland es la ciudad más grande.",
+     "img": "photos/p-beehive.jpg"
     },
     {
      "q": "Who chooses the people in New Zealand's parliament?",
@@ -2715,7 +2716,8 @@
      ],
      "a": 0,
      "why": "On 1 July 1997 Hong Kong became a Special Administrative Region of China.",
-     "why_es": "El 1 de julio de 1997 Hong Kong pasó a ser Región Administrativa Especial de China."
+     "why_es": "El 1 de julio de 1997 Hong Kong pasó a ser Región Administrativa Especial de China.",
+     "img": "photos/p-legco.jpg"
     },
     {
      "q": "Which money is used in Hong Kong?",
@@ -2810,7 +2812,8 @@
      ],
      "a": 0,
      "why": "Spain is a parliamentary monarchy: a king, and a parliament that people vote for.",
-     "why_es": "España es una monarquía parlamentaria: un rey y un parlamento que la gente vota."
+     "why_es": "España es una monarquía parlamentaria: un rey y un parlamento que la gente vota.",
+     "img": "photos/p-felipe.jpg"
     },
     {
      "t": "type",
@@ -3686,7 +3689,8 @@
      ],
      "a": 0,
      "why": "It is the idea used for Hong Kong since 1997.",
-     "why_es": "Es la idea que se aplica en Hong Kong desde 1997."
+     "why_es": "Es la idea que se aplica en Hong Kong desde 1997.",
+     "img": "photos/p-legco.jpg"
     },
     {
      "t": "order",

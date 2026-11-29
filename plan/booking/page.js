@@ -78,4 +78,4 @@ wireTicks(root, 6);
 document.getElementById("copy").onclick = async () => { try { await navigator.clipboard.writeText(B.email); document.getElementById("copied").textContent = tr("Copied."); } catch { document.getElementById("copied").textContent = tr("Select the text and copy it."); } };
 
 translateDom(document.body);
-document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';
+document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

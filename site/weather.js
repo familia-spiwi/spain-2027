@@ -69,8 +69,5 @@ export async function renderWeather(root) {
   };
   draw(); setInterval(draw, 30000);
   more.innerHTML = `<div class="wx-days">${cards.map(({ p, w }) => `<div><h4>${esc(ES ? p.name_es : p.name)}</h4><ul class="wx-next">${[1, 2, 3].map(k => `<li><strong>${esc(dayName(w.daily.time[k]))}</strong> ${esc(desc(w.daily.weather_code[k]))}, ${Math.round(w.daily.temperature_2m_min[k])}° to ${Math.round(w.daily.temperature_2m_max[k])}°</li>`).join("")}</ul></div>`).join("")}</div>
-    <div class="wx-note"><h3>${T("Why is it different?", "¿Por qué es diferente?")}</h3>
-      <p>${T("The Earth is round and tilted, so the Sun shines on one side at a time. When it is day in New Zealand it is night in Spain. New Zealand is in the southern hemisphere and Spain is in the northern hemisphere, so their seasons are opposite: when it is summer in Spain it is winter in Dunedin.", "La Tierra es redonda e inclinada, así que el Sol alumbra un lado cada vez. Cuando es de día en Nueva Zelanda es de noche en España. Nueva Zelanda está en el hemisferio sur y España en el hemisferio norte, así que sus estaciones son contrarias: cuando es verano en España es invierno en Dunedin.")}</p>
-      <p>* ${T("Hong Kong is in the northern hemisphere, close to the tropics. It does have seasons, but they are softer: a hot, wet summer, a short cool winter, and a pleasant autumn in between.", "Hong Kong está en el hemisferio norte, cerca de los trópicos. Sí tiene estaciones, pero más suaves: un verano caluroso y húmedo, un invierno corto y fresco, y un otoño agradable entre medias.")}</p><span id="wxspk"></span></div>`;
-  more.querySelector("#wxspk").append(speakerButton(() => more.querySelector(".wx-note").innerText));
+`;
 }

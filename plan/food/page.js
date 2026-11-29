@@ -27,4 +27,4 @@ root.addEventListener("click", ev => {
 wireTicks(root, 3);
 
 translateDom(document.body);
-document.title = tr(document.querySelector('h1').textContent) + ' – Spain 2027';
+document.title = ((document.querySelector('h1 [data-lang]:not([hidden])') || document.querySelector('h1')).textContent.trim()) + ' – Spain 2027';

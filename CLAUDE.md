@@ -121,3 +121,8 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 - Three more level 3 quizzes: compare-systems, timeline-hard, geo-challenge (30 quizzes in total). Facts are from general knowledge: check dates before relying on them.
 - UPDATE (language rule): the two-language challenge no longer starts at 120 XP. For kids it starts only once ALL games (except the word builder), ALL quizzes (except two-languages) and ALL learn cards are done (`completion()` in kit.js sets `p.allDone` and `p.capAt`). Until then the Spanish word builder and the English-and-Spanish quiz show a "This opens later" screen (grown-up multiplication unlock). After that, XP above `capAt` waits in the bank until 30 XP is earned in each language.
 - Letter Runner (words.js): smaller collision radius (13) plus steering help that pulls the avatar to the middle of a corridor and slides it past corners, because the avatar used to snag when slightly off-centre. Not verified by real play (test browser frame rate is very low).
+
+## Premium pass (added 2026-11-29)
+- Home hero is a two-column grid: text and timers on the left, `site/slides.js` slideshow on the right (about 32 Hong Kong and airline photos in a random order each visit, 7 s cross-fade, one slow zoom each; static with Reduce motion). The "work in progress" banner spans both columns.
+- Weather is now five compact chips in one row with a "Next 3 days" button that opens the forecast and the hemisphere explanation.
+- Header bar is a gradient in the colours of NZ, Hong Kong, Spain and the Basque Country. Buttons, option buttons, cards and tiles have a 3D look (bevel, depth shadow, press-down).

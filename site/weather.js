@@ -42,17 +42,15 @@ const clock = (tz, o) => new Intl.DateTimeFormat(LOC, { timeZone: tz, ...o }).fo
 const dayName = (iso) => new Intl.DateTimeFormat(LOC, { weekday: "short", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
 
 export async function renderWeather(root) {
-  root.innerHTML = `<h2>${T("Right now at our five places", "Ahora mismo en nuestros cinco sitios")}</h2>
-    <p class="lede">${T("Look: it can be day in one place and night in another, and summer in one and winter in another!", "Mira: ¡puede ser de día en un sitio y de noche en otro, y verano en uno e invierno en otro!")}</p>
-    <div class="wx-grid" id="wxgrid"><p class="muted">${T("Loading the weather...", "Cargando el tiempo...")}</p></div>
-    <div class="card wx-note"><h3>${T("Why is it different?", "¿Por qué es diferente?")}</h3>
-      <p>${T("The Earth is round and tilted, so the Sun shines on one side at a time. When it is day in New Zealand it is night in Spain. New Zealand is in the southern hemisphere and Spain is in the northern hemisphere, so their seasons are opposite: when it is summer in Spain it is winter in Dunedin.", "La Tierra es redonda e inclinada, así que el Sol alumbra un lado cada vez. Cuando es de día en Nueva Zelanda es de noche en España. Nueva Zelanda está en el hemisferio sur y España en el hemisferio norte, así que sus estaciones son contrarias: cuando es verano en España es invierno en Dunedin.")}</p>
-      <p>${T("Hong Kong is in the northern hemisphere, close to the tropics. It does have seasons, but they are softer: a hot, wet summer, a short cool winter, and a pleasant autumn in between.", "Hong Kong está en el hemisferio norte, cerca de los trópicos. Sí tiene estaciones, pero más suaves: un verano caluroso y húmedo, un invierno corto y fresco, y un otoño agradable entre medias.")}</p><span id="wxspk"></span></div>`;
-  root.querySelector("#wxspk").append(speakerButton(() => root.querySelector(".wx-note").innerText));
-  const grid = root.querySelector("#wxgrid");
+  root.innerHTML = `<div class="wx-head"><h2>${T("Right now at our five places", "Ahora mismo en nuestros cinco sitios")}</h2>
+    <button class="btn btn--ghost" id="wxtoggle" type="button" aria-expanded="false" aria-controls="wxmore">${T("Next 3 days", "Próximos 3 días")}</button></div>
+    <div class="wx-row" id="wxgrid"><p class="muted">${T("Loading the weather...", "Cargando el tiempo...")}</p></div>
+    <div class="wx-more" id="wxmore" hidden></div>`;
+  const grid = root.querySelector("#wxgrid"), more = root.querySelector("#wxmore"), tg = root.querySelector("#wxtoggle");
+  tg.addEventListener("click", () => { const o = more.hidden; more.hidden = !o; tg.setAttribute("aria-expanded", String(o)); tg.textContent = o ? T("Hide the next 3 days", "Ocultar los próximos 3 días") : T("Next 3 days", "Próximos 3 días"); });
   let data;
   try { data = await load(); } catch {
-    grid.innerHTML = `<p class="muted">${T("The weather could not be loaded (are you offline?). Try again later.", "No se pudo cargar el tiempo (¿sin conexión?). Inténtalo más tarde.")}</p>`; return;
+    grid.innerHTML = `<p class="muted">${T("The weather could not be loaded (are you offline?). Try again later.", "No se pudo cargar el tiempo (¿sin conexión?). Inténtalo más tarde.")}</p>`; tg.hidden = true; return;
   }
   const PH = await photos().catch(() => []);
   const pic = id => { const l = (PICS[id] || []).map(i => PH.find(p => p.id === i)).filter(Boolean); return l.length ? l[Math.floor(Math.random() * l.length)] : null; };
@@ -60,17 +58,19 @@ export async function renderWeather(root) {
   const cards = PLACES.map((p, i) => ({ p, w: data[i] })).filter(x => x.w && x.w.current);
   const draw = () => {
     grid.innerHTML = cards.map(({ p, w }) => {
-      const tz = w.timezone, now = new Date(), month = +clock(tz, { month: "numeric" }) - 1;
-      const isDay = w.current.is_day === 1, s = season(p.lat, month);
-      const next = [1, 2, 3].map(k => `<li><strong>${esc(dayName(w.daily.time[k]))}</strong> ${esc(desc(w.daily.weather_code[k]))}, ${Math.round(w.daily.temperature_2m_min[k])}° to ${Math.round(w.daily.temperature_2m_max[k])}°</li>`).join("");
-      const time = clock(tz, { hour: "2-digit", minute: "2-digit" }), date = clock(tz, { weekday: "long", day: "numeric", month: "long" });
-      return `<article class="card wx-card" data-theme="${p.theme}" data-dn="${isDay ? "day" : "night"}">
-        ${chosen[p.id] ? `<img class="wx-photo" src="${photoSrc(chosen[p.id])}" alt="${esc(txt(chosen[p.id], "name"))}" loading="lazy">` : ""}<div class="wx-card__top"><div><h3>${esc(ES ? p.name_es : p.name)}</h3><p class="wx-time">${esc(time)}</p><p class="muted wx-date">${esc(date)}</p></div><div class="wx-icon">${isDay ? sun : moon}</div></div>
-        <p class="wx-dn"><strong>${isDay ? T("It is day time", "Es de día") : T("It is night time", "Es de noche")}</strong></p>
-        <p class="wx-temp"><strong>${Math.round(w.current.temperature_2m)}°C</strong> ${esc(desc(w.current.weather_code))}</p>
-        <p class="wx-season">${T("Season", "Estación")}: <strong>${esc(seasonName(s))}</strong>${p.hk ? ` <span class="muted">${T("(Hong Kong has mild seasons)", "(Hong Kong tiene estaciones suaves)")}</span>` : ""}</p>
-        <h4>${T("Next three days", "Próximos tres días")}</h4><ul class="wx-next">${next}</ul></article>`;
+      const tz = w.timezone, month = +clock(tz, { month: "numeric" }) - 1, isDay = w.current.is_day === 1, s = season(p.lat, month);
+      const time = clock(tz, { hour: "2-digit", minute: "2-digit" });
+      return `<article class="wx-chip" data-theme="${p.theme}" data-dn="${isDay ? "day" : "night"}">
+        ${chosen[p.id] ? `<img class="wx-chip__img" src="${photoSrc(chosen[p.id])}" alt="${esc(txt(chosen[p.id], "name"))}" loading="lazy">` : ""}
+        <div class="wx-chip__body"><h3>${esc(ES ? p.name_es : p.name)}</h3>
+        <p class="wx-chip__t"><span class="wx-chip__icon">${isDay ? sun : moon}</span><strong>${esc(time)}</strong> <span>${Math.round(w.current.temperature_2m)}°C</span></p>
+        <p class="wx-chip__s">${esc(desc(w.current.weather_code))} · ${esc(seasonName(s))}${p.hk ? "*" : ""}</p></div></article>`;
     }).join("");
   };
   draw(); setInterval(draw, 30000);
+  more.innerHTML = `<div class="wx-days">${cards.map(({ p, w }) => `<div><h4>${esc(ES ? p.name_es : p.name)}</h4><ul class="wx-next">${[1, 2, 3].map(k => `<li><strong>${esc(dayName(w.daily.time[k]))}</strong> ${esc(desc(w.daily.weather_code[k]))}, ${Math.round(w.daily.temperature_2m_min[k])}° to ${Math.round(w.daily.temperature_2m_max[k])}°</li>`).join("")}</ul></div>`).join("")}</div>
+    <div class="wx-note"><h3>${T("Why is it different?", "¿Por qué es diferente?")}</h3>
+      <p>${T("The Earth is round and tilted, so the Sun shines on one side at a time. When it is day in New Zealand it is night in Spain. New Zealand is in the southern hemisphere and Spain is in the northern hemisphere, so their seasons are opposite: when it is summer in Spain it is winter in Dunedin.", "La Tierra es redonda e inclinada, así que el Sol alumbra un lado cada vez. Cuando es de día en Nueva Zelanda es de noche en España. Nueva Zelanda está en el hemisferio sur y España en el hemisferio norte, así que sus estaciones son contrarias: cuando es verano en España es invierno en Dunedin.")}</p>
+      <p>* ${T("Hong Kong is in the northern hemisphere, close to the tropics. It does have seasons, but they are softer: a hot, wet summer, a short cool winter, and a pleasant autumn in between.", "Hong Kong está en el hemisferio norte, cerca de los trópicos. Sí tiene estaciones, pero más suaves: un verano caluroso y húmedo, un invierno corto y fresco, y un otoño agradable entre medias.")}</p><span id="wxspk"></span></div>`;
+  more.querySelector("#wxspk").append(speakerButton(() => more.querySelector(".wx-note").innerText));
 }

@@ -749,3 +749,15 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 .site-head { transition: transform .3s ease; will-change: transform; }
 @media (max-width: 900px) { .site-head.is-away { transform: translateY(-110%); } }
 @media (prefers-reduced-motion: reduce) { .site-head { transition: none; } } html[data-reduced-motion="on"] .site-head { transition: none; }
+/* Trip at a glance on phones: no crowded flag labels, tidy track, buttons in a neat grid */
+@media (max-width: 700px) {
+  .tl { padding-top: 0; margin-top: var(--sp-3); }
+  .tl__marks { display: none; }
+  .tl__bands { height: 26px; margin-bottom: -30px; }
+  .tl__bands i { height: 8px; } .tl__bands .tl__d { top: 14px; }
+  .tl input[type="range"] { height: 52px; }
+  .tl__btns { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .tl__btns .btn { width: 100%; justify-content: center; padding-inline: .5rem; }
+  .tl__cards { grid-template-columns: 1fr; }
+  .tl__card p { flex-wrap: wrap; }
+}

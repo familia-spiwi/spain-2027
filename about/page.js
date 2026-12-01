@@ -30,7 +30,7 @@ document.getElementById("aboutRoot").innerHTML = `
 <h3>${T("Quizzes", "Cuestionarios")}</h3>${quizzes.length ? `<ul class="maplist">${quizzes.map(([k, v]) => `<li>${esc(k.replace("quiz-", ""))} ${stars(v)}</li>`).join("")}</ul>` : `<p class="muted">${T("No quizzes yet.", "Aún no hay cuestionarios.")}</p>`}</section>
 <section class="block"><h2>${T("What is coming next", "Qué viene después")}</h2><ul>
 <li>${T("Choosing the Hong Kong hotels (a few days). The others will move to a section for future trips.", "Elegir los hoteles de Hong Kong (en unos días). Los demás pasarán a una sección para futuros viajes.")}</li>
-<li>${T("Travel insurance details and the Auckland airport hotel.", "Detalles del seguro de viaje y del hotel del aeropuerto de Auckland.")}</li>
+<li>${T("The Auckland airport hotel.", "El hotel del aeropuerto de Auckland.")}</li>
 <li>${T("More quizzes and games as we learn more about Hong Kong, Madrid and Vitoria.", "Más cuestionarios y juegos a medida que aprendamos más de Hong Kong, Madrid y Vitoria.")}</li>
 <li>${T("Updated plans: train tickets, activities and where everyone stays.", "Planes actualizados: billetes de tren, actividades y dónde se queda cada uno.")}</li></ul>
 <p><a href="../credits/">${T("Photo and flag credits", "Créditos de fotos y banderas")}</a></p></section>`;

@@ -1,5 +1,5 @@
 import { ROOT, esc } from "../../site/kit.js?v=15";
-import { chips, img, btn, subnav, tick, wireTicks, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
+import { chips, img, btn, subnav, tick, wireTicks, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=5";
 
 document.getElementById("subnav").innerHTML = subnav("food");
 await loadEs();

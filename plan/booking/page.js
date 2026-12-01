@@ -1,5 +1,5 @@
 import { ROOT, esc } from "../../site/kit.js?v=15";
-import { chips, img, nz, btn, subnav, tick, wireTicks, AINAME, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
+import { chips, img, nz, btn, subnav, tick, wireTicks, AINAME, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=5";
 
 document.getElementById("subnav").innerHTML = subnav("booking");
 await loadEs();
@@ -22,7 +22,7 @@ const pending = `<section class="block" id="pending"><h2>Pending to book</h2>
   <div class="plan-list">
    <article class="card plan-card"><h3>Auckland airport hotels</h3><p>Night of 24 May (Aimee and Sergio) and 7 June (Diego and Leo). Land 17:05 at the domestic terminal, fly 10:10 from the international terminal.</p>${tick("book-akl", "Booked")}<p><a href="#auckland">See the options</a></p></article>
    <article class="card plan-card"><h3>Hong Kong hotels</h3><p>25-27 May (2 nights), 8-10 June (2 nights) and 13-17 July (4 nights). The same hotel all three times.</p>${tick("book-hk", "Booked")}<p><a href="#hotels">See the ranking</a></p></article>
-   <article class="card plan-card"><h3>Travel insurance</h3><p>Two groups, different start dates, children aged 2 and 7.</p>${tick("book-ins", "Bought")}<p><a href="#insurance">See the checklist</a></p></article>
+   <article class="card plan-card"><h3>Travel insurance</h3><p>Two groups, different start dates, children aged 2 and 7.</p>${tick("book-ins", "Bought")}<p><a href="#insurance">See the checklist</a> · <a href="../insurance/">Insurance is bought: what it covers</a></p></article>
    <article class="card plan-card"><h3>Bus (or train) Madrid to Vitoria</h3><p>Diego and Leo on 11 June; everyone back on 12 July (probably the Alsa bus from Barajas, unless new afternoon Alvia trains are published).</p>${tick("book-train", "Booked")}<p><a href="#train">See the details</a></p></article>
   </div></section>`;
 

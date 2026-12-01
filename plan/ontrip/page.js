@@ -1,5 +1,5 @@
 import { T, esc, ROOT } from "../../site/kit.js?v=15";
-import { subnav } from "../../site/planlib.js?v=4";
+import { subnav } from "../../site/planlib.js?v=5";
 import { renderMoney } from "../../site/money.js?v=3";
 document.getElementById("subnav").innerHTML = subnav("ontrip");
 const HK = await fetch(ROOT + "data/hk-things.json").then(r => r.json());

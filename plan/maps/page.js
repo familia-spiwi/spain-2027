@@ -1,5 +1,5 @@
 import { ROOT, esc, T } from "../../site/kit.js?v=15";
-import { subnav, btn , loadEs, translateDom, tr } from "../../site/planlib.js?v=4";
+import { subnav, btn , loadEs, translateDom, tr } from "../../site/planlib.js?v=5";
 
 document.getElementById("subnav").innerHTML = subnav("maps");
 await loadEs();

@@ -10,7 +10,7 @@
   "eurToNzd": 2.0,
   "usdToNzd": 1.8,
   "hkdToNzd": 0.23,
-  "note": "Rough conversions from late November 2026: 1 EUR is about NZ$2.00, 1 USD about NZ$1.80, 100 HKD about NZ$23. Hong Kong hotels add a 10% service charge and a 3% accommodation tax to the advertised rate. All prices are planning estimates quoted by AI assistants on 29 November 2026, not live quotes."
+  "note": "Rough conversions from late November 2026: 1 EUR is about NZ$2.00, 1 USD about NZ$1.80, 100 HKD about NZ$23. Hong Kong hotels add a 10% service charge and a 3% accommodation tax to the advertised rate. All prices are planning estimates quoted by AI assistants on 29 November 2026, not live quotes. On 30 November 2026 ChatGPT checked Booking.com for the exact dates: New World Millennium EUR 2,052 and Nina EUR 884 for the eight nights."
  },
  "criteria": [
   {
@@ -478,6 +478,64 @@
    "photo": "h-skycity",
    "fallback": "hk-plane",
    "note": ""
+  },
+  {
+   "id": "newworld",
+   "name": "New World Millennium Hong Kong Hotel",
+   "area": "Tsim Sha Tsui East (Kowloon, harbour)",
+   "stars": "5",
+   "url": "https://newworldmillenniumhotel.com/",
+   "map": "https://www.google.com/maps/search/?api=1&query=New%20World%20Millennium%20Hong%20Kong%20Hotel",
+   "ai": {
+    "chatgpt": "Serious contender for first place: harbour area, rooftop pool, 5-star service. Booking.com rooms for the exact dates added up to about EUR 2,052 for 8 nights (EUR 532 / 525 / 995) against EUR 884 for Nina, so it is well above the EUR 1,400 budget unless the agent negotiates. About EUR 150 extra is fine; double the price is not.",
+    "perplexity": "Right style of hotel for a stopover and better than The Salisbury if the rate fits. Rooftop and children's pool, luggage storage, connecting rooms, children's menus. Plan 45 minutes to the airport with car seats and book a private van.",
+    "copilot": "About 60% New World, 40% Nina if the rates are close. It feels like a family holiday: ferries, promenade, skyline at night and cheap cha chaan teng nearby. Take a taxi to and from the airport.",
+    "claude": "Strong but probably above EUR 150 a night (about US$202 seen). 32 minutes to the airport, promenade 1 minute away, 66 m2 harbour room sleeps 4, connecting rooms. Supermarket and shallow pool area not confirmed.",
+    "gemini": "Quiet, 5-star, 8.9/10 on Booking.com. Official rooms are 1 king or 2 twins (max 3 adults), so for July ask for a rollaway bed or two connecting rooms. Supermarkets and cheap food within 10 minutes. Pool is small and open 9:00 to 19:00."
+   },
+   "scores": {
+    "airport": 6,
+    "super": 8,
+    "food": 9,
+    "transport": 9,
+    "quiet": 8,
+    "pool": 6,
+    "quality": 9,
+    "budget": 3,
+    "room": 6
+   },
+   "costs": {
+    "may": [
+     440,
+     1060
+    ],
+    "june": [
+     440,
+     1050
+    ],
+    "july": [
+     900,
+     1990
+    ]
+   },
+   "pros": [
+    "Recommended by the travel agent: most families stay in Kowloon, and the harbour area is easy to get everywhere from",
+    "Promenade 1 minute away, Science Museum and Avenue of Stars 5 to 8 minutes, harbour lights at night",
+    "Hung Hom and East Tsim Sha Tsui MTR stations about 5 to 9 minutes on foot",
+    "Cheap local food, a 7-Eleven, supermarkets and Fairwood close by; rooms have a fridge and microwave",
+    "Rooftop pool with free floats for children; connecting rooms and children's menus",
+    "Direct offers: Book Direct (up to 40% off), Book in Advance (up to 44% off), Stay & Big Bus Ride until 30 June 2027 includes a free extra bed for a child aged 3 to 11"
+   ],
+   "cons": [
+    "Highest price of all the options: about EUR 2,052 for the eight nights on Booking.com, against a EUR 1,400 maximum",
+    "Airport is 32 to 45 minutes by taxi: plan 45 minutes each way and book a van with car seats",
+    "Rooms are 1 king or 2 twins (up to 3 adults): for July ask for two connecting rooms or a rollaway bed (about HK$400 a night)",
+    "Pool is small (17 m by 8 m, open 9:00 to 19:00) and some guests rate it modestly; you only see the harbour from a Harbour View room",
+    "Add 10% service charge and 3% tax, and a HK$500 a night refundable deposit"
+   ],
+   "photo": "hk-harbour",
+   "fallback": "hk-neon",
+   "note": "Travel agent's pick. Worth about EUR 150 extra for the location, not twice the price. Ask the agent for the exact rates for 25-27 May, 8-10 June and 13-17 July, the four-person room layout, luggage storage until 21:00 and the price of a private airport transfer."
   }
  ],
  "otherHotels": [
@@ -668,5 +726,5 @@
   "july": 1600,
   "note": "EUR 150 a night is about NZ$300; EUR 200 a night about NZ$400. So the caps are about NZ$600 for each two-night stay and NZ$1,600 for the four-night stay (before 13% tax and service where not included)."
  },
- "status": "We are still comparing hotels and will decide in the next few days. Until then every option stays here. Once we choose, the others move to \"Other hotels we had in mind\" for future trips."
+ "status": "We are still comparing hotels. Our travel agent suggested New World Millennium in Tsim Sha Tsui East, so it is now on the list next to Nina Hotel Tsuen Wan West. Until we choose, every option stays here."
 }

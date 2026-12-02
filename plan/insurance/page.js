@@ -1,4 +1,4 @@
-import { T, esc } from "../../site/kit.js?v=15";
+import { T, esc, award } from "../../site/kit.js?v=15";
 import { subnav } from "../../site/planlib.js?v=5";
 document.getElementById("subnav").innerHTML = subnav("insurance");
 const tel = n => `<a href="tel:${n.replace(/\s/g, "")}"><strong>${esc(n)}</strong></a>`;
@@ -26,3 +26,37 @@ ${card(T("Other cover", "Otras coberturas"), `<ul>${L("Responsibility for hurtin
 <section class="block"><h2>${T("When something happens, in this order", "Cuando pasa algo, en este orden")}</h2>
 <ol><li>${T("Keep everyone safe. Urgent: call the local emergency number.", "Primero, que todos estén a salvo. Si es urgente, llama al número de emergencias local.")}</li><li>${T("Medical problem: phone the insurer's 24-hour number above before paying big bills.", "Problema médico: llama al teléfono de 24 horas de la aseguradora antes de pagar grandes facturas.")}</li><li>${T("Keep every receipt, medical report and written note from the airline or hotel. Ask the airline for a Property Irregularity Report if bags are late.", "Guarda todos los recibos, informes médicos y notas escritas de la aerolínea o el hotel. Pide a la aerolínea un informe de irregularidad de equipaje si las maletas llegan tarde.")}</li><li>${T("Theft: report it to the local police and keep the report number.", "Robo: denúncialo a la policía local y guarda el número del informe.")}</li><li>${T("Claims later: email the claims address above with the receipts.", "Reclamaciones después: escribe al correo de reclamaciones de arriba con los recibos.")}</li></ol>
 <p class="muted">${T("This page is a short summary written from the insurer's schedule of benefits. If it differs from the policy documents, the policy documents are right.", "Esta página es un resumen corto hecho a partir de la tabla de beneficios de la aseguradora. Si difiere de los documentos de la póliza, mandan los documentos de la póliza.")}</p></section>`;
+
+const Q = [
+ { q: T("Your tablet falls and breaks on holiday. What can help pay to fix it?", "Tu tableta se cae y se rompe de vacaciones. ¿Qué puede ayudar a pagar el arreglo?"), options: [T("Insurance", "El seguro"), T("A magic wand", "Una varita mágica"), T("Nothing at all", "Nada de nada")], answer: 0, hook: T("Insurance helps pay when things break or get lost.", "El seguro ayuda a pagar cuando algo se rompe o se pierde.") },
+ { q: T("Someone is sick far from home and needs a hospital. Insurance can help with…", "Alguien se pone enfermo lejos de casa y necesita un hospital. El seguro puede ayudar con…"), options: [T("The hospital bill", "La factura del hospital"), T("The weather", "El tiempo"), T("Your homework", "Tus deberes")], answer: 0, hook: T("Doctors in other countries can cost a lot. Insurance helps us pay.", "Los médicos de otros países pueden costar mucho. El seguro nos ayuda a pagar.") },
+ { q: T("Your suitcase does not arrive. You have no clean clothes. What helps?", "Tu maleta no llega. No tienes ropa limpia. ¿Qué ayuda?"), options: [T("Wear the same socks for a month", "Llevar los mismos calcetines un mes"), T("Insurance helps buy clothes", "El seguro ayuda a comprar ropa"), T("Wait on the moon", "Esperar en la luna")], answer: 1, hook: T("Late bags? Insurance can pay for new clothes while we wait.", "¿Maleta tarde? El seguro puede pagar ropa nueva mientras esperamos.") },
+ { q: T("When do we buy insurance?", "¿Cuándo compramos el seguro?"), options: [T("Before the trip", "Antes del viaje"), T("After something goes wrong", "Después de que algo salga mal")], answer: 0, hook: T("Insurance is like a seat belt: put it on BEFORE you need it.", "El seguro es como el cinturón de seguridad: póntelo ANTES de necesitarlo.") },
+ { q: T("Something goes wrong and we are not sure what to do. Who do we call?", "Algo sale mal y no sabemos qué hacer. ¿A quién llamamos?"), options: [T("The insurance helpers, any time of day", "A los ayudantes del seguro, a cualquier hora"), T("The tooth fairy", "Al Ratoncito Pérez"), T("Nobody", "A nadie")], answer: 0, hook: T("The helpers answer the phone all day and all night. The number is on this page.", "Los ayudantes contestan el teléfono de día y de noche. El número está en esta página.") },
+ { q: T("How does insurance work? Lots of people each put in a little money, and then…", "¿Cómo funciona el seguro? Mucha gente pone un poquito de dinero y luego…"), options: [T("It helps the few people who have a problem", "Ayuda a las pocas personas que tienen un problema"), T("The money turns into sweets", "El dinero se convierte en caramelos"), T("It disappears", "Desaparece")], answer: 0, hook: T("Everyone shares a little, so nobody has to pay a huge bill alone.", "Todos compartimos un poquito, y nadie paga solo una factura enorme.") },
+];
+const CALM = ["lift", "maze", "hunt", "hopper", "balloon", "basket"];
+const FILES = { lift: ["lift-quiz.js", "mountElevatorExpress"], maze: ["maze-quiz.js", "mountMazeWalk"], hunt: ["hunt-quiz.js", "mountTreasureHunt"], hopper: ["hopper-quiz.js", "mountHopperDrop"], balloon: ["balloon-quiz.js", "mountBalloonShoot"], basket: ["basket-quiz.js", "mountBasketCatch"] };
+const THEMES = [{ skyTop: "#4a90ff", skyMid: "#a9dcff", skyLow: "#ffe9b8", fogColor: 0xc4e6ff }, { skyTop: "#2fb7a3", skyMid: "#9be8d6", skyLow: "#f3fbd0", fogColor: 0xb8f0e0 }, { skyTop: "#6a8fb5", skyMid: "#cfe0ee", skyLow: "#ffffff", fogColor: 0xe3eef7 }];
+const root = document.getElementById("root");
+root.insertAdjacentHTML("beforeend", `<section class="block" id="insgame"><h2>${T("Game for the young explorer: why do we have insurance?", "Juego para el joven explorador: ¿por qué tenemos seguro?")}</h2>
+<article class="card plan-card"><p><strong>${T("Insurance is like a safety net.", "El seguro es como una red de seguridad.")}</strong> ${T("If something goes wrong on the trip, it helps us. Play a short game and find out how! You cannot lose: a wrong answer just gives a hint.", "Si algo sale mal en el viaje, nos ayuda. ¡Juega un ratito y descubre cómo! No puedes perder: si te equivocas, solo recibes una pista.")}</p>
+<p><button type="button" class="btn btn--signal" id="insplay">${T("Play the insurance game", "Jugar al juego del seguro")}</button></p>
+<div id="inshost"></div>
+<p class="muted">${T("Games use 3D models by Kenney (CC0, public domain). Sound has a mute button inside the game. Nothing flashes.", "Los juegos usan modelos 3D de Kenney (CC0, dominio público). El sonido tiene botón de silencio dentro del juego. Nada parpadea.")}</p></article></section>`);
+let last = "";
+async function start() {
+  const host = document.getElementById("inshost"); host.innerHTML = `<p>${T("Loading the game…", "Cargando el juego…")}</p>`;
+  const pool = CALM.filter(x => x !== last); const id = pool[Math.floor(Math.random() * pool.length)]; last = id;
+  try {
+    const es = document.documentElement.lang === "es";
+    const { expandQuestions, shuffleQuestions } = await import("../../engine/game/mystery.js?v=7");
+    const { worldIds } = await import("../../engine/game/common.js?v=22");
+    const mod = await import(`../../engine/game/${FILES[id][0]}?v=22`);
+    host.innerHTML = "";
+    const worlds = worldIds || ["meadow"];
+    await mod[FILES[id][1]](host, { lang: es ? "es" : "en", questions: shuffleQuestions(expandQuestions(Q, es)), twist: null, replay: start, world: worlds[Math.floor(Math.random() * worlds.length)], stage: THEMES[Math.floor(Math.random() * THEMES.length)],
+      onFinish: (r) => { const acc = (r && r.accuracy) || 0; award("insurance-game", acc >= 0.99 ? 3 : acc >= 0.6 ? 2 : 1); } });
+  } catch (e) { console.error(e); host.innerHTML = `<p>${T("The game could not start on this device. Ask a grown-up to try another browser.", "El juego no pudo empezar en este dispositivo. Pide a un mayor que pruebe otro navegador.")}</p>`; }
+}
+document.getElementById("insplay").onclick = start;

@@ -204,3 +204,15 @@ Plain HTML, CSS and vanilla JS (ES modules). No framework, no build step. Hosted
 ## Insurance page (added 2026-12-01)
 - `plan/insurance/` (in the plan sub-menu, "All sections" and the plan overview): says insurance is bought (Go Insurance, plan Go Ultra, two policies: Aimee and Sergio 24 May to 18 July; Diego and Leo 7 June to 18 July), lists the 24-hour medical emergency number and the claims number/emails printed in the policy wording, and a plain summary of cover limits. Written from the schedule of benefits (Go Ultra column). **Never** add policy numbers, certificate numbers or quote references here: the repo is public. Page text is bilingual inline with `T()`.
 - Details to re-check before the trip: phone numbers on goinsurance.co.nz; Sergio's age on the quote (1 vs 2).
+
+## Game kit (shared, from github.com/EducaDUG/game-kit)
+Games in this project use the shared game kit in `engine/game/` (about 20 3D quiz games, picked at random by `mountMystery`).
+- Before building any game, read `engine/game/README.md` and `engine/game/formats.json`. Do not hand-roll games or 3D effects the kit already has.
+- To add games: `import { mountMystery } from "./engine/game/mystery.js?v=N"` and pass 6 questions of that site's topic
+  (`{q, options, answer, hook}`, plus `order`/`match` items). Never reuse graded questions as game questions.
+- Rules: no fail state, always-visible mute button, keyboard route, reduced motion, non-WebGL fallback, real photos/models (never emoji) for real objects.
+- Never edit `engine/game/` here. Fixes are made in Discovery Lab and published to the kit. To update: run
+  `bash <(curl -fsSL https://raw.githubusercontent.com/EducaDUG/game-kit/main/install.sh)` from the project root, then bump the `?v=` on kit imports.
+
+## Insurance game for kids (added 2026-12-02)
+- `plan/insurance/page.js` ends with a "Game for the young explorer" section: six bilingual insurance questions (`Q`) played in a calm random kit format (lift, maze, hunt, hopper, balloon, basket; imported directly, NOT through `mountMystery`, because its loading spinner flips icons every 140 ms and this site is epilepsy-safe). `award("insurance-game", stars)` on finish. Kit files stay untouched; kit stamp used: mystery.js `?v=7`, common.js and formats `?v=22` (match the kit's own internal stamps). Verified: Elevator Express loads and shows question 1 with no console errors; other formats and real play not tested.

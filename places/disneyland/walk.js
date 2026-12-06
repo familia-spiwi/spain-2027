@@ -7,7 +7,7 @@ import { sfx, muteButton } from "../../engine/game/audio.js?v=22";
 import { createQuality } from "../../engine/game/quality.js?v=22";
 import { createController } from "../../engine/game/controller.js?v=22";
 import { createTriggers, createDialogue, tint } from "../../engine/game/interact.js?v=22";
-import { LANDS } from "./lands.js?v=1";
+import { LANDS } from "./lands.js?v=2";
 
 const M = new URL("../../engine/game/models/kenney-platformer/", import.meta.url).href;
 const SX = 0.62, SZ = 0.58; // map percent -> world units

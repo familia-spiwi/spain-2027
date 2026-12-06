@@ -782,3 +782,11 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 .mv-list li{flex-wrap:wrap}.mv-date{display:flex;gap:.4rem;align-items:center}.mv-date input[type=date]{width:auto;height:auto;font:inherit;padding:.15rem .3rem}
 .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mv-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,23rem),1fr))}
+.dpaths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.dpaths path{fill:none;stroke:#eadfbf;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:14px;opacity:.9}
+.dland{border-radius:2rem 1rem 2.4rem 1rem}.dland[data-id=frozen],.dland[data-id=toy]{border-radius:1rem 2.4rem 1rem 2rem}.dland[data-id=main]{border-radius:2.4rem 2.4rem 1rem 1rem}
+.dpin{position:absolute;transform:translate(-50%,-50%);width:1.5rem;height:1.5rem;border-radius:50%;border:3px solid #fff;background:#d2542b;box-shadow:0 2px 0 rgba(0,0,0,.35);padding:0;cursor:pointer;z-index:3}
+.dpin span{position:absolute;left:50%;top:115%;transform:translateX(-50%);white-space:nowrap;font-size:.62rem;font-weight:700;color:#1d1d1d;background:rgba(255,255,255,.9);border-radius:.4rem;padding:.05rem .3rem;pointer-events:none;display:none}
+.dpin:hover span,.dpin:focus-visible span{display:block}.dpin:focus-visible{outline:3px solid #1d1d1d}
+@media(min-width:900px){.dpin span{display:block}}
+.dland{z-index:1}.dgate{z-index:2}
+.dland{display:flex;align-items:flex-start;justify-content:center;padding-top:.45rem}

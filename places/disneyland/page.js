@@ -1,5 +1,5 @@
 import { T, esc, es, ROOT, pk, mark, award, photos, photoSrc, playerName } from "../../site/kit.js?v=15";
-import { LANDS } from "./lands.js?v=1";
+import { LANDS, RIDES } from "./lands.js?v=2";
 const root = document.getElementById("root");
 const L = (a, b) => `<li>${T(a, b)}</li>`;
 const card = (h, body, extra = "") => `<article class="card plan-card"${extra}><h3>${h}</h3>${body}</article>`;
@@ -151,15 +151,19 @@ tracker("learnlist", "learn", [
   ["l-queue", "Practise waiting in a line patiently, with no screen", "Practicar esperar en una cola con paciencia, sin pantalla"], ["l-songs", "Learn 5 Disney songs to sing in the queues", "Aprender 5 canciones de Disney para cantar en las colas"], ["l-map", "Draw your own Disneyland map from memory", "Dibujar tu propio mapa de Disneyland de memoria"],
   ["l-walt", "Learn 5 facts about Walt Disney and Mickey Mouse", "Aprender 5 datos sobre Walt Disney y Mickey Mouse"], ["l-height", "Measure your height and learn what height limits mean", "Medirte y aprender qué significan los límites de altura"], ["l-lost", "Learn what to do if you get lost: stay put, ask someone in uniform, know the phone number", "Aprender qué hacer si te pierdes: quedarte quieto, pedir ayuda a alguien con uniforme, saber el teléfono"],
   ["l-bag", "Pack your own small Disneyland bag", "Preparar tu propia mochila pequeña de Disneyland"], ["l-money", "Practise paying with Hong Kong dollars (play Market Rush)", "Practicar a pagar con dólares de Hong Kong (jugar a Market Rush)"]]);
-document.getElementById("walkstart").onclick = async () => { const h = document.getElementById("walkhost"); h.innerHTML = `<p>${T("Loading the park…", "Cargando el parque…")}</p>`; try { const m = await import("./walk.js?v=1"); await m.mountWalk(h, { lang: es ? "es" : "en", onFinish: () => award("disney-walk", 3) }); } catch (e) { console.error(e); h.innerHTML = `<p>${T("The 3D walk could not start on this device. Try the map missions below.", "El paseo en 3D no pudo empezar en este dispositivo. Prueba las misiones del mapa de abajo.")}</p>`; } };
+document.getElementById("walkstart").onclick = async () => { const h = document.getElementById("walkhost"); h.innerHTML = `<p>${T("Loading the park…", "Cargando el parque…")}</p>`; try { const m = await import("./walk.js?v=2"); await m.mountWalk(h, { lang: es ? "es" : "en", onFinish: () => award("disney-walk", 3) }); } catch (e) { console.error(e); h.innerHTML = `<p>${T("The 3D walk could not start on this device. Try the map missions below.", "El paseo en 3D no pudo empezar en este dispositivo. Prueba las misiones del mapa de abajo.")}</p>`; } };
 
 /* ---------- map game ---------- */
 {
   const map = document.getElementById("dmap"), info = document.getElementById("gminfo"), prompt = document.getElementById("gmprompt"), sc = document.getElementById("gmscore");
-  map.innerHTML = LANDS.map(l => `<button type="button" class="dland" data-id="${l.id}" style="left:${l.p[0]}%;top:${l.p[1]}%;width:${l.p[2]}%;height:${l.p[3]}%;background:${l.c}">${esc(T(l.n[0], l.n[1]))}</button>`).join("") + `<div class="dgate">${T("Gate and station", "Puerta y estación")}</div>`;
+  const cx = l => l.p[0] + l.p[2] / 2, cy = l => l.p[1] + l.p[3] / 2;
+  const paths = `<svg class="dpaths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${LANDS.map(l => `<path d="M50 96 Q 50 ${(cy(l) + 96) / 2} ${cx(l)} ${cy(l)}" />`).join("")}</svg>`;
+  const pins = LANDS.map(l => (RIDES[l.id] || []).map((r, k) => `<button type="button" class="dpin" data-land="${l.id}" data-k="${k}" style="left:${l.p[0] + l.p[2] * r[3] / 100}%;top:${l.p[1] + l.p[3] * r[4] / 100}%" aria-label="${esc(r[0])}"><span>${esc(r[0])}</span></button>`).join("")).join("");
+  map.innerHTML = paths + LANDS.map(l => `<button type="button" class="dland" data-id="${l.id}" style="left:${l.p[0]}%;top:${l.p[1]}%;width:${l.p[2]}%;height:${l.p[3]}%;background:${l.c}">${esc(T(l.n[0], l.n[1]))}</button>`).join("") + pins + `<div class="dgate">${T("Gate and station", "Puerta y estación")}</div>`;
   const show = (l, lead) => { info.innerHTML = `${lead ? `<p><strong>${lead}</strong></p>` : ""}<h3>${esc(T(l.n[0], l.n[1]))}</h3><ul>${(es ? l.things_es : l.things).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; };
   let run = null; const seen = new Set();
-  map.addEventListener("click", e => { const b = e.target.closest(".dland"); if (!b) return; const l = LANDS.find(x => x.id === b.dataset.id);
+  map.addEventListener("click", e => { const pin = e.target.closest(".dpin"); const b = pin || e.target.closest(".dland"); if (!b) return; const l = LANDS.find(x => x.id === (pin ? pin.dataset.land : b.dataset.id));
+    if (pin && !run) { const r = RIDES[l.id][+pin.dataset.k]; info.innerHTML = `<h3>${esc(r[0])}</h3><p>${esc(T(r[1], r[2]))}</p><p class="muted">${T("In", "En")} ${esc(T(l.n[0], l.n[1]))}</p>`; mark("found", "dis-ride-" + l.id + "-" + pin.dataset.k, 1); return; }
     if (!run) { show(l); if (!seen.has(l.id)) { seen.add(l.id); mark("found", "dis-land-" + l.id, 1); } return; }
     if (l.id === run.cur.id) { run.right++; b.classList.add("is-right"); show(l, T("Yes! You found it.", "¡Sí! Lo has encontrado.")); next(); }
     else { run.miss++; show(l, T(`Not here: this is ${l.n[0]}. Look around, then try again!`, `Aquí no: esto es ${l.n[1]}. ¡Mira y vuelve a probar!`)); }

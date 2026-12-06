@@ -1,5 +1,5 @@
 import { T, esc, es, ROOT, pk, mark, award, photos, photoSrc, playerName } from "../../site/kit.js?v=15";
-import { LANDS, RIDES } from "./lands.js?v=2";
+import { LANDS, RIDES } from "./lands.js?v=3";
 const root = document.getElementById("root");
 const L = (a, b) => `<li>${T(a, b)}</li>`;
 const card = (h, body, extra = "") => `<article class="card plan-card"${extra}><h3>${h}</h3>${body}</article>`;
@@ -151,7 +151,7 @@ tracker("learnlist", "learn", [
   ["l-queue", "Practise waiting in a line patiently, with no screen", "Practicar esperar en una cola con paciencia, sin pantalla"], ["l-songs", "Learn 5 Disney songs to sing in the queues", "Aprender 5 canciones de Disney para cantar en las colas"], ["l-map", "Draw your own Disneyland map from memory", "Dibujar tu propio mapa de Disneyland de memoria"],
   ["l-walt", "Learn 5 facts about Walt Disney and Mickey Mouse", "Aprender 5 datos sobre Walt Disney y Mickey Mouse"], ["l-height", "Measure your height and learn what height limits mean", "Medirte y aprender qué significan los límites de altura"], ["l-lost", "Learn what to do if you get lost: stay put, ask someone in uniform, know the phone number", "Aprender qué hacer si te pierdes: quedarte quieto, pedir ayuda a alguien con uniforme, saber el teléfono"],
   ["l-bag", "Pack your own small Disneyland bag", "Preparar tu propia mochila pequeña de Disneyland"], ["l-money", "Practise paying with Hong Kong dollars (play Market Rush)", "Practicar a pagar con dólares de Hong Kong (jugar a Market Rush)"]]);
-document.getElementById("walkstart").onclick = async () => { const h = document.getElementById("walkhost"); h.innerHTML = `<p>${T("Loading the park…", "Cargando el parque…")}</p>`; try { const m = await import("./walk.js?v=2"); await m.mountWalk(h, { lang: es ? "es" : "en", onFinish: () => award("disney-walk", 3) }); } catch (e) { console.error(e); h.innerHTML = `<p>${T("The 3D walk could not start on this device. Try the map missions below.", "El paseo en 3D no pudo empezar en este dispositivo. Prueba las misiones del mapa de abajo.")}</p>`; } };
+document.getElementById("walkstart").onclick = async () => { const h = document.getElementById("walkhost"); h.innerHTML = `<p>${T("Loading the park…", "Cargando el parque…")}</p>`; try { const m = await import("./walk.js?v=3"); await m.mountWalk(h, { lang: es ? "es" : "en", onFinish: r => award("disney-walk", r.questions >= 9 ? 3 : r.questions >= 5 ? 2 : 1) }); } catch (e) { console.error(e); h.innerHTML = `<p>${T("The 3D walk could not start on this device. Try the map missions below.", "El paseo en 3D no pudo empezar en este dispositivo. Prueba las misiones del mapa de abajo.")}</p>`; } };
 
 /* ---------- map game ---------- */
 {

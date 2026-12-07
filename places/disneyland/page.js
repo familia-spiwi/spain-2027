@@ -63,14 +63,11 @@ const walk = `<section class="block" id="walk"><h2>${T("Game: walk round Disneyl
 <p><button class="btn btn--signal" id="walkstart" type="button">${T("Start walking", "Empezar a pasear")}</button></p><div id="walkhost"></div>
 <p class="muted">${T("Needs a phone, tablet or computer with 3D graphics. The 3D game uses models by Kenney (CC0). It has a Pause button and a mute button. Nothing flashes.", "Necesita un móvil, tableta u ordenador con gráficos 3D. El juego usa modelos de Kenney (CC0). Tiene botón de pausa y de silencio. Nada parpadea.")}</p></article></section>`;
 
-/* ---------- 5. The map game ---------- */
-const game = `<section class="block" id="game"><h2>${T("Game: learn the park map", "Juego: aprende el mapa del parque")}</h2>
-<article class="card plan-card"><p>${T("The park has different lands. Tap a land to see what is there. Then play the mission game: where would you go? You cannot lose. A wrong tap just shows you something new!", "El parque tiene varias zonas. Toca una zona para ver qué hay. Luego juega a las misiones: ¿adónde irías? No puedes perder. ¡Si te equivocas, descubres algo nuevo!")}</p>
-<p><button class="btn btn--signal" id="gmstart" type="button">${T("Start the missions", "Empezar las misiones")}</button> <span id="gmscore" class="muted" role="status"></span></p>
-<div id="gmprompt" class="callout" hidden></div>
-<div class="dmap" id="dmap" role="group" aria-label="${T("Simplified map of the park", "Mapa simplificado del parque")}"></div>
-<div id="gminfo" class="card" role="status" aria-live="polite"><p class="muted">${T("Tap a land.", "Toca una zona.")}</p></div>
-<p class="muted">${T("This picture is simplified and not to scale. Rides can close for repairs or change; new Marvel and Pixar attractions are planned. Always check the official park map and app.", "Este dibujo es simplificado y sin escala. Las atracciones pueden cerrar por mantenimiento o cambiar; hay nuevas atracciones de Marvel y Pixar previstas. Mira siempre el mapa y la app oficiales.")}</p></article></section>`;
+/* ---------- 5. The map video game ---------- */
+const game = `<section class="block" id="game"><h2>${T("Game: Park Map Quest", "Juego: Misión en el mapa del parque")}</h2>
+<article class="card plan-card"><p>${T("Walk your character round the park map. Follow the yellow arrow to finish each mission, collect coins and visit every ride. You cannot lose: a wrong land just teaches you something new!", "Mueve a tu personaje por el mapa del parque. Sigue la flecha amarilla para cumplir cada misión, recoge monedas y visita cada atracción. No puedes perder: ¡si te equivocas de zona aprendes algo nuevo!")}</p>
+<p><button class="btn btn--signal" id="gmstart" type="button">${T("Start the game", "Empezar el juego")}</button></p><div id="gmhost"></div>
+<p class="muted">${T("This map is simplified and not to scale. Rides can close for repairs or change; new Marvel and Pixar attractions are planned. Always check the official park map and app.", "Este mapa es simplificado y sin escala. Las atracciones pueden cerrar por mantenimiento o cambiar; hay nuevas atracciones de Marvel y Pixar previstas. Mira siempre el mapa y la app oficiales.")}</p></article></section>`;
 const credit = `<section class="block"><p class="muted">${T("Photo: see the", "Foto: mira los")} <a href="../../credits/">${T("credits page", "créditos")}</a>. ${T("Disney, Hong Kong Disneyland and all character names are trademarks of their owners. This is a private family page, not made by or connected with Disney.", "Disney, Hong Kong Disneyland y todos los nombres de personajes son marcas de sus propietarios. Esta es una página familiar privada, sin relación con Disney.")}</p></section>`;
 root.innerHTML = `<div id="hero"></div>` + plan + deals + tips + learn + movies + more + books + walk + game + credit;
 
@@ -153,25 +150,6 @@ tracker("learnlist", "learn", [
   ["l-bag", "Pack your own small Disneyland bag", "Preparar tu propia mochila pequeña de Disneyland"], ["l-money", "Practise paying with Hong Kong dollars (play Market Rush)", "Practicar a pagar con dólares de Hong Kong (jugar a Market Rush)"]]);
 document.getElementById("walkstart").onclick = async () => { const h = document.getElementById("walkhost"); h.innerHTML = `<p>${T("Loading the park…", "Cargando el parque…")}</p>`; try { const m = await import("./walk.js?v=3"); await m.mountWalk(h, { lang: es ? "es" : "en", onFinish: r => award("disney-walk", r.questions >= 9 ? 3 : r.questions >= 5 ? 2 : 1) }); } catch (e) { console.error(e); h.innerHTML = `<p>${T("The 3D walk could not start on this device. Try the map missions below.", "El paseo en 3D no pudo empezar en este dispositivo. Prueba las misiones del mapa de abajo.")}</p>`; } };
 
-/* ---------- map game ---------- */
-{
-  const map = document.getElementById("dmap"), info = document.getElementById("gminfo"), prompt = document.getElementById("gmprompt"), sc = document.getElementById("gmscore");
-  const cx = l => l.p[0] + l.p[2] / 2, cy = l => l.p[1] + l.p[3] / 2;
-  const paths = `<svg class="dpaths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${LANDS.map(l => `<path d="M50 96 Q 50 ${(cy(l) + 96) / 2} ${cx(l)} ${cy(l)}" />`).join("")}</svg>`;
-  const pins = LANDS.map(l => (RIDES[l.id] || []).map((r, k) => `<button type="button" class="dpin" data-land="${l.id}" data-k="${k}" style="left:${l.p[0] + l.p[2] * r[3] / 100}%;top:${l.p[1] + l.p[3] * r[4] / 100}%" aria-label="${esc(r[0])}"><span>${esc(r[0])}</span></button>`).join("")).join("");
-  map.innerHTML = paths + LANDS.map(l => `<button type="button" class="dland" data-id="${l.id}" style="left:${l.p[0]}%;top:${l.p[1]}%;width:${l.p[2]}%;height:${l.p[3]}%;background:${l.c}">${esc(T(l.n[0], l.n[1]))}</button>`).join("") + pins + `<div class="dgate">${T("Gate and station", "Puerta y estación")}</div>`;
-  const show = (l, lead) => { info.innerHTML = `${lead ? `<p><strong>${lead}</strong></p>` : ""}<h3>${esc(T(l.n[0], l.n[1]))}</h3><ul>${(es ? l.things_es : l.things).map(t => `<li>${esc(t)}</li>`).join("")}</ul>`; };
-  let run = null; const seen = new Set();
-  map.addEventListener("click", e => { const pin = e.target.closest(".dpin"); const b = pin || e.target.closest(".dland"); if (!b) return; const l = LANDS.find(x => x.id === (pin ? pin.dataset.land : b.dataset.id));
-    if (pin && !run) { const r = RIDES[l.id][+pin.dataset.k]; info.innerHTML = `<h3>${esc(r[0])}</h3><p>${esc(T(r[1], r[2]))}</p><p class="muted">${T("In", "En")} ${esc(T(l.n[0], l.n[1]))}</p>`; mark("found", "dis-ride-" + l.id + "-" + pin.dataset.k, 1); return; }
-    if (!run) { show(l); if (!seen.has(l.id)) { seen.add(l.id); mark("found", "dis-land-" + l.id, 1); } return; }
-    if (l.id === run.cur.id) { run.right++; b.classList.add("is-right"); show(l, T("Yes! You found it.", "¡Sí! Lo has encontrado.")); next(); }
-    else { run.miss++; show(l, T(`Not here: this is ${l.n[0]}. Look around, then try again!`, `Aquí no: esto es ${l.n[1]}. ¡Mira y vuelve a probar!`)); }
-  });
-  function next() {
-    run.i++;
-    if (run.i >= run.order.length) { const stars = run.miss === 0 ? 3 : run.miss <= 3 ? 2 : 1; award("disney-map", stars); prompt.hidden = false; prompt.innerHTML = `<strong>${T("Mission complete!", "¡Misión cumplida!")}</strong> ${T(`You found every place. Stars: ${stars} of 3.`, `Has encontrado todos los sitios. Estrellas: ${stars} de 3.`)}`; document.getElementById("gmstart").textContent = T("Play again", "Jugar otra vez"); run = null; sc.textContent = ""; return; }
-    run.cur = run.order[run.i]; setTimeout(() => map.querySelectorAll(".dland").forEach(x => x.classList.remove("is-right")), 1500); prompt.hidden = false; prompt.innerHTML = `<strong>${T("Mission", "Misión")} ${run.i + 1}/${run.order.length}:</strong> ${esc(T(run.cur.q[0], run.cur.q[1]))}`; sc.textContent = T(`Found: ${run.right}`, `Encontrados: ${run.right}`);
-  }
-  document.getElementById("gmstart").onclick = () => { const order = LANDS.slice().sort(() => Math.random() - .5); run = { order, i: -1, right: 0, miss: 0, cur: null }; info.innerHTML = ""; next(); };
-}
+/* ---------- map video game ---------- */
+let mapA = null;
+document.getElementById("gmstart").onclick = async () => { const h = document.getElementById("gmhost"); if (mapA) mapA.stop(); const m = await import("./mapgame.js?v=2"); mapA = m.mountMapGame(h); document.getElementById("gmstart").textContent = T("Start again", "Empezar de nuevo"); h.scrollIntoView({ block: "start", behavior: "smooth" }); };

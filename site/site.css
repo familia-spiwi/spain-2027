@@ -790,3 +790,7 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 @media(min-width:900px){.dpin span{display:block}}
 .dland{z-index:1}.dgate{z-index:2}
 .dland{display:flex;align-items:flex-start;justify-content:center;padding-top:.45rem}
+
+/* home trailer (2026-12-08) */
+.trailer video { display: block; width: 100%; max-width: 54rem; aspect-ratio: 16 / 9; border-radius: 1rem; background: #14213d; box-shadow: 0 .6rem 1.6rem rgba(0,0,0,.18); }
+.trailer video[hidden] { display: none; }

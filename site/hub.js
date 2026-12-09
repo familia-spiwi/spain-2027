@@ -1,46 +1,69 @@
-// "Where do you want to go?" – big picture buttons at the top of the home page.
-// Each tile: [link, photo, flag or null, English, Spanish, English hint, Spanish hint]
-const GROUPS = [
-  [["Our trip", "Nuestro viaje"], [
-    ["plan/", "hk-plane.jpg", null, "Flights and the journey", "Vuelos y el viaje", "Every plane, bus, taxi and train", "Cada avión, autobús, taxi y tren"],
-    ["#madridair", "mad-t4s.jpg", "madrid", "Madrid: arrive and leave", "Madrid: llegada y salida", "Barajas airport days and times", "Días y horas en Barajas"],
-    ["#hkdays", "hk-skyline.jpg", "hk", "Our days in Hong Kong", "Nuestros días en Hong Kong", "When we are there", "Cuándo estamos allí"],
-    ["#tripline", "mad-alvia.jpg", null, "Who is where, day by day", "Quién está dónde, día a día", "24 May to 18 July", "Del 24 de mayo al 18 de julio"],
-    ["plan/booking/", "h-novotel.jpg", null, "Still to book", "Pendiente de reservar", "Hotels, Madrid to Vitoria", "Hoteles, Madrid a Vitoria"],
-    ["plan/insurance/", "dud-station.jpg", null, "Insurance and safety", "Seguro y seguridad", "Who to call if we need help", "A quién llamar si hace falta"],
-  ]],
-  [["Places", "Lugares"], [
-    ["places/hong-kong/", "hk-harbour.jpg", "hk", "Hong Kong", "Hong Kong", "Photos, things to do, science", "Fotos, qué hacer, ciencia"],
-    ["places/madrid/", "mad-palace.jpg", "madrid", "Madrid", "Madrid", "Family, the palace, the bear", "Familia, el palacio, el oso"],
-    ["places/vitoria/", "vi-virgen.jpg", "vitoria", "Vitoria-Gasteiz", "Vitoria-Gasteiz", "Our summer home in Spain", "Nuestra casa de verano en España"],
-    ["places/disneyland/", "hk-disney.jpg", "hk", "Disneyland", "Disneyland", "Plan the day and a map game", "Plan del día y juego del mapa"],
-    ["places/dunedin/", "dud-baldwin.jpg", "nz", "Dunedin", "Dunedin", "Where we start", "Donde empezamos"],
-    ["places/auckland/", "akl-sky.jpg", "nz", "Auckland", "Auckland", "First stop", "Primera parada"],
-  ]],
-  [["Play and learn", "Jugar y aprender"], [
-    ["games/", "hk-tram.jpg", null, "Games", "Juegos", "Flight simulator and more", "Simulador de vuelo y más"],
-    ["learn/", "t-history.jpg", null, "Learn", "Aprender", "Collect the fact cards", "Colecciona las tarjetas"],
-    ["customs/", "hk-temple.jpg", "hk", "Culture and manners", "Cultura y modales", "Polite or rude in Hong Kong?", "¿Educado o no en Hong Kong?"],
-    ["quizzes/", "sp-churros.jpg", "es", "Quizzes", "Cuestionarios", "Levels and a boss", "Niveles y un jefe"],
-    ["plan/things/", "hk-peaktram.jpg", "hk", "Things to do", "Qué hacer", "Free first, rain or sun", "Primero lo gratis, con lluvia o sol"],
-    ["plan/food/", "hk-eggtart.jpg", "hk", "Where to eat", "Dónde comer", "Tasty, cheap and clean", "Rico, barato y limpio"],
-  ]],
+// Home: a simple wheel with six pieces. Tap a piece, then pick where to go.
+// Piece: [English, Spanish, colour, photo, flag, links]; link: [href, English, Spanish]
+const PIECES = [
+  ["The trip", "El viaje", "#2f6fb3", "hk-plane.jpg", null, [
+    ["plan/", "Flights and the journey", "Vuelos y el viaje"],
+    ["#tripline", "Who is where, day by day", "Quién está dónde, día a día"],
+    ["plan/booking/", "Still to book", "Pendiente de reservar"],
+    ["plan/insurance/", "Insurance and safety", "Seguro y seguridad"]]],
+  ["Madrid", "Madrid", "#c8323a", "mad-t4s.jpg", "madrid", [
+    ["#madridair", "Arrive and leave Barajas", "Llegada y salida de Barajas"],
+    ["places/madrid/", "Madrid", "Madrid"],
+    ["places/vitoria/", "Vitoria-Gasteiz", "Vitoria-Gasteiz"]]],
+  ["Hong Kong", "Hong Kong", "#d9534f", "hk-skyline.jpg", "hk", [
+    ["#hkdays", "Our days in Hong Kong", "Nuestros días en Hong Kong"],
+    ["places/hong-kong/", "Hong Kong", "Hong Kong"],
+    ["plan/things/", "Things to do", "Qué hacer"],
+    ["plan/food/", "Where to eat", "Dónde comer"],
+    ["places/disneyland/", "Disneyland", "Disneyland"]]],
+  ["Places", "Lugares", "#3c9a5f", "vi-virgen.jpg", null, [
+    ["places/", "All our places", "Todos los lugares"],
+    ["places/dunedin/", "Dunedin", "Dunedin"],
+    ["places/auckland/", "Auckland", "Auckland"]]],
+  ["Play", "Jugar", "#e08a1e", "hk-tram.jpg", null, [
+    ["games/", "Games", "Juegos"],
+    ["quizzes/", "Quizzes", "Cuestionarios"]]],
+  ["Learn and culture", "Aprender y cultura", "#7a52b3", "hk-temple.jpg", null, [
+    ["learn/", "Learn cards", "Tarjetas para aprender"],
+    ["customs/", "Culture and manners", "Cultura y modales"]]],
 ];
 
 export function renderHub(el, root = "./") {
   const es = (localStorage.getItem("dl-lang") || "en") === "es";
+  const R = 100, r = 46, N = PIECES.length;
+  const pt = (rad, a) => [Math.round((110 + rad * Math.cos(a)) * 10) / 10, Math.round((110 + rad * Math.sin(a)) * 10) / 10];
+  const segs = PIECES.map(([en, esn, col], i) => {
+    const a0 = (i / N) * 2 * Math.PI - Math.PI / 2 - Math.PI / N, a1 = a0 + 2 * Math.PI / N, am = (a0 + a1) / 2;
+    const [x0, y0] = pt(R, a0), [x1, y1] = pt(R, a1), [x2, y2] = pt(r, a1), [x3, y3] = pt(r, a0), [tx, ty] = pt((R + r) / 2, am);
+    const words = (es ? esn : en).split(" "); const lines = words.length > 2 ? [words.slice(0, 1).join(" "), words.slice(1).join(" ")] : words.length === 2 && words.join(" ").length > 9 ? words : [words.join(" ")];
+    return `<g class="hub__seg" data-i="${i}" tabindex="0" role="button" aria-label="${es ? esn : en}">
+      <path d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${col}"/>
+      <text x="${tx}" y="${ty - (lines.length - 1) * 5}">${lines.map((l, k) => `<tspan x="${tx}" dy="${k ? 10 : 0}">${l}</tspan>`).join("")}</text></g>`;
+  }).join("");
   el.innerHTML = `<h2>${es ? "¿Adónde quieres ir?" : "Where do you want to go?"}</h2>
-  <p class="hub__lede">${es ? "Toca una foto y te llevamos." : "Tap a picture and we take you there."}</p>
-  ${GROUPS.map(([[g, ges], tiles]) => `<h3 class="hub__group">${es ? ges : g}</h3><div class="hub__grid">${tiles.map(([href, img, flag, en, esn, hint, hintEs]) => `
-    <a class="hub__tile" href="${href[0] === "#" ? href : root + href}" data-no-emoji>
-      <img src="${root}photos/${img}" alt="" loading="lazy">
-      ${flag ? `<img class="hub__flag" src="${root}flags/${flag}.png" alt="">` : ""}
-      <span class="hub__txt"><strong>${es ? esn : en}</strong><small>${es ? hintEs : hint}</small></span>
-    </a>`).join("")}</div>`).join("")}`;
-  // Jumping to a section on this page: open it if it was hidden behind a pill.
+  <div class="hub__wrap">
+    <svg class="hub__wheel" viewBox="0 0 220 220" aria-label="${es ? "Rueda de secciones" : "Wheel of sections"}">
+      <defs><clipPath id="hubclip"><circle cx="110" cy="110" r="${r - 3}"/></clipPath></defs>
+      ${segs}
+      <image id="hubpic" href="" x="${110 - r}" y="${110 - r}" width="${2 * r}" height="${2 * r}" clip-path="url(#hubclip)" preserveAspectRatio="xMidYMid slice"/>
+    </svg>
+    <div class="hub__panel" aria-live="polite"></div>
+  </div>`;
+  const panel = el.querySelector(".hub__panel"), pic = el.querySelector("#hubpic");
+  const show = i => {
+    const [en, esn, col, img, flag, links] = PIECES[i];
+    el.querySelectorAll(".hub__seg").forEach(s => s.classList.toggle("is-on", +s.dataset.i === i));
+    pic.setAttribute("href", root + "photos/" + img);
+    panel.style.setProperty("--hub", col);
+    panel.innerHTML = `<h3>${flag ? `<img src="${root}flags/${flag}.png" alt="">` : ""}${es ? esn : en}</h3>
+      <ul>${links.map(([h, a, b]) => `<li><a href="${h[0] === "#" ? h : root + h}">${es ? b : a} <span aria-hidden="true">→</span></a></li>`).join("")}</ul>`;
+  };
   el.addEventListener("click", e => {
+    const s = e.target.closest(".hub__seg"); if (s) return show(+s.dataset.i);
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const t = document.querySelector(a.getAttribute("href")); if (!t) return;
-    e.preventDefault(); t.hidden = false; t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    e.preventDefault(); t.hidden = false; t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
+  el.addEventListener("keydown", e => { const s = e.target.closest(".hub__seg"); if (s && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); show(+s.dataset.i); } });
+  show(0);
 }

@@ -229,5 +229,5 @@ Games in this project use the shared game kit in `engine/game/` (about 20 3D qui
 ## Trailer (added 2026-12-08)
 - Home shows a 45 s trailer (`media/trailer-en.mp4` / `trailer-es.mp4`, chosen by page language, poster jpg). Hosted in the repo (about 8-9 MB each), not on YouTube. Built with `tools/trailer/`: `make-all.py <workdir>` waits for a quiet CPU, records each scene in a visible Edge window (`record.py`; headless Edge cannot draw the 3D walk), re-records blank clips, then `build.py` adds Diego's ElevenLabs voice (Discovery Lab `el.py`, ~355 chars per language, mp3s reused if unchanged), headlines and synthesised family music (`family_music.py`).
 
-## Picture menu on home (added 2026-12-09)
-- `site/hub.js` (`renderHub`) fills `#hub`, the first block under the hero: "Where do you want to go?" with three groups of photo tiles (Our trip, Places, Play and learn), flags where they fit. Links to sections on home (`#madridair`, `#hkdays`, `#tripline`) unhide them and scroll there. To add a tile, edit `GROUPS`. Nothing else was removed or moved.
+## Wheel menu on home (added 2026-12-09)
+- `site/hub.js` (`renderHub`) fills `#hub`, the first block under the hero: "Where do you want to go?" as an SVG wheel with six pieces (The trip, Madrid, Hong Kong, Places, Play, Learn and culture; photo in the centre). Tapping a piece shows its 2-5 links beside the wheel. Links to home sections (`#madridair`, `#hkdays`, `#tripline`) unhide and scroll. Edit `PIECES` to change it. Diego rejected a grid of 18 photo tiles as too intense: keep it simple.

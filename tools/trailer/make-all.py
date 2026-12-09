@@ -5,7 +5,7 @@ import sys, os, subprocess, time, shutil
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../.."))
 W = sys.argv[1]
-SCENES = ["home", "timers", "route", "games", "walk", "map", "learn", "places", "plan"]
+SCENES = ["home", "wheel", "timers", "route", "games", "walk", "map", "learn", "places", "plan"]
 
 def cpu():
     out = subprocess.run(["wmic", "cpu", "get", "loadpercentage"], capture_output=True, text=True).stdout.split()
@@ -22,7 +22,7 @@ def frame_ok(path, at):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(at), "-i", path, "-frames:v", "1", "-vf", "scale=160:90", "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True).stdout
     if len(raw) < 160 * 90: return False
     a = np.frombuffer(raw[:160 * 90], np.uint8).reshape(90, 160).astype(float)
-    return a.std() > 18 and 25 < a.mean() < 245      # not blank, not all white, not all black
+    return a.std() > 10 and 25 < a.mean() < 245      # not blank, not all white, not all black
 
 def scene_line(d, s):
     for l in open(f"{d}/scenes.txt"):

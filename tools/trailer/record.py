@@ -50,6 +50,8 @@ async def s_map():
     await PG.evaluate("document.getElementById('gmstart').click()"); await PG.wait_for_timeout(1500)
     await PG.evaluate("document.querySelector('#gmhost canvas').scrollIntoView({block:'center'})"); await PG.wait_for_timeout(500)
     return await rect("#gmhost canvas")
+async def s_wheel():
+    await go("index.html", 3000); await to("#hub", -150); return None
 async def s_learn():
     await go("learn/", 3000); return None
 async def s_places():
@@ -65,6 +67,10 @@ async def walk_act():
             await PG.keyboard.press(x); await PG.wait_for_timeout(120)
         await keys([(k, ms)])
 
+async def wheel_act():
+    for i in (0, 1, 2, 3, 4, 5):
+        await PG.evaluate(f"document.querySelector('.hub__seg[data-i=\"{i}\"]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))"); await PG.wait_for_timeout(1000)
+
 ACT = {  # what happens after START
     "home": lambda: PG.wait_for_timeout(7000),
     "timers": lambda: glide(450, 6000),
@@ -72,12 +78,13 @@ ACT = {  # what happens after START
     "games": lambda: glide(300, 6000),
     "walk": lambda: walk_act(),
     "map": lambda: keys([("ArrowUp", 1800), ("ArrowUp+ArrowLeft", 1500), ("ArrowRight", 1400), ("ArrowUp+ArrowRight", 1500), ("ArrowUp", 1200)]),
+    "wheel": lambda: wheel_act(),
     "learn": lambda: glide(1400, 7000),
     "places": lambda: glide(1500, 7000),
     "plan": lambda: glide(1300, 7000),
     "insure": lambda: glide(700, 5000),
 }
-SETUP = {"home": s_home, "timers": s_timers, "route": s_route, "games": s_games, "walk": s_walk, "map": s_map,
+SETUP = {"home": s_home, "timers": s_timers, "route": s_route, "games": s_games, "walk": s_walk, "map": s_map, "wheel": s_wheel,
          "learn": s_learn, "places": s_places, "plan": s_plan, "insure": s_insure}
 
 async def main():

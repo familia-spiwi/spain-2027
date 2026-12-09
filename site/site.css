@@ -794,3 +794,19 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 /* home trailer (2026-12-08) */
 .trailer video { display: block; width: 100%; max-width: 54rem; aspect-ratio: 16 / 9; border-radius: 1rem; background: #14213d; box-shadow: 0 .6rem 1.6rem rgba(0,0,0,.18); }
 .trailer video[hidden] { display: none; }
+
+/* Home: "Where do you want to go?" picture menu */
+.hub h2 { margin-bottom: .2rem; }
+.hub__lede { margin-top: 0; color: var(--ink-2); }
+.hub__group { margin: 1.2rem 0 .5rem; font-size: 1.15rem; }
+.hub__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+@media (min-width: 1100px) { .hub__grid { grid-template-columns: repeat(6, 1fr); } }
+.hub__tile { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 1rem; overflow: hidden; text-decoration: none; background: #14213d; box-shadow: 0 .35rem .9rem rgba(0,0,0,.18); transition: transform .2s ease, box-shadow .2s ease; }
+.hub__tile:hover, .hub__tile:focus-visible { transform: translateY(-3px); box-shadow: 0 .6rem 1.4rem rgba(0,0,0,.25); }
+.hub__tile > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hub__flag { position: absolute; top: .5rem; right: .5rem; width: 2.4rem; height: auto; border-radius: .25rem; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.hub__txt { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem .7rem .55rem; background: linear-gradient(transparent, rgba(10,15,30,.85)); color: #fff; display: flex; flex-direction: column; gap: .1rem; }
+.hub__txt strong { font-size: 1.02rem; line-height: 1.2; color: #fff; }
+.hub__txt small { font-size: .8rem; color: #f1f1f1; line-height: 1.25; }
+@media (max-width: 480px) { .hub__grid { grid-template-columns: 1fr 1fr; gap: .55rem; } .hub__txt small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hub__tile { transition: none; } .hub__tile:hover { transform: none; } }

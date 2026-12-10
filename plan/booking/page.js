@@ -1,5 +1,5 @@
 import { ROOT, esc } from "../../site/kit.js?v=15";
-import { chips, img, nz, btn, subnav, tick, wireTicks, AINAME, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=5";
+import { chips, img, nz, btn, subnav, tick, wireTicks, AINAME, mapPrev, mountMaps, loadEs, translateDom, tr } from "../../site/planlib.js?v=6";
 
 document.getElementById("subnav").innerHTML = subnav("booking");
 await loadEs();
@@ -14,6 +14,7 @@ const ranked = B.hotels.map(h => {
   return { ...h, crit, n, agree, final: 0.6 * crit + 0.4 * agree };
 }).sort((a, b) => b.final - a.final);
 
+const newPage = `<p class="callout"><strong>Our priorities have changed.</strong> The ranking below is the earlier research (60% fit and 40% AI agreement). The new neighbourhood-first approach, with sleep, healthcare, heritage and adjustable scores, is on <a href="../hk-stay/">Where to stay in Hong Kong</a>.</p>`;
 const decided = ranked.some(h => h.chosen);
 const cap = (r, c) => r == null ? "" : r[1] <= c ? "cap-ok" : r[0] <= c ? "cap-maybe" : "cap-over";
 const total = h => { const v = ["may", "june", "july"].map(k => h.costs[k]); return v.every(Boolean) ? [v[0][0] + v[1][0] + v[2][0], v[0][1] + v[1][1] + v[2][1]] : null; };
@@ -54,6 +55,7 @@ const prioPanel = `<div class="card prio" id="prio"><h3>What matters most to you
   <p class="cluster ai-pick"><strong>${"Or see each AI's own ranking:"}</strong> ${Object.keys(AINAME).map(k => `<button class="btn btn--ghost" type="button" data-ai="${k}"><img class="ai-logo" src="${ROOT}logos/logo-${k}.png" alt="${AINAME[k]}"></button>`).join("")}</p>
   <div class="prio__grid">${B.criteria.map(c => `<label>${esc(c.name.split("(")[0])}<input type="range" min="0" max="5" step="1" value="${Math.round(c.w / 3)}" data-w="${c.id}"><output>${Math.round(c.w / 3)}</output></label>`).join("")}</div><div id="rankTable" class="rank-table"></div></div>`;
 const hotels = `<section class="block" id="hotels"><h2>Hong Kong hotels, ranked</h2>
+  ${newPage}
   <p class="muted">Cost colours: green = inside your budget cap, amber = might fit, red = over. All amounts are NZ$ for the whole stay.</p>
   ${B.status ? `<p class="callout">${esc(B.status)}</p>` : ""}
   ${decided ? "" : prioPanel}

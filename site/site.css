@@ -812,3 +812,4 @@ a.fxlink { color: inherit; text-decoration: underline dotted 2px #e8590c; text-u
 .hub__panel a:hover, .hub__panel a:focus-visible { background: var(--hub); color: #fff; }
 @media (max-width: 700px) { .hub__wrap { grid-template-columns: 1fr; gap: 1rem; } .hub__wheel { max-width: 19rem; margin: 0 auto; } }
 @media (prefers-reduced-motion: reduce) { .hub__seg path { transition: none; } }
+.prio select { max-width: 100%; }

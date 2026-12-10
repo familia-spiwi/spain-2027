@@ -1,5 +1,5 @@
 import { T, esc, award } from "../../site/kit.js?v=15";
-import { subnav } from "../../site/planlib.js?v=5";
+import { subnav } from "../../site/planlib.js?v=6";
 document.getElementById("subnav").innerHTML = subnav("insurance");
 const tel = n => `<a href="tel:${n.replace(/\s/g, "")}"><strong>${esc(n)}</strong></a>`;
 const mail = m => `<a href="mailto:${m}"><strong>${m}</strong></a>`;

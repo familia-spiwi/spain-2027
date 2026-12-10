@@ -1,0 +1,2344 @@
+{
+ "verified": "2026-12-10",
+ "hoodCriteria": [
+  [
+   "walk",
+   "Walkability and nearby activities",
+   "Caminar a pie y actividades cerca",
+   15
+  ],
+  [
+   "transport",
+   "Public transport accessibility",
+   "Transporte público",
+   15
+  ],
+  [
+   "history",
+   "History, culture and local atmosphere",
+   "Historia, cultura y ambiente",
+   12
+  ],
+  [
+   "food",
+   "Local food, cafés and affordability",
+   "Comida local, cafés y precios",
+   12
+  ],
+  [
+   "pushchair",
+   "Pushchair accessibility and family convenience",
+   "Cochecito y comodidad familiar",
+   10
+  ],
+  [
+   "health",
+   "Healthcare accessibility",
+   "Acceso a atención médica",
+   10
+  ],
+  [
+   "hotel",
+   "Hotel quality and accommodation value",
+   "Calidad y valor de los hoteles",
+   10
+  ],
+  [
+   "beauty",
+   "Beauty, parks and waterfront",
+   "Belleza, parques y paseo marítimo",
+   8
+  ],
+  [
+   "shopping",
+   "Shopping centres and indoor facilities",
+   "Centros comerciales y sitios con aire",
+   5
+  ],
+  [
+   "airport",
+   "Airport accessibility",
+   "Acceso al aeropuerto",
+   3
+  ]
+ ],
+ "hotelCriteria": [
+  [
+   "sleep",
+   "Sleep quality and room comfort",
+   "Calidad del sueño y comodidad",
+   18,
+   "own"
+  ],
+  [
+   "hospitality",
+   "Hospitality and customer service",
+   "Hospitalidad y atención",
+   12,
+   "own"
+  ],
+  [
+   "transport",
+   "Public transport accessibility",
+   "Transporte público",
+   12,
+   "hood"
+  ],
+  [
+   "walk",
+   "Walkability and nearby entertainment",
+   "Caminar y entretenimiento cerca",
+   12,
+   "hood"
+  ],
+  [
+   "pool",
+   "Swimming pool and family facilities",
+   "Piscina e instalaciones familiares",
+   10,
+   "own"
+  ],
+  [
+   "food",
+   "Local food, cafés and supermarkets",
+   "Comida local, cafés y supermercados",
+   10,
+   "hood"
+  ],
+  [
+   "culture",
+   "History, culture and beauty of surroundings",
+   "Historia, cultura y belleza del entorno",
+   8,
+   "hood"
+  ],
+  [
+   "value",
+   "Value for money",
+   "Relación calidad-precio",
+   7,
+   "own"
+  ],
+  [
+   "health",
+   "Emergency healthcare accessibility",
+   "Urgencias cerca",
+   6,
+   "hood"
+  ],
+  [
+   "airport",
+   "Airport accessibility",
+   "Acceso al aeropuerto",
+   5,
+   "hood"
+  ]
+ ],
+ "presets": {
+  "overall": [
+   "Best overall neighbourhood",
+   "Mejor barrio en general",
+   [
+    15,
+    15,
+    12,
+    12,
+    10,
+    10,
+    10,
+    8,
+    5,
+    3
+   ]
+  ],
+  "aimee": [
+   "Best for Aimee and Sergio",
+   "Mejor para Aimee y Sergio",
+   [
+    10,
+    18,
+    3,
+    10,
+    16,
+    14,
+    8,
+    3,
+    6,
+    12
+   ]
+  ],
+  "diego": [
+   "Best for Diego and Leo",
+   "Mejor para Diego y Leo",
+   [
+    14,
+    14,
+    16,
+    14,
+    5,
+    8,
+    8,
+    10,
+    3,
+    8
+   ]
+  ],
+  "four": [
+   "Best for the four of us",
+   "Mejor para los cuatro",
+   [
+    12,
+    14,
+    10,
+    12,
+    14,
+    12,
+    10,
+    6,
+    5,
+    5
+   ]
+  ],
+  "culture": [
+   "Best for history and culture",
+   "Mejor para historia y cultura",
+   [
+    12,
+    10,
+    32,
+    10,
+    6,
+    6,
+    6,
+    12,
+    3,
+    3
+   ]
+  ],
+  "health": [
+   "Best for healthcare accessibility",
+   "Mejor para atención médica",
+   [
+    8,
+    10,
+    5,
+    6,
+    8,
+    45,
+    6,
+    4,
+    4,
+    4
+   ]
+  ],
+  "food": [
+   "Best for affordable food",
+   "Mejor para comida barata",
+   [
+    14,
+    10,
+    6,
+    40,
+    6,
+    6,
+    6,
+    4,
+    4,
+    4
+   ]
+  ],
+  "airport": [
+   "Best for airport convenience",
+   "Mejor para el aeropuerto",
+   [
+    6,
+    10,
+    3,
+    6,
+    6,
+    6,
+    6,
+    3,
+    4,
+    50
+   ]
+  ],
+  "min": [
+   "Best for minimal daily transport",
+   "Mejor para menos transporte diario",
+   [
+    30,
+    25,
+    8,
+    8,
+    8,
+    6,
+    5,
+    5,
+    3,
+    2
+   ]
+  ]
+ },
+ "targets": [
+  [
+   "central",
+   "Tai Kwun and Man Mo Temple (Central)",
+   "Tai Kwun y templo Man Mo (Central)"
+  ],
+  [
+   "tst",
+   "Science Museum and the TST promenade",
+   "Museo de Ciencias y paseo de TST"
+  ],
+  [
+   "tungchung",
+   "Ngong Ping 360 (Tung Chung)",
+   "Ngong Ping 360 (Tung Chung)"
+  ],
+  [
+   "disney",
+   "Hong Kong Disneyland",
+   "Disneyland Hong Kong"
+  ],
+  [
+   "mongkok",
+   "Mong Kok street markets",
+   "Mercados de Mong Kok"
+  ]
+ ],
+ "hoods": [
+  {
+   "id": "tstE",
+   "name": "Tsim Sha Tsui East",
+   "name_es": "Tsim Sha Tsui Este",
+   "q": "Tsim Sha Tsui East Hong Kong",
+   "photo": "hk-skyline",
+   "scores": {
+    "walk": 6,
+    "transport": 6,
+    "history": 4,
+    "food": 6,
+    "pushchair": 7,
+    "health": 7,
+    "hotel": 8,
+    "beauty": 8,
+    "shopping": 7,
+    "airport": 6
+   },
+   "mins": {
+    "central": 25,
+    "tst": 8,
+    "tungchung": 55,
+    "disney": 50,
+    "mongkok": 20,
+    "airport": 40
+   },
+   "ae": [
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ],
+    [
+     "Kwong Wah Hospital (Mong Kok)",
+     "public",
+     "24-hour A&E (new A&E opened 31 May 2023).",
+     "verified"
+    ]
+   ],
+   "char": "Modern harbourfront district with the promenade, big museums and wide, flat pavements. Quieter at night than Mong Kok.",
+   "char_es": "Barrio moderno junto al puerto, con el paseo marítimo, grandes museos y aceras anchas y planas. Más tranquilo de noche que Mong Kok.",
+   "food": "Hotel restaurants and mall food courts; the cooked-food and street-food streets are 10-20 minutes away in Tsim Sha Tsui and Jordan.",
+   "food_es": "Restaurantes de hoteles y zonas de comida de centros comerciales; la comida callejera está a 10-20 minutos en Tsim Sha Tsui y Jordan.",
+   "see": "Hong Kong Science Museum, Museum of History, Space Museum, the promenade and Avenue of Stars.",
+   "see_es": "Museo de Ciencias, Museo de Historia, Museo del Espacio, el paseo marítimo y la Avenida de las Estrellas.",
+   "walk": "Mostly flat, wide and covered links; good for a pushchair.",
+   "walk_es": "Casi todo plano, ancho y con pasos cubiertos; bueno para el cochecito.",
+   "alone": "Calm and easy to read. Taxis are easy at the hotel door. Evenings are quiet, so food is mostly in hotels or a short taxi/MTR hop.",
+   "alone_es": "Tranquilo y fácil de entender. Hay taxis en la puerta. Las noches son tranquilas, así que se come en hoteles o a un salto de taxi/MTR.",
+   "pros": [
+    "Museums and promenade on foot",
+    "Flat pavements",
+    "Quiet at night"
+   ],
+   "pros_es": [
+    "Museos y paseo a pie",
+    "Aceras planas",
+    "Tranquilo de noche"
+   ],
+   "cons": [
+    "Few cheap local eateries right at the door",
+    "No MTR station directly under most hotels (check each hotel)"
+   ],
+   "cons_es": [
+    "Pocos sitios baratos de comida local justo al lado",
+    "Pocos hoteles con MTR debajo (mirar cada uno)"
+   ]
+  },
+  {
+   "id": "tstC",
+   "name": "Central Tsim Sha Tsui",
+   "name_es": "Tsim Sha Tsui centro",
+   "q": "Tsim Sha Tsui Kowloon Hong Kong",
+   "photo": "hk-neon",
+   "scores": {
+    "walk": 9,
+    "transport": 9,
+    "history": 7,
+    "food": 8,
+    "pushchair": 6,
+    "health": 7,
+    "hotel": 7,
+    "beauty": 7,
+    "shopping": 9,
+    "airport": 6
+   },
+   "mins": {
+    "central": 20,
+    "tst": 5,
+    "tungchung": 50,
+    "disney": 45,
+    "mongkok": 15,
+    "airport": 40
+   },
+   "ae": [
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ],
+    [
+     "Kwong Wah Hospital (Mong Kok)",
+     "public",
+     "24-hour A&E (new A&E opened 31 May 2023).",
+     "verified"
+    ]
+   ],
+   "char": "The busiest tourist heart of Kowloon: Star Ferry, Clock Tower, Kowloon Park, big malls, old streets with cafés.",
+   "char_es": "El corazón turístico de Kowloon: Star Ferry, Torre del Reloj, Parque de Kowloon, grandes centros comerciales y calles antiguas.",
+   "food": "Everything from noodle shops and cha chaan teng to food courts and bakeries within minutes.",
+   "food_es": "De todo: fideos, cha chaan teng, zonas de comida y panaderías a pocos minutos.",
+   "see": "Star Ferry, Clock Tower, Kowloon Park, Former Marine Police HQ, Peninsula Hotel, Avenue of Stars.",
+   "see_es": "Star Ferry, Torre del Reloj, Parque de Kowloon, antigua sede de la Policía Marítima, Hotel Peninsula, Avenida de las Estrellas.",
+   "walk": "Crowded pavements and footbridges: allow extra time; malls give air-conditioned lifts and level routes.",
+   "walk_es": "Aceras y pasarelas con mucha gente; los centros comerciales dan ascensores y rutas planas con aire.",
+   "alone": "Lively and well lit until late, which many people find reassuring, but busy and noisy. Pick a hotel on a quieter side street.",
+   "alone_es": "Animado y bien iluminado hasta tarde, lo que tranquiliza a muchos, pero ruidoso. Mejor un hotel en una calle lateral.",
+   "pros": [
+    "Most to do on foot",
+    "MTR and ferry nearby",
+    "Food of every price"
+   ],
+   "pros_es": [
+    "Lo máximo a pie",
+    "MTR y ferry cerca",
+    "Comida de todos los precios"
+   ],
+   "cons": [
+    "Noise and crowds",
+    "Hotels can be small or pricey for a family of four"
+   ],
+   "cons_es": [
+    "Ruido y gente",
+    "Hoteles pequeños o caros para cuatro"
+   ]
+  },
+  {
+   "id": "central",
+   "name": "Central",
+   "name_es": "Central",
+   "q": "Central Hong Kong Island",
+   "photo": "hk-peak",
+   "scores": {
+    "walk": 8,
+    "transport": 9,
+    "history": 9,
+    "food": 8,
+    "pushchair": 5,
+    "health": 6,
+    "hotel": 6,
+    "beauty": 6,
+    "shopping": 9,
+    "airport": 7
+   },
+   "mins": {
+    "central": 5,
+    "tst": 20,
+    "tungchung": 40,
+    "disney": 45,
+    "mongkok": 30,
+    "airport": 35
+   },
+   "ae": [
+    [
+     "Queen Mary Hospital (Pok Fu Lam)",
+     "public",
+     "The only Hospital Authority A&E in the Hong Kong West cluster.",
+     "verified"
+    ],
+    [
+     "Hong Kong Adventist Hospital, Stubbs Road (Wan Chai district)",
+     "private",
+     "Private, listed with 24-hour A&E. Private fees apply: check the insurer first.",
+     "verified"
+    ]
+   ],
+   "char": "Skyscrapers beside Victorian-era streets, markets and the Peak Tram. Old and new side by side.",
+   "char_es": "Rascacielos junto a calles de la época victoriana, mercados y el tranvía del Peak. Lo viejo y lo nuevo, juntos.",
+   "food": "Dai pai dong and cha chaan teng in the lanes; Central Market food hall; plenty of cafés.",
+   "food_es": "Dai pai dong y cha chaan teng en los callejones; mercado de Central; muchos cafés.",
+   "see": "Tai Kwun, Central Market, PMQ, St John's Cathedral, Peak Tram, Star Ferry.",
+   "see_es": "Tai Kwun, Central Market, PMQ, catedral de St John, tranvía del Peak, Star Ferry.",
+   "walk": "Steep slopes and stairs off the main streets; the covered footbridges and the long Mid-Levels escalator help, but check each route with a pushchair.",
+   "walk_es": "Cuestas y escaleras fuera de las calles principales; las pasarelas cubiertas y la escalera mecánica ayudan, pero hay que revisar cada ruta con cochecito.",
+   "alone": "Very easy by MTR and ferry, but hotels are expensive and rooms small. Hills make a toddler day tiring.",
+   "alone_es": "Muy fácil en MTR y ferry, pero los hoteles son caros y pequeños. Las cuestas cansan a un niño pequeño.",
+   "pros": [
+    "Best old-meets-new feel",
+    "Excellent MTR"
+   ],
+   "pros_es": [
+    "Lo mejor de lo viejo y lo nuevo",
+    "MTR excelente"
+   ],
+   "cons": [
+    "Expensive hotels",
+    "Hills and stairs",
+    "Far from QEH"
+   ],
+   "cons_es": [
+    "Hoteles caros",
+    "Cuestas y escaleras",
+    "Lejos del QEH"
+   ]
+  },
+  {
+   "id": "sheungwan",
+   "name": "Sheung Wan",
+   "name_es": "Sheung Wan",
+   "q": "Sheung Wan Hong Kong",
+   "photo": "hk-temple",
+   "scores": {
+    "walk": 8,
+    "transport": 7,
+    "history": 10,
+    "food": 9,
+    "pushchair": 4,
+    "health": 6,
+    "hotel": 6,
+    "beauty": 6,
+    "shopping": 6,
+    "airport": 7
+   },
+   "mins": {
+    "central": 8,
+    "tst": 25,
+    "tungchung": 40,
+    "disney": 45,
+    "mongkok": 30,
+    "airport": 35
+   },
+   "ae": [
+    [
+     "Queen Mary Hospital (Pok Fu Lam)",
+     "public",
+     "The only Hospital Authority A&E in the Hong Kong West cluster.",
+     "verified"
+    ],
+    [
+     "Hong Kong Adventist Hospital, Stubbs Road (Wan Chai district)",
+     "private",
+     "Private, listed with 24-hour A&E. Private fees apply: check the insurer first.",
+     "verified"
+    ]
+   ],
+   "char": "The most heritage-rich area: Man Mo Temple, Hollywood Road antiques, Cat Street, dried-seafood streets, indie cafés.",
+   "char_es": "La zona con más patrimonio: templo Man Mo, antigüedades de Hollywood Road, Cat Street, calles de mariscos secos y cafés independientes.",
+   "food": "Cooked food centre in the Sheung Wan Complex (check current opening), noodle shops, bakeries, many independent cafés.",
+   "food_es": "Centro de comida cocinada en el Sheung Wan Complex (comprobar horario), tiendas de fideos, panaderías y muchos cafés independientes.",
+   "see": "Man Mo Temple, Hollywood Road, Cat Street, Pottinger Street, Tai Kwun and Central Market a short walk away.",
+   "see_es": "Templo Man Mo, Hollywood Road, Cat Street, Pottinger Street, y Tai Kwun y Central Market cerca.",
+   "walk": "Steep, with many steps: the hardest area for a pushchair. A baby carrier helps.",
+   "walk_es": "Empinado y con muchos escalones: la zona más difícil para cochecito. Ayuda una mochila portabebés.",
+   "alone": "Safe and lively by day; hills and stairs with a toddler and luggage are the real challenge.",
+   "alone_es": "Seguro y animado de día; el reto real son las cuestas y escaleras con un niño y maletas.",
+   "pros": [
+    "Best for history and culture",
+    "Independent cafés"
+   ],
+   "pros_es": [
+    "Lo mejor para historia y cultura",
+    "Cafés independientes"
+   ],
+   "cons": [
+    "Steep and stepped",
+    "Few big family hotels"
+   ],
+   "cons_es": [
+    "Empinado y con escalones",
+    "Pocos hoteles familiares grandes"
+   ]
+  },
+  {
+   "id": "admiralty",
+   "name": "Admiralty",
+   "name_es": "Admiralty",
+   "q": "Admiralty Hong Kong",
+   "photo": "hk-harbour",
+   "scores": {
+    "walk": 6,
+    "transport": 9,
+    "history": 5,
+    "food": 6,
+    "pushchair": 7,
+    "health": 6,
+    "hotel": 7,
+    "beauty": 7,
+    "shopping": 9,
+    "airport": 7
+   },
+   "mins": {
+    "central": 8,
+    "tst": 20,
+    "tungchung": 40,
+    "disney": 45,
+    "mongkok": 30,
+    "airport": 35
+   },
+   "ae": [
+    [
+     "Queen Mary Hospital (Pok Fu Lam)",
+     "public",
+     "The only Hospital Authority A&E in the Hong Kong West cluster.",
+     "verified"
+    ],
+    [
+     "Hong Kong Adventist Hospital, Stubbs Road (Wan Chai district)",
+     "private",
+     "Private, listed with 24-hour A&E. Private fees apply: check the insurer first.",
+     "verified"
+    ]
+   ],
+   "char": "Business and shopping district with Hong Kong Park and a major MTR interchange; links by footbridge to malls.",
+   "char_es": "Zona de negocios y compras con el Parque de Hong Kong y un gran cruce de MTR; pasarelas hasta los centros comerciales.",
+   "food": "Mall food courts and hotel restaurants; fewer small local eateries than Central or Wan Chai.",
+   "food_es": "Zonas de comida de centros comerciales y restaurantes de hotel; menos locales pequeños que Central o Wan Chai.",
+   "see": "Hong Kong Park and aviary, Pacific Place, Tamar Park, short walks to Central and Wan Chai.",
+   "see_es": "Parque de Hong Kong y pajarera, Pacific Place, Parque Tamar, paseos cortos a Central y Wan Chai.",
+   "walk": "Good: covered footbridges and lifts between malls and MTR.",
+   "walk_es": "Bien: pasarelas cubiertas y ascensores entre centros comerciales y MTR.",
+   "alone": "Easy to move around and well connected; quiet evenings.",
+   "alone_es": "Fácil de moverse y bien conectado; noches tranquilas.",
+   "pros": [
+    "Great MTR",
+    "Covered links",
+    "Parks"
+   ],
+   "pros_es": [
+    "MTR excelente",
+    "Pasos cubiertos",
+    "Parques"
+   ],
+   "cons": [
+    "Hotels tend to be expensive",
+    "Less local flavour"
+   ],
+   "cons_es": [
+    "Hoteles caros",
+    "Menos sabor local"
+   ]
+  },
+  {
+   "id": "wanchai",
+   "name": "Wan Chai",
+   "name_es": "Wan Chai",
+   "q": "Wan Chai Hong Kong",
+   "photo": "hk-market",
+   "scores": {
+    "walk": 8,
+    "transport": 8,
+    "history": 7,
+    "food": 9,
+    "pushchair": 6,
+    "health": 7,
+    "hotel": 6,
+    "beauty": 5,
+    "shopping": 7,
+    "airport": 6
+   },
+   "mins": {
+    "central": 12,
+    "tst": 25,
+    "tungchung": 45,
+    "disney": 50,
+    "mongkok": 35,
+    "airport": 40
+   },
+   "ae": [
+    [
+     "Hong Kong Adventist Hospital, Stubbs Road (Wan Chai district)",
+     "private",
+     "Private, listed with 24-hour A&E. Private fees apply: check the insurer first.",
+     "verified"
+    ],
+    [
+     "Pamela Youde Nethersole Eastern Hospital (Chai Wan)",
+     "public",
+     "24-hour A&E for the Eastern districts of Hong Kong Island.",
+     "verified"
+    ]
+   ],
+   "char": "Mix of old streets, wet markets, Blue House, Hong Kong Museum of Medical Sciences and the harbourfront convention area.",
+   "char_es": "Mezcla de calles antiguas, mercados, la Casa Azul y el paseo del puerto.",
+   "food": "Excellent value: cha chaan teng, noodle shops, wet markets, bakeries and fruit stalls.",
+   "food_es": "Muy buena relación calidad-precio: cha chaan teng, fideos, mercados, panaderías y fruta.",
+   "see": "Blue House, Hung Shing Temple, Wan Chai markets, Golden Bauhinia Square, tram.",
+   "see_es": "Casa Azul, templo Hung Shing, mercados, Golden Bauhinia, tranvía.",
+   "walk": "Pavements are narrow in the market lanes and there are footbridges; mixed for a pushchair.",
+   "walk_es": "Aceras estrechas en los mercados y pasarelas; regular para cochecito.",
+   "alone": "Busy but very lived-in; many late eateries.",
+   "alone_es": "Concurrido pero muy vivido; muchos locales abiertos hasta tarde.",
+   "pros": [
+    "Great food value",
+    "Old and new mix",
+    "Trams"
+   ],
+   "pros_es": [
+    "Buena comida barata",
+    "Mezcla de viejo y nuevo",
+    "Tranvías"
+   ],
+   "cons": [
+    "Noisy",
+    "Rooms can be small"
+   ],
+   "cons_es": [
+    "Ruido",
+    "Habitaciones pequeñas"
+   ]
+  },
+  {
+   "id": "westk",
+   "name": "West Kowloon",
+   "name_es": "West Kowloon",
+   "q": "West Kowloon Cultural District Hong Kong",
+   "photo": "hk-lights",
+   "scores": {
+    "walk": 4,
+    "transport": 7,
+    "history": 5,
+    "food": 5,
+    "pushchair": 8,
+    "health": 6,
+    "hotel": 7,
+    "beauty": 8,
+    "shopping": 8,
+    "airport": 8
+   },
+   "mins": {
+    "central": 20,
+    "tst": 15,
+    "tungchung": 35,
+    "disney": 40,
+    "mongkok": 25,
+    "airport": 30
+   },
+   "ae": [
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ]
+   ],
+   "char": "Newer waterfront with the cultural district (M+, Xiqu Centre), park and big station.",
+   "char_es": "Frente marítimo nuevo con el distrito cultural, parque y gran estación.",
+   "food": "Mostly mall dining and hotel restaurants; local eateries are in Jordan and Yau Ma Tei, a short ride away.",
+   "food_es": "Sobre todo comida de centros comerciales y hoteles; lo local está en Jordan y Yau Ma Tei, cerca.",
+   "see": "West Kowloon Cultural District, Art Park, Elements mall, high-speed rail station.",
+   "see_es": "Distrito cultural, parque, centro comercial Elements y estación del tren de alta velocidad.",
+   "walk": "Very good: wide, level and mostly new.",
+   "walk_es": "Muy bueno: ancho, plano y casi todo nuevo.",
+   "alone": "Quiet and easy; fewer things on the doorstep.",
+   "alone_es": "Tranquilo y fácil; menos cosas en la puerta.",
+   "pros": [
+    "Pushchair-friendly",
+    "Airport Express in the area"
+   ],
+   "pros_es": [
+    "Bueno para cochecito",
+    "Airport Express cerca"
+   ],
+   "cons": [
+    "Less local atmosphere",
+    "Few cheap eateries"
+   ],
+   "cons_es": [
+    "Menos ambiente local",
+    "Pocos sitios baratos"
+   ]
+  },
+  {
+   "id": "jordan",
+   "name": "Jordan",
+   "name_es": "Jordan",
+   "q": "Jordan Kowloon Hong Kong",
+   "photo": "hk-taxi",
+   "scores": {
+    "walk": 8,
+    "transport": 8,
+    "history": 7,
+    "food": 9,
+    "pushchair": 5,
+    "health": 9,
+    "hotel": 5,
+    "beauty": 4,
+    "shopping": 7,
+    "airport": 7
+   },
+   "mins": {
+    "central": 20,
+    "tst": 8,
+    "tungchung": 45,
+    "disney": 45,
+    "mongkok": 12,
+    "airport": 40
+   },
+   "ae": [
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ],
+    [
+     "Kwong Wah Hospital (Mong Kok)",
+     "public",
+     "24-hour A&E (new A&E opened 31 May 2023).",
+     "verified"
+    ]
+   ],
+   "char": "Everyday Kowloon: Temple Street Night Market, noodle shops, fruit stalls, Yau Ma Tei Theatre, close to Kowloon Park.",
+   "char_es": "Kowloon cotidiano: mercado nocturno de Temple Street, fideos, fruterías y cerca del Parque de Kowloon.",
+   "food": "Strong: Temple Street cooked-food stalls, noodle and congee shops, fruit and juice stalls, bakeries.",
+   "food_es": "Muy bueno: puestos de Temple Street, fideos y congee, fruta y zumos, panaderías.",
+   "see": "Temple Street Night Market, Tin Hau Temple (Yau Ma Tei), Jade Market, Kowloon Park.",
+   "see_es": "Mercado nocturno de Temple Street, templo Tin Hau, mercado de jade, Parque de Kowloon.",
+   "walk": "Narrow pavements and street stalls; hard with a pushchair at busy times.",
+   "walk_es": "Aceras estrechas y puestos; difícil con cochecito en horas punta.",
+   "alone": "Lively and busy; Queen Elizabeth Hospital is the closest hospital.",
+   "alone_es": "Animado y concurrido; el hospital Queen Elizabeth es el más cercano.",
+   "pros": [
+    "Best food value",
+    "Closest A&E"
+   ],
+   "pros_es": [
+    "Mejor comida barata",
+    "Urgencias más cerca"
+   ],
+   "cons": [
+    "Few 4-5 star family hotels",
+    "Crowded"
+   ],
+   "cons_es": [
+    "Pocos hoteles familiares de 4-5 estrellas",
+    "Concurrido"
+   ]
+  },
+  {
+   "id": "mongkok",
+   "name": "Mong Kok",
+   "name_es": "Mong Kok",
+   "q": "Mong Kok Hong Kong",
+   "photo": "hk-market",
+   "scores": {
+    "walk": 8,
+    "transport": 9,
+    "history": 5,
+    "food": 9,
+    "pushchair": 3,
+    "health": 8,
+    "hotel": 5,
+    "beauty": 2,
+    "shopping": 8,
+    "airport": 6
+   },
+   "mins": {
+    "central": 25,
+    "tst": 12,
+    "tungchung": 50,
+    "disney": 50,
+    "mongkok": 3,
+    "airport": 45
+   },
+   "ae": [
+    [
+     "Kwong Wah Hospital (Mong Kok)",
+     "public",
+     "24-hour A&E (new A&E opened 31 May 2023).",
+     "verified"
+    ],
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ]
+   ],
+   "char": "The most crowded, loudest and most local district: street markets, Ladies Market, Goldfish Street, sneaker street.",
+   "char_es": "El barrio más concurrido, ruidoso y local: mercados callejeros, Ladies Market, calle de los peces de colores.",
+   "food": "Huge range of cheap local food, desserts, egg waffles and tea shops.",
+   "food_es": "Enorme variedad de comida local barata, postres, gofres de huevo y tés.",
+   "see": "Ladies Market, Goldfish Market, Flower Market, Langham Place.",
+   "see_es": "Ladies Market, mercado de peces, mercado de flores, Langham Place.",
+   "walk": "Very crowded pavements: tough with a pushchair.",
+   "walk_es": "Aceras muy llenas: difícil con cochecito.",
+   "alone": "Safe and busy at all hours but loud: not ideal for sleep.",
+   "alone_es": "Seguro y concurrido a todas horas pero ruidoso: no ideal para dormir.",
+   "pros": [
+    "Cheapest food",
+    "Great MTR"
+   ],
+   "pros_es": [
+    "Comida más barata",
+    "MTR excelente"
+   ],
+   "cons": [
+    "Noise",
+    "Crowds",
+    "Little green space"
+   ],
+   "cons_es": [
+    "Ruido",
+    "Gente",
+    "Poco verde"
+   ]
+  },
+  {
+   "id": "hunghom",
+   "name": "Hung Hom",
+   "name_es": "Hung Hom",
+   "q": "Hung Hom Hong Kong",
+   "photo": "hk-mtr",
+   "scores": {
+    "walk": 5,
+    "transport": 7,
+    "history": 4,
+    "food": 6,
+    "pushchair": 7,
+    "health": 7,
+    "hotel": 6,
+    "beauty": 6,
+    "shopping": 7,
+    "airport": 6
+   },
+   "mins": {
+    "central": 30,
+    "tst": 12,
+    "tungchung": 55,
+    "disney": 55,
+    "mongkok": 25,
+    "airport": 45
+   },
+   "ae": [
+    [
+     "Queen Elizabeth Hospital (Jordan)",
+     "public",
+     "24-hour A&E. The Hospital Authority expects A&E to move to the new Kai Tak Hospital in 2028 (press release 10 Apr 2026), so it should still be at Jordan during our 2027 stays: re-check in spring 2027.",
+     "verified"
+    ]
+   ],
+   "char": "Residential waterfront next to Whampoa Garden and Hung Hom Station (cross-border and local trains).",
+   "char_es": "Zona residencial junto al mar, con Whampoa Garden y la estación de Hung Hom.",
+   "food": "Local eateries in Whampoa and Hung Hom, plus mall food courts.",
+   "food_es": "Locales en Whampoa y Hung Hom y zonas de comida en centros comerciales.",
+   "see": "Hung Hom waterfront, Whampoa dining, Hung Hom Station.",
+   "see_es": "Paseo de Hung Hom, restaurantes de Whampoa, estación de Hung Hom.",
+   "walk": "Mostly flat and residential; good for a pushchair.",
+   "walk_es": "Casi todo plano y residencial; bueno para cochecito.",
+   "alone": "Quiet residential feel.",
+   "alone_es": "Ambiente residencial tranquilo.",
+   "pros": [
+    "Quieter",
+    "Value"
+   ],
+   "pros_es": [
+    "Más tranquilo",
+    "Buen precio"
+   ],
+   "cons": [
+    "Fewer sights on foot"
+   ],
+   "cons_es": [
+    "Pocas cosas a pie"
+   ]
+  },
+  {
+   "id": "tsuenwan",
+   "name": "Tsuen Wan West",
+   "name_es": "Tsuen Wan Oeste",
+   "q": "Tsuen Wan West Hong Kong",
+   "photo": "h-nina",
+   "scores": {
+    "walk": 6,
+    "transport": 8,
+    "history": 5,
+    "food": 7,
+    "pushchair": 8,
+    "health": 7,
+    "hotel": 8,
+    "beauty": 6,
+    "shopping": 8,
+    "airport": 8
+   },
+   "mins": {
+    "central": 40,
+    "tst": 35,
+    "tungchung": 35,
+    "disney": 25,
+    "mongkok": 25,
+    "airport": 30
+   },
+   "ae": [
+    [
+     "Yan Chai Hospital (Tsuen Wan)",
+     "public",
+     "Believed to have an A&E: NOT checked. Confirm on ha.org.hk before relying on it.",
+     "unverified"
+    ]
+   ],
+   "char": "Newer waterfront with big malls, parks and playgrounds; the older Tsuen Wan town is close.",
+   "char_es": "Frente marítimo nuevo con grandes centros comerciales, parques y parques infantiles.",
+   "food": "Mall food courts, supermarkets and local eateries in old Tsuen Wan.",
+   "food_es": "Zonas de comida, supermercados y locales en el viejo Tsuen Wan.",
+   "see": "Nina Park, waterfront, Sam Tung Uk Museum, nearby Lantau and Airport routes.",
+   "see_es": "Parque Nina, paseo marítimo, museo Sam Tung Uk.",
+   "walk": "Very good: covered footbridges and lifts between malls.",
+   "walk_es": "Muy bueno: pasarelas cubiertas y ascensores.",
+   "alone": "Easy and quiet; further from the old-Hong-Kong feel, so most sights need a 30-40 minute ride.",
+   "alone_es": "Fácil y tranquilo; los puntos de interés están a 30-40 minutos.",
+   "pros": [
+    "Big rooms",
+    "Airport 25-30 min",
+    "Families"
+   ],
+   "pros_es": [
+    "Habitaciones grandes",
+    "Aeropuerto en 25-30 min",
+    "Familias"
+   ],
+   "cons": [
+    "Far from heritage areas"
+   ],
+   "cons_es": [
+    "Lejos de las zonas de patrimonio"
+   ]
+  },
+  {
+   "id": "tungchung",
+   "name": "Tung Chung",
+   "name_es": "Tung Chung",
+   "q": "Tung Chung Hong Kong",
+   "photo": "hk-ngong",
+   "scores": {
+    "walk": 5,
+    "transport": 7,
+    "history": 4,
+    "food": 5,
+    "pushchair": 8,
+    "health": 7,
+    "hotel": 7,
+    "beauty": 6,
+    "shopping": 8,
+    "airport": 10
+   },
+   "mins": {
+    "central": 45,
+    "tst": 50,
+    "tungchung": 5,
+    "disney": 25,
+    "mongkok": 50,
+    "airport": 15
+   },
+   "ae": [
+    [
+     "North Lantau Hospital (Tung Chung)",
+     "public",
+     "24-hour A&E since Sept 2014 (government press release).",
+     "verified"
+    ]
+   ],
+   "char": "Lantau new town beside the airport, Ngong Ping cable car and Citygate outlets.",
+   "char_es": "Ciudad nueva en Lantau junto al aeropuerto, con el teleférico Ngong Ping y Citygate.",
+   "food": "Mall food courts and supermarkets; fewer local street eateries.",
+   "food_es": "Zonas de comida y supermercados; menos locales callejeros.",
+   "see": "Ngong Ping 360, Tai O village, Tung Chung Fort, Citygate Outlets.",
+   "see_es": "Ngong Ping 360, aldea de Tai O, fuerte de Tung Chung, Citygate.",
+   "walk": "Flat, new and pushchair-friendly.",
+   "walk_es": "Plano, nuevo y bueno para cochecito.",
+   "alone": "Simple and close to the airport; a long ride to the city sights.",
+   "alone_es": "Sencillo y cerca del aeropuerto; lejos de lo que ver en la ciudad.",
+   "pros": [
+    "Airport 10-15 min",
+    "Ngong Ping nearby"
+   ],
+   "pros_es": [
+    "Aeropuerto a 10-15 min",
+    "Ngong Ping cerca"
+   ],
+   "cons": [
+    "50 min to Kowloon sights"
+   ],
+   "cons_es": [
+    "50 min a Kowloon"
+   ]
+  },
+  {
+   "id": "shatin",
+   "name": "Sha Tin",
+   "name_es": "Sha Tin",
+   "q": "Sha Tin Hong Kong",
+   "photo": "hk-buddha",
+   "scores": {
+    "walk": 5,
+    "transport": 7,
+    "history": 6,
+    "food": 6,
+    "pushchair": 7,
+    "health": 8,
+    "hotel": 6,
+    "beauty": 7,
+    "shopping": 8,
+    "airport": 5
+   },
+   "mins": {
+    "central": 45,
+    "tst": 40,
+    "tungchung": 65,
+    "disney": 60,
+    "mongkok": 40,
+    "airport": 55
+   },
+   "ae": [
+    [
+     "CUHK Medical Centre and Union Hospital (Sha Tin)",
+     "private",
+     "Both listed with 24-hour emergency medicine centres. Prince of Wales Hospital (public) is also in Sha Tin: check its A&E hours.",
+     "verified"
+    ]
+   ],
+   "char": "New-town riverside with the Heritage Museum, Ten Thousand Buddhas Monastery nearby and big malls.",
+   "char_es": "Ciudad nueva junto al río con el Museo del Patrimonio y el monasterio de los Diez Mil Budas cerca.",
+   "food": "Mall food courts and local eateries around New Town Plaza.",
+   "food_es": "Zonas de comida y locales alrededor de New Town Plaza.",
+   "see": "Hong Kong Heritage Museum, Shing Mun River promenade, Ten Thousand Buddhas Monastery.",
+   "see_es": "Museo del Patrimonio, paseo del río, monasterio de los Diez Mil Budas.",
+   "walk": "Flat and covered; pushchair-friendly.",
+   "walk_es": "Plano y cubierto; bueno para cochecito.",
+   "alone": "Quiet; far from most things we want.",
+   "alone_es": "Tranquilo; lejos de casi todo lo que queremos.",
+   "pros": [
+    "Parks and museums",
+    "Good hospitals"
+   ],
+   "pros_es": [
+    "Parques y museos",
+    "Buenos hospitales"
+   ],
+   "cons": [
+    "Long way from airport and Kowloon"
+   ],
+   "cons_es": [
+    "Lejos del aeropuerto y de Kowloon"
+   ]
+  }
+ ],
+ "hoodFlagNote": "Scores are my judgement from general knowledge of each area, not measurements. Where the hospital is marked 'unverified', its A&E must be checked on the Hospital Authority website.",
+ "hotels": [
+  {
+   "id": "nina",
+   "name": "Nina Hotel Tsuen Wan West",
+   "area": "Tsuen Wan West",
+   "stars": "5",
+   "hood": "tsuenwan",
+   "url": "https://www.ninahotelgroup.com/en/nina-hotel-tsuen-wan-west",
+   "map": "https://www.google.com/maps/search/?api=1&query=Nina%20Hotel%20Tsuen%20Wan%20West%20Hong%20Kong",
+   "photo": "h-nina",
+   "fallback": "hk-neon",
+   "own": {
+    "sleep": 7,
+    "hospitality": null,
+    "pool": 8,
+    "value": 9
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     370,
+     520
+    ],
+    "june": [
+     420,
+     520
+    ],
+    "july": [
+     1080,
+     1320
+    ]
+   },
+   "ai": {
+    "chatgpt": "Best overall fit. Booking.com rooms for your dates added up to about EUR 937 for all 8 nights, free cancellation. Two queens, 33 m2.",
+    "gemini": "#1 for value and space. Airport bus A31 stops outside, 2-queen rooms of 33-35 m2.",
+    "claude": "#3. Footbridges to malls and MTR; best value. Check the family rooms.",
+    "copilot": "#1. 25-30 min by taxi, MTR 5 min, big family rooms, large outdoor infinity pool."
+   },
+   "pros": [
+    "Connected by covered footbridges to malls, supermarkets (Wellcome, YATA) and Tsuen Wan West MTR",
+    "Rooms of 31-33 m2 are big for Hong Kong",
+    "Waterfront walks, Nina Park and a playground close by",
+    "Airport in about 25 minutes by taxi"
+   ],
+   "cons": [
+    "Huge hotel (1,608 rooms), some reviews mention dated rooms and reception queues",
+    "Pool had maintenance until March 2027: confirm it is open and that a 2-year-old can swim",
+    "Check July occupancy says 2 adults + 2 children",
+    "Luggage storage until 21:00 not confirmed in writing"
+   ],
+   "old": true,
+   "note": "Both deep-research reports also ranked it first.",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "novotel",
+   "name": "Novotel Citygate Hong Kong",
+   "area": "Tung Chung (Lantau)",
+   "stars": "4",
+   "hood": "tungchung",
+   "url": "https://www.novotelcitygate.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Novotel%20Citygate%20Hong%20Kong%20Hong%20Kong",
+   "photo": "h-novotel",
+   "fallback": "hk-ngong",
+   "own": {
+    "sleep": 8,
+    "hospitality": null,
+    "pool": 8,
+    "value": 5
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     500,
+     620
+    ],
+    "june": [
+     500,
+     620
+    ],
+    "july": [
+     1320,
+     3600
+    ]
+   },
+   "ai": {
+    "claude": "#1 pick. Linked to Citygate Outlets and Tung Chung MTR, free airport shuttle, kids' pool. A standard queen sleeps max 3, so book a family room.",
+    "perplexity": "Best airport-first alternative. 10-15 min taxi, supermarkets and restaurants in Citygate. Ask for two connecting rooms for July.",
+    "gemini": "#2. Free shuttle every 20 min, 56 m2 Family Room (1 queen + 2 singles), 2 MTR stops to Disneyland."
+   },
+   "pros": [
+    "Free airport shuttle, about 5 minutes",
+    "Everything indoors in Citygate Outlets, MTR next door",
+    "Closest base for Disneyland, Big Buddha and Tai O",
+    "56 m2 family room with queen + 2 singles"
+   ],
+   "cons": [
+    "Far from central sightseeing (about 30 min by MTR)",
+    "July family room price varies wildly: Gemini EUR 165-205 a night, ChatGPT saw over EUR 450 a night",
+    "Outdoor pool is unheated"
+   ],
+   "old": true,
+   "note": "Accor Black Friday offers and the ALL loyalty programme could lower the July price.",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "royalplaza",
+   "name": "Royal Plaza Hotel",
+   "area": "Mong Kok East",
+   "stars": "5",
+   "hood": "mongkok",
+   "url": "https://www.royalplaza.com.hk",
+   "map": "https://www.google.com/maps/search/?api=1&query=Royal%20Plaza%20Hotel%20Hong%20Kong",
+   "photo": "h-royalplaza",
+   "fallback": "hk-market",
+   "own": {
+    "sleep": 7,
+    "hospitality": null,
+    "pool": 9,
+    "value": 4
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     540,
+     660
+    ],
+    "june": [
+     540,
+     760
+    ],
+    "july": [
+     1400,
+     1760
+    ]
+   },
+   "ai": {
+    "chatgpt": "#3, then #2 in the deep research. 5-star above MOKO mall and MTR, 2 queens 33 m2. EUR 326 / 380 / 749, too high for the outbound stays unless discounted.",
+    "gemini": "#4, best central location. 40 m heated pool, MOKO mall, Flower and Goldfish markets 5 minutes away."
+   },
+   "pros": [
+    "Directly connected to Mong Kok East MTR and MOKO mall",
+    "40 m outdoor pool, strong family reviews",
+    "Best base for markets and city life"
+   ],
+   "cons": [
+    "About 40 minutes and HK$300 by taxi to the airport",
+    "Over the outbound budget at the prices found",
+    "Its 4 pm late-checkout offer ends in 2026"
+   ],
+   "old": true,
+   "note": "Royal Fans direct booking promises up to 40% off: check it for your dates.",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "dorsett",
+   "name": "Dorsett Tsuen Wan",
+   "area": "Kwai Chung",
+   "stars": "4",
+   "hood": "tsuenwan",
+   "url": "https://www.dorsetthotels.com/dorsett-tsuen-wan/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Dorsett%20Tsuen%20Wan%20Hong%20Kong",
+   "photo": "h-dorsett",
+   "fallback": "hk-mtr",
+   "own": {
+    "sleep": 6,
+    "hospitality": null,
+    "pool": 9,
+    "value": 9
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     524,
+     590
+    ],
+    "june": [
+     328,
+     370
+    ],
+    "july": [
+     1184,
+     1340
+    ]
+   },
+   "ai": {
+    "chatgpt": "#2, then #3 in the deep research. Built for families: indoor play area, family quad room 37 m2 with 2 queens, 24-hour laundry. About EUR 1,018 for all 8 nights. Weaker neighbourhood."
+   },
+   "pros": [
+    "Cheapest of the four-star options with a real family room",
+    "Indoor kids' play area and laundry",
+    "Concierge luggage storage is confirmed"
+   ],
+   "cons": [
+    "MTR walk is 8 minutes officially, one guest said 15",
+    "Mixed residential and industrial surroundings"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "sheraton",
+   "name": "Sheraton Hong Kong Tung Chung Hotel",
+   "area": "Tung Chung (Lantau)",
+   "stars": "5",
+   "hood": "tungchung",
+   "url": "https://www.google.com/search?q=Sheraton%20Hong%20Kong%20Tung%20Chung%20Hotel%20official%20site",
+   "map": "https://www.google.com/maps/search/?api=1&query=Sheraton%20Hong%20Kong%20Tung%20Chung%20Hotel%20Hong%20Kong",
+   "photo": "h-sheraton",
+   "fallback": "hk-ngong",
+   "own": {
+    "sleep": 8,
+    "hospitality": null,
+    "pool": 7,
+    "value": 4
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     500,
+     560
+    ],
+    "june": [
+     500,
+     560
+    ],
+    "july": null
+   },
+   "ai": {
+    "claude": "#2. Same Tung Chung base as Novotel with a shuttle and pool. Sample rate about NZ$253 a night. Pool and four-person rooms not verified."
+   },
+   "pros": [
+    "Five stars near Tung Chung MTR with a shuttle"
+   ],
+   "cons": [
+    "ChatGPT's search found it over the June budget",
+    "Family room options for four not verified"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "alva",
+   "name": "ALVA Hotel by Royal",
+   "area": "Sha Tin (Shek Mun)",
+   "stars": "4.5",
+   "hood": "shatin",
+   "url": "https://www.alva.com.hk",
+   "map": "https://www.google.com/maps/search/?api=1&query=ALVA%20Hotel%20by%20Royal%20Hong%20Kong",
+   "photo": "h-alva",
+   "fallback": "hk-junk",
+   "own": {
+    "sleep": 9,
+    "hospitality": null,
+    "pool": 8,
+    "value": 7
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     380,
+     500
+    ],
+    "june": [
+     380,
+     500
+    ],
+    "july": [
+     1040,
+     1480
+    ]
+   },
+   "ai": {
+    "gemini": "#3, and #3 again in the deep research. Quiet, modern, riverside; 2-queen family quad 31 m2; 25 m rooftop pool (April-October); free shuttle to Sha Tin."
+   },
+   "pros": [
+    "Very clean, quiet rooms, filtered water on every floor",
+    "Self-service laundry",
+    "Rooftop pool open in your months"
+   ],
+   "cons": [
+    "About 38 minutes to the airport; the airport bus is slow",
+    "Check-out at 11:00",
+    "Light-industrial surroundings"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "salisbury",
+   "name": "The Salisbury - YMCA of Hong Kong",
+   "area": "Tsim Sha Tsui",
+   "stars": "4",
+   "hood": "tstC",
+   "url": "https://thesalisbury.co-hongkong.com/en/",
+   "map": "https://www.google.com/maps/search/?api=1&query=The%20Salisbury%20-%20YMCA%20of%20Hong%20Kong%20Hong%20Kong",
+   "photo": "h-salisbury",
+   "fallback": "hk-lights",
+   "own": {
+    "sleep": 6,
+    "hospitality": null,
+    "pool": 9,
+    "value": 4
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     600,
+     700
+    ],
+    "june": [
+     600,
+     700
+    ],
+    "july": null
+   },
+   "ai": {
+    "perplexity": "#1 pick. Indoor pool and children's pool, 49 m2 family suites (king + sofa bed, two adults and two children), walkable Tsim Sha Tsui. About 40 min from the airport; around US$171 a night."
+   },
+   "pros": [
+    "Walk to the harbour, Star Ferry, museums and Kowloon Park",
+    "Indoor pool plus children's pool",
+    "49 m2 family suite for July"
+   ],
+   "cons": [
+    "Airport transfer at the top of your limit; no hotel shuttle",
+    "Likely over the outbound budget"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "panda",
+   "name": "Panda Hotel",
+   "area": "Tsuen Wan",
+   "stars": "4",
+   "hood": "tsuenwan",
+   "url": "https://www.pandahotel.hk/en/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Panda%20Hotel%20Hong%20Kong",
+   "photo": "h-panda",
+   "fallback": "hk-market",
+   "own": {
+    "sleep": 5,
+    "hospitality": null,
+    "pool": 7,
+    "value": 9
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {
+    "chatgpt": "#4, a backup. AEON supermarket under the hotel, outdoor seasonal pool, suites with king + 2 singles; the quad has four singles."
+   },
+   "pros": [
+    "Supermarket and shopping centre underneath",
+    "Suites match your July bed layout"
+   ],
+   "cons": [
+    "Less consistent reviews, noise comments",
+    "No price was quoted by any assistant"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "skycity",
+   "name": "Regal / Marriott SkyCity (airport)",
+   "area": "Hong Kong Airport (SkyCity)",
+   "stars": "5",
+   "hood": "tungchung",
+   "url": "https://www.marriott.com",
+   "map": "https://www.google.com/maps/search/?api=1&query=Regal%20/%20Marriott%20SkyCity%20%28airport%29%20Hong%20Kong",
+   "photo": "h-skycity",
+   "fallback": "hk-plane",
+   "own": {
+    "sleep": 8,
+    "hospitality": null,
+    "pool": 9,
+    "value": 4
+   },
+   "ownNote": "Earlier research marks (sleep = 'quiet, relaxed sleep', pool, budget). Hospitality has not been researched yet.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {
+    "copilot": "#2. Easiest airport logistics, free shuttle, indoor pool, big rooms. Isolated, so poor for neighbourhood life."
+   },
+   "pros": [
+    "Free shuttle and indoor pool"
+   ],
+   "cons": [
+    "No supermarket or local restaurants within walking distance",
+    "No price was quoted"
+   ],
+   "old": true,
+   "note": "",
+   "status": "old",
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  },
+  {
+   "id": "newworld",
+   "name": "New World Millennium Hong Kong Hotel",
+   "area": "Tsim Sha Tsui East (Kowloon, harbour)",
+   "stars": "5",
+   "hood": "tstE",
+   "url": "https://newworldmillenniumhotel.com/",
+   "map": "https://www.google.com/maps/search/?api=1&query=New%20World%20Millennium%20Hong%20Kong%20Hotel",
+   "photo": "hk-harbour",
+   "fallback": "hk-neon",
+   "own": {
+    "sleep": 7,
+    "hospitality": 7,
+    "pool": 5,
+    "value": null
+   },
+   "ownNote": "Sleep from review summaries: soundproofing and bed praised, but some reviewers found mattress or pillows too soft and some rooms dated or with air-conditioning faults (Hotelping, Trip.com 9.1/10 from about 4,650 reviews; a 2019 Business Traveller review also praised soundproofing). Hospitality = 'friendly staff' recurring theme. Pool = small outdoor rooftop pool on the 15th floor; hours conflicting (one site says 9:00 to 19:00); not an indoor pool.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": [
+     440,
+     1060
+    ],
+    "june": [
+     440,
+     1050
+    ],
+    "july": [
+     900,
+     1990
+    ]
+   },
+   "ai": {
+    "chatgpt": "Serious contender for first place: harbour area, rooftop pool, 5-star service. Booking.com rooms for the exact dates added up to about EUR 2,052 for 8 nights (EUR 532 / 525 / 995) against EUR 884 for Nina, so it is well above the EUR 1,400 budget unless the agent negotiates. About EUR 150 extra is fine; double the price is not.",
+    "perplexity": "Right style of hotel for a stopover and better than The Salisbury if the rate fits. Rooftop and children's pool, luggage storage, connecting rooms, children's menus. Plan 45 minutes to the airport with car seats and book a private van.",
+    "copilot": "About 60% New World, 40% Nina if the rates are close. It feels like a family holiday: ferries, promenade, skyline at night and cheap cha chaan teng nearby. Take a taxi to and from the airport.",
+    "claude": "Strong but probably above EUR 150 a night (about US$202 seen). 32 minutes to the airport, promenade 1 minute away, 66 m2 harbour room sleeps 4, connecting rooms. Supermarket and shallow pool area not confirmed.",
+    "gemini": "Quiet, 5-star, 8.9/10 on Booking.com. Official rooms are 1 king or 2 twins (max 3 adults), so for July ask for a rollaway bed or two connecting rooms. Supermarkets and cheap food within 10 minutes. Pool is small and open 9:00 to 19:00."
+   },
+   "pros": [
+    "Recommended by the travel agent: most families stay in Kowloon, and the harbour area is easy to get everywhere from",
+    "Promenade 1 minute away, Science Museum and Avenue of Stars 5 to 8 minutes, harbour lights at night",
+    "Hung Hom and East Tsim Sha Tsui MTR stations about 5 to 9 minutes on foot",
+    "Cheap local food, a 7-Eleven, supermarkets and Fairwood close by; rooms have a fridge and microwave",
+    "Rooftop pool with free floats for children; connecting rooms and children's menus",
+    "Direct offers: Book Direct (up to 40% off), Book in Advance (up to 44% off), Stay & Big Bus Ride until 30 June 2027 includes a free extra bed for a child aged 3 to 11"
+   ],
+   "cons": [
+    "Highest price of all the options: about EUR 2,052 for the eight nights on Booking.com, against a EUR 1,400 maximum",
+    "Airport is 32 to 45 minutes by taxi: plan 45 minutes each way and book a van with car seats",
+    "Rooms are 1 king or 2 twins (up to 3 adults): for July ask for two connecting rooms or a rollaway bed (about HK$400 a night)",
+    "Pool is small (17 m by 8 m, open 9:00 to 19:00) and some guests rate it modestly; you only see the harbour from a Harbour View room",
+    "Add 10% service charge and 3% tax, and a HK$500 a night refundable deposit"
+   ],
+   "old": true,
+   "note": "Recommended by our travel agent (Nicola) and by ChatGPT. It gets no bonus for that here.",
+   "status": "old",
+   "facts": {
+    "pool": "Outdoor rooftop pool, 15th floor, described as small. One listing says 9:00 to 19:00 and a 2020 press release mentions a 15:00 to 17:00 children session: both could be out of date. Seasonal closure listed 5 Jan to 13 Feb.",
+    "sources": [
+     [
+      "Silverkris guide",
+      "https://silverkris.singaporeair.com/guide/china/hkg/stay-hong-kong/new-world-millennium-hong-kong-hotel/"
+     ],
+     [
+      "Business Traveller review (2019)",
+      "https://www.businesstraveller.com/tried-and-tested/hotel-review-new-world-millennium-hong-kong-hotel/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "icon",
+   "name": "Hotel ICON",
+   "area": "Tsim Sha Tsui East",
+   "stars": "5",
+   "hood": "tstE",
+   "url": "https://hotel-icon.com/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Hotel%20ICON%20Hong%20Kong",
+   "photo": "hk-skyline",
+   "fallback": "hk-harbour",
+   "own": {
+    "sleep": 8,
+    "hospitality": 9,
+    "pool": 7,
+    "value": null
+   },
+   "ownNote": "Sleep and hospitality from guest-review summaries (Booking.com, Trip.com, Expedia listings, 2025-26): staff praised most; beds called comfy; one May 2025 review disliked the bedsheet smell. Noise is the least verified part (one undated visitor note, not systematic).",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {},
+   "old": false,
+   "status": "new",
+   "pros": [
+    "Staff service is the most consistent praise in reviews",
+    "Heated outdoor rooftop pool on Level 9, listed open 7:00 to 21:30 (hotel site)",
+    "Beside the Science Museum and promenade (Tsim Sha Tsui East)"
+   ],
+   "cons": [
+    "Child pool rules conflict across listings (under-12 supervision, ages 3 to 11 welcomed): ask in writing for a 2-year-old",
+    "Number of pools differs between listings (one or two)",
+    "No price checked for our dates"
+   ],
+   "facts": {
+    "pool": "Heated pool, outdoor, rooftop Level 9. Hours 7:00 to 21:30 daily (hotel website). Depth, size and any shallow area: not found.",
+    "sources": [
+     [
+      "Hotel ICON: recreation and health club",
+      "https://hotel-icon.com/facilities-services/work-out"
+     ],
+     [
+      "Hotel ICON on Booking.com",
+      "https://m.booking.com/hotel/hk/icon-hong-kong.en-gb.html"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kshangrila",
+   "name": "Kowloon Shangri-La",
+   "area": "Tsim Sha Tsui East",
+   "stars": "5",
+   "hood": "tstE",
+   "url": "https://www.shangri-la.com/hongkong/kowloonshangrila/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Kowloon%20Shangri-La%20Hong%20Kong",
+   "photo": "hk-skyline",
+   "fallback": "hk-harbour",
+   "own": {
+    "sleep": null,
+    "hospitality": null,
+    "pool": null,
+    "value": null
+   },
+   "ownNote": "Nothing about its pool, sleep or service could be confirmed in this research. The hotel lists a harbour-view family room (Questers Deluxe Harbour Family Room).",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {},
+   "old": false,
+   "status": "new",
+   "pros": [
+    "Has a themed Questers Deluxe Harbour Family Room (hotel page)",
+    "Same Tsim Sha Tsui East area as the Millennium and ICON"
+   ],
+   "cons": [
+    "Pool: not verified at all",
+    "No price checked",
+    "Likely at the top of our budget or above"
+   ],
+   "facts": {
+    "pool": "Not verified. The searches returned its sister hotels (Island Shangri-La, Kerry Hotel), which must not be assumed to match.",
+    "sources": [
+     [
+      "Kowloon Shangri-La family room page",
+      "https://www.shangri-la.com/hongkong/kowloonshangrila/rooms-suites/rooms/questers-deluxe-harbour-family-room/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "himile",
+   "name": "Holiday Inn Golden Mile",
+   "area": "Tsim Sha Tsui",
+   "stars": "4",
+   "hood": "tstC",
+   "url": "https://www.ihg.com/holidayinn/hotels/us/en/hong-kong/hkgmi/hoteldetail",
+   "map": "https://www.google.com/maps/search/?api=1&query=Holiday%20Inn%20Golden%20Mile%20Hong%20Kong",
+   "photo": "hk-neon",
+   "fallback": "hk-harbour",
+   "own": {
+    "sleep": null,
+    "hospitality": null,
+    "pool": 5,
+    "value": null
+   },
+   "ownNote": "Pool and room facts come from booking-site listings only (not the hotel). No sleep or service evidence was gathered.",
+   "elig": {
+    "room4": "ok",
+    "pool": "ok",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {},
+   "old": false,
+   "status": "new",
+   "pros": [
+    "Family room listed at about 29 to 31 m2 with three double beds, capacity six (Expedia listing): room for four looks fine",
+    "Outdoor rooftop pool, closed 5 Jan to 31 Mar (so open in May to July)",
+    "Right on Nathan Road: MTR and food at the door"
+   ],
+   "cons": [
+    "Nathan Road is busy and noisy: ask for a quiet high room",
+    "Rollaway bed listed at HK$572 a night (not needed for four in a three-double room)",
+    "No guest-review evidence on sleep gathered"
+   ],
+   "facts": {
+    "pool": "Outdoor, rooftop, pool bar and umbrellas. Closed 5 Jan to 31 Mar each year (listings; verify the 2027 dates).",
+    "sources": [
+     [
+      "Booking.com listing",
+      "https://www.booking.com/hotel/hk/holidayinn.html"
+     ],
+     [
+      "Hotels.com listing",
+      "https://www.hotels.com/ho149130/holiday-inn-golden-mile-an-ihg-hotel-kowloon-hong-kong-sar/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "isl",
+   "name": "Island Shangri-La",
+   "area": "Admiralty",
+   "stars": "5",
+   "hood": "admiralty",
+   "url": "https://www.shangri-la.com/hongkong/islandshangrila/",
+   "map": "https://www.google.com/maps/search/?api=1&query=Island%20Shangri-La%20Hong%20Kong",
+   "photo": "hk-harbour",
+   "fallback": "hk-skyline",
+   "own": {
+    "sleep": null,
+    "hospitality": null,
+    "pool": 9,
+    "value": null
+   },
+   "ownNote": "Pool: a 28.5 m outdoor pool on Level 8 with a kids' pool and WATERPLAY area (hotel pages and NZ Herald review). Sleep and service not researched.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {},
+   "old": false,
+   "status": "new",
+   "pros": [
+    "Best-documented children's pool area of any hotel here (kids' pool, pool toys, swim diapers)",
+    "Admiralty MTR interchange and Hong Kong Park next door"
+   ],
+   "cons": [
+    "Almost certainly over our EUR 150 to 200 a night cap: no quote checked",
+    "Hills and stairs in the nearby heritage areas"
+   ],
+   "facts": {
+    "pool": "28.5 m outdoor pool on Level 8, kids' pool and WATERPLAY area. Hours and age rules: not checked.",
+    "sources": [
+     [
+      "Island Shangri-La wellness",
+      "https://www.shangri-la.com/en/landing/isl-yunwellness"
+     ],
+     [
+      "NZ Herald review",
+      "https://nzherald.co.nz/travel/the-worlds-best-hotel-for-kids-can-be-found-in-hong-kong/SNXWK4MOARBBFNOGG6YGHBNUJQ"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "central-todo",
+   "name": "Other Central, Sheung Wan and Wan Chai hotels",
+   "area": "Central / Sheung Wan / Wan Chai",
+   "stars": "",
+   "hood": "central",
+   "url": "",
+   "map": "",
+   "photo": "hk-peak",
+   "fallback": "hk-harbour",
+   "todo": true,
+   "own": {
+    "sleep": null,
+    "hospitality": null,
+    "pool": null,
+    "value": null
+   },
+   "ownNote": "Not yet researched. Hotels here are mostly small-roomed and expensive; most have no pool. To do before booking.",
+   "elig": {
+    "room4": "unconfirmed",
+    "pool": "unconfirmed",
+    "toddler": "unconfirmed",
+    "access": "unconfirmed"
+   },
+   "costs": {
+    "may": null,
+    "june": null,
+    "july": null
+   },
+   "ai": {},
+   "old": false,
+   "status": "todo",
+   "pros": [],
+   "cons": [
+    "Needs research"
+   ],
+   "facts": {
+    "pool": "From earlier research only. Pool size, depth, hours and toddler rules are NOT verified.",
+    "sources": []
+   }
+  }
+ ],
+ "eligLabels": {
+  "room4": [
+   "A family room that legally sleeps 2 adults and 2 children",
+   "Una habitación familiar que permita legalmente 2 adultos y 2 niños"
+  ],
+  "pool": [
+   "Pool open in May to July (no closure or maintenance)",
+   "Piscina abierta de mayo a julio (sin cierre ni obras)"
+  ],
+  "toddler": [
+   "A 2-year-old may use the pool (confirm in writing)",
+   "Un niño de 2 años puede usar la piscina (confirmar por escrito)"
+  ],
+  "access": [
+   "Pushchair and step-free access (lift, level entrance)",
+   "Acceso con cochecito y sin escalones"
+  ]
+ },
+ "caps": {
+  "outbound": 600,
+  "july": 1600,
+  "note": "EUR 150 a night is about NZ$300; EUR 200 a night about NZ$400. So the caps are about NZ$600 for each two-night stay and NZ$1,600 for the four-night stay (before 13% tax and service where not included)."
+ },
+ "fx": {
+  "eurToNzd": 2.0,
+  "usdToNzd": 1.8,
+  "hkdToNzd": 0.23,
+  "note": "Rough conversions from late November 2026: 1 EUR is about NZ$2.00, 1 USD about NZ$1.80, 100 HKD about NZ$23. Hong Kong hotels add a 10% service charge and a 3% accommodation tax to the advertised rate. All prices are planning estimates quoted by AI assistants on 29 November 2026, not live quotes. On 30 November 2026 ChatGPT checked Booking.com for the exact dates: New World Millennium EUR 2,052 and Nina EUR 884 for the eight nights."
+ },
+ "health": {
+  "ambulance": "999 (112 also works). Both are emergency numbers in Hong Kong.",
+  "note": "A&E means a genuine 24-hour accident and emergency department. A private clinic, a GP or an out-patient centre is not an emergency department. Fees at public A&E are charged to visitors, and private hospitals are dearer: check the insurer before going.",
+  "qeh": "Queen Elizabeth Hospital (Jordan): the Hospital Authority press release of 10 April 2026 says Kai Tak Hospital opens in phases from October 2026 and that in-patient, surgical and A&E services there are anticipated for 2028. No source found says QEH's A&E closes before then, so for 2027 it should still be at Jordan. This is an anticipation, not a promise: check ha.org.hk again in spring 2027.",
+  "qeh_src": [
+   "https://www.info.gov.hk/gia/general/202604/10/P2026041000389.htm",
+   "https://news.gov.hk/eng/2025/03/20250319/20250319_210715_813.html"
+  ],
+  "hospitals": [
+   [
+    "Queen Elizabeth Hospital",
+    "Jordan",
+    "public",
+    "https://www3.ha.org.hk/qeh/",
+    "Kowloon central: nearest to Jordan, Yau Ma Tei, TST and TST East. Paediatric A&E: not verified."
+   ],
+   [
+    "Kwong Wah Hospital",
+    "Mong Kok",
+    "public",
+    "https://www3.ha.org.hk/kwh/main/en/service.asp",
+    "New A&E opened 31 May 2023. Paediatric A&E: not verified."
+   ],
+   [
+    "Queen Mary Hospital",
+    "Pok Fu Lam",
+    "public",
+    "https://www8.ha.org.hk/qmh/",
+    "The A&E for Hong Kong West (Central, Sheung Wan). Paediatric: not verified."
+   ],
+   [
+    "Pamela Youde Nethersole Eastern Hospital",
+    "Chai Wan",
+    "public",
+    "https://hkec.ha.org.hk/pyneh/",
+    "The 24-hour A&E for Eastern districts of Hong Kong Island."
+   ],
+   [
+    "Hong Kong Adventist Hospital, Stubbs Road",
+    "Wan Chai district",
+    "private",
+    "https://www.hkah.org.hk/",
+    "Private, 24-hour A&E listed."
+   ],
+   [
+    "Gleneagles Hong Kong",
+    "Wong Chuk Hang",
+    "private",
+    "https://www.gleneagles.hk/",
+    "Private, 24-hour out-patient and A&E listed."
+   ],
+   [
+    "North Lantau Hospital",
+    "Tung Chung",
+    "public",
+    "https://www.ha.org.hk/",
+    "24-hour A&E since 2014."
+   ],
+   [
+    "CUHK Medical Centre and Union Hospital",
+    "Sha Tin",
+    "private",
+    "https://www.ha.org.hk/",
+    "Both list 24-hour emergency medicine centres."
+   ]
+  ],
+  "sources": [
+   [
+    "Hospital Authority: Kai Tak Hospital press release, 10 Apr 2026",
+    "https://www.info.gov.hk/gia/general/202604/10/P2026041000389.htm"
+   ],
+   [
+    "Government news: North Lantau 24-hour A&E",
+    "https://www.info.gov.hk/gia/general/201409/23/P201409230211_print.htm"
+   ],
+   [
+    "Kwong Wah Hospital A&E, 2023",
+    "https://www.info.gov.hk/gia/general/202305/29/P2023052900212.htm"
+   ]
+  ]
+ },
+ "routes": [
+  {
+   "id": "r1",
+   "t": "Central and Sheung Wan heritage morning",
+   "t_es": "Mañana de patrimonio en Central y Sheung Wan",
+   "kind": "walk",
+   "mins": 150,
+   "steps": [
+    "Start at Central MTR and walk up to Tai Kwun (old police station, prison and courtyard; cafés inside)",
+    "Pottinger Street stone steps, then Hollywood Road to Man Mo Temple (incense coils)",
+    "Cat Street antique market, then a rest at an independent café",
+    "Finish at Central Market (air-conditioned, food hall) and take the MTR back"
+   ],
+   "steps_es": [
+    "Empieza en el MTR de Central y sube a Tai Kwun (antigua comisaría y cárcel, con patio y cafés)",
+    "Escaleras de Pottinger Street y Hollywood Road hasta el templo Man Mo (espirales de incienso)",
+    "Mercado de antigüedades de Cat Street y descanso en un café independiente",
+    "Termina en Central Market (con aire acondicionado y zona de comida) y vuelve en MTR"
+   ],
+   "tip": "Lots of steps and slopes: bring a baby carrier, or use taxis for the uphill parts. Aimee alone with Sergio: do only Tai Kwun and Central Market (both level inside).",
+   "tip_es": "Muchos escalones y cuestas: llevad mochila portabebés o usad taxi en las subidas. Aimee sola con Sergio: solo Tai Kwun y Central Market (planos por dentro).",
+   "toddler": true
+  },
+  {
+   "id": "r2",
+   "t": "Tsim Sha Tsui harbour walk (easy, flat)",
+   "t_es": "Paseo por el puerto de Tsim Sha Tsui (fácil y plano)",
+   "kind": "walk",
+   "mins": 120,
+   "steps": [
+    "Hong Kong Museum of History or the Science Museum (indoor, air-conditioned)",
+    "Walk the promenade to the Avenue of Stars",
+    "Clock Tower and the Star Ferry across the harbour",
+    "Rest in Kowloon Park or a mall food court"
+   ],
+   "steps_es": [
+    "Museo de Historia o Museo de Ciencias (interior, con aire)",
+    "Paseo marítimo hasta la Avenida de las Estrellas",
+    "Torre del Reloj y Star Ferry al otro lado del puerto",
+    "Descanso en el Parque de Kowloon o en la zona de comida de un centro comercial"
+   ],
+   "tip": "The best route for a pushchair and a toddler. Do it in the morning, nap at the hotel, come back at dusk for the lights.",
+   "tip_es": "La mejor ruta para cochecito y niño pequeño. Por la mañana, siesta en el hotel y vuelta al atardecer para ver las luces.",
+   "toddler": true
+  },
+  {
+   "id": "r3",
+   "t": "Rainy or very hot day: indoors",
+   "t_es": "Día de lluvia o mucho calor: en interior",
+   "kind": "indoor",
+   "mins": 180,
+   "steps": [
+    "Hong Kong Science Museum and Museum of History (Tsim Sha Tsui East)",
+    "Tai Kwun galleries and Central Market",
+    "Hong Kong Heritage Museum (Sha Tin) if staying out of town",
+    "Mall food courts and the covered footbridges"
+   ],
+   "steps_es": [
+    "Museo de Ciencias y Museo de Historia (Tsim Sha Tsui Este)",
+    "Galerías de Tai Kwun y Central Market",
+    "Museo del Patrimonio (Sha Tin) si estáis fuera de la ciudad",
+    "Zonas de comida de centros comerciales y pasarelas cubiertas"
+   ],
+   "tip": "Check opening days: museums often close one weekday. This list is from general knowledge: confirm hours before going.",
+   "tip_es": "Comprobad los días de apertura: los museos suelen cerrar un día de la semana. Lista de conocimiento general: confirmad los horarios.",
+   "toddler": true
+  }
+ ],
+ "transport": {
+  "airport": [
+   [
+    "Taxi",
+    "About HK$250 to 300 to Tsim Sha Tsui, about 35 minutes (travel sites; metered fare varies, bags and tolls extra)",
+    "Taxi",
+    "Unos HK$250 a 300 hasta Tsim Sha Tsui, unos 35 minutos (webs de viajes; el taxímetro varía, maletas y peajes aparte)"
+   ],
+   [
+    "Airport Express + MTR",
+    "Fares quoted from about HK$110 to 130 (sources disagree); about 25 to 40 minutes door to door; fine with a pushchair but needs a change",
+    "Airport Express + MTR",
+    "Desde HK$110 a 130 (las fuentes no coinciden); 25-40 min puerta a puerta; con cochecito hay trasbordo"
+   ],
+   [
+    "Bus A21 (Citybus)",
+    "About HK$33 to 35; running early morning to midnight; journey time quoted between 40 and 80 minutes",
+    "Autobús A21 (Citybus)",
+    "Unos HK$33 a 35; de la mañana a medianoche; el tiempo va de 40 a 80 minutos"
+   ]
+  ],
+  "assumptions": "Rough one-way door-to-door minutes by MTR, bus or taxi from my reading of the MTR map. They are planning estimates, not timetable data. Check the MTR Journey Planner.",
+  "assumptions_es": "Minutos aproximados de puerta a puerta por MTR, autobús o taxi según mi lectura del mapa del MTR. Son estimaciones, no horarios. Comprobad el planificador del MTR.",
+  "sample2": [
+   [
+    "central",
+    1
+   ],
+   [
+    "tst",
+    1
+   ]
+  ],
+  "sample4": [
+   [
+    "central",
+    1
+   ],
+   [
+    "tst",
+    2
+   ],
+   [
+    "tungchung",
+    1
+   ],
+   [
+    "disney",
+    1
+   ],
+   [
+    "mongkok",
+    1
+   ]
+  ],
+  "childSeat": "Child seats: NOT verified. Hong Kong has rules for child restraints in private cars and taxis are usually treated differently. Ask the hotel or the Transport Department before relying on a taxi with a baby seat, and ask each hotel whether it can arrange a car with a seat."
+ },
+ "stays": [
+  {
+   "id": "s1",
+   "who": "Aimee and Sergio",
+   "who_es": "Aimee y Sergio",
+   "when": "25 to 27 May 2027",
+   "when_es": "25 al 27 de mayo de 2027",
+   "detail": "2 nights. Arrive 17:45 on 25 May; leave 00:45 on 28 May.",
+   "detail_es": "2 noches. Llegada 17:45 el 25 de mayo; salida 00:45 el 28 de mayo.",
+   "preset": "aimee",
+   "needs": [
+    "Simple airport transfer",
+    "Quiet room",
+    "Pushchair access",
+    "Late checkout or luggage storage before a midnight flight",
+    "Afternoon rest"
+   ],
+   "needs_es": [
+    "Traslado simple del aeropuerto",
+    "Habitación tranquila",
+    "Acceso con cochecito",
+    "Salida tardía o consigna antes de un vuelo a medianoche",
+    "Descanso por la tarde"
+   ],
+   "who_cls": "green"
+  },
+  {
+   "id": "s2",
+   "who": "Diego and Leo",
+   "who_es": "Diego y Leo",
+   "when": "8 to 10 June 2027",
+   "when_es": "8 al 10 de junio de 2027",
+   "detail": "2 nights. Arrive 17:45 on 8 June; leave 00:45 on 11 June.",
+   "detail_es": "2 noches. Llegada 17:45 el 8 de junio; salida 00:45 el 11 de junio.",
+   "preset": "diego",
+   "needs": [
+    "Culture and science museums",
+    "Local food",
+    "Transport experiences",
+    "Swimming",
+    "Good sleep"
+   ],
+   "needs_es": [
+    "Cultura y museos de ciencias",
+    "Comida local",
+    "Experiencias de transporte",
+    "Piscina",
+    "Buen sueño"
+   ],
+   "who_cls": "rainbow"
+  },
+  {
+   "id": "s3",
+   "who": "All four of us",
+   "who_es": "Los cuatro",
+   "when": "13 to 17 July 2027",
+   "when_es": "13 al 17 de julio de 2027",
+   "detail": "4 nights. Arrive 18:25 on 13 July; leave 19:15 on 17 July.",
+   "detail_es": "4 noches. Llegada 18:25 el 13 de julio; salida 19:15 el 17 de julio.",
+   "preset": "four",
+   "needs": [
+    "One family room for four",
+    "Swimming",
+    "Rest",
+    "Possible Disneyland day",
+    "Cultural outings"
+   ],
+   "needs_es": [
+    "Una habitación familiar para cuatro",
+    "Piscina",
+    "Descanso",
+    "Posible día en Disneyland",
+    "Salidas culturales"
+   ],
+   "who_cls": ""
+  }
+ ],
+ "checklist": [
+  "Does the family room legally sleep 2 adults and 2 children in May, June and July (and is it one room, not two)?",
+  "Which beds: 2 queens, or queen plus 2 singles? No cot needed for a 2-year-old?",
+  "Is the pool open in May, June and July with no maintenance? Written hours and shallow area?",
+  "May a 2-year-old use the pool? Any nappy or life-jacket rule, and supervision rules?",
+  "Late checkout and luggage storage for the two midnight departures (28 May and 11 June)? Free or charged?",
+  "Can we keep using the pool or the gym changing rooms after checkout?",
+  "Quiet room away from lifts, corridors and the road? Blackout curtains? Quiet air conditioning?",
+  "Plates, bowls, cutlery, plug adapters, extra pillows and towels, drinking water: free or charged?",
+  "Total price for the dates including 10% service charge and tax: the real quote.",
+  "Can the hotel arrange a car with a child seat from the airport if we ask?",
+  "Can Nicola confirm all of the above in writing before we pay?"
+ ],
+ "sleepList": [
+  "Mattress",
+  "Pillows",
+  "Bedding",
+  "Blackout curtains",
+  "Soundproofing",
+  "Traffic noise",
+  "Neighbour, corridor and lift noise",
+  "Quiet, effective air conditioning",
+  "Temperature control",
+  "Cleanliness",
+  "Room size",
+  "Guest feedback on sleep",
+  "Quiet rooms available"
+ ],
+ "sleepList_es": [
+  "Colchón",
+  "Almohadas",
+  "Ropa de cama",
+  "Cortinas opacas",
+  "Aislamiento acústico",
+  "Ruido del tráfico",
+  "Ruido de vecinos, pasillo y ascensor",
+  "Aire acondicionado silencioso",
+  "Control de temperatura",
+  "Limpieza",
+  "Tamaño de la habitación",
+  "Opiniones sobre el sueño",
+  "Habitaciones tranquilas disponibles"
+ ]
+}
